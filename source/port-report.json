@@ -25,7 +25,7 @@
    "validate_with_year": 5130,
    "validate_pending": 152,
    "preserved_frequency_chapters": 65,
-   "html_bytes": 2002320,
+   "html_bytes": 2004810,
    "error_blocks": 29,
    "papers": []
   },
@@ -55,7 +55,7 @@
    "validate_with_year": 0,
    "validate_pending": 0,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 1077290,
+   "html_bytes": 1079780,
    "error_blocks": 6,
    "papers": []
   },
@@ -91,7 +91,7 @@
    "validate_with_year": 0,
    "validate_pending": 5,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 4628239,
+   "html_bytes": 4630729,
    "error_blocks": 123,
    "papers": []
   },
@@ -120,48 +120,37 @@
    "validate_with_year": 0,
    "validate_pending": 206,
    "preserved_frequency_chapters": 19,
-   "html_bytes": 1271084,
+   "html_bytes": 1266208,
    "error_blocks": 0,
-   "papers": [
-    {
-     "id": "xxt",
-     "title": "神经病学学习通选择题（203题）",
-     "questions": 203,
-     "auto_questions": 203,
-     "auto_full": 203,
-     "subjective": 0,
-     "pending": 0,
-     "sections": 1
-    }
-   ]
+   "papers": []
   },
   "jingshen": {
    "title": "精神病学历年真题",
    "source_url": null,
    "ls_key": "mq_jingshen_v1",
    "is_new": true,
-   "top_level_questions": 143,
+   "top_level_questions": 194,
    "sub_questions": 40,
-   "chapters": 12,
+   "chapters": 13,
    "pians": 4,
    "types": {
     "S": 127,
     "P": 6,
     "M": 8,
-    "Q": 2
+    "Q": 53
    },
    "id_duplicates": 0,
-   "validate_total": 143,
+   "validate_total": 194,
    "validate_problems": {
     "结构不全": 7
    },
-   "validate_duplicate": 0,
-   "validate_real": 143,
+   "validate_duplicate": 1,
+   "validate_real": 194,
    "validate_case": 32,
-   "validate_with_year": 143,
-   "validate_pending": 1,
+   "validate_with_year": 194,
+   "validate_pending": 52,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 153572,
+   "html_bytes": 187637,
    "error_blocks": 7,
    "papers": [
     {
@@ -183,6 +172,36 @@
      "subjective": 0,
      "pending": 0,
      "sections": 2
+    },
+    {
+     "id": "21_53",
+     "title": "21级5+3 精神病学（回忆版）",
+     "questions": 23,
+     "auto_questions": 0,
+     "auto_full": 0,
+     "subjective": 23,
+     "pending": 0,
+     "sections": 2
+    },
+    {
+     "id": "22_53",
+     "title": "22级5+3 精神病学（回忆版）",
+     "questions": 24,
+     "auto_questions": 0,
+     "auto_full": 0,
+     "subjective": 24,
+     "pending": 0,
+     "sections": 2
+    },
+    {
+     "id": "22_wl",
+     "title": "22级五临 精神病学（回忆版·仅简答）",
+     "questions": 4,
+     "auto_questions": 0,
+     "auto_full": 0,
+     "subjective": 4,
+     "pending": 0,
+     "sections": 1
     }
    ]
   },
@@ -207,7 +226,7 @@
    "validate_with_year": 0,
    "validate_pending": 204,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 150511,
+   "html_bytes": 153022,
    "error_blocks": 0,
    "papers": [
     {
@@ -225,7 +244,7 @@
  },
  "home": {
   "banks": 6,
-  "questions": 14437,
-  "chapters": 218
+  "questions": 14488,
+  "chapters": 219
  }
 }

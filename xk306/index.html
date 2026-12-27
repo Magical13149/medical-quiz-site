@@ -88,6 +88,8 @@ button{font-family:inherit}
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
 .quick .q{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 10px;text-align:center;cursor:pointer;box-shadow:var(--sh);transition:.15s}
 .quick .q:hover{transform:translateY(-1px);border-color:var(--line-strong)}
+.quick .q.off{opacity:.62;cursor:default;background:var(--card-hi)}
+.quick .q.off:hover{transform:none;border-color:var(--line)}
 .quick .q b{display:block;font-size:14px;margin-top:4px}
 .quick .q span{font-size:11.5px;color:var(--sub)}
 .quick .q .ic{font-size:19px;line-height:1}
@@ -410,8 +412,8 @@ function viewHome(){
     hasFreq ? (b.f-a.f || b.fr-a.fr || b.tt-a.tt) : (b.r-a.r || b.tt-a.tt)
   ).slice(0,6);
   const cards=[
-    PAPERS.length?`<div class="q" onclick="go('papers')"><div class="ic">📑</div><b>套卷</b><span>整卷模式 · ${PAPERS.length} 套</span></div>`:'',
-    REAL?`<div class="q" onclick="startSession({r:1})"><div class="ic">📄</div><b>${esc(C.realCardTitle)}</b><span>${esc(C.realCardSub)} ${REAL} 题</span></div>`:'',
+    PAPERS.length?`<div class="q" onclick="go('papers')"><div class="ic">📑</div><b>套卷</b><span>整卷模式 · ${PAPERS.length} 套</span></div>`:`<div class="q off"><div class="ic">📑</div><b>套卷</b><span>无</span></div>`,
+    REAL?`<div class="q" onclick="startSession({r:1})"><div class="ic">📄</div><b>${esc(C.realCardTitle)}</b><span>${esc(C.realCardSub)} ${REAL} 题</span></div>`:`<div class="q off"><div class="ic">📄</div><b>${esc(C.realCardTitle)}</b><span>无</span></div>`,
     CASES?`<div class="q" onclick="startSession({k:1})"><div class="ic">🩺</div><b>案例题</b><span>${CASES} 题</span></div>`:'',
     `<div class="q" onclick="startSession({},'random',20)"><div class="ic">🎲</div><b>随机 20 题</b><span>跨章节</span></div>`,
     `<div class="q" onclick="resumeLast()"><div class="ic">↩︎</div><b>继续上次</b><span>${ST.last?'有记录':'暂无'}</span></div>`
@@ -776,7 +778,7 @@ function pPickLabel(q,parent,val){
 }
 function eachPaperNode(paper,fn){
   (paper.sections||[]).forEach(function(sec){
-    const secPts=(sec.points==null?1:sec.points);
+    const secPts=(sec.points===undefined?1:sec.points);
     (sec.items||[]).forEach(function(it){
       const pts=(it.points==null?secPts:it.points);
       if(it.g){
@@ -814,11 +816,12 @@ function paperStats(paper){
 function paperCardHTML(p){
   const st=pstate(p.id), s=paperStats(p);
   const pct=s.total?Math.round(s.answered/s.total*100):0;
-  const status=st.done?('已交卷 · '+s.score+' / '+s.autoFull+' 分'):(s.answered?('已答 '+s.answered+' / '+s.total+' 题'):'未开始');
+  const status=st.done?('已交卷 · '+(s.autoFull>0?(s.score+' / '+s.autoFull+' 分'):'主观题自评')):(s.answered?('已答 '+s.answered+' / '+s.total+' 题'):'未开始');
   const btn=st.done?'查看结果':(s.answered?'继续作答':'开始作答');
+  const meta='<span class="pill">'+s.total+' 题</span>'+(s.autoFull>0?'<span class="pill">自动判分 '+s.autoFull+' 分</span>':'')+(s.subj?'<span class="pill">主观题 '+s.subj+' 题</span>':'')+(s.pending?'<span class="pill warn">待核 '+s.pending+' 题</span>':'')+(s.autoFull===0?'<span class="pill">按参考答案自评</span>':'');
   return `<div class="card paper-card" onclick="openPaper('${esc(p.id)}')">
     <div class="pc-top"><h3>${esc(p.title)}</h3>${st.done?'<span class="pill exam">已交卷</span>':(s.answered?'<span class="pill">作答中</span>':'')}</div>
-    <div class="meta">${p.year?'<span class="pill">'+esc(p.year)+'</span>':''}<span class="pill">${s.total} 题</span><span class="pill">自动判分 ${s.autoFull} 分</span>${s.subj?'<span class="pill">主观题 '+s.subj+' 题</span>':''}${s.pending?'<span class="pill warn">待核 '+s.pending+' 题</span>':''}</div>
+    <div class="meta">${p.year?'<span class="pill">'+esc(p.year)+'</span>':''}${meta}</div>
     ${p.note?'<p class="note">'+esc(p.note)+'</p>':''}
     <div class="pc-foot"><div class="bar"><i style="width:${pct}%"></i></div><span>${status}</span><button class="btn">${btn}</button></div>
   </div>`;
@@ -845,7 +848,7 @@ function viewPaper(){
         ${st.done?'<span class="pill exam">已交卷</span>':''}
       </div>
       <h1>${esc(paper.title)}</h1>
-      <p>${paper.year?esc(paper.year)+' · ':''}${stats.total} 题 · 自动判分 ${stats.autoFull} 分${stats.subj?' · 主观题 '+stats.subj+' 题':''}${paper.note?'<br>'+esc(paper.note):''}</p>
+      <p>${paper.year?esc(paper.year)+' · ':''}${stats.total} 题${stats.autoFull>0?' · 自动判分 '+stats.autoFull+' 分':''}${stats.subj?' · 主观题 '+stats.subj+' 题':''}${paper.note?'<br>'+esc(paper.note):''}</p>
     </div>
     ${paperResultHTML(paper,st,stats)}
     ${secs}
@@ -854,6 +857,13 @@ function viewPaper(){
 }
 function paperResultHTML(paper,st,s){
   if(!st.done) return '';
+  if(s.autoFull===0){
+    return `<div class="card paper-result">
+      <div class="score" style="font-size:20px">主观题自评卷</div>
+      <p><b style="color:var(--ink)">已交卷</b> · 本卷为回忆版/主观题，无自动判分题；共 ${s.subj} 题，请对照参考答案自评${s.pending?'（另有 '+s.pending+' 题答案待核）':''}。</p>
+      <div class="pa"><button class="btn" onclick="pReset('${esc(paper.id)}')">再做一遍</button><button class="btn" onclick="go('papers')">返回套卷列表</button></div>
+    </div>`;
+  }
   return `<div class="card paper-result">
     <div class="score">${s.score} <small>/ ${s.autoFull} 分</small></div>
     <p><b style="color:var(--ink)">已交卷</b> · 自动判分：答对 ${s.correct} / ${s.auto} 题（未答 ${s.autoUnanswered} 题按 0 分计${s.pending?'；另有 '+s.pending+' 题答案待核，不计分':''}）。</p>
@@ -862,16 +872,18 @@ function paperResultHTML(paper,st,s){
   </div>`;
 }
 function paperBarText(paper,s){
+  if(s.autoFull===0) return '<b>已答 '+s.answered+' / '+s.total+' 题</b> · 交卷后对照参考答案自评';
   return '<b>已答 '+s.answered+' / '+s.total+' 题</b> · 交卷后自动判分（客观题满分 '+s.autoFull+' 分）';
 }
 function paperBarHTML(paper,st,s){
   if(st.done){
-    return `<div class="paper-bar"><div class="txt"><b>已交卷</b> · 自动判分 ${s.score} / ${s.autoFull} 分</div><button class="btn" onclick="go('papers')">返回列表</button><button class="btn" onclick="pReset('${esc(paper.id)}')">再做一遍</button></div>`;
+    const doneTxt=s.autoFull>0?('自动判分 '+s.score+' / '+s.autoFull+' 分'):'主观题自评';
+    return `<div class="paper-bar"><div class="txt"><b>已交卷</b> · ${doneTxt}</div><button class="btn" onclick="go('papers')">返回列表</button><button class="btn" onclick="pReset('${esc(paper.id)}')">再做一遍</button></div>`;
   }
-  return `<div class="paper-bar" id="paperBar"><div class="txt" id="paperBarTxt">${paperBarText(paper,s)}</div><button class="btn pri" onclick="pSubmit('${esc(paper.id)}')">交卷并判分</button></div>`;
+  return `<div class="paper-bar" id="paperBar"><div class="txt" id="paperBarTxt">${paperBarText(paper,s)}</div><button class="btn pri" onclick="pSubmit('${esc(paper.id)}')">${s.autoFull>0?'交卷并判分':'交卷并自评'}</button></div>`;
 }
 function paperItemHTML(sec,it,st){
-  const pts=(it.points==null?(sec.points==null?1:sec.points):it.points);
+  const pts=(it.points==null?(sec.points===undefined?1:sec.points):it.points);
   if(it.g){
     const pi=QIDX[it.g]; if(pi===undefined) return '';
     const parent=Q[pi]; if(!parent.it) return '';
@@ -903,7 +915,7 @@ function paperNodeHTML(q,parent,meta,st){
   let top='<div class="pq-top"><span class="pq-no">'+(meta.no!==''&&meta.no!=null?meta.no+'.':'')+'</span>';
   if(parent) top+='<span class="pill type">'+(shared?'配伍题':(TL[parent.t]||'组题'))+'</span>';
   else top+='<span class="pill type">'+(TL[q.t]||q.t||'题')+'</span>';
-  top+='<span class="pill">'+meta.pts+' 分</span>'+(q.u?'<span class="pill warn">待核</span>':'')+'</div>';
+  top+=(meta.pts!=null?'<span class="pill">'+meta.pts+' 分</span>':'')+(q.u?'<span class="pill warn">待核</span>':'')+'</div>';
   let body='';
   if(shared){
     body+='<div class="qh" style="font-size:15.5px;line-height:1.8;margin:0 0 8px">'+html(q.s)+'</div>';
