@@ -314,7 +314,7 @@ AI 要输出：
 
 - `outline/index.html` — 提纲总目录（**手写静态页，不由 `port_build.py` 生成**）。里面有 4 张 `.area` 卡片：宁雨昔、sanae333、umikaaaa、苏定方；还有一个写着「4 个分区」的计数。
 - `outline/ningyuxi/index.html` — 宁雨昔的提纲列表页，9 张 `.outline-card`：儿科学、耳鼻喉科学、妇产科学、核医学、精神病学、内科学（完整版）、皮肤性病学、外科学、眼科学。
-- `outline/ningyuxi/<原文件名>.html` — 这 9 份「精编」单文件页（自包含图片/CSS/JS，最大 32.8 MB）。它们是从 `C:\Users\16784\Desktop\文件夹大合集\大四上提纲\*.html` 拷来的，并已注入返回菜单。
+- `outline/ningyuxi/<原文件名>.html` — 这 9 份「精编」页（原是从 `C:\Users\16784\Desktop\文件夹大合集\大四上提纲\*.html` 拷来的自包含单文件，已注入返回菜单）。**2026-12-27 起图片已外置**：343 张 base64 原图抽成 `outline/ningyuxi/assets/<erke|neike|waike|fuchan|heyixue|pifu|yanke|jingshen|erbihou>/fig-xxx.webp`（q85），`<img>` 带 `loading="lazy" decoding="async"`；9 份 HTML 合计由约 70MB 降到约 2.8MB（内科学完整版 11.6MB→约 0.54MB，耳鼻喉 32.8MB→约 0.26MB），首屏不再等所有图，画笔/按钮能尽快初始化。CSS/JS 仍内联。
 - `outline/sanae333/index.html`、`outline/umikaaaa/index.html`、`outline/sudingfang/index.html` — 三个同学的空白占位分区（苏定方的路径是 `sudingfang`）。
 - 主页右上 `📝 提纲模块 →` 在 `source/home.template.html` 的 `.outline-entry`，由 `port_build.py` 生成；
 - 四套题库页左上角的「←」返回总目录在 `source/template.html` 的 `a.backdir[href="../"]`。
@@ -337,7 +337,7 @@ AI 要输出：
 - `.aside-toggle` 在 `#backnavStyle` 里设 `z-index:55`，低于顶栏 `.topbar` 的 60：返回面板/二级展开时会盖住目录收起键，不会浮在菜单上被误触；菜单收起后收起键正常。
 - **如果从桌面原件重新覆盖这几个 html，backnav 会被冲掉**。注入/更新脚本：`projects/quiz-site/tools/inject_backnav.js`（幂等，已有块会原地替换；从工作区根目录运行）；验证脚本：`projects/quiz-site/tools/verify_backnav.js`。`tmp/inject_backnav.js` 也有同一份。
 - 其它说明：9 份精编页自带的收藏/草稿/笔迹 key 原本就带 `location.pathname` 作 scope，同域名下不会互相串；主题 key `wk-outline-theme` 是故意共用的。别改它们的存储逻辑。
-- 9 份文件很大（最大 32.8 MB），改的时候用脚本/文本替换，别用编辑器全文渲染；改完最好用无头浏览器抽查菜单/链接。 
+- 9 份 HTML 已外置图片，但仍尽量用脚本/文本替换，别用编辑器全文渲染改坏了；`assets/` 下 343 个 WebP 要随 `outline/ningyuxi/` 一起提交。如果以后又用桌面原件覆盖 HTML，会重新变回内嵌 base64（能跑但很慢），需重跑图片外置：`python projects/quiz-site/tools/extract_outline_images.py`（用 Pillow）；改完用无头浏览器抽查菜单/链接/画笔/图片加载。
 
 ## 13. 套卷（整卷模式）与两个新题库（2026-12-27 晚）
 
