@@ -25,7 +25,7 @@
    "validate_with_year": 5130,
    "validate_pending": 152,
    "preserved_frequency_chapters": 65,
-   "html_bytes": 2004810,
+   "html_bytes": 2003608,
    "error_blocks": 29,
    "papers": []
   },
@@ -55,7 +55,7 @@
    "validate_with_year": 0,
    "validate_pending": 0,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 1079780,
+   "html_bytes": 1078578,
    "error_blocks": 6,
    "papers": []
   },
@@ -91,7 +91,7 @@
    "validate_with_year": 0,
    "validate_pending": 5,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 4630729,
+   "html_bytes": 4629527,
    "error_blocks": 123,
    "papers": []
   },
@@ -120,7 +120,7 @@
    "validate_with_year": 0,
    "validate_pending": 206,
    "preserved_frequency_chapters": 19,
-   "html_bytes": 1266208,
+   "html_bytes": 1265006,
    "error_blocks": 0,
    "papers": []
   },
@@ -150,7 +150,7 @@
    "validate_with_year": 194,
    "validate_pending": 52,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 187637,
+   "html_bytes": 186435,
    "error_blocks": 7,
    "papers": [
     {
@@ -226,7 +226,7 @@
    "validate_with_year": 0,
    "validate_pending": 204,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 153022,
+   "html_bytes": 151820,
    "error_blocks": 0,
    "papers": [
     {
