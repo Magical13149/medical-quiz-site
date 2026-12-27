@@ -590,10 +590,71 @@ sub{vertical-align:sub}
 .mkgroup .x:hover { background: var(--line2, #eee); color: var(--ink, #222); }
 .mkgroup .x:disabled { opacity: .35; cursor: default; }
 @media print { .mkgroup { display: none !important; } }
-</style></head>
+</style><style id="backnavStyle">
+.backnav{position:relative;flex:0 0 auto;display:flex;align-items:center}
+.backnav .backnav-btn{font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:33px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink2);font-size:13.5px;cursor:pointer;white-space:nowrap;transition:.16s}
+.backnav .backnav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.backnav::after{content:"";display:none;position:absolute;left:0;top:100%;width:100%;height:10px}
+.backnav:hover::after,.backnav.open::after{display:block}
+.backnav-panel{display:none;position:absolute;left:0;top:calc(100% + 8px);min-width:230px;max-width:min(310px,88vw);padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 46px rgba(20,35,25,.18);z-index:120}
+.backnav:hover>.backnav-panel,.backnav.open>.backnav-panel,.backnav:focus-within>.backnav-panel{display:block}
+.bn-item{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:13.5px;line-height:1.4;white-space:nowrap}
+.bn-item:hover{background:var(--accent-soft);color:var(--accent2)}
+.bn-item.is-cur{background:var(--accent-soft);color:var(--accent2);font-weight:650}
+.bn-group{position:relative;display:flex;align-items:center;flex-wrap:wrap;border-radius:8px}
+.bn-group>.bn-parent{flex:1;min-width:0}
+.bn-chev{color:var(--muted);font-size:12px;margin-left:auto}
+.bn-caret{border:0;background:none;padding:8px 9px;color:var(--muted);cursor:pointer;border-radius:6px;font-family:inherit;font-size:12px;line-height:1}
+.bn-caret:hover{background:var(--accent-soft);color:var(--accent2)}
+.bn-sub{display:none;position:absolute;left:100%;top:-6px;min-width:188px;max-width:min(280px,86vw);padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 46px rgba(20,35,25,.18);z-index:130}
+.bn-sub .bn-item{font-size:13px;padding:7px 10px}
+.bn-group:hover>.bn-sub,.bn-group.open>.bn-sub,.bn-group:focus-within>.bn-sub{display:block}
+.bn-hr{height:1px;background:var(--line);margin:5px 4px}
+@media (max-width:640px){
+  .backnav-panel{max-width:84vw}
+  .bn-sub{position:static;left:auto;top:auto;width:100%;min-width:0;max-width:none;margin:2px 0 4px 8px;padding:2px 0 2px 8px;border:0;border-left:2px solid var(--line);border-radius:0;box-shadow:none}
+  .bn-group:hover>.bn-sub{display:none}
+  .bn-group.open>.bn-sub,.bn-group:focus-within>.bn-sub{display:block}
+}
+@media print{.backnav{display:none!important}}
+</style>
+</head>
 <body>
 <div class="topbar">
   <div class="topbar-in">
+    <div class="backnav" id="backnav">
+      <button class="backnav-btn" id="backnavBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="backnavPanel">← 返回</button>
+      <div class="backnav-panel" id="backnavPanel" role="menu" aria-label="返回导航">
+        <a class="bn-item" href="../" data-back="1">↩ 回到上一步</a>
+        <div class="bn-group">
+          <a class="bn-item bn-parent" href="../">📝 提纲总目录 <span class="bn-chev" aria-hidden="true">▸</span></a>
+          <button class="bn-caret" type="button" aria-label="展开提纲分区" aria-expanded="false">▾</button>
+          <div class="bn-sub" role="menu">
+            <a class="bn-item" href="../ningyuxi/">宁雨昔</a>
+            <a class="bn-item" href="../sanae333/">sanae333</a>
+            <a class="bn-item" href="../umikaaaa/">umikaaaa</a>
+            <a class="bn-item" href="../sudingfang/">苏定方</a>
+          </div>
+        </div>
+        <a class="bn-item" href="../../">🧭 刷题总目录</a>
+        <div class="bn-hr"></div>
+        <div class="bn-group">
+          <a class="bn-item bn-parent" href="../ningyuxi/">👤 宁雨昔 <span class="bn-chev" aria-hidden="true">▸</span></a>
+          <button class="bn-caret" type="button" aria-label="展开宁雨昔的提纲" aria-expanded="false">▾</button>
+          <div class="bn-sub" role="menu">
+        <a class="bn-item" href="./儿科学-精编.html">儿科学</a>
+        <a class="bn-item" href="./耳鼻喉科学-精编.html">耳鼻喉科学</a>
+        <a class="bn-item" href="./妇产科学-精编.html">妇产科学</a>
+        <a class="bn-item" href="./核医学-精编.html">核医学</a>
+        <a class="bn-item" href="./精神病学-精编.html">精神病学</a>
+        <a class="bn-item" href="./内科学-精编（完整版）.html">内科学（完整版）</a>
+        <a class="bn-item" href="./皮肤性病学-精编.html">皮肤性病学</a>
+        <a class="bn-item" href="./外科学-精编.html">外科学</a>
+        <a class="bn-item" href="./眼科学-精编.html">眼科学</a>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="brand">
       <div class="logo"></div>
       <b>耳鼻喉科学</b><span>戴春峰笔记 · 精编</span>
@@ -3302,6 +3363,41 @@ sub{vertical-align:sub}
 
   restore();
   syncBtns();
+})();
+</script>
+<script id="backnavScript">
+(function(){
+  var nav=document.getElementById('backnav');
+  if(!nav) return;
+  var btn=document.getElementById('backnavBtn');
+  function closeGroups(){
+    nav.querySelectorAll('.bn-group.open').forEach(function(g){ g.classList.remove('open'); });
+    nav.querySelectorAll('.bn-caret').forEach(function(c){ c.setAttribute('aria-expanded','false'); });
+  }
+  function setOpen(o){
+    nav.classList.toggle('open', o);
+    btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    if(!o) closeGroups();
+  }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); setOpen(!nav.classList.contains('open')); });
+  document.addEventListener('click', function(e){ if(!nav.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') setOpen(false); });
+  nav.querySelectorAll('.bn-caret').forEach(function(c){
+    c.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var g=c.closest('.bn-group');
+      var o=g.classList.toggle('open');
+      c.setAttribute('aria-expanded', o ? 'true' : 'false');
+    });
+  });
+  var back=nav.querySelector('[data-back]');
+  if(back) back.addEventListener('click', function(e){
+    if(window.history.length>1){ e.preventDefault(); window.history.back(); }
+  });
+  var here=''; try{ here=decodeURIComponent(location.pathname); }catch(e){ here=location.pathname; }
+  nav.querySelectorAll('a[href]').forEach(function(a){
+    try{ if(decodeURIComponent(new URL(a.href).pathname)===here){ a.classList.add('is-cur'); a.setAttribute('aria-current','page'); } }catch(e){}
+  });
 })();
 </script>
 </body>
