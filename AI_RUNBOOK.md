@@ -31,8 +31,9 @@
 ├─ neike/index.html           ← 内科学题库（自动生成）
 ├─ waike/index.html           ← 外科学题库（自动生成）
 ├─ shenjing/index.html         ← 神经病学题库（自动生成）
-├─ outline/index.html          ← 提纲模块总目录（手写静态；内有「91强先生」子区域）
-├─ outline/91qiangxiansheng/index.html ← 站长本人 91强先生 的提纲目录（空白占位）
+├─ outline/index.html          ← 提纲模块总目录（手写静态；4 个分区：宁雨昔 / sanae333 / umikaaaa / 苏定方）
+├─ outline/ningyuxi/           ← 宁雨昔的 9 份精编提纲 + 列表页
+├─ outline/{sanae333,umikaaaa,sudingfang}/ ← 三个同学空分区
 ├─ README.md                  ← 给同学看的说明
 ├─ source/
 │  ├─ template.html           ← 所有题库页共用的 HTML/CSS/JS 模板

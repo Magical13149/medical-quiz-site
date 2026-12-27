@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宁雨昔 · 我的提纲</title>
+<style>
+
+  :root{--bg:#f3f5f8;--panel:#fff;--ink:#17202b;--muted:#637084;--line:#e3e8f0;--brand:#2563eb;--shadow:0 1px 2px rgba(16,32,64,.05),0 14px 36px rgba(16,32,64,.08)}
+  @media (prefers-color-scheme:dark){:root{--bg:#0e1420;--panel:#161f2e;--ink:#e8eef8;--muted:#93a1b5;--line:#233047;--brand:#6f9bff;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 36px rgba(0,0,0,.35)}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","Noto Sans SC","PingFang SC",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:clamp(24px,6vw,56px) 18px 44px}
+  .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .backbtn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+  .backbtn:hover{border-color:var(--brand);color:var(--brand)}
+  .backbtn:focus-visible{outline:3px solid #95b8ff;outline-offset:3px}
+  .crumb{font-size:12px;color:var(--muted);letter-spacing:.08em}
+  .eyebrow{font-size:11px;letter-spacing:.18em;color:var(--muted);margin:0 0 6px}
+  h1{font-size:clamp(28px,5vw,36px);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+  .lead{color:var(--muted);margin:0;font-size:15px}
+  .note{color:var(--muted);font-size:12.5px;margin-top:20px}
+  .note a{color:var(--brand);text-decoration:none}
+
+  .sec-head{display:flex;align-items:baseline;gap:8px;margin:26px 0 12px}
+  .sec-head h2{font-size:18px;margin:0}
+  .sec-head span{color:var(--muted);font-size:12.5px}
+  .outline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .outline-card{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:17px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease}
+  .outline-card:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .outline-card:focus-visible{outline:3px solid #95b8ff;outline-offset:3px}
+  .outline-icon{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(37,99,235,.12);font-size:22px}
+  .outline-main{flex:1;min-width:0}
+  .outline-main strong{display:block;font-size:17px;line-height:1.4}
+  .outline-main small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+  .outline-arrow{color:var(--brand);font-size:18px;flex:none}
+  @media (max-width:480px){.toprow{margin-bottom:20px}.outline-card{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toprow">
+    <a class="backbtn" href="../"><span aria-hidden="true">←</span> 返回提纲总目录</a>
+    <span class="crumb">📚 提纲 / 宁雨昔</span>
+  </div>
+  <header>
+    <p class="eyebrow">OUTLINE · 宁雨昔</p>
+    <h1>宁雨昔</h1>
+    <p class="lead">宁雨昔上传的提纲。共 9 份精编笔记，点进去就能看。</p>
+  </header>
+  <section aria-label="宁雨昔的提纲">
+    <div class="sec-head"><h2>精编提纲</h2><span>9 份</span></div>
+    <div class="outline-grid">
+      <a class="outline-card" href="./儿科学-精编.html">
+        <span class="outline-icon" aria-hidden="true">👶</span>
+        <span class="outline-main"><strong>儿科学</strong><small>精编</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./耳鼻喉科学-精编.html">
+        <span class="outline-icon" aria-hidden="true">👂</span>
+        <span class="outline-main"><strong>耳鼻喉科学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./妇产科学-精编.html">
+        <span class="outline-icon" aria-hidden="true">🤰</span>
+        <span class="outline-main"><strong>妇产科学</strong><small>精编</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./核医学-精编.html">
+        <span class="outline-icon" aria-hidden="true">☢️</span>
+        <span class="outline-main"><strong>核医学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./精神病学-精编.html">
+        <span class="outline-icon" aria-hidden="true">🧠</span>
+        <span class="outline-main"><strong>精神病学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./内科学-精编（完整版）.html">
+        <span class="outline-icon" aria-hidden="true">🩺</span>
+        <span class="outline-main"><strong>内科学</strong><small>精编笔记 · 完整版</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./皮肤性病学-精编.html">
+        <span class="outline-icon" aria-hidden="true">🧴</span>
+        <span class="outline-main"><strong>皮肤性病学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./外科学-精编.html">
+        <span class="outline-icon" aria-hidden="true">🩹</span>
+        <span class="outline-main"><strong>外科学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./眼科学-精编.html">
+        <span class="outline-icon" aria-hidden="true">👁️</span>
+        <span class="outline-main"><strong>眼科学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+  <p class="note">想刷题？回 <a href="../../">题库总目录</a>。其他同学上传的提纲在提纲总目录的另外分区。</p>
+</div>
+</body>
+</html>
