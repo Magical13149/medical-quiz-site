@@ -304,3 +304,33 @@ AI 要输出：
 - 页面主题：`data-theme` 为 `eye`（护眼，默认）/ `light`（清爽）/ `dark`（夜间），存于 `localStorage["wk-outline-theme"]`，与 9 份精编页共用。
 - 题库页主题在 `source/template.html` 的 `:root,html[data-theme="eye"]` / `html[data-theme="light"]` / `html[data-theme="dark"]` 变量；顶栏有 `#themeBtn`（`themeCycle()`）。主页模板和 outline 页也带同样的三套变量和 `themeBtn`。
 - 改配色时改这三组变量即可；别删掉 `data-theme` 属性和切换脚本。
+
+## 12. 提纲模块、上传者分区、9 份精编与返回导航（2026-12-27 晚）
+
+### 现在的结构
+
+- `outline/index.html` — 提纲总目录（**手写静态页，不由 `port_build.py` 生成**）。里面有 4 张 `.area` 卡片：宁雨昔、sanae333、umikaaaa、苏定方；还有一个写着「4 个分区」的计数。
+- `outline/ningyuxi/index.html` — 宁雨昔的提纲列表页，9 张 `.outline-card`：儿科学、耳鼻喉科学、妇产科学、核医学、精神病学、内科学（完整版）、皮肤性病学、外科学、眼科学。
+- `outline/ningyuxi/<原文件名>.html` — 这 9 份「精编」单文件页（自包含图片/CSS/JS，最大 32.8 MB）。它们是从 `C:\Users\16784\Desktop\文件夹大合集\大四上提纲\*.html` 拷来的，并已注入返回菜单。
+- `outline/sanae333/index.html`、`outline/umikaaaa/index.html`、`outline/sudingfang/index.html` — 三个同学的空白占位分区（苏定方的路径是 `sudingfang`）。
+- 主页右上 `📝 提纲模块 →` 在 `source/home.template.html` 的 `.outline-entry`，由 `port_build.py` 生成；
+- 四套题库页左上角的「←」返回总目录在 `source/template.html` 的 `a.backdir[href="../"]`。
+
+### 改这些地方
+
+1. **给宁雨昔加/换一份提纲**：把新 html 放进 `site/outline/ningyuxi/`，在 `outline/ningyuxi/index.html` 的 `.outline-grid` 里照着现成的 `.outline-card` 加一张卡（`href="./文件名.html"` + 标题/标签/emoji）。如果换的是原文件，务必先看下面「返回菜单」的注意事项。也要把「9 份」文案改对。
+2. **新增一个上传者分区**：新建 `site/outline/<slug>/index.html`（可复制 `sanae333/index.html`，把名字/标题换了），在 `outline/index.html` 的 `.areas` 里加一个 `<a class="area" href="./<slug>/">` 卡片，并把「4 个分区」计数改对。分区页顶部要保留「← 返回提纲总目录」链接。
+3. **主页的『提纲模块 →』入口**：改 `source/home.template.html`（文字/样式都在这儿）→ 跑 `python source/port_build.py`（会重新生成根目录 `index.html`）→ commit。
+4. **题库页左上返回箭头**：改 `source/template.html` 的 `.backdir`/`a.backdir`；跑 `port_build.py` 会同步四套题库页。
+5. **提纲页不参与 `port_build.py`**：直接改 `site/outline/**` 的 html → commit/push main。它们不属于 `source/**`，不会触发 Actions，但 Pages 会直接发布。
+
+### 9 份精编页里的「← 返回」菜单（重要）
+
+- 每份精编页顶栏最左都有：`#backnav`（按钮 `#backnavBtn`）→ `#backnavPanel`；对应样式 `<style id="backnavStyle">`、脚本 `<script id="backnavScript">`。这些是在原文件基础上**注入**的，不是原模板自带。
+- 一级：↩ 回到上一步（`history.back()`，没有历史时回 `../`）、📝 提纲总目录（`../`）、🧭 刷题总目录（`../../`）、👤 宁雨昔（`../ningyuxi/`）。
+- 「提纲总目录」悬停/▾ 的二级：宁雨昔、sanae333、umikaaaa、苏定方。
+- 「宁雨昔」悬停/▾ 的二级：9 科（链接 `./文件名.html`；当前页由 JS 标 `is-cur` / `aria-current="page"`）。
+- 桌面 `:hover` 展开；窄屏用 `.bn-caret` 点开（`.bn-group.open`）；`Esc` 或点外面关闭。
+- **如果从桌面原件重新覆盖这几个 html，backnav 会被冲掉**。先给 DOM 注入同样的 `#backnavStyle`（在 `</head>` 前）、`#backnav`（在 `<div class="topbar-in">` 后）、`#backnavScript`（在 `</body>` 前）；注入脚本当时在 `tmp/inject_backnav.js`（**不在仓库里**，可能只在旧工作区）。`HANDOFF.md` 有记录；也可照现有 9 份文件里相同片段复制。
+- 其它说明：9 份精编页自带的收藏/草稿/笔迹 key 原本就带 `location.pathname` 作 scope，同域名下不会互相串；主题 key `wk-outline-theme` 是故意共用的。别改它们的存储逻辑。
+- 9 份文件很大（最大 32.8 MB），改的时候用脚本/文本替换，别用编辑器全文渲染；改完最好用无头浏览器抽查菜单/链接。 
