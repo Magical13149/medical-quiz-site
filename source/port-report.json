@@ -24,7 +24,7 @@
    "validate_with_year": 5130,
    "validate_pending": 152,
    "preserved_frequency_chapters": 65,
-   "html_bytes": 1979975
+   "html_bytes": 1979171
   },
   "neike": {
    "title": "内科学题库",
@@ -51,7 +51,7 @@
    "validate_with_year": 0,
    "validate_pending": 0,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 1054945
+   "html_bytes": 1054141
   },
   "waike": {
    "title": "外科学题库",
@@ -84,7 +84,7 @@
    "validate_with_year": 0,
    "validate_pending": 5,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 4605894
+   "html_bytes": 4605090
   },
   "shenjing": {
    "title": "神经病学题库",
@@ -110,7 +110,7 @@
    "validate_with_year": 0,
    "validate_pending": 206,
    "preserved_frequency_chapters": 19,
-   "html_bytes": 1241373
+   "html_bytes": 1240569
   }
  }
 }
