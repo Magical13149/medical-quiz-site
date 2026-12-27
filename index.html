@@ -3,81 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>医学题库</title>
+<title>我的医学题库 · 目录</title>
 <style>
   :root{
-    color-scheme: light;
-    --bg:#f3f5f2; --panel:#fffefb; --ink:#17201b; --muted:#69746c;
-    --line:#dfe4dc; --accent:#2f6d50; --accent-soft:#e4efe6;
-    --shadow:0 1px 2px rgba(23,32,27,.05),0 16px 42px rgba(23,32,27,.08);
+    --bg:#f3f5f8; --panel:#ffffff; --ink:#17202b; --muted:#637084;
+    --line:#e3e8f0; --brand:#2563eb; --shadow:0 1px 2px rgba(16,32,64,.05),0 14px 36px rgba(16,32,64,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0e1420;--panel:#161f2e;--ink:#e8eef8;--muted:#93a1b5;--line:#233047;--brand:#6f9bff;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 36px rgba(0,0,0,.35);}
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","Noto Sans SC","PingFang SC",sans-serif;}
-  .wrap{max-width:960px;margin:0 auto;padding:clamp(24px,6vw,72px) 20px 64px}
-  header{padding-bottom:22px}
-  .eyebrow{font-size:12px;letter-spacing:.18em;color:var(--muted);margin:0 0 8px}
-  h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
-  .lead{color:var(--muted);margin:0;font-size:16px}
-  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:13px;color:var(--muted)}
-  .stat b{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:26px}
-  .card{display:block;position:relative;background:var(--panel);border:1px solid var(--line);
-    border-radius:18px;padding:24px 24px 22px;text-decoration:none;color:inherit;box-shadow:var(--shadow);
-    transition:transform .18s ease,border-color .18s ease}
-  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
-  .card:focus-visible{outline:3px solid #95b8a1;outline-offset:3px}
-  .bar{position:absolute;left:0;top:22px;bottom:22px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
-  .card:nth-child(2) .bar{background:#b97417}
-  .tag{display:inline-block;font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:2px}
-  .card h2{font-size:23px;line-height:1.35;margin:0 0 8px;letter-spacing:-.01em}
-  .desc{color:var(--muted);font-size:14px;margin:0 0 16px;min-height:48px}
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;color:var(--muted);font-size:13px}
-  .meta span{background:var(--bg);border-radius:8px;padding:3px 8px}
-  .go{font-weight:650;color:var(--accent);font-size:15px}
-  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-  footer p{margin:0 0 7px}
-  code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:#e9ede7;border-radius:5px;padding:1px 5px}
-  @media (prefers-reduced-motion: reduce){.card{transition:none}}
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","Noto Sans SC","PingFang SC",sans-serif;}
+  .wrap{max-width:920px;margin:0 auto;padding:clamp(24px,6vw,56px) 18px 44px}
+  header{margin-bottom:22px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;color:var(--muted);margin:0 0 6px}
+  h1{font-size:clamp(28px,5vw,36px);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+  .lead{color:var(--muted);margin:0;font-size:15px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .stats span{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 13px;font-size:13px;color:var(--muted)}
+  .stats b{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+  .card{display:block;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:23px 22px 20px 26px;text-decoration:none;color:inherit;box-shadow:var(--shadow);
+    transition:transform .16s ease,border-color .16s ease}
+  .card:hover{transform:translateY(-3px);border-color:var(--brand)}
+  .card:focus-visible{outline:3px solid #95b8ff;outline-offset:3px}
+  .bar{position:absolute;left:0;top:22px;bottom:22px;width:4px;border-radius:0 4px 4px 0}
+  .top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  .icon{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:21px}
+  h2{font-size:21px;line-height:1.35;margin:0;letter-spacing:-.01em}
+  .tag{display:inline-block;font-size:11px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:5px;vertical-align:2px;white-space:nowrap}
+  .meta{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px;color:var(--muted);font-size:12.5px}
+  .meta span{background:var(--bg);border-radius:7px;padding:2px 7px}
+  .meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .desc{color:var(--muted);font-size:13.5px;line-height:1.65;margin:0 0 16px}
+  .go{font-weight:650;color:var(--brand);font-size:14.5px}
+  .last{margin:28px 0 0;padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-radius:11px;font-size:13px;color:var(--muted)}
+  .last a{color:var(--brand);font-weight:600;text-decoration:none}
+  footer{margin-top:28px;color:var(--muted);font-size:12.5px;line-height:1.75}
+  footer p{margin:0 0 5px}
+  code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.94em;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:5px;padding:1px 5px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <p class="eyebrow">MEDICAL QUIZ · 刷题</p>
-    <h1>医学题库</h1>
-    <p class="lead">两套刷题页：耳鼻咽喉头颈 80 题、核医学 200 题。一点就刷，手机也能看。</p>
-    <div class="stats" aria-label="站点统计">
-      <span class="stat"><b>2</b>套题库</span>
-      <span class="stat"><b>280</b>道题</span>
-      <span class="stat"><b>18</b>个章节</span>
+    <h1>我的医学题库</h1>
+    <p class="lead">四套题库各自独立，点进去就能刷题；作答记录保存在自己的浏览器里。</p>
+    <div class="stats" aria-label="题库统计">
+      <span><b>14090</b>道题</span>
+      <span><b>4</b>套题库</span>
+      <span><b>193</b>个章节</span>
     </div>
   </header>
 
   <main class="grid">
-    <a class="card" href="./erbihou/">
-      <span class="bar" aria-hidden="true"></span>
-      <h2>耳鼻咽喉头颈<span class="tag">80 题</span></h2>
-      <p class="desc">按耳科 / 鼻科 / 咽喉 / 头颈整理的 80 道单选，附答案和解析。</p>
-      <div class="meta"><span>80 题</span><span>4 章</span><span>单选</span><span>有解析</span></div>
+    <a class="card" href="./xk306/" data-key="xk306" data-name="西医综合 306 真题">
+      <span class="bar" style="background:#2563eb" aria-hidden="true"></span>
+      <div class="top"><div class="icon" style="background:rgba(37,99,235,.12)">📘</div><div><h2>西医综合 306 真题<span class="tag">考研</span></h2></div></div>
+      <div class="meta"><span><b>5130</b> 题</span><span><b>65</b> 章</span><span>1988–2026</span></div>
+      <p class="desc">按生理 / 生化 / 病理 / 内科 / 外科 / 医学人文六门归类，2021、2023 缺答案未收录。</p>
       <div class="go">进入题库 →</div>
     </a>
 
-    <a class="card" href="./heyixue/">
-      <span class="bar" aria-hidden="true"></span>
-      <h2>核医学<span class="tag">200 题</span></h2>
-      <p class="desc">《核医学试题》A 型题 200 道，按 14 章整理，答案来自原卷参考答案。</p>
-      <div class="meta"><span>200 题</span><span>14 章</span><span>A 型题</span><span>原卷答案</span></div>
+    <a class="card" href="./neike/" data-key="neike" data-name="内科学">
+      <span class="bar" style="background:#0ea5a4" aria-hidden="true"></span>
+      <div class="top"><div class="icon" style="background:rgba(14,165,164,.12)">🫁</div><div><h2>内科学<span class="tag">附一题库</span></h2></div></div>
+      <div class="meta"><span><b>2074</b> 题</span><span><b>57</b> 章</span><span>8 个系统</span></div>
+      <p class="desc">福医大内科学选择题题库 + 历年名解问答，以单选为主，含名解、问答。</p>
+      <div class="go">进入题库 →</div>
+    </a>
+
+    <a class="card" href="./waike/" data-key="waike" data-name="外科学">
+      <span class="bar" style="background:#2f855a" aria-hidden="true"></span>
+      <div class="top"><div class="icon" style="background:rgba(47,133,90,.12)">🩺</div><div><h2>外科学<span class="tag">题型最全</span></h2></div></div>
+      <div class="meta"><span><b>4091</b> 题</span><span><b>52</b> 章</span><span>7 个系统</span></div>
+      <p class="desc">含单选、多选、判断、填空、名解、问答、论述、配伍八种题型，从神外到骨科全铺开。</p>
+      <div class="go">进入题库 →</div>
+    </a>
+
+    <a class="card" href="./shenjing/" data-key="shenjing" data-name="神经病学">
+      <span class="bar" style="background:#7c3aed" aria-hidden="true"></span>
+      <div class="top"><div class="icon" style="background:rgba(124,58,237,.12)">🧠</div><div><h2>神经病学<span class="tag">含主观题</span></h2></div></div>
+      <div class="meta"><span><b>2795</b> 题</span><span><b>19</b> 章</span><span>7 个专题</span></div>
+      <p class="desc">从定位诊断到癫痫、脑血管病，含名解、填空、问答等主观题。</p>
       <div class="go">进入题库 →</div>
     </a>
   </main>
 
+  <div class="last" id="last" hidden></div>
+
   <footer>
-    <p><b>说明：</b>题目答案来自原始材料，均未逐题核对教材。核医学的章节归属沿用此前关键词分类，仍待人工确认。</p>
-    <p><b>记录只在本机：</b>作答、错题、收藏分别存在各自站点的浏览器 <code>localStorage</code> 里，换浏览器或清缓存会丢。</p>
-    <p><b>本站是静态页面：</b>把链接分享出去就能打开；题目更新后重新上传即可，网址不变。</p>
+    <p><b>说明：</b>题目答案来自原始材料，均未逐题与教材核对。外科学里的「待核」等标记沿用原题库。</p>
+    <p><b>记录只在本机：</b>作答、错题、收藏存在各自题库的浏览器 <code>localStorage</code> 里，换浏览器或清缓存会丢。</p>
   </footer>
 </div>
+<script>
+(function(){
+  var KEY = 'med_nav_last_v2';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('a.card'));
+  cards.forEach(function(a){
+    a.addEventListener('click', function(){
+      try{ localStorage.setItem(KEY, JSON.stringify({url:a.getAttribute('href'), name:a.dataset.name, key:a.dataset.key, at:Date.now()})); }catch(e){}
+    });
+  });
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    var o = JSON.parse(raw);
+    if(!o || !o.url || !o.name) return;
+    var box = document.getElementById('last');
+    var t = new Date(o.at || Date.now());
+    var stamp = (t.getMonth()+1)+'/'+t.getDate()+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+    box.innerHTML = '上次打开：<a href="'+o.url+'"></a> · '+stamp;
+    box.querySelector('a').textContent = o.name;
+    box.hidden = false;
+    cards.forEach(function(a){ if(a.dataset.key===o.key){ a.style.borderColor='var(--brand)'; } });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
