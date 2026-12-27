@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="eye">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Built from source/data by source/port_build.py (GitHub Actions auto rebuild). -->
+<meta name="theme-color" content="#ffffff">
+<title>神经病学·学习通选择题 · 刷题</title>
+<script>(function(){try{var t=localStorage.getItem("wk-outline-theme");if(t==="light"||t==="eye"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root,html[data-theme="eye"]{
+  --bg:#e6eee0;--card:#f8fbf4;--ink:#1f2a22;--ink2:#3b4a3f;--sub:#6d7c6d;--line:#d3dfca;
+  --brand:#2f7a54;--brand-d:#256344;--brand-hover:#256344;--brand-l:#dcead9;
+  --ok:#1c8a58;--ok-l:#eff9f3;--ok-b:#b9e2cb;
+  --no:#c0392b;--no-l:#fdf5f4;--no-b:#f2c7c0;
+  --exam:#a86400;--exam-l:#fdf4e3;--exam-b:#eedbb2;
+  --sh:0 2px 4px rgba(40,60,45,.05),0 8px 22px rgba(40,60,45,.07);
+  --line-strong:#b6cbb0;--card-hi:#f1f6ed;--track:#dfe9d8;--mark:#f0dfa7;
+  --case-bg:#e8f1fa;--case-ink:#2b5f9e;--quote-bg:rgba(255,255,255,.72);
+  --topbar-bg:rgba(248,251,244,.94);--phead-bg:rgba(230,238,224,.97);
+  --ui-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#fbfaf6;--card:#ffffff;--ink:#22211d;--ink2:#4b4a44;--sub:#8b8a80;--line:#e6e3d9;
+  --brand:#2f6df6;--brand-d:#1f57d6;--brand-hover:#1f57d6;--brand-l:#ecf1ff;
+  --ok:#1c8a58;--ok-l:#eff9f3;--ok-b:#b9e2cb;
+  --no:#c0392b;--no-l:#fdf5f4;--no-b:#f2c7c0;
+  --exam:#a86400;--exam-l:#fdf4e3;--exam-b:#eedbb2;
+  --sh:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);
+  --line-strong:#cbd6e3;--card-hi:#f7f8fb;--track:#e9ecf2;--mark:#fff3c4;
+  --case-bg:#eef3fb;--case-ink:#2b5f9e;--quote-bg:rgba(255,255,255,.72);
+  --topbar-bg:rgba(255,255,255,.94);--phead-bg:rgba(251,250,246,.97);
+}
+html[data-theme="dark"]{
+  --bg:#0d1014;--card:#151a21;--ink:#e9edf3;--ink2:#b7c0cd;--sub:#7d8797;--line:#232b36;
+  --brand:#7ea6ff;--brand-d:#9dbcff;--brand-hover:#4569b5;--brand-l:#182337;
+  --ok:#58c08b;--ok-l:#132a1e;--ok-b:#2a5a3e;
+  --no:#ff8f85;--no-l:#2c1a19;--no-b:#5a312c;
+  --exam:#e0b25a;--exam-l:#2c2415;--exam-b:#5a4a28;
+  --sh:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  --line-strong:#38475e;--card-hi:#1c2635;--track:#253142;--mark:#5b4a1c;
+  --case-bg:#1b2c45;--case-ink:#91b8ff;--quote-bg:rgba(255,255,255,.04);
+  --topbar-bg:rgba(21,26,33,.94);--phead-bg:rgba(13,16,20,.97);
+}
+html{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+html[data-font="song"]{--ui-font:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Source Han Serif CN",SimSun,"宋体",serif}
+html[data-font="kai"]{--ui-font:"Kaiti SC","STKaiti","KaiTi","KaiTi_GB2312","楷体","Noto Serif SC",SimSun,serif}
+html[data-font="song"] body,html[data-font="kai"] body{line-height:1.85}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;font-family:var(--ui-font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 90px}
+.top{position:sticky;top:0;z-index:30;background:var(--topbar-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:900px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.backdir{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--brand-d);text-decoration:none;font-size:18px;line-height:1;font-family:inherit}
+.backdir:hover{background:var(--brand-l);border-color:var(--line-strong)}
+.backdir:focus-visible{outline:3px solid #95b8ff;outline-offset:2px}
+.brand{font-weight:700;font-size:15px;letter-spacing:.4px;color:var(--brand-d);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px}
+.brand i{width:8px;height:18px;border-radius:3px;background:var(--brand);display:inline-block}
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:6px 11px;border-radius:8px;font-size:14px;color:var(--sub);cursor:pointer;white-space:nowrap;border:0;background:none;font-family:inherit}
+.tab.on{background:var(--brand);color:#fff;font-weight:600}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:.2px}
+.sec{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{font-size:17px}
+.sec .hint{font-size:12.5px;color:var(--sub)}
+.muted{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--card-hi);color:var(--sub);border:1px solid transparent;white-space:nowrap}
+.pill.exam{background:var(--exam-l);color:var(--exam);border-color:var(--exam-b)}
+.pill.type{background:var(--brand-l);color:var(--brand-d)}
+.pill.warn{background:var(--no-l);color:var(--no);border-color:var(--no-b)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:14.5px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--line-strong);background:var(--card-hi)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn.pri:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.btn.no{background:var(--no-l);border-color:var(--no-b);color:var(--no)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{margin:18px 0 0;padding:22px;border-radius:18px;background:linear-gradient(135deg,#12695b,#17786a 55%,#1d8a76);color:#fff;box-shadow:0 10px 26px rgba(18,105,91,.22)}
+.hero h1{font-size:23px;letter-spacing:1px}
+.hero p{margin:6px 0 0;font-size:13.5px;opacity:.9}
+.hero .nums{display:flex;gap:24px;margin-top:16px;flex-wrap:wrap}
+.hero .num b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.hero .num span{display:block;font-size:12px;opacity:.82}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.quick .q{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 10px;text-align:center;cursor:pointer;box-shadow:var(--sh);transition:.15s}
+.quick .q:hover{transform:translateY(-1px);border-color:var(--line-strong)}
+.quick .q b{display:block;font-size:14px;margin-top:4px}
+.quick .q span{font-size:11.5px;color:var(--sub)}
+.quick .q .ic{font-size:19px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13.5px;cursor:pointer;color:var(--ink2);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--line-strong)}
+.chip b{font-weight:600}
+.chip i{font-style:normal;color:var(--sub);font-size:12px}
+.pian{margin-top:14px}
+.pian-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);padding:6px 2px;letter-spacing:.5px}
+.pian-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:.15s;min-width:0}
+.ch:hover{border-color:var(--line-strong);box-shadow:var(--sh)}
+.ch .n{font-size:14.5px;font-weight:600;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch .m{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--sub);flex-wrap:wrap}
+.ch .bar{height:4px;border-radius:99px;background:var(--track);overflow:hidden}
+.ch .bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.phead{position:sticky;top:47px;z-index:20;background:var(--phead-bg);backdrop-filter:blur(8px);padding:8px 0 6px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.phead .row{display:flex;align-items:center;gap:10px}
+.phead .cnt{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.phead .prog{flex:1;height:5px;background:var(--track);border-radius:99px;overflow:hidden}
+.phead .prog i{display:block;height:100%;background:var(--brand);transition:width .2s}
+.fbar{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+.fbar::-webkit-scrollbar{display:none}
+.fbar .f{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;white-space:nowrap}
+.fbar .f.on{background:var(--brand-l);border-color:var(--line-strong);color:var(--brand-d);font-weight:600}
+.qcard{padding:18px 18px 16px}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.stem{font-size:16.5px;line-height:1.85;letter-spacing:.2px}
+.case-tag{display:inline-block;font-size:11.5px;padding:0 6px;border-radius:4px;background:var(--case-bg);color:var(--case-ink);margin-right:6px;vertical-align:1px}
+.opts{margin-top:16px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15.5px;line-height:1.65;margin-bottom:8px;cursor:pointer;color:var(--ink);transition:.12s}
+.opt:hover{border-color:var(--line-strong);background:var(--card-hi)}
+.opt .k{flex:0 0 25px;height:25px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font-size:13px;color:var(--sub);font-weight:600}
+.opt .v{flex:1;min-width:0}
+.opt.sel{border-color:var(--brand);background:var(--brand-l)}
+.opt.sel .k{background:var(--brand);border-color:var(--brand);color:#fff}
+.opt.ok{border-color:var(--ok-b);background:var(--ok-l)}
+.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no-b);background:var(--no-l)}
+.opt.no .k{background:var(--no);border-color:var(--no);color:#fff}
+.opt.dim{opacity:.6}
+.opt.lock{cursor:default}
+.judge{display:flex;gap:10px;margin-top:16px}
+.judge .btn{flex:1;padding:13px;font-size:16px}
+.fb{margin-top:16px;border-radius:12px;padding:14px 15px;border:1px solid var(--line);background:var(--card)}
+.fb.ok{border-color:var(--ok-b);background:var(--ok-l)}
+.fb.no{border-color:var(--no-b);background:var(--no-l)}
+.fb .res{font-size:14.5px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fb.ok .res{color:var(--ok)}
+.fb.no .res{color:var(--no)}
+.fb .ansline{font-size:14.5px;margin-bottom:10px;line-height:1.75}
+.fb .blk{margin-top:10px}
+.fb .blk .lb{font-size:11.5px;color:var(--sub);letter-spacing:1.5px;margin-bottom:4px}
+.fb .quote{border-left:3px solid var(--line-strong);background:var(--quote-bg);padding:8px 10px;border-radius:0 8px 8px 0;font-size:14px;line-height:1.78;color:var(--ink2)}
+.fb .loc{font-size:11.5px;color:var(--sub);margin-top:6px}
+.fb .tx{font-size:14.5px;line-height:1.8;color:var(--ink2);white-space:pre-wrap}
+.pnav{display:flex;align-items:center;gap:8px;margin-top:18px}
+.pnav .btn{flex:1;padding:12px}
+.pnav .mini{flex:0 0 auto;padding:12px 14px}
+.sub{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.sub.first{border-top:0;margin-top:16px;padding-top:0}
+.sub .qh{font-size:15.5px;line-height:1.8;margin-bottom:10px}
+.sub .qh b{color:var(--brand-d);margin-right:6px}
+.shared{margin-top:14px;background:var(--card-hi);border:1px dashed var(--line-strong);border-radius:12px;padding:12px 14px}
+.shared .lb{font-size:11.5px;color:var(--sub);letter-spacing:1.5px;margin-bottom:6px}
+.shared .sl{display:flex;gap:8px;font-size:14.5px;line-height:1.9;color:var(--ink2)}
+.shared .sl b{flex:0 0 16px;color:var(--sub);font-weight:600}
+.letterpick{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}
+.letterpick button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.letterpick button.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+.letterpick button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.letterpick button.no{background:var(--no);border-color:var(--no);color:#fff}
+.row-item{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
+.row-item:last-child{border-bottom:0}
+.row-item:hover{background:var(--card-hi)}
+.row-item .idx{font-size:12px;color:var(--no);padding-top:3px;min-width:24px;font-variant-numeric:tabular-nums}
+.row-item .tx{flex:1;min-width:0;font-size:14.5px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row-item .tx em{font-style:normal;background:var(--mark);padding:0 1px;border-radius:2px}
+.row-item .tag{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.searchbox{display:flex;gap:8px;margin:16px 0 10px}
+.searchbox input{color:var(--ink);flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:11px;font-size:15px;background:var(--card);font-family:inherit;outline:none}
+.searchbox input:focus{border-color:var(--line-strong);box-shadow:0 0 0 3px rgba(18,105,91,.08)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px}
+.stat b{font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+.empty{padding:44px 20px;text-align:center;color:var(--sub);font-size:14px}
+.note{font-size:13px;color:var(--sub);line-height:1.9;margin:0}
+.note b{color:var(--ink2)}
+.mask{position:fixed;inset:0;background:rgba(20,30,26,.42);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.mask.hide{display:none}
+.sheet{background:var(--card);width:100%;max-width:900px;max-height:76vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.sheet h3{padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px;display:flex;align-items:center}
+.sheet h3 button{margin-left:auto}
+.sheet .body{overflow:auto;padding:8px 10px 20px}
+.sheet .item{padding:11px 12px;border-radius:10px;font-size:14.5px;cursor:pointer;display:flex;gap:8px}
+.sheet .item:hover{background:var(--brand-l)}
+.sheet .item.on{background:var(--brand);color:#fff}
+.sheet .item small{color:inherit;opacity:.65;margin-left:auto;font-size:12px;white-space:nowrap}
+.sheet .grp{font-size:12px;color:var(--sub);letter-spacing:1px;padding:12px 12px 4px}
+/* ===== 套卷（整卷模式） ===== */
+.paper-list{display:grid;gap:12px}
+.paper-card{padding:16px 18px;cursor:pointer;transition:.15s}
+.paper-card:hover{border-color:var(--line-strong);box-shadow:var(--sh)}
+.paper-card .pc-top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.paper-card h3{font-size:16.5px;line-height:1.5;margin:0;flex:1;min-width:0}
+.paper-card .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.paper-card .note{font-size:12.5px;color:var(--sub);line-height:1.7;margin:8px 0 0}
+.paper-card .pc-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--sub)}
+.paper-card .pc-foot .btn{padding:6px 12px;font-size:13px;margin-left:auto}
+.paper-card .bar{height:5px;background:var(--track);border-radius:99px;overflow:hidden;flex:1;min-width:100px}
+.paper-card .bar i{display:block;height:100%;background:var(--brand)}
+.paper-wrap{padding-bottom:84px}
+.paper-head{padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,var(--brand-l),var(--card));border:1px solid var(--line);margin:14px 0 4px}
+.paper-head h1{font-size:21px;line-height:1.45}
+.paper-head p{margin:6px 0 0;color:var(--sub);font-size:13px;line-height:1.75}
+.paper-sec{margin:22px 0 0}
+.paper-sec>h3{font-size:15.5px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.paper-sec>h3 .hint{font-size:12px;color:var(--sub);font-weight:400}
+.pq{padding:15px 16px;margin-bottom:10px;scroll-margin-top:60px}
+.pq-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.pq-no{font-weight:700;font-size:15px;color:var(--brand-d);font-variant-numeric:tabular-nums;margin-right:2px}
+.pq .stem{font-size:15.5px;line-height:1.8}
+.pq .opts{margin-top:10px}
+.pq .opt{padding:9px 12px;font-size:15px;margin-bottom:6px;background:transparent}
+.pq .opt.sel{background:var(--brand-l)}
+.pq .opt.ok{background:var(--ok-l)}
+.pq .opt.no{background:var(--no-l)}
+.pq .opt.dim{opacity:.62}
+.pq .opt.lock{cursor:default}
+.pq .ansline{margin-top:8px;font-size:13px;line-height:1.7;color:var(--ink2)}
+.pq .ansline b{color:var(--ink)}
+.pq .ansline.ok{color:var(--ok)}
+.pq .ansline.no{color:var(--no)}
+.pq .explain{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.7}
+.pq .shared{margin-bottom:10px}
+.pq-sub{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.pq-sub .qh{font-size:15px;line-height:1.8;margin-bottom:6px}
+.pq-sub .qh b{color:var(--brand-d);margin-right:5px}
+.paper-ans{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:14.5px;line-height:1.65;background:var(--card);color:var(--ink);margin-top:10px}
+.paper-ans:focus{outline:none;border-color:var(--line-strong);box-shadow:0 0 0 3px rgba(18,105,91,.08)}
+.paper-ans[readonly]{opacity:.85}
+.paper-ref{margin-top:10px;border-radius:10px;padding:11px 13px;background:var(--card-hi);border:1px solid var(--line);font-size:14px;line-height:1.8;color:var(--ink2);white-space:pre-wrap}
+.paper-ref b{color:var(--ink)}
+.self-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.self-row .muted{font-size:12.5px}
+.paper-result{padding:16px 18px;margin:12px 0 6px;border-color:var(--brand)}
+.paper-result .score{font-size:28px;font-weight:750;color:var(--brand-d);font-variant-numeric:tabular-nums;line-height:1.2}
+.paper-result .score small{font-size:14px;font-weight:500;color:var(--sub)}
+.paper-result p{margin:6px 0 0;font-size:13px;color:var(--sub);line-height:1.75}
+.paper-result .pa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.paper-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:45;width:min(880px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;padding:9px 10px 9px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 34px rgba(15,30,20,.18)}
+.paper-bar .txt{flex:1;min-width:0;font-size:13px;color:var(--sub);line-height:1.5}
+.paper-bar .txt b{color:var(--ink);font-size:14px}
+.paper-bar .btn{flex:0 0 auto;padding:9px 14px}
+@media (max-width:640px){
+  .wrap{padding:0 12px 80px}
+  .hero{padding:18px;border-radius:16px}
+  .hero h1{font-size:20px}
+  .quick{grid-template-columns:repeat(2,1fr)}
+  .chs{grid-template-columns:1fr}
+  .qcard{padding:15px 14px}
+  .stem{font-size:16px}
+  .opt{font-size:15.5px;padding:11px 12px}
+  .phead{top:46px}
+  .paper-head{padding:14px}
+  .paper-head h1{font-size:19px}
+  .pq{padding:13px 12px}
+  .paper-result{padding:14px}
+  .paper-bar{padding:8px 8px 8px 12px;gap:8px;bottom:8px}
+  .paper-bar .btn{padding:9px 11px;font-size:13.5px}
+}
+/* 字体切换 */
+.fx-fw{position:fixed;right:14px;bottom:88px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fx-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--sh);display:grid;place-items:center;font-family:inherit}
+.fx-menu{display:none;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--sh);backdrop-filter:blur(8px)}
+.fx-menu.show{display:flex}
+.fx-menu button{font-family:inherit;font-size:14px;padding:7px 14px;border-radius:8px;border:0;background:none;color:var(--sub);cursor:pointer;white-space:nowrap;text-align:center}
+.fx-menu button.on{background:var(--brand);color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="backdir" href="../" title="返回题库总目录" aria-label="返回题库总目录"><span aria-hidden="true">←</span></a>
+    <div class="brand" onclick="go('home')"><i></i>神经病学·学习通选择题</div>
+    <nav class="tabs">
+      <button class="tab" data-v="home" onclick="go('home')">首页</button>
+      <button class="tab" data-v="wrong" onclick="go('wrong')">错题</button>
+      <button class="tab" data-v="fav" onclick="go('fav')">收藏</button>
+      <button class="tab" data-v="search" onclick="go('search')">搜索</button>
+      <button class="tab" id="tabPapers" data-v="papers" onclick="go('papers')" style="display:none">套卷</button>
+      <button class="tab" data-v="me" onclick="go('me')">统计</button>
+      <button class="tab" id="themeBtn" type="button" onclick="themeCycle()" title="切换配色（清爽 / 护眼 / 夜间）" aria-label="切换配色">护眼</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<div class="fx-fw" id="fxFont">
+  <div class="fx-menu" id="fxMenu">
+    <button data-f="hei">黑体（默认）</button>
+    <button data-f="song">宋体</button>
+    <button data-f="kai">楷体</button>
+  </div>
+  <button class="fx-btn" onclick="fxToggle()" title="切换字体" aria-label="切换字体">字</button>
+</div>
+<div class="mask hide" id="mask" onclick="if(event.target.id==='mask')closeSheet()">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script src="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script id="CFG" type="application/json">{"title":"神经病学·学习通选择题","subtitle":"学习通作业单选题 204 题（已去重）· 附套卷模式","ls":"mq_shenjing_xxt_v1","homeNote":"题目来自《神经病学学习通选择题.docx》（209 道原始单选题，去重后 204 道）。答案沿用现有神经病学题库的学习通答案，1 道按网络同题补入；全部标“待核”，未逐题与教材核对。","aboutHTML":"<b>来源：<\/b>《神经病学学习通选择题.docx》（“神经病学作业单选题”，209 道原始单选题，去除完全重复后 204 道）。<br><b>题型：<\/b>全部为单选题，按原题库章节归入 13 章、7 个专题。<br><b>答案：<\/b>204 道中 203 道沿用现有神经病学题库（/shenjing/）中学习通来源题目的答案；Docx 第 179 题（Alzheimer 病的治疗不包括）原题库缺，按网络同题答案 C（化疗）补入。全部标“待核”，未逐题核对教材，请以教材为准。<br><b>套卷：<\/b>「套卷」页收录本套 204 道学习通选择题，可一页向下作答，交卷后自动判分。<br><b>说明：<\/b>这份题库与现有神经病学题库中的学习通题目重复，单独成区是为了方便按学习通选择题集中刷题/整卷练习；旧神经病学题库主页也挂了学习通套卷（按题干去重 203 道，不含补充的 1 道）。","exportName":"神经病学学习通错题清单.txt","realStatLabel":"道真题","realCardTitle":"真题专练","realCardSub":"带年份/真题标记的题","realFilterLabel":"只看真题","hotTitle":"题量较多的章节","hotHint":"按章节收录题量排序，仅供参考","searchHint":"搜索题干、选项、解析"}</script>
+<script id="DATA" type="application/json">{"pian":["总论","周围神经与脊髓","脑血管病与中枢感染","脱髓鞘与运动障碍","癫痫","发育异常·遗传·神经肌肉","自主神经·头痛·睡眠·痴呆"],"ch":[{"n":"第一章 神经系统的定位诊断与常见症状","p":"总论"},{"n":"第五章 周围神经病","p":"周围神经与脊髓"},{"n":"第六章 脊髓疾病","p":"周围神经与脊髓"},{"n":"第七章 脑血管疾病","p":"脑血管病与中枢感染"},{"n":"第八章 中枢神经系统感染","p":"脑血管病与中枢感染"},{"n":"第九章 中枢神经系统脱髓鞘疾病","p":"脱髓鞘与运动障碍"},{"n":"第十章 运动障碍疾病","p":"脱髓鞘与运动障碍"},{"n":"第十一章 癫痫","p":"癫痫"},{"n":"第十四章 神经-肌肉接头疾病","p":"发育异常·遗传·神经肌肉"},{"n":"第十五章 肌肉疾病","p":"发育异常·遗传·神经肌肉"},{"n":"第十七章 头痛","p":"自主神经·头痛·睡眠·痴呆"},{"n":"第十八章 睡眠障碍","p":"自主神经·头痛·睡眠·痴呆"},{"n":"第十九章 痴呆","p":"自主神经·头痛·睡眠·痴呆"}],"q":[{"t":"S","s":"神经系统检查见右侧眼球外展不能，露齿时口角左偏，右侧额纹、鼻唇沟消失，伸舌左偏，舌肌无萎缩，左侧偏身深、浅感觉障碍，左侧上、下肢中枢性偏瘫，其病变在（）","o":["桥脑左侧","桥脑右侧","中脑左侧","中脑右侧","右侧大脑半球"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第1题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0000","no":1},{"t":"S","s":"双眼失明，瞳孔直接和间接对光反射均存在，眼底正常，视野无法检测，其病变部位应在（）","o":["视神经","颞叶","视交叉","双侧枕叶皮层","脑干"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第2题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0001","no":2},{"t":"S","s":"查体示：左侧鼻唇沟浅，两侧额纹对称，眼睑闭合有力，伸舌左偏，无肌萎缩，左上下肢中枢性瘫痪，左侧偏身感觉障碍，左侧同向偏盲。病变部位是（）","o":["右枕叶皮质","左侧内囊","右侧内囊","左侧桥脑","右侧桥脑"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第3题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0002","no":3},{"t":"S","s":"女性，36岁，昨日晨起感右眼闭合不全，口角左歪，进食滞留在右颊部，今日感右耳后部疼痛，查右侧周围性面征，右舌前2/3味觉丧失，右侧外耳道小疱疹，触及疼痛，该病变部位最可能在（）","o":["脑干","右侧内听道","右侧膝状神经节","右面神经管内","右侧茎乳孔内"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第4题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0003","no":4},{"t":"S","s":"病人能听到声音，但不能理解别人讲话的意思，病变最可能位","o":["主侧半球中央前回下部","主侧半球额中回后部","非主侧半球顶叶","主侧半球颞上回后部","非主侧半球颞极"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第5题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0004","no":5},{"t":"S","s":"神经系统疾病定性诊断最重要的依据是","o":["病史","体格检查","CT","化验","MRI"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第6题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0005","no":6},{"t":"S","s":"为防止脑疝的发生,下列哪项检查最为重要","o":["脑电图","眼底检查","TCD检查","头CT检查","头MRI检查"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第7题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0006","no":7},{"t":"S","s":"属于上运动神经元瘫痪的体征是（）","o":["早期的肌萎缩","肌束颤动","腱反射迟钝","可引出Babinski征","肌张力减低"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第8题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0007","no":8},{"t":"S","s":"肢体能在床面移动,但不能抬起,其肌力为（）","o":["Ⅰ级","Ⅱ级","Ⅲ级","Ⅳ级","Ⅴ级"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第9题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0008","no":9},{"t":"S","s":"下列选项中,符合上运动神经元瘫痪的是（）","o":["肌萎缩明显","腱反射减低或消失","无病理反射","肌张力痉挛性增高","肌张力减低"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第10题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0009","no":10},{"t":"S","s":"对鉴别上下运动神经元损害没有意义的是（）","o":["有无肌肉萎缩","腱反射","病理反射","肌张力","肌力"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第11题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0010","no":11},{"t":"S","s":"横贯性脊髓病变患者,在乳头平面以下出现感觉障碍,其脊髓病变应定在哪一节段? ( )","o":["胸2","胸3","胸4","胸5","胸6"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第12题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":2,"i":"q0011","no":12},{"t":"S","s":"交叉性感觉障碍的病变部位应在 ( )","o":["皮层感觉中枢","内囊后肢","丘脑","中脑腹侧部","延髓外侧部"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第13题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":2,"i":"q0012","no":13},{"t":"S","s":"分离性感觉障碍的病变部位是 ( )","o":["脊髓前连合","皮质脊髓侧束","前角","后根","侧角"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第14题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":2,"i":"q0013","no":14},{"t":"S","s":"浅感觉检查不应包括 ( )","o":["痛觉","冷觉","热觉","振动觉","触觉"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第15题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0014","no":15},{"t":"S","s":"浅感觉传导通路的第二级神经元是 ( )","o":["脊髓后角","脊神经节","薄束核","楔束核","丘脑腹后外侧核"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第16题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":2,"i":"q0015","no":16},{"t":"S","s":"关于深感觉传导束 ( )","o":["第二级神经元在脊髓后角","由内向外依次来自颈、胸、腰、骶","受损易出现Romberg征阳性","薄束在楔束的外侧","在脊髓前联合交叉"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第17题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":2,"i":"q0016","no":17},{"t":"S","s":"可引起真性球麻痹的病灶在 ( )","o":["中脑诸核","双侧皮质延髓束","小脑","舌咽及迷走神经核","脑桥诸核"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第18题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0017","no":18},{"t":"S","s":"典型双侧偏盲,其视神经的损伤部位在 ( )","o":["视束","视神经","视交叉中央","枕叶视中枢","视放射"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第19题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0018","no":19},{"t":"S","s":"一侧瞳孔直接、间接对光反射均消失,病变在 ( )","o":["对侧视神经","对侧动眼神经","同侧视神经","同侧动眼神经","视交叉"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第20题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0019","no":20},{"t":"S","s":"男性,60岁,突然出现眩晕恶心呕吐,随后讲话不清,吞咽困难,饮水呛咳,检查发现左侧Horner综合征,双眼水平眼震及旋转眼震,交叉性感觉障碍(左侧面部及右C3以下半身痛觉障碍),左软腭抬举活动差及左咽反射消失,左上下肢共济失调,其病变部位在 ( )","o":["左侧延髓","左侧延髓前部","左侧延髓背外侧","左侧脑桥及延髓","右侧脑桥及延髓"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第21题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0020","no":21},{"t":"S","s":"女性,52岁。因左侧面颊、下颌部发作性刀割样疼痛2月余。每次疼痛持续30s到2min不等。体检:未发现神经系统阳性体征,颅脑CT未见异常病理信号。该病人诊断定位于 ( )","o":["左侧三叉神经第一支","左侧三叉神经第二支","左侧三叉神经第二、三支","左侧三叉神经第三支","左侧三叉神经第一、三支"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第22题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0021","no":22},{"t":"S","s":"以下哪项不是真性延髓麻痹的临床表现 ( )","o":["下颌反射正常","咽反射消失","强哭强笑","舌肌萎缩","锥体束阴性"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第23题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0022","no":23},{"t":"S","s":"男性,58岁,右侧眼睑下垂1周,无头痛、呕吐。检查:神清,右侧眼睑下垂。眼球外展位,内收及上下视受限。瞳孔双侧0.3mm,对称、对光反射敏感。首先应考虑 ( )","o":["后交通动脉瘤","重症肌无力","糖尿病动眼神经麻痹","Horner综合征","海绵窦病变"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第24题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0023","no":24},{"t":"S","s":"滑车神经受损时眼球向哪个方向运动障碍 ( )","o":["外下","外上","内上","内下","均不是"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第25题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0024","no":25},{"t":"S","s":"下列哪项不符合一侧动眼神经麻痹 ( )","o":["同侧上睑下垂,眼球不能向上、下和内侧转动","同侧眼球向对侧、向上、向下注视时出现复视","同侧眼球向外或外下方斜视","同侧瞳孔散大,对光反射消失,调节反射存在","同侧瞳孔散大,对光反射及调节反射均消失。"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第26题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0025","no":26},{"t":"S","s":"女性,45岁,左侧面部发作性疼痛1个月,每次持续数秒。体检:棉签划过左侧面部时出现疼痛,最可能的诊断( )","o":["多发性硬化","舌咽神经痛","偏头痛","原发性三叉神经痛","紧张型头痛"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第27题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0026","no":27},{"t":"S","s":"Wernicke失语患者病变的主要区域是( )","o":["额下回前部","额下回后部","颞上回前部","颞上回后部"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第28题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0027","no":28},{"t":"S","s":"运动性失语的表现是( )","o":["说话增多","语句杂乱","答非所问","不知如何讲话","听不懂别人的话"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第29题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0028","no":29},{"t":"S","s":"内囊后肢视辐射病变出现视野缺损的表现形式为( )","o":["双眼全盲","上象限盲","双眼颞侧偏盲","双眼鼻侧偏盲","左侧或右侧同向性偏盲"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第30题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0029","no":30},{"t":"S","s":"大脑皮层运动区病变所引起的瘫痪多表现为( )","o":["完全性均等性偏瘫","单瘫或不均等偏瘫","交叉性瘫","四肢瘫","截瘫"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第31题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0030","no":31},{"t":"S","s":"下列说法错误的是( )","o":["皮质运动区位于中央前区","感觉性失语损害的部位是优势半球颞上回后部","古茨曼综合征（Gerstmann Syndrome）为优势侧上回损害所致","岛叶损害会引起内脏运动和感觉的障碍","脊髓损害常出现感觉平面障碍"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第32题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":2,"i":"q0031","no":32},{"t":"S","s":"Broca失语患者病变的主要区域是优势半球的( )","o":["额下回后部","额下回前部","颞上回后部","颞上回前部","额中回后部"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第34题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0032","no":33},{"t":"S","s":"顶叶病变的临床表现,不会出现的是 ( )","o":["偏盲","复杂的皮质觉障碍","失语、失用","失写、失读","听觉障碍、耳鸣和幻听"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第35题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0033","no":34},{"t":"S","s":"病人说话不流利,只能讲一两个简单的字、但能理解别人言语,其病变部位及诊断为 ( )","o":["优势半球额下回后部,运动性失语","优势半球颞上回后部,感觉性失语","优势半球额下回后部,感觉性失语","优势半球颞上回后部,运动性失语","优势半球颞上回后部,命名性失语"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第36题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0034","no":35},{"t":"S","s":"命名性失语的病变部位在 ( )","o":["优势侧颞上1/3区域及周围部分","左大脑半球的角回和颞中回的后部","优势侧额下回后部皮质或皮质下","颈内动脉或大脑中动脉分布区","优势侧顶分水岭区"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第37题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0035","no":36},{"t":"S","s":"左侧痉挛性偏瘫,右侧展神经麻痹和右侧面神经麻痹时,病灶应在( )","o":["右侧内囊","右侧中脑","右侧脑桥","右侧延髓","左侧延髓"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第38题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0036","no":37},{"t":"S","s":"左侧舌咽神经麻痹,发“啊”时悬雍垂偏向何侧 ( )","o":["偏向左","偏向右","不动","偏向前","偏向后"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第39题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0037","no":38},{"t":"S","s":"假性球麻痹的病变部位在( )","o":["疑核","舌咽迷走神经","双侧丘脑皮质束","双侧皮质脑干束","内囊"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第40题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0038","no":39},{"t":"S","s":"哪条血管闭塞可引起延髓背外侧综合征( )","o":["大脑前动脉","大脑中动脉","大脑后动脉","椎动脉或小脑后下动脉","颈内动脉"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第41题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0039","no":40},{"t":"S","s":"共济运动的检查方法有( )","o":["指鼻试验","快复动作","跟膝胫试验","直线行走试验","以上都是"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第42题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0040","no":41},{"t":"S","s":"小脑病变出现的步态是( )","o":["划圈样步态","跨阈步态","慌张步态","剪刀样步态","醉汉步态"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第43题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0041","no":42},{"t":"S","s":"小脑病变常出现下列症状,但除外( )","o":["肌张力减低","眼球震颤","锥体束征","共济失调","以上均不是"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第44题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0042","no":43},{"t":"S","s":"小脑半球内的灰质核团不包括( )","o":["顶核","球状核","栓状核","中央核","齿状核"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第45题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0043","no":44},{"t":"S","s":"患者持续于昏睡状态,能被唤醒,醒后不能正确回答问题,有时间、空间、定向力障碍,其意识障碍属于哪种类型? ( )","o":["浅昏迷","嗜睡","昏睡","中度昏迷","意识模糊"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第46题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0044","no":45},{"t":"S","s":"影响意识的最重要的结构是 ( )","o":["脑干上行网状激活系统","脑干下行网状激活系统","大脑半球","小脑","基底节"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第47题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0045","no":46},{"t":"S","s":"病人意识障碍,不能叫醒,对疼痛刺激有痛苦表情和防御反应,对光反射、角膜反射和吞咽反射存在。这种意识障碍是 ( )","o":["嗜睡","昏睡","浅昏迷","中度昏迷","深昏迷"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第48题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0046","no":47},{"t":"S","s":"男性,18岁,因头痛、发热3天,人事不省半天入院。查体:检查不能配合,呼唤无反应。可见眼球活动,双侧瞳孔等、直径3mm,对光反应敏感。颈部抵抗,上肢有提握动作。痛刺激可见肢体活动。腱反射迟钝,病理征阴性。该病人的意识状态属( )","o":["神志清","浅昏迷","中昏迷","深昏迷","谵妄状态"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第49题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":10,"i":"q0047","no":48},{"t":"S","s":"诊断浅昏迷最有价值的体征是 ( )","o":["对呼叫无反应","对疼痛刺激无反应","眼球浮动","角膜反射消失","Babinski征(+)"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第51题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0048","no":49},{"t":"S","s":"患者处于睡眠状态,较重的疼痛或言语刺激能唤醒,醒后含糊、简单而不完全的答话,旋即熟睡。此时为 ( )","o":["嗜睡","昏睡","浅昏迷","中度昏迷","深昏迷"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第52题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":11,"i":"q0049","no":50},{"t":"S","s":"无动性缄默是中枢神经系统哪部分损害引起的意识障碍 ( )","o":["双大脑皮质","间脑和脑干","脑干上部和丘脑网状激活系统","中脑腹侧","基底节"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第53题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0050","no":51},{"t":"S","s":"周围神经的病理改变不包括 ( )","o":["节段性脱髓鞘","淀粉样变性","华勒变性","轴索变性","神经元变性"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第54题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0051","no":52},{"t":"S","s":"关于周围神经疾病的描述不正确的是 ( )","o":["软瘫","腱反射减弱","传导束型感觉障碍","神经传导速度减慢","肌萎缩"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第55题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0052","no":53},{"t":"S","s":"华勒变性发生在 ( )","o":["上运动神经元","中枢神经元轴索","周围神经纤维近心端","周围神经纤维远心端","周围神经末梢"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第56题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0053","no":54},{"t":"S","s":"治疗三叉神经首选的药物是 ( )","o":["布洛芬","苯妥英钠","维生素B12","卡马西平","地西泮"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第57题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0054","no":55},{"t":"S","s":"三叉神经痛的表现是 ( )","o":["面部疼痛","三叉神经分布区的感觉障碍","角膜反射减弱","同侧咀嚼无力","咽部疼痛"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第58题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0055","no":56},{"t":"S","s":"特发性面神经麻痹早期临床表现不包括 ( )","o":["听觉过敏","舌前2/3味觉减退","鼓腮漏气","乳突疼痛","面肌痉挛"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第59题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0056","no":57},{"t":"S","s":"患者右侧额纹消失,右侧眼睑不能闭合,右侧鼻唇沟变浅,露齿口角偏向左侧,可能是 ( )","o":["右侧中枢性面神经麻痹","左侧中枢性面神经麻痹","右侧周围性面神经麻痹","左侧周围性面神经麻痹","双侧周围性面神经麻痹"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第60题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0057","no":58},{"t":"S","s":"以下哪项不是面神经膝状神经节损害的表现 ( )","o":["舌前2/3味觉障碍","耳后部剧烈疼痛,鼓膜和外耳道疱疹","周围性面瘫","泪腺、唾液腺分泌障碍","一侧颜面部痛温觉障碍"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第61题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0058","no":59},{"t":"S","s":"以下哪项不属于特发性面神经麻痹的特点 ( )","o":["又称为Bell麻痹","睫毛征阳性","病变部位在茎乳孔内","属于特异性炎症","周围性麻痹"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第62题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0059","no":60},{"t":"S","s":"吉兰巴雷综合征的症状、体征和辅助检查中最具特征性的改变是 ( )","o":["对称性面瘫","四肢软瘫","袜套样感觉障碍","脑脊液蛋白升高","GM1抗体阳性"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第64题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0060","no":61},{"t":"S","s":"急性炎症性脱髓鞘性多发性神经病的最主要危险是 ( )","o":["延髓麻痹","呼吸麻痹","乳头水肿","肺部感染","心力衰竭"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第65题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0061","no":62},{"t":"S","s":"格林-巴利综合征最常见颅神经损害是 ( )","o":["动眼神经","外展神经","面神经","三叉神经","舌下神经"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第66题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0062","no":63},{"t":"S","s":"哪项非吉兰-巴雷综合征的脑脊液检查结果? ( )","o":["细胞-蛋白分离","白细胞数<50×10^6/L","寡克隆区带阳性","抗神经节苷脂抗体阳性","蛋白-细胞分离"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第67题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0063","no":64},{"t":"S","s":"43岁,女性。一周前曾有咳嗽、咽痛症状。2天前觉背部酸痛,下肢乏力,麻木,1天前双下肢跛行,尿潴留。查体:双下肢肌力0级,肌张力低,胸4节段以下,浅感觉消失,膝腱反射未引出,Babinski阴性。最可能的诊断是 ( )","o":["急性硬脊膜外脓肿","视神经脊髓炎","急性脊髓炎","急性脊髓灰质炎","急性炎症性脱髓鞘性多发性神经病"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第68题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0064","no":65},{"t":"S","s":"Miller-Fisher综合征经典的三联征是指 ( )","o":["共济失调、四肢瘫痪、眼外肌麻痹","共济失调、腱反射减退、认知功能障碍","球麻痹、腱反射减退、眼外肌麻痹","共济失调、腱反射减退、眼外肌麻痹","意识障碍、四肢瘫痪、眼外肌麻痹"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第69题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0065","no":66},{"t":"S","s":"吉兰巴雷综合征最危险的症状是 ( )","o":["吞咽不能","高热","肺部感染","呼吸衰竭","心力衰竭"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第70题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":1,"i":"q0066","no":67},{"t":"S","s":"中年男性患者,慢性起病,一年来双下肢行走困难逐渐加重伴排尿费力。查体:脑神经和上肢正常,双下肢肌力3~4级,左侧重于右侧；剑突下痛、温觉明显减退,双下肢深感觉、膝和跟腱反射亢进,双侧病理阳性,腰椎穿刺脑脊液淡黄色,压颈试验上升下降均缓慢。蛋白质含量1.05g/L,余正常,该患者的可能诊断 ( )","o":["急性脊髓炎","脊髓压迫症","多发性硬化","颈椎病","重症肌无力"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第71题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0067","no":68},{"t":"S","s":"除吉兰-巴雷综合征(GBS)外,下列哪种疾病还可导致脑脊液蛋白一细胞分离现象 ( )","o":["脊髓压迫","化脓性脑膜炎","急性脊髓炎","多发性硬化神经内科学","病毒性脑炎"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第72题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":4,"i":"q0068","no":69},{"t":"S","s":"关于脊髓压迫症的下列哪项表述是错误的 ( )","o":["肿瘤最多见","良性肿瘤引起的脊髓压迫以室管膜瘤最常见","脊柱疾病所致最常见脊椎外伤、脊椎结核","硬脊膜内病变多为原发性良性肿瘤","脊髓压迫症包括脊柱、脊膜、脊髓和神经根病变"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第73题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":2,"i":"q0069","no":70},{"t":"S","s":"鉴别髓内肿瘤和髓外肿瘤最可靠的体征是 ( )","o":["有无腱反射亢进","有无分离性感觉障碍","有无夏柯关节","有无截瘫","有无大小便失禁"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第74题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":2,"i":"q0070","no":71},{"t":"S","s":"平肋缘水平下列哪个脊髓节段支配 ( )","o":["C8脊髓节段","T2脊髓节段","T4脊髓节段","T6脊髓节段","T8脊髓节段"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第75题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":2,"i":"q0071","no":72},{"t":"S","s":"脑卒中最强的不可控单一危险因素是 ( )","o":["高血压","高龄","糖尿病","心脏病","吸烟"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第76题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0072","no":73},{"t":"S","s":"脑血管病的危险因素不包括以下一项 ( )","o":["吸烟","女性","高同型半胱氨酸血症","高龄","高血压病"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第77题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0073","no":74},{"t":"S","s":"供应脑桥血液的血管是 ( )","o":["大脑中动脉","大脑后动脉","大脑前动脉","椎动脉","基底动脉"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第78题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0074","no":75},{"t":"S","s":"以下哪项不是Willis环的组成 ( )","o":["双侧颈内动脉终末段","前、后交通动脉","双侧大脑前动脉A1段","双侧大脑中动脉M1段","双侧大脑后动脉P1段"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第79题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0075","no":76},{"t":"S","s":"以下哪项不是颈内动脉系统缺血性卒中的临床表现 ( )","o":["意识障碍","偏瘫","视物重影","失语","凝视麻痹"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第80题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0076","no":77},{"t":"S","s":"椎基底动脉闭塞的主要症状不包括 ( )","o":["眩晕","行走不稳","恶心、呕吐","偏瘫、偏身感觉减退、偏盲","视物重影"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第81题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0077","no":78},{"t":"S","s":"以下几项中,哪个不是脑梗死TOAST分型 ( )","o":["大动脉粥样硬化型","低灌注型","小动脉闭塞型","心源性栓塞","不明原因型"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第82题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0078","no":79},{"t":"S","s":"脑梗死中出现闭锁综合征（locked-in syndrome）, 是哪根血管闭塞 ( )","o":["基底动脉的脑桥支","基底动脉的短旋支","基底动脉的旁中央支","小脑上动脉","小脑下动脉"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第83题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0079","no":80},{"t":"S","s":"非心源性TIA患者发病24小时内且ABCD2评分≥4分, 双联抗血小板建议使用__天。( )","o":["7天","14天","21天","1个月","3个月"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第84题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0080","no":81},{"t":"S","s":"以下关于短暂性脑缺血发作的描述,哪个是对的 ( )","o":["出现临床症状一般不超过30分钟","由于局部脑缺血引起的短暂性神经功能缺损","临床症状持续时间,最多不超过48小时","影像学检查,可以发现责任病灶","视网膜缺血症状一般不出现临床症状"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第85题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0081","no":82},{"t":"S","s":"男性61岁,有高血压病史,因情绪激动后头痛、呕吐、言语不清伴右肢体瘫痪,已住院4周,经治疗复查CT左基底节区高密度已不明显,为防止本病再发,嘱患者出院后最应注意的是 ( )","o":["避免情绪激动","建立合理的生活作息制度","戒烟酒","控制高血压","经常服用维生素C及E"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第86题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":10,"i":"q0082","no":83},{"t":"S","s":"椎基底动脉系统TIA的常见症状一般不包括 ( )","o":["眩晕","单眼黑矇","跌倒发作","短暂性全面性遗忘","平衡障碍"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第87题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0083","no":84},{"t":"S","s":"椎-基底动脉系统TIA的临床类型有 ( )","o":["失语","人格改变","跌倒发作","情感障碍","空间定向障碍"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第89题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0084","no":85},{"t":"S","s":"TIA是急症,发病后什么时间内属于卒中的高风险期 ( )","o":["24小时","36小时","3天","2周","1个月"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第90题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0085","no":86},{"t":"S","s":"脑梗死的临床表现一般不包括 ( )","o":["安静状态起病","急性起病","头痛、呕吐最常见","偏身感觉障碍","偏侧肢体无力"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第91题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":10,"i":"q0086","no":87},{"t":"S","s":"急性缺血性脑梗死最早出现可支持诊断的影像学表现为 ( )","o":["颅脑CT显示脑实质低密度影","颅脑CT显示高密度影","颅脑MRI显示DWI高信号、ADC低信号影","颅脑MRI显示DWI低信号、ADC高信号影","颅脑MRI显示T2WI低信号、T2高信号影"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第92题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0087","no":88},{"t":"S","s":"女性,67岁,右眼一过性黑矇,左侧肢体无力3天,伴头痛,呕吐2次,有高血压史。查体: 发现昏睡, 右瞳0.1cm, 左瞳0.25cm, 右颈动脉搏动减弱, 左面,舌瘫, 左肢体完全偏瘫。最可能的疾病是 ( )","o":["右内囊出血","脑干出血","右大脑中动脉主干闭塞","右颈内动脉闭塞","椎-基底动脉闭塞"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第93题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":10,"i":"q0088","no":89},{"t":"S","s":"Wallenberg syndrome的临床表现不包括以下哪项 ( )","o":["眩晕","病灶对侧肢体偏瘫","病灶侧共济失调","Horner征","吞咽困难、构音障碍"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第94题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0089","no":90},{"t":"S","s":"脑梗死最常见的病因 ( )","o":["动脉粥样硬化","动脉炎","血压偏低","红细胞增多症","高凝状态"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第95题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0090","no":91},{"t":"S","s":"脑梗死的病因 ( )","o":["大动脉粥样硬化","小动脉病变","心源性栓塞","动脉夹层","以上全部"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第96题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0091","no":92},{"t":"S","s":"以下情况在急性脑梗死发病24小时内暂不需要处理的情况是 ( )","o":["随机血糖>18mmol/L","血压>160/100mmHg","发热","饮水呛咳、吞咽困难","电解质紊乱"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第97题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0092","no":93},{"t":"S","s":"大面积脑梗死脑水肿常于发病后什么时间段达高峰 ( )","o":["1-2天","1-2周","5-7天","3-5天","7-9天"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第98题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0093","no":94},{"t":"S","s":"关于脑梗死治疗正确的说法是","o":["急性期绝对卧床休息,避免肢体活动","“时间就是大脑”,力争发病后尽早选用最佳治疗方案,挽救缺血半暗带","积极降压治疗,力争发病后尽早将血压降至较低水平","不管病因如何,均可选用肝素进行抗凝治疗","不管有无脑水肿都用甘露醇消肿"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第99题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0094","no":95},{"t":"S","s":"女,60岁,突发左侧肢体无力1小时,既往体健,头CT未见高密度影, 最佳的治疗 ( )","o":["抗血小板药物","神经保护剂","降脂","rt-PA静脉溶栓","甘露醇脱水降颅压"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第100题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0095","no":96},{"t":"S","s":"心源性栓塞所致脑梗死二级预防选用药物（）","o":["rt-PA","华法林","阿司匹林","氯吡格雷","阿托伐他汀"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第101题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0096","no":97},{"t":"S","s":"以下哪一项评分可评估房颤患者卒中风险并指导抗凝治疗？","o":["HAS-BLED评分","ABCD2评分","CHA2DS2-VASc评分","NIHSS评分","Glasgow评分"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第102题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0097","no":98},{"t":"S","s":"急性脑血管病(卒中)中,发病最快的是（）","o":["高血压脑病","脑出血","脑血栓形成","脑栓塞","蛛网膜下腔出血"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第103题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0098","no":99},{"t":"S","s":"关于血管性痴呆下列哪一项错误()","o":["病情呈阶段性加重","起病较急，多有意识障碍","CT/MRI正常可除外诊断","预防重于治疗","缺血性和出血性脑血管病均可导致血管性痴呆"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第104题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0099","no":100},{"t":"S","s":"我国血管性痴呆的发病率居痴呆的第几位()","o":["第一位","第二位","第三位","第四位","第五位"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第105题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0100","no":101},{"t":"S","s":"以下哪种类型的血管性痴呆最常见()","o":["多梗死性痴呆","大面积梗死性痴呆","关键部位梗死的痴呆","出血性痴呆","小血管病变引起的痴呆"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第106题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0101","no":102},{"t":"S","s":"下列哪个部位梗死易发生痴呆()","o":["中脑","桥脑","延脑","小脑","丘脑"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第107题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0102","no":103},{"t":"S","s":"血管性痴呆以下哪项表现最明显()","o":["记忆障碍","认知障碍","执行功能受损","人格、行为和情感改变","波动性认知障碍"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第108题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0103","no":104},{"t":"S","s":"下列哪项不属于血管性痴呆的诊断标准()","o":["具有脑血管病","痴呆发生于卒中后3个月内","痴呆发生于卒中后3个月后","认知功能突然恶化","认知功能呈波动性,渐进性发展"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第109题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0104","no":105},{"t":"S","s":"血管性痴呆患者最常见的伴随症是()","o":["抑郁状态","谵妄","幻觉","癫痫","躁狂"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第110题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0105","no":106},{"t":"S","s":"预防血管性痴呆的关键是()","o":["应用抗胆碱酯酶抑制剂","应用脑保护剂","改善脑循环","脑血管病危险因素的防治","康复治疗"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第111题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0106","no":107},{"t":"S","s":"帕金森病主要的病理改变在（）","o":["外周肌肉干","小脑及脑","黑质纹状体","大脑皮质","周围神经"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第112题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0107","no":108},{"t":"S","s":"帕金森病的震颤特点是（）","o":["运动性震颤","姿势性震颤","静止性震颤","意向性震颤","持续性震颤"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第113题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0108","no":109},{"t":"S","s":"帕金森病临床表现中下列选项不对（）","o":["运动迟缓","静止性震颤","写字过大症","肌强直","慌张步态"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第114题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0109","no":110},{"t":"S","s":"帕金森病不会出现的体征是（）","o":["手的搓丸样震颤","齿轮样肌强直","面具脸","挤奶妇手法","慌张步态"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第115题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0110","no":111},{"t":"S","s":"帕金森病脑内残存的神经元有()","o":["淀粉样斑块","神经元纤维缠结","细胞核内包涵体","细胞浆内包涵体","路易小体"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第116题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0111","no":112},{"t":"S","s":"下列哪些不是帕金森病的非运动症状","o":["嗅觉减退","快速眼动期睡眠行为障碍","便秘","面具脸","抑郁"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第117题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0112","no":113},{"t":"S","s":"黑质多巴胺能神经元丢失至少多少,才出现帕金森病的临床症状","o":["20%以上","50%以上","60%以上","75%以上","90%以上"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第118题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0113","no":114},{"t":"S","s":"帕金森病病理改变是","o":["中枢神经系统脱髓鞘疾病","周围神经系统脱髓鞘疾病","神经—肌肉传递障碍性疾病","血清低钾","黑质致密区含黑色素的神经元缺失"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第119题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0114","no":115},{"t":"S","s":"关于帕金森病的四个主要体征,哪项是正确的","o":["静止性震颤、肌强直、慌张步态、姿势障碍","静止性震颤、面具脸、肌强直、姿势障碍","运动迟缓、搓丸样动作、肌强直、姿势障碍","静止性震颤、肌强直、运动迟缓、姿势障碍","静止性震颤、面具脸、运动迟缓、姿势障碍"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第120题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0115","no":116},{"t":"S","s":"帕金森病临床表现中下列选项不对()","o":["运动减少","静止性震颤","写字过大症","肌强直","慌张步态"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第121题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0116","no":117},{"t":"S","s":"下列哪种是帕金森病的典型步态","o":["痉挛步态","慌张步态","跨阈步态","剪刀步态","鸭步"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第122题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0117","no":118},{"t":"S","s":"帕金森病患者的震颤多属于","o":["动作性震颤","意向性震颤","姿势性震颤","静止性震颤","生理性震颤"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第123题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0118","no":119},{"t":"S","s":"临床诊断帕金森病最重要且必备的症状是：（）","o":["震颤","运动迟缓","肌强直","姿势步态异常","以上都是"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第124题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0119","no":120},{"t":"S","s":"以下哪项不是帕金森病的支持标准（）","o":["单侧起病","持续性不对称受累","对左旋多巴反应差","对左旋多巴治疗产生异动症","静止性震颤"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第125题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0120","no":121},{"t":"S","s":"下列脑脊液检查符合单纯疱疹病毒性脑炎脑脊液表现（）","o":["白细胞数2000×10⁶/L","蛋白2g/L","糖3.5mmol/L","氯化物107mmol/L","ADA 5mmol/L"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第126题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":4,"i":"q0121","no":122},{"t":"S","s":"下列关于单纯疱疹病毒性脑炎的治疗手段哪个不妥（）","o":["抗病毒治疗","免疫治疗","常规预防性给予抗癫痫药物","营养支持","如有颅高压，给予脱水剂"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第127题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":4,"i":"q0122","no":123},{"t":"S","s":"单纯疱疹病毒性脑炎最常见的病灶部位是（）","o":["脑干","胼胝体","顶叶及枕叶","丘脑下部","额叶、岛叶及边缘系统"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第128题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":4,"i":"q0123","no":124},{"t":"S","s":"以下哪项不符合单纯疱疹病毒性脑炎的腰穿脑脊液检测结果（）","o":["颅内压正常或轻度增高","糖和氯化物含量降低","红细胞数可增多","白细胞数正常或轻度增高，以淋巴细胞为主","蛋白含量正常或轻度增高"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第129题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":4,"i":"q0124","no":125},{"t":"S","s":"单纯疱疹病毒性脑炎最有诊断价值的脑电图改变是:","o":["以颞叶为中心的周期性同步放电","弥漫性高波幅慢波","规律和对称的3周/秒棘慢波","不规则的棘慢波或尖慢波","弥漫性Q波或S波"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第130题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":4,"i":"q0125","no":126},{"t":"S","s":"单纯疱疹病毒性脑炎最常见的受累部位是()","o":["大脑皮质广泛性损害","颞叶、额叶、边缘系统","顶叶及枕叶","丘脑下部","脑干"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第131题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":4,"i":"q0126","no":127},{"t":"S","s":"男性，50岁，右手抖动伴有动作缓慢5年，考虑帕金森病，体检时最不可能出现的症状是（）","o":["右上肢静止性震颤","右上肢肌张力降低","面具脸","行走时右上肢连带动作消失","慌张步态"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第132题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0127","no":128},{"t":"S","s":"下列哪一个不是治疗帕金森病的药物（）","o":["普拉克索","安坦","左旋多巴","新斯的明","金刚烷胺"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第133题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0128","no":129},{"t":"S","s":"治疗帕金森病最有效的药物是（）","o":["多奈哌齐","氟西汀","左旋多巴","溴隐亭","多巴胺"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第134题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0129","no":130},{"t":"S","s":"治疗帕金森病最基本最有效的药物为（）","o":["抗胆碱能药物","金刚烷胺","左旋多巴及复方左旋多巴","激素","美金刚"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第135题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0130","no":131},{"t":"S","s":"帕金森病的药物治疗原则是（）","o":["帕金森病开始治疗时，要求药物用量要大,疗程要长。","帕金森病开始治疗时，以联合用药为佳，且药量大，疗程长。","帕金森病开始治疗时,先用小剂量开始,逐渐加量,以最低有效量为治疗量。","帕金森病开始治疗时，以联合用药为佳，症状控制即可减药或停药。","帕金森病开始治疗时，以多种药物联合用药为佳，症状控制后逐渐减药或停药。"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第136题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0131","no":132},{"t":"S","s":"下列哪项是原发性震颤的临床特征（）","o":["常染色体隐性遗传","震颤是唯一的症状","主要为静止性震颤","所有患者饮酒后症状加重","所有患者饮酒后症状暂时减轻"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第137题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0132","no":133},{"t":"S","s":"有关帕金森病的临床表现，下列哪项不正确（）","o":["慌张步态","意向性震颤","步行时上肢不摆动","面具脸","便秘"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第138题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0133","no":134},{"t":"S","s":"治疗帕金森病不选取作的药物有（）","o":["左旋多巴","左旋多巴和多巴脱羧酶抑制剂混合物","安坦","金刚烷胺","美金刚"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第140题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0134","no":135},{"t":"S","s":"家族性帕金森病的致病基因是（）","o":["DJ-1","Parkin","PINK1","PS-1","α-synuclein"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第141题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0135","no":136},{"t":"S","s":"关于视神经脊髓炎与多发性硬化的鉴别正确的是（）","o":["前者脑脊液中常存在寡克隆带，后者少见","前者脊髓纵向融合病变常超过3个以上脊柱节段，后者脊髓病变极少超过1个节段","后者脑脊液MNC记数大于50/mm3或中性粒细胞增多，前者罕见","前者为单相型，后者为复发-缓解型","前者同时出现双眼的视力障碍，后者为单眼视力障碍"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第142题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0136","no":137},{"t":"S","s":"关于视神经脊髓炎，下列哪项描述错误（）","o":["在亚洲人群视神经脊髓炎多见，在欧美人群中少见","脊髓休克多见","常伴有视神经炎","多见于年轻患者","多不对称、不完全性脊髓损害"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第143题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0137","no":138},{"t":"S","s":"视神经脊髓炎的诊断要点包括以下，不正确的是（）","o":["多为急性或亚急性起病","可有前驱感染","需同时出现视神经炎和脊髓炎的症状","视神经和脊髓以外的脑部症状和体征较为少见","可有缓解和复发"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第144题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0138","no":139},{"t":"S","s":"关于急性播散性脑脊髓炎，下列描述正确的是（）","o":["该病好发于中年","脑脊液检查可见蛋白正常而细胞数增高","临床表现多为高热、抽搐及相关肢体功能障碍","大剂量激素冲击治疗对该病有确切疗效","MRI检查可见脑和脊髓白质多发散在病灶,尤其是皮质下"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第145题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0139","no":140},{"t":"S","s":"左旋多巴早期反应（）","o":["胃肠道反应","运动障碍","症状波动","幻觉","便秘"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第146题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0140","no":141},{"t":"S","s":"帕金森病治疗原则（）","o":["早期诊断，早期治疗","坚持\"剂量滴定\"","尽可能以最小剂量达到满意临床效果","个体化治疗","以上都是"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第147题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0141","no":142},{"t":"S","s":"帕金森病治疗中,抗胆碱药主要用于下列哪一类患者（）","o":["老年患者，症状以震颤为主;","强直症状突触，而无青光眼和前列腺肥大的患者","初发的轻症患者","年龄小于65岁，认知功能良好，震颤为主的患者","运动迟缓突出的患者"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第148题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0142","no":143},{"t":"S","s":"蛛网膜下腔出血主要的病因()","o":["颅内动脉瘤","动静脉畸形","moyamoya病","动脉粥样硬化","高血压"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第149题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0143","no":144},{"t":"S","s":"脑出血首选的检查是()","o":["血常规","头颅X线","头颅CT","头颅MRI","脑血管造影"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第150题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0144","no":145},{"t":"S","s":"高血压性脑出血最常见的出血部位是?","o":["额叶","壳核","脑室","丘脑","枕叶"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第151题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0145","no":146},{"t":"S","s":"男，60岁，晨起时觉右上、下肢麻木，但可以自行上厕所，回至卧室因右下肢无力摔倒。检查：神志清楚，右侧偏瘫。其最可能的诊断是","o":["脑出血","蛛网膜下腔出血","脑栓塞","脑挫伤","脑血栓形成"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第152题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0146","no":147},{"t":"S","s":"可疑脑出血的首选检查是:","o":["腰穿检查脑脊液","颅脑MRI","颅脑CT","经颅多普勒超声（TCD）","脑电图"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第153题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0147","no":148},{"t":"S","s":"以下哪个药物不属于减轻脑水肿和降颅压治疗的药物","o":["20%甘露醇","白蛋白","呋塞米","甘油果糖","尼莫地平"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第154题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0148","no":149},{"t":"S","s":"脑出血最重要的危险因素是","o":["烟雾病","高血压","动脉瘤","动静脉畸形","静脉窦血栓形成"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第155题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0149","no":150},{"t":"S","s":"原发性蛛网膜下腔出血最常见病因（）","o":["颅内动脉瘤","血管畸形","颅内肿瘤","moyamoya病","垂体卒中"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第156题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":3,"i":"q0150","no":151},{"t":"S","s":"以下关于多发性硬化的表述不正确的（）","o":["中枢神经系统炎性脱髓鞘性疾病","常表现为反复发作的神经功能障碍","病变常累及周围神经","具有时空多发性","我国属于高发病区"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第157题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0151","no":152},{"t":"S","s":"关于多发性硬化的治疗不正确的是（）","o":["急性期以控制症状、减少残疾为目标","缓解或复发期治疗的目标是控制复发及进展","急性期激素无效或不能耐受者可应用血浆置换或免疫球蛋白","肢体痉挛可应用巴氯芬等进行对症治疗","康复治疗疗效甚微，主要以药物治疗为主"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第158题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0152","no":153},{"t":"S","s":"高度提示多发性硬化的体征（）","o":["视神经乳头萎缩","核间性眼肌麻痹","共济失调","Hoffmann征（+）","感觉减退"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第159题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0153","no":154},{"t":"S","s":"多发性硬化最常见的类型是（）","o":["复发-缓解型","继发-进展型","原发进展型","进展复发型","良性型"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第160题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0154","no":155},{"t":"S","s":"多发性硬化最显著的临床特征是（）","o":["空间的多发性","时间的多发性","空间的多发性和时间的多发性","空间的多发性或时间的多发性","以上均不正确"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第161题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0155","no":156},{"t":"S","s":"多发性硬化典型中枢神经系统病灶区域不包括（）","o":["脊髓","近皮质","脑室周围","幕下区","皮质"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第162题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":5,"i":"q0156","no":157},{"t":"S","s":"一男孩，一月前下午放学时家人发现左眼裂变小，继之右上睑也下垂，晨起时正常。来诊时检查:双上睑下垂，瞳孔等大，对光反射正常，令其反复做睁闭眼动作后，上睑下垂加重,最可能的诊断是（）","o":["动眼神经麻痹","先天性眼睑下垂","周期性麻痹","重症肌无力","多发性硬化"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第163题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0157","no":158},{"t":"S","s":"下面哪一些可用于失眠的治疗（）","o":["苯二氮卓类药物","非苯二氮卓药物","褪黑素","养成良好的睡眠卫生习惯","以上均是"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第164题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":11,"i":"q0158","no":159},{"t":"S","s":"以下不属于苯二氮卓类的是（）","o":["艾司唑仑","奥沙西泮","劳拉西泮","奥氮平","阿普唑仑"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第165题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0159","no":160},{"t":"S","s":"老年失眠患者服用快速起效非苯二氮卓类药唑吡坦时尤须注意药物的肌松作用和（）","o":["日间困倦","跌倒风险","认知功能减退","无需特别注意","排尿障碍"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第166题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":11,"i":"q0160","no":161},{"t":"S","s":"下列哪些关于头痛的描述是错误的（）","o":["偏头痛男性多见","遗传、饮食、内分泌以及精神因素等与偏头痛的发病有一定关系","偏头痛多呈单侧头痛","丛集性头痛多位于一侧眼眶或球后、额颞部","紧张型头痛多位于双侧颞部、额顶、枕部和（或）全头部"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第167题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0161","no":162},{"t":"S","s":"年轻男性，反复发作性头痛3年，均为熬夜疲劳后发作，每次发作前先出现眼前闪光点，持续20分钟，缓解后出现头痛，呈钻痛，搏动性，伴恶心，呕吐，持续4—5小时后进入睡眠可缓解。可考虑为（）","o":["头痛型癫痫","丛集性头痛","先兆偏头痛","无先兆偏头痛","紧张性头痛"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第168题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0162","no":163},{"t":"S","s":"偏头痛最常见的临床类型是（）","o":["典型先兆偏头痛性头痛","无先兆偏头痛","慢性偏头痛","偏瘫性偏头痛","基底动脉型偏头痛"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第169题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":10,"i":"q0163","no":164},{"t":"S","s":"有关典型偏头痛的临床表现，下列哪项说法是正确的（）","o":["发作前多出现先兆，以视觉先兆多见","双侧头痛可排除偏头痛","最常见的先兆为躯体感觉先兆","头痛发生在先兆后，通常间隔1小时以上","部分患者先兆为流泪、流涕"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第170题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":10,"i":"q0164","no":165},{"t":"S","s":"偏头痛发作的持续时间（）","o":["<5分钟","4-72小时",">72小时","5分钟-半小时","3-72小时"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第171题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":10,"i":"q0165","no":166},{"t":"S","s":"有关典型偏头痛的临床表现,下列哪项说法是正确的（）","o":["发作前多出现先兆,以视觉先兆多见","双侧头痛可排除偏头痛","最常见的先兆为躯体感觉先兆","头痛发生在先兆后,通常间隔1小时以上","头颈部活动可使头痛减轻"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第172题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":10,"i":"q0166","no":167},{"t":"S","s":"痴呆的病因包括（）","o":["变性、血管、感染","肿瘤及副肿瘤","外伤","中毒","以上都是"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第173题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0167","no":168},{"t":"S","s":"痴呆的诊断方法包括（）","o":["病史、躯体及神经精神检查","神经心理学检查","实验室及影像学检查","以上都是","以上都不是"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第174题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0168","no":169},{"t":"S","s":"下列症状中属于情感障碍的是（）","o":["抑郁","幻觉","人格改变","行为异常","妄想"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第175题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":0,"i":"q0169","no":170},{"t":"S","s":"老年人最常见的神经系统变性疾病为（）","o":["Alzheimer病","血管性痴呆","帕金森病","额颞痴呆","路易体痴呆"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第176题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":6,"i":"q0170","no":171},{"t":"S","s":"引起痴呆的非变性疾病为（）","o":["Alzheimer病","进行性核上性眼肌麻痹","血管性痴呆","路易体痴呆","额颞痴呆"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第177题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0171","no":172},{"t":"S","s":"痴呆最常见的病因是（）","o":["癔儿","血管病","Alzheimer病","Parkinson病","感染"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第178题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0172","no":173},{"t":"S","s":"Alzheimer病的治疗不包括（）","o":["扩血管治疗","改善认知功能药物","化疗","神经保护性治疗","康复治疗"],"a":2,"x":"该题在现有神经病学题库中缺失，按网络同题答案（C 化疗不属于阿尔茨海默病的治疗）补入，待与教材核对。","e":"","l":"《神经病学学习通选择题》第179题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":12,"i":"q0173","no":174},{"t":"S","s":"诊断癫痫的主要依据（）","o":["神经系统体征","头颅CT","脑脊液化验","病史询问","脑电图检查"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第180题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0174","no":175},{"t":"S","s":"以下哪项不是全面性发作？（）","o":["失神发作","强直阵挛发作","肌阵挛发作","自动症","失张力发作"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第181题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0175","no":176},{"t":"S","s":"患者女性，45岁，表现为发作性的右手指抽动，言语中断，持续约半分钟，意识始终存在，脑电图检查可见痫样放电，请问该病人的痫性发作类型是（）","o":["单纯部分性发作","复杂部分性发作","肌阵挛性发作","阵挛性发作","癫痫发作"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第182题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0176","no":177},{"t":"S","s":"发作起始于一侧脑部，可扩展至两侧，发作时不伴意识障碍的是（）","o":["部分性发作","简单部分性发作","复杂部分性发作","失神发作","全面性发作"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第183题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0177","no":178},{"t":"S","s":"45岁，男性，脑部肿瘤患者，近一天出现频繁全身抽搐,且处于昏迷状态，体温39.5℃，脉搏120次/分，呼吸26次/分，血120/80mmHg，血常规：白细胞计数轻度增高。首先的治疗措施是（）","o":["紧急手术摘除肿瘤","应用抗菌素","静脉注射安定","降温","给氧"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第184题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0178","no":179},{"t":"S","s":"癫痫持续状态的药物治疗首选（）","o":["口服卡马西平","肌注苯巴比妥","10%水合氯醛保留灌肠","地西泮10-20mg静脉注射","异戊巴比妥250-500mg静脉注射"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第185题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0179","no":180},{"t":"S","s":"治疗癫痫用药原则中最宜注意（）","o":["剂量开始应小","二药不宜合用","服药次数要多","不宜骤然停药","只在夜间给药"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第186题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0180","no":181},{"t":"S","s":"关于癫痫的治疗原则错误的是（）","o":["联合用药原则","个体化用药原则","长期用药原则","停药应遵循缓慢和逐渐减量的原则","增药和减药一定要快"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第187题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0181","no":182},{"t":"S","s":"癫痫诊断主要是依靠病史的仔细询问，了解发作期的临床表现，在辅助检查中最重要的手段（）","o":["脑电图","头颅CT","头颅MRI","脑脊液穿刺","经颅多普勒超声"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第188题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0182","no":183},{"t":"S","s":"以下哪个不是抗癫痫药物治疗的一般原则？（）","o":["根据发作类型选择药物","首选单药治疗","减停药要尽量快","合理联合用药","用药过程要注意副作用监测"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第189题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0183","no":184},{"t":"S","s":"癫痫的共同特征不包括下列哪项（）","o":["发作性","刻板性","重复性","短暂性","自发性"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第190题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0184","no":185},{"t":"S","s":"诊断癫痫通常主要依靠（）","o":["脑CT检查","神经系统检查","临床表现","脑脊液检查","脑磁共振"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第191题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0185","no":186},{"t":"S","s":"对癫痫诊断最有意义的是哪一种脑电图?（）","o":["普通脑电图","脑电地形图","长程视频脑电图","皮层脑电图","立体定向脑电图"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第192题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0186","no":187},{"t":"S","s":"老年癫痫的主要病因是（）","o":["脑外伤","脑血管病","感染和遗传","药物和酒精中毒","遗传性疾病"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第193题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":7,"i":"q0187","no":188},{"t":"S","s":"怀疑为重症肌无力的病人,诊断上可做（）","o":["疲劳试验","新斯的明试验","腾喜龙试验","重频电刺激","以上均可"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第194题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0188","no":189},{"t":"S","s":"重症肌无力的发病机理可能是（）","o":["胆碱酯酶活性降低","突触前乙酰胆碱释放减少","胆碱酯酶活性增高","乙酰胆碱受体抗体形成使突触后膜乙酰胆碱受体破坏","以上均不是"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第195题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0189","no":190},{"t":"S","s":"21岁男大学生，白天参加运动会长跑比赛，晚饱餐后入睡，翌日晨起四肢瘫痪，查血钾降低，心电图出现U波，ST段下移。可能的诊断是（）","o":["急性炎症性脱髓鞘性多发性神经病","脊髓出血","癔病性瘫痪","急性脊髓炎","低钾型周期性麻痹"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第196题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":9,"i":"q0190","no":191},{"t":"S","s":"重症肌无力病人最常见的危象是（）","o":["肌无力危象","胆碱能危象","反拗危象","垂体危象"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第197题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0191","no":192},{"t":"S","s":"重症肌无力(Myasthenia Gravis,MG)最常见的抗体是针对（）","o":["肌肉酶","肌肉纤维","乙酰胆碱受体","神经生长因子","肌球蛋白"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第198题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0192","no":193},{"t":"S","s":"在诊断重症肌无力时，下列哪项检查通常用于确认诊断（）","o":["脑电图","肌电图","磁共振成像","CT扫描","X光检查"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第199题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0193","no":194},{"t":"S","s":"重症肌无力患者出现呼吸困难时，首选的处理方法是（）","o":["立即给予高剂量激素治疗","实施血浆置换或静脉注射免疫球蛋白","呼吸机机械通气","给予抗菌素治疗","增加乙酰胆碱酯酶抑制剂的剂量"],"a":2,"x":"","e":"","l":"《神经病学学习通选择题》第200题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0194","no":195},{"t":"S","s":"关于重症肌无力的病理生理，下列说法错误的是（）","o":["由于自身免疫反应","与血-脑屏障有关","主要影响到神经-肌肉接头","导致乙酰胆碱受体功能下降","可以引起肌肉疲劳和无力"],"a":1,"x":"","e":"","l":"《神经病学学习通选择题》第201题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0195","no":196},{"t":"S","s":"重症肌无力危象的首要症状通常是（）","o":["视力下降","四肢麻木","咀嚼困难","呼吸困难","心律不齐"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第202题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0196","no":197},{"t":"S","s":"以下哪种情况适合进行胸腺切除术（）","o":["重症肌无力危象伴胸腺瘤","严重的心肺功能不全","胸腺恶性肿瘤侵犯心包","重症肌无力表现吞咽困难、四肢无力，CT提示胸腺增生","重症肌无力表现一侧上睑下垂，CT提示胸腺增生"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第203题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0197","no":198},{"t":"S","s":"重症肌无力患者在怀孕期间的管理建议中不包括（）","o":["保持稳定的药物血药浓度","定期监测胎儿发育情况","进行剖宫产以避免分娩期间肌无力加重","停用所有重症肌无力药物","与产科医生紧密配合"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第204题","r":0,"y":"","k":1,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0198","no":199},{"t":"S","s":"以下哪个不是重症肌无力的典型临床表现（）","o":["下肢无力","发音不清","咽喉肌无力","眼肌无力","手足震颤"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第205题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0199","no":200},{"t":"S","s":"低钾型周期性麻痹的发作主要与什么因素有关（）","o":["运动","冷却","睡眠","饮食","高钾摄入"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第206题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":9,"i":"q0200","no":201},{"t":"S","s":"肌营养不良的确诊通过以下哪种方法进行（）","o":["核磁共振检查","X射线检查","化验检查","肌电图检查","基因检测"],"a":4,"x":"","e":"","l":"《神经病学学习通选择题》第207题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":9,"i":"q0201","no":202},{"t":"S","s":"重症肌无力病变主要累及（）","o":["神经-肌肉接头突触后膜乙酰胆碱受体","突触前膜神经末梢","突触囊泡","突触间隙","Ca²⁺通道"],"a":0,"x":"","e":"","l":"《神经病学学习通选择题》第208题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0202","no":203},{"t":"S","s":"以下哪项不是重症肌无力的临床特点（）","o":["受累骨骼肌容易疲劳","颅神经支配肌肉较肢体肌肉更易受累","呼吸肌可以受累","瞳孔扩大","胆碱酯酶抑制剂治疗有效"],"a":3,"x":"","e":"","l":"《神经病学学习通选择题》第209题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["学习通"],"u":1,"c":8,"i":"q0203","no":204}],"papers":[{"id":"xxt","title":"神经病学学习通选择题（204题）","short":"学习通选择题","year":"学习通","note":"来自《神经病学学习通选择题.docx》（209 道原始单选题，去除重复后 204 道；其中 203 道沿用现有神经病学题库的学习通答案，1 道按网络同题补入并标“待核”）。全部标“待核”，未逐题与教材核对；套卷自动判分仅作练习参考。","sections":[{"title":"一、单项选择题（204题，每题1分）","kind":"S","points":1,"items":[{"q":"q0000","no":1,"points":1},{"q":"q0001","no":2,"points":1},{"q":"q0002","no":3,"points":1},{"q":"q0003","no":4,"points":1},{"q":"q0004","no":5,"points":1},{"q":"q0005","no":6,"points":1},{"q":"q0006","no":7,"points":1},{"q":"q0007","no":8,"points":1},{"q":"q0008","no":9,"points":1},{"q":"q0009","no":10,"points":1},{"q":"q0010","no":11,"points":1},{"q":"q0011","no":12,"points":1},{"q":"q0012","no":13,"points":1},{"q":"q0013","no":14,"points":1},{"q":"q0014","no":15,"points":1},{"q":"q0015","no":16,"points":1},{"q":"q0016","no":17,"points":1},{"q":"q0017","no":18,"points":1},{"q":"q0018","no":19,"points":1},{"q":"q0019","no":20,"points":1},{"q":"q0020","no":21,"points":1},{"q":"q0021","no":22,"points":1},{"q":"q0022","no":23,"points":1},{"q":"q0023","no":24,"points":1},{"q":"q0024","no":25,"points":1},{"q":"q0025","no":26,"points":1},{"q":"q0026","no":27,"points":1},{"q":"q0027","no":28,"points":1},{"q":"q0028","no":29,"points":1},{"q":"q0029","no":30,"points":1},{"q":"q0030","no":31,"points":1},{"q":"q0031","no":32,"points":1},{"q":"q0032","no":33,"points":1},{"q":"q0033","no":34,"points":1},{"q":"q0034","no":35,"points":1},{"q":"q0035","no":36,"points":1},{"q":"q0036","no":37,"points":1},{"q":"q0037","no":38,"points":1},{"q":"q0038","no":39,"points":1},{"q":"q0039","no":40,"points":1},{"q":"q0040","no":41,"points":1},{"q":"q0041","no":42,"points":1},{"q":"q0042","no":43,"points":1},{"q":"q0043","no":44,"points":1},{"q":"q0044","no":45,"points":1},{"q":"q0045","no":46,"points":1},{"q":"q0046","no":47,"points":1},{"q":"q0047","no":48,"points":1},{"q":"q0048","no":49,"points":1},{"q":"q0049","no":50,"points":1},{"q":"q0050","no":51,"points":1},{"q":"q0051","no":52,"points":1},{"q":"q0052","no":53,"points":1},{"q":"q0053","no":54,"points":1},{"q":"q0054","no":55,"points":1},{"q":"q0055","no":56,"points":1},{"q":"q0056","no":57,"points":1},{"q":"q0057","no":58,"points":1},{"q":"q0058","no":59,"points":1},{"q":"q0059","no":60,"points":1},{"q":"q0060","no":61,"points":1},{"q":"q0061","no":62,"points":1},{"q":"q0062","no":63,"points":1},{"q":"q0063","no":64,"points":1},{"q":"q0064","no":65,"points":1},{"q":"q0065","no":66,"points":1},{"q":"q0066","no":67,"points":1},{"q":"q0067","no":68,"points":1},{"q":"q0068","no":69,"points":1},{"q":"q0069","no":70,"points":1},{"q":"q0070","no":71,"points":1},{"q":"q0071","no":72,"points":1},{"q":"q0072","no":73,"points":1},{"q":"q0073","no":74,"points":1},{"q":"q0074","no":75,"points":1},{"q":"q0075","no":76,"points":1},{"q":"q0076","no":77,"points":1},{"q":"q0077","no":78,"points":1},{"q":"q0078","no":79,"points":1},{"q":"q0079","no":80,"points":1},{"q":"q0080","no":81,"points":1},{"q":"q0081","no":82,"points":1},{"q":"q0082","no":83,"points":1},{"q":"q0083","no":84,"points":1},{"q":"q0084","no":85,"points":1},{"q":"q0085","no":86,"points":1},{"q":"q0086","no":87,"points":1},{"q":"q0087","no":88,"points":1},{"q":"q0088","no":89,"points":1},{"q":"q0089","no":90,"points":1},{"q":"q0090","no":91,"points":1},{"q":"q0091","no":92,"points":1},{"q":"q0092","no":93,"points":1},{"q":"q0093","no":94,"points":1},{"q":"q0094","no":95,"points":1},{"q":"q0095","no":96,"points":1},{"q":"q0096","no":97,"points":1},{"q":"q0097","no":98,"points":1},{"q":"q0098","no":99,"points":1},{"q":"q0099","no":100,"points":1},{"q":"q0100","no":101,"points":1},{"q":"q0101","no":102,"points":1},{"q":"q0102","no":103,"points":1},{"q":"q0103","no":104,"points":1},{"q":"q0104","no":105,"points":1},{"q":"q0105","no":106,"points":1},{"q":"q0106","no":107,"points":1},{"q":"q0107","no":108,"points":1},{"q":"q0108","no":109,"points":1},{"q":"q0109","no":110,"points":1},{"q":"q0110","no":111,"points":1},{"q":"q0111","no":112,"points":1},{"q":"q0112","no":113,"points":1},{"q":"q0113","no":114,"points":1},{"q":"q0114","no":115,"points":1},{"q":"q0115","no":116,"points":1},{"q":"q0116","no":117,"points":1},{"q":"q0117","no":118,"points":1},{"q":"q0118","no":119,"points":1},{"q":"q0119","no":120,"points":1},{"q":"q0120","no":121,"points":1},{"q":"q0121","no":122,"points":1},{"q":"q0122","no":123,"points":1},{"q":"q0123","no":124,"points":1},{"q":"q0124","no":125,"points":1},{"q":"q0125","no":126,"points":1},{"q":"q0126","no":127,"points":1},{"q":"q0127","no":128,"points":1},{"q":"q0128","no":129,"points":1},{"q":"q0129","no":130,"points":1},{"q":"q0130","no":131,"points":1},{"q":"q0131","no":132,"points":1},{"q":"q0132","no":133,"points":1},{"q":"q0133","no":134,"points":1},{"q":"q0134","no":135,"points":1},{"q":"q0135","no":136,"points":1},{"q":"q0136","no":137,"points":1},{"q":"q0137","no":138,"points":1},{"q":"q0138","no":139,"points":1},{"q":"q0139","no":140,"points":1},{"q":"q0140","no":141,"points":1},{"q":"q0141","no":142,"points":1},{"q":"q0142","no":143,"points":1},{"q":"q0143","no":144,"points":1},{"q":"q0144","no":145,"points":1},{"q":"q0145","no":146,"points":1},{"q":"q0146","no":147,"points":1},{"q":"q0147","no":148,"points":1},{"q":"q0148","no":149,"points":1},{"q":"q0149","no":150,"points":1},{"q":"q0150","no":151,"points":1},{"q":"q0151","no":152,"points":1},{"q":"q0152","no":153,"points":1},{"q":"q0153","no":154,"points":1},{"q":"q0154","no":155,"points":1},{"q":"q0155","no":156,"points":1},{"q":"q0156","no":157,"points":1},{"q":"q0157","no":158,"points":1},{"q":"q0158","no":159,"points":1},{"q":"q0159","no":160,"points":1},{"q":"q0160","no":161,"points":1},{"q":"q0161","no":162,"points":1},{"q":"q0162","no":163,"points":1},{"q":"q0163","no":164,"points":1},{"q":"q0164","no":165,"points":1},{"q":"q0165","no":166,"points":1},{"q":"q0166","no":167,"points":1},{"q":"q0167","no":168,"points":1},{"q":"q0168","no":169,"points":1},{"q":"q0169","no":170,"points":1},{"q":"q0170","no":171,"points":1},{"q":"q0171","no":172,"points":1},{"q":"q0172","no":173,"points":1},{"q":"q0173","no":174,"points":1},{"q":"q0174","no":175,"points":1},{"q":"q0175","no":176,"points":1},{"q":"q0176","no":177,"points":1},{"q":"q0177","no":178,"points":1},{"q":"q0178","no":179,"points":1},{"q":"q0179","no":180,"points":1},{"q":"q0180","no":181,"points":1},{"q":"q0181","no":182,"points":1},{"q":"q0182","no":183,"points":1},{"q":"q0183","no":184,"points":1},{"q":"q0184","no":185,"points":1},{"q":"q0185","no":186,"points":1},{"q":"q0186","no":187,"points":1},{"q":"q0187","no":188,"points":1},{"q":"q0188","no":189,"points":1},{"q":"q0189","no":190,"points":1},{"q":"q0190","no":191,"points":1},{"q":"q0191","no":192,"points":1},{"q":"q0192","no":193,"points":1},{"q":"q0193","no":194,"points":1},{"q":"q0194","no":195,"points":1},{"q":"q0195","no":196,"points":1},{"q":"q0196","no":197,"points":1},{"q":"q0197","no":198,"points":1},{"q":"q0198","no":199,"points":1},{"q":"q0199","no":200,"points":1},{"q":"q0200","no":201,"points":1},{"q":"q0201","no":202,"points":1},{"q":"q0202","no":203,"points":1},{"q":"q0203","no":204,"points":1}]}]}]}</script>
+<script>
+/* ==================== 配置与数据 ==================== */
+const C = JSON.parse(document.getElementById('CFG').textContent);
+const D = JSON.parse(document.getElementById('DATA').textContent);
+const Q = D.q, CH = D.ch, PIAN = D.pian;
+const PAPERS = Array.isArray(D.papers) ? D.papers : [];
+(function(){ const tb=document.getElementById('tabPapers'); if(tb && PAPERS.length) tb.style.display=''; })();
+const TL = {S:'单选题',M:'多选题',J:'判断题',F:'填空题',T:'名词解释',Q:'问答题',E:'论述题',P:'配伍题'};
+const LT = ['A','B','C','D','E','F','G','H'];
+const QIDX = {}; Q.forEach((q,i)=>{ QIDX[q.i]=i; (q.it||[]).forEach(x=>{QIDX[x.i]=i}); });
+
+const CHN = CH.map(()=>({n:0,r:0,done:0,k:0}));
+Q.forEach(q=>{ CHN[q.c].n++; if(q.r)CHN[q.c].r++; if(q.k)CHN[q.c].k++; });
+const TOTAL = Q.length, REAL = Q.filter(q=>q.r).length, CASES = Q.filter(q=>q.k).length;
+const GROUPS = Q.filter(q=>q.g).length;
+
+/* ==================== 存储 ==================== */
+const LS=C.ls;
+let ST = {q:{},f:{},last:null,papers:{}};
+try{ const raw=localStorage.getItem(LS); if(raw){ const o=JSON.parse(raw); ST.q=o.q||{}; ST.f=o.f||{}; ST.last=o.last||null; ST.papers=o.papers||{}; } }catch(e){}
+function save(){ try{ localStorage.setItem(LS,JSON.stringify(ST)); }catch(e){} }
+function rec(id,ok){
+  const s=ST.q[id]||{n:0,c:0,w:0};
+  s.n++; ok?s.c++:s.w++; s.last=ok?1:0; s.t=Date.now();
+  ST.q[id]=s; save();
+}
+const isWrong=id=>{const s=ST.q[id];return s&&s.last===0};
+const isFav=id=>!!ST.f[id];
+
+/* ==================== 工具 ==================== */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fixEsc(s){return String(s).split(/(\$[^$]*\$)/).map((p,i)=>i%2?p:p.replace(/\\([_~%&{}])/g,'$1')).join('')}
+function plain(s){
+  return String(s||'').replace(/\$/g,'')
+   .replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\leq?/g,'≤').replace(/\\geq?/g,'≥')
+   .replace(/\\sim/g,'~').replace(/\\pm/g,'±').replace(/\\mathrm\{([^}]*)\}/g,'$1').replace(/\\text\{([^}]*)\}/g,'$1')
+   .replace(/\\[_~%]/g,m=>m[1]).replace(/[\^_]\{([^}]*)\}/g,'$1').replace(/\\[a-zA-Z]+/g,'').replace(/[{}]/g,'');
+}
+function html(s){return esc(fixEsc(s)).replace(/\n/g,'<br>')}
+function math(el){ if(!window.renderMathInElement) return;
+  try{ renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:false},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']}); }catch(e){}
+}
+function label(q,node){
+  const o=(node.o&&node.o.length)?node.o:(q.o||[]), a=node.a;
+  if(a===null||a===undefined) return '';
+  if(typeof a==='boolean') return a?'正确':'错误';
+  if(Array.isArray(a)) return a.map(i=>LT[i]).join('、');
+  if(o.length) return LT[a]+'. '+o[a];
+  return String(a);
+}
+function typeTag(q){
+  if(q.g&&q.t==='P') return '配伍题';
+  if(q.g) return '共用题干·'+TL[q.t];
+  return TL[q.t];
+}
+function examN(q){ return (q.src||[]).filter(s=>/级|真题|考题|试卷/.test(s)).length; }
+function examChip(q){
+  if(!q.r) return '';
+  const n=Math.max(examN(q),1);
+  return '<span class="pill exam">真题'+(n>1?' ×'+n:'')+'</span>';
+}
+
+/* ==================== 路由 ==================== */
+const S = {view:'home', s:null, q:'', paper:null};
+function recalc(){
+  CHN.forEach(c=>c.done=0);
+  Q.forEach(q=>{ const ids=[q.i].concat((q.it||[]).map(x=>x.i)); if(ids.some(id=>ST.q[id])) CHN[q.c].done++; });
+}
+function go(v){ S.view=v; if(v!=='paper') S.paper=null; render(); window.scrollTo(0,0); }
+function render(){
+  recalc();
+  const app=document.getElementById('app');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===S.view||(S.view==='paper'&&t.dataset.v==='papers')));
+  if(S.view==='home') app.innerHTML=viewHome();
+  else if(S.view==='practice') app.innerHTML=viewPractice();
+  else if(S.view==='papers') app.innerHTML=viewPapers();
+  else if(S.view==='paper') app.innerHTML=viewPaper();
+  else if(S.view==='wrong') app.innerHTML=viewWrong();
+  else if(S.view==='fav') app.innerHTML=viewFav();
+  else if(S.view==='search') app.innerHTML=viewSearch();
+  else app.innerHTML=viewMe();
+  math(app);
+}
+
+/* ==================== 首页 ==================== */
+const TYPE_ORDER=['S','M','J','F','T','Q','E','P'];
+function chapterRows(){
+  return CH.map((c,i)=>({
+    i,name:c.n,p:c.p,tt:CHN[i].n,d:CHN[i].done,r:CHN[i].r,
+    fr:c.fr||0,f:c.f||0,tag:c.tag||''
+  }));
+}
+function freqPill(c){
+  if(c.tag) return `<span class="pill exam" title="按来源层级、年级/真题标注、病例题等信号综合计算，非官方考频">${c.tag}</span>`;
+  return '';
+}
+function viewHome(){
+  const done=Object.keys(ST.q).length;
+  const types=TYPE_ORDER.filter(t=>Q.some(q=>q.t===t))
+    .map(t=>[t,Q.filter(q=>q.t===t).length]);
+  const rows=chapterRows();
+  const hasFreq=rows.some(c=>c.f>0);
+  const hot=rows.slice().sort((a,b)=>
+    hasFreq ? (b.f-a.f || b.fr-a.fr || b.tt-a.tt) : (b.r-a.r || b.tt-a.tt)
+  ).slice(0,6);
+  const cards=[
+    PAPERS.length?`<div class="q" onclick="go('papers')"><div class="ic">📑</div><b>套卷</b><span>整卷模式 · ${PAPERS.length} 套</span></div>`:'',
+    REAL?`<div class="q" onclick="startSession({r:1})"><div class="ic">📄</div><b>${esc(C.realCardTitle)}</b><span>${esc(C.realCardSub)} ${REAL} 题</span></div>`:'',
+    CASES?`<div class="q" onclick="startSession({k:1})"><div class="ic">🩺</div><b>案例题</b><span>${CASES} 题</span></div>`:'',
+    `<div class="q" onclick="startSession({},'random',20)"><div class="ic">🎲</div><b>随机 20 题</b><span>跨章节</span></div>`,
+    `<div class="q" onclick="resumeLast()"><div class="ic">↩︎</div><b>继续上次</b><span>${ST.last?'有记录':'暂无'}</span></div>`
+  ].join('');
+  return `
+  <div class="hero">
+    <h1>${esc(C.title)}</h1>
+    <p>${esc(C.subtitle||'')}</p>
+    <div class="nums">
+      <div class="num"><b>${TOTAL}</b><span>道题</span></div>
+      <div class="num"><b>${REAL}</b><span>${esc(C.realStatLabel)}</span></div>
+      <div class="num"><b>${CH.length}</b><span>章</span></div>
+      <div class="num"><b>${done}</b><span>已做</span></div>
+    </div>
+  </div>
+  <div class="quick">${cards}</div>
+
+  <div class="sec"><h2>按题型</h2><span class="hint">点一下直接进入该题型</span></div>
+  <div class="chips">
+    ${types.map(([t,n])=>`<button class="chip" onclick="startSession({t:'${t}'})"><b>${TL[t]}</b><i>${n}</i></button>`).join('')}
+  </div>
+
+  <div class="sec"><h2>${esc(C.hotTitle)}</h2><span class="hint">${esc(C.hotHint)}</span></div>
+  <div class="chs">
+    ${hot.map(c=>`<div class="ch" onclick="startSession({c:${c.i}})">
+      <div class="n">${esc(c.name)}</div>
+      <div class="m"><span>${c.tt}题</span>${freqPill(c)}${c.fr?`<span class="pill exam">真题 ${c.fr}</span>`:(c.r?`<span class="pill exam">真题 ${c.r}</span>`:'')}</div></div>`).join('')}
+  </div>
+
+  <div class="sec"><h2>全部章节</h2><span class="hint">${CH.length} 章 · ${TOTAL} 题</span></div>
+  ${PIAN.map(p=>{
+    const list=rows.filter(c=>c.p===p);
+    if(!list.length) return '';
+    return `<div class="pian"><div class="pian-h">${esc(p)}</div><div class="chs">
+      ${list.map(c=>`<div class="ch" onclick="startSession({c:${c.i}})">
+        <div class="n">${esc(c.name)}</div>
+        <div class="m"><span>${c.tt}题</span>${freqPill(c)}${(c.fr||c.r)?`<span class="pill exam">真题 ${c.fr||c.r}</span>`:''}${c.d?`<span>已做 ${c.d}</span>`:''}</div>
+        <div class="bar"><i style="width:${c.tt?Math.round(c.d/c.tt*100):0}%"></i></div>
+      </div>`).join('')}
+    </div></div>`;
+  }).join('')}
+
+  ${C.homeNote?`<p class="note" style="margin-top:24px">${C.homeNote}</p>`:''}`;
+}
+
+/* ==================== 会话 ==================== */
+function match(q,f){
+  if(f.c!=null&&q.c!==f.c) return false;
+  if(f.t&&q.t!==f.t) return false;
+  if(f.r&&!q.r) return false;
+  if(f.k&&!q.k) return false;
+  const ids=[q.i].concat((q.it||[]).map(x=>x.i));
+  if(f.sub==='wrong'&&!ids.some(isWrong)) return false;
+  if(f.sub==='fav'&&!isFav(q.i)) return false;
+  if(f.undone&&ids.some(id=>ST.q[id])) return false;
+  return true;
+}
+function startSession(f,ord,limit){
+  f=Object.assign({},f||{});
+  let list=[]; Q.forEach((q,i)=>{ if(match(q,f)) list.push(i); });
+  if(ord==='random'||f.mode==='random'){ for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];} }
+  if(limit) list=list.slice(0,limit);
+  if(!list.length){ alert('这个条件下暂时没有题目'); return; }
+  S.s={list,pos:0,f,ans:{}};
+  S.view='practice'; render(); window.scrollTo(0,0);
+  remember();
+}
+function remember(){ if(S.s) ST.last={f:S.s.f,pos:S.s.pos,size:S.s.list.length}; save(); }
+function resumeLast(){
+  if(!ST.last){ alert('还没有练习记录，先从下面挑一章开始吧'); return; }
+  startSession(ST.last.f||{});
+  const p=Math.min(ST.last.pos||0,S.s.list.length-1);
+  S.s.pos=p; render();
+}
+function nav(d){
+  const s=S.s; if(!s) return;
+  const p=s.pos+d; if(p<0||p>=s.list.length) return;
+  s.pos=p; remember(); render();
+}
+function jump(i){ if(!S.s) return; S.s.pos=i; remember(); render(); }
+function toggleFilter(k,v){
+  const f=Object.assign({},S.s.f);
+  if(k==='mode'){ f.mode=f.mode==='random'?undefined:'random'; }
+  else if(k==='sub'){ f.sub=f.sub===v?undefined:v; }
+  else if(k==='c'){ delete f.c; }
+  else if(k==='t'){ delete f.t; }
+  else { if(f[k]) delete f[k]; else f[k]=1; }
+  startSession(f);
+}
+function toggleFav(id){ if(ST.f[id]) delete ST.f[id]; else ST.f[id]=Date.now(); save(); render(); }
+
+/* ==================== 练习视图 ==================== */
+function viewPractice(){
+  const s=S.s;
+  if(!s||!s.list.length) return '<div class="empty">还没有开始练习。<br><br><button class="btn pri" onclick="go(\'home\')">回首页选题</button></div>';
+  const q=Q[s.list[s.pos]], f=s.f, done=s.pos+1;
+  return `
+  <div class="phead">
+    <div class="row">
+      <button class="btn" style="padding:7px 11px" onclick="go('home')">返回</button>
+      <span class="cnt">${done} / ${s.list.length}</span>
+      <div class="prog"><i style="width:${done/s.list.length*100}%"></i></div>
+      <button class="btn" style="padding:7px 11px" onclick="quickSheet()">目录</button>
+      <button class="btn" style="padding:7px 11px" onclick="toggleFav('${q.i}')">${isFav(q.i)?'★':'☆'}</button>
+    </div>
+    <div class="fbar">
+      <button class="f ${f.mode==='random'?'on':''}" onclick="toggleFilter('mode')">${f.mode==='random'?'随机':'顺序'}</button>
+      <button class="f ${f.r?'on':''}" onclick="toggleFilter('r')">${esc(C.realFilterLabel)}</button>
+      <button class="f ${f.undone?'on':''}" onclick="toggleFilter('undone')">只看未做</button>
+      <button class="f ${f.sub==='wrong'?'on':''}" onclick="toggleFilter('sub','wrong')">只看错题</button>
+      ${f.c!=null?`<button class="f on" onclick="toggleFilter('c')">${CH[f.c].n} ×</button>`:''}
+      ${f.t?`<button class="f on" onclick="toggleFilter('t')">${TL[f.t]} ×</button>`:''}
+    </div>
+  </div>
+  ${cardHTML(q)}`;
+}
+function cardHTML(q){
+  const st=S.s.ans[q.i]||{};
+  let body='';
+  if(q.g){
+    const shared=(q.t==='P');
+    if(shared) body+=`<div class="shared"><div class="lb">共用备选答案</div>${q.o.map((o,i)=>`<div class="sl"><b>${LT[i]}</b><span>${html(o)}</span></div>`).join('')}</div>`;
+    q.it.forEach((sub,si)=>{
+      const sst=st['s'+si]||{};
+      body+=`<div class="sub ${si===0?'first':''}">${subHTML(q,sub,sst,si,shared)}</div>`;
+    });
+  }else{
+    body=optsHTML(q,q,st.main||{},null);
+  }
+  return `<div class="card qcard">
+    <div class="qmeta">
+      <span class="pill type">${typeTag(q)}</span>
+      <span class="pill">${CH[q.c].n}</span>
+      ${examChip(q)}
+      ${q.y?`<span class="pill">${esc(q.y)}</span>`:''}
+      ${q.u?'<span class="pill warn">待核</span>':''}
+    </div>
+    ${q.ctx?`<div class="shared" style="margin:0 0 12px"><div class="lb">病 例</div><div class="tx" style="font-size:14px;line-height:1.85">${html(q.ctx)}</div></div>`:''}
+    <div class="stem">${q.k?'<span class="case-tag">案例</span>':''}${html(q.s)}</div>
+    ${body}
+    <div class="pnav">
+      <button class="btn" onclick="nav(-1)" ${S.s.pos<=0?'disabled':''}>上一题</button>
+      <button class="btn mini" onclick="jump(Math.floor(Math.random()*S.s.list.length))">随机</button>
+      <button class="btn pri" onclick="nav(1)" ${S.s.pos>=S.s.list.length-1?'disabled':''}>下一题</button>
+    </div>
+  </div>`;
+}
+function subHTML(q,sub,st,si,shared){
+  let inner='';
+  if(shared){
+    const answered=!!st.done, a=sub.a, pick=st.pick;
+    inner+=`<div class="letterpick">${q.o.map((_,i)=>{
+      let cls='';
+      if(answered){ if(i===a) cls='ok'; else if(i===pick) cls='no'; }
+      else if(pick===i) cls='sel';
+      return `<button class="${cls}" onclick="pickOne('${q.i}',${si},${i})">${LT[i]}</button>`;
+    }).join('')}</div>`;
+    if(answered) inner+=fbHTML(q,sub,st,si);
+  }else{
+    inner=optsHTML(q,sub,st,si);
+  }
+  return `<div class="qh"><b>${si+1}.</b>${html(sub.s)}</div>${inner}`;
+}
+
+/* 选项 / 判定 / 自评 */
+function optsHTML(q,node,st,si){
+  const o=(node.o&&node.o.length)?node.o:(q.o||[]);
+  const a=node.a;
+  const siA=(si===undefined||si===null)?'null':si;
+  const answered=!!st.done, revealed=!!st.revealed;
+
+  if(typeof a==='boolean'){
+    let h='<div class="judge">';
+    [true,false].forEach(v=>{
+      let cls='btn', style='';
+      if(answered){
+        if(v===a) cls+=' pri';
+        else if(v===st.pick) style='border-color:var(--no-b);color:var(--no);background:var(--no-l)';
+      }
+      h+=`<button class="${cls}" style="${style}" onclick="answerJudge('${q.i}',${siA},${v})" ${answered?'disabled':''}>${v?'正确':'错误'}</button>`;
+    });
+    h+='</div>';
+    if(answered) h+=fbHTML(q,node,st,si);
+    return h;
+  }
+
+  const self=(!o.length && !Array.isArray(a));
+  if(self){
+    if(!answered&&!revealed){
+      return `<div style="margin-top:16px">
+        <button class="btn pri" style="width:100%" onclick="reveal('${q.i}',${siA})">显示参考答案</button>
+        <div class="muted" style="margin-top:8px">先在纸上写出要点，再展开对答案，最后按实际掌握情况自评。</div>
+      </div>`;
+    }
+    return fbHTML(q,node,st,si);
+  }
+
+  const multi=Array.isArray(a);
+  const sel=st.picks||[];
+  let h=`<div class="opts">${o.map((op,i)=>{
+    let cls='opt';
+    if(answered){
+      const corr=multi?a.includes(i):(i===a);
+      if(corr) cls+=' ok'; else if(sel.includes(i)) cls+=' no'; else cls+=' dim';
+    }else if(sel.includes(i)) cls+=' sel';
+    return `<button class="${cls}${answered?' lock':''}" onclick="pickOpt('${q.i}',${siA},${i},${multi})">
+      <span class="k">${LT[i]}</span><span class="v">${html(op)}</span></button>`;
+  }).join('')}</div>`;
+  if(multi&&!answered){
+    h+=`<button class="btn pri" style="width:100%;margin-top:4px" onclick="submitMulti('${q.i}',${siA})">提交（已选 ${sel.length} 项）</button>`;
+  }
+  if(answered) h+=fbHTML(q,node,st,si);
+  return h;
+}
+
+/* ---------- 状态读写 ---------- */
+function slot(qi,si){
+  const c=S.s.ans[qi]||(S.s.ans[qi]={});
+  const key=(si===undefined||si===null)?'main':'s'+si;
+  return {c,key};
+}
+function nodeOf(qi,si){
+  const q=Q[QIDX[qi]]||Q[S.s.list[S.s.pos]];
+  return (si===undefined||si===null)?q:q.it[si];
+}
+function pickOpt(qi,si,idx,multi){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  if(Array.isArray(node.a)){
+    const st=sp.c[sp.key]||(sp.c[sp.key]={picks:[]});
+    st.picks=st.picks||[];
+    const p=st.picks.indexOf(idx);
+    if(p>=0) st.picks.splice(p,1); else st.picks.push(idx);
+    render(); return;
+  }
+  sp.c[sp.key]={done:true,picks:[idx],pick:idx,ok:idx===node.a};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function pickOne(qi,si,idx){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  sp.c[sp.key]={done:true,picks:[idx],pick:idx,ok:idx===node.a};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function submitMulti(qi,si){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  const st=sp.c[sp.key]||{picks:[]};
+  const picks=st.picks||[];
+  if(!picks.length) return;
+  const a=node.a;
+  const ok=picks.length===a.length&&picks.every(v=>a.includes(v));
+  sp.c[sp.key]={done:true,picks,pick:picks,ok};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function answerJudge(qi,si,v){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  sp.c[sp.key]={done:true,pick:v,ok:(v===node.a)};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function reveal(qi,si){ const sp=slot(qi,si); sp.c[sp.key]={revealed:true}; render(); }
+function selfMark(qi,si,ok){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  sp.c[sp.key]={done:true,ok:!!ok,self:true,revealed:true};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function record(qi,si,st){
+  if(st.ok===true||st.ok===false){
+    const id=(si===undefined||si===null)?qi:nodeOf(qi,si).i;
+    rec(id,st.ok);
+  }
+}
+
+/* ---------- 解析 ---------- */
+function fbHTML(q,node,st,si){
+  const done=!!st.done, revealed=!!st.revealed;
+  if(!done&&!revealed) return '';
+  const siA=(si===undefined||si===null)?'null':si;
+  const ok=st.ok;
+  const ans=label(q,node);
+  const ev=(node.e||q.e||'').trim();
+  const loc=(node.l||q.l||'').trim();
+  const ex=(node.x||'').trim();
+  const pend=(node.a===null||node.a===undefined);
+  let head='';
+  if(done) head=`<div class="res">${ok?'✓ 答对了':'✗ 答错了'}${st.self?`<span class="pill">${ok?'自评：记得':'自评：没记住'}</span>`:''}</div>`;
+  else head='<div class="res" style="color:var(--sub)">参考答案</div>';
+  let h=`<div class="fb ${done?(ok?'ok':'no'):''}">${head}
+    <div class="ansline"><b>答案：</b>${pend?'<span class="pill warn">原题答案缺失，见解析</span>':html(ans)}</div>`;
+  if(ex) h+=`<div class="blk"><div class="lb">解 析</div><div class="tx">${html(ex)}</div></div>`;
+  if(ev) h+=`<div class="blk"><div class="lb">教材原文</div><div class="quote">${html(ev)}</div></div>`;
+  if(loc) h+=`<div class="loc">${html(loc)}</div>`;
+  if(!done){
+    h+=`<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn" style="flex:1" onclick="selfMark('${q.i}',${siA},0)">没答上来</button>
+      <button class="btn pri" style="flex:1" onclick="selfMark('${q.i}',${siA},1)">答对了</button>
+    </div>`;
+  }
+  return h+'</div>';
+}
+
+/* ==================== 目录 / 跳转 ==================== */
+function quickSheet(){
+  const f=S.s.f;
+  let h=`<h3>跳到哪一章<button class="btn" style="padding:4px 10px" onclick="closeSheet()">关闭</button></h3><div class="body">`;
+  h+=`<div class="item ${f.c==null?'on':''}" onclick="pickChapter(null)"><span>全部章节</span><small>${TOTAL}题</small></div>`;
+  PIAN.forEach(p=>{
+    h+=`<div class="grp">${p}</div>`;
+    CH.forEach((c,i)=>{ if(c.p!==p) return;
+      h+=`<div class="item ${f.c===i?'on':''}" onclick="pickChapter(${i})"><span>${c.n}</span><small>${CHN[i].n}题</small></div>`;
+    });
+  });
+  h+='</div>';
+  document.getElementById('sheet').innerHTML=h;
+  document.getElementById('mask').classList.remove('hide');
+}
+function pickChapter(i){ closeSheet(); const f=Object.assign({},S.s.f); if(i===null) delete f.c; else f.c=i; startSession(f); }
+function closeSheet(){ document.getElementById('mask').classList.add('hide'); }
+
+/* ==================== 套卷（整卷模式） ==================== */
+function paperById(pid){ return PAPERS.find(function(p){ return p.id===pid; }) || null; }
+function pstate(pid){
+  if(!ST.papers) ST.papers={};
+  if(!ST.papers[pid]) ST.papers[pid]={ans:{},self:{},done:false};
+  const s=ST.papers[pid];
+  if(!s.ans) s.ans={};
+  if(!s.self) s.self={};
+  return s;
+}
+function findByQid(id){
+  const pi=QIDX[id]; if(pi===undefined) return null;
+  const parent=Q[pi];
+  if(parent.i===id) return {q:parent,parent:null};
+  const ch=(parent.it||[]).find(function(x){ return x.i===id; });
+  return ch?{q:ch,parent:parent}:null;
+}
+function pOpts(q,parent){ return (parent && parent.t==='P' && parent.o && parent.o.length) ? parent.o : (q.o||[]); }
+function pIsAuto(q){ return q.a!==null && q.a!==undefined && (typeof q.a==='number'||typeof q.a==='boolean'||Array.isArray(q.a)); }
+function pAnswered(q,st){
+  const v=st.ans[q.i];
+  if(v===undefined||v===null) return false;
+  if(Array.isArray(v)) return v.length>0;
+  if(typeof v==='string') return v.trim().length>0;
+  return true;
+}
+function pCorrect(q,val){
+  const a=q.a; if(a===null||a===undefined) return false;
+  if(typeof a==='boolean') return val===a;
+  if(Array.isArray(a)) return Array.isArray(val) && val.length===a.length && a.every(function(x){ return val.indexOf(x)>=0; });
+  return val===a;
+}
+function pAnsLabel(q,parent){
+  const a=q.a; if(a===null||a===undefined) return '待核';
+  if(typeof a==='boolean') return a?'正确':'错误';
+  const o=pOpts(q,parent);
+  if(Array.isArray(a)) return a.map(function(i){ return LT[i]; }).join('、');
+  if(typeof a==='number') return LT[a]+'. '+(o[a]||'');
+  return String(a);
+}
+function pPickLabel(q,parent,val){
+  if(val===undefined||val===null) return '';
+  if(Array.isArray(val)) return val.map(function(i){ return LT[i]; }).join('、');
+  if(typeof val==='number') return LT[val]+'. '+(pOpts(q,parent)[val]||'');
+  return String(val);
+}
+function eachPaperNode(paper,fn){
+  (paper.sections||[]).forEach(function(sec){
+    const secPts=(sec.points==null?1:sec.points);
+    (sec.items||[]).forEach(function(it){
+      const pts=(it.points==null?secPts:it.points);
+      if(it.g){
+        const pi=QIDX[it.g]; if(pi===undefined) return;
+        const parent=Q[pi]; if(!parent.it) return;
+        parent.it.forEach(function(ch,k){
+          const no=Array.isArray(it.no)?it.no[k]:(ch.no!=null?ch.no:k+1);
+          fn(ch,parent,{no:no,pts:pts,sec:sec,item:it});
+        });
+      } else if(it.q){
+        const pi=QIDX[it.q]; if(pi===undefined) return;
+        const q=Q[pi];
+        const no=(it.no!=null?it.no:(q.no!=null?q.no:null));
+        fn(q,null,{no:no,pts:pts,sec:sec,item:it});
+      }
+    });
+  });
+}
+function paperStats(paper){
+  const st=pstate(paper.id);
+  const s={total:0,answered:0,auto:0,autoAnswered:0,correct:0,autoFull:0,score:0,subj:0,pending:0,autoUnanswered:0};
+  eachPaperNode(paper,function(q,parent,meta){
+    s.total++;
+    const answered=pAnswered(q,st);
+    if(answered) s.answered++;
+    if(pIsAuto(q)){
+      s.auto++; s.autoFull += meta.pts;
+      if(answered){ s.autoAnswered++; if(pCorrect(q,st.ans[q.i])){ s.correct++; s.score += meta.pts; } }
+    } else if(q.a===null||q.a===undefined){ s.pending++; }
+    else { s.subj++; }
+  });
+  s.autoUnanswered=s.auto-s.autoAnswered;
+  return s;
+}
+function paperCardHTML(p){
+  const st=pstate(p.id), s=paperStats(p);
+  const pct=s.total?Math.round(s.answered/s.total*100):0;
+  const status=st.done?('已交卷 · '+s.score+' / '+s.autoFull+' 分'):(s.answered?('已答 '+s.answered+' / '+s.total+' 题'):'未开始');
+  const btn=st.done?'查看结果':(s.answered?'继续作答':'开始作答');
+  return `<div class="card paper-card" onclick="openPaper('${esc(p.id)}')">
+    <div class="pc-top"><h3>${esc(p.title)}</h3>${st.done?'<span class="pill exam">已交卷</span>':(s.answered?'<span class="pill">作答中</span>':'')}</div>
+    <div class="meta">${p.year?'<span class="pill">'+esc(p.year)+'</span>':''}<span class="pill">${s.total} 题</span><span class="pill">自动判分 ${s.autoFull} 分</span>${s.subj?'<span class="pill">主观题 '+s.subj+' 题</span>':''}${s.pending?'<span class="pill warn">待核 '+s.pending+' 题</span>':''}</div>
+    ${p.note?'<p class="note">'+esc(p.note)+'</p>':''}
+    <div class="pc-foot"><div class="bar"><i style="width:${pct}%"></i></div><span>${status}</span><button class="btn">${btn}</button></div>
+  </div>`;
+}
+function viewPapers(){
+  if(!PAPERS.length) return `<div class="sec"><h2>套卷</h2></div><div class="empty">还没有套卷。</div>`;
+  return `<div class="sec"><h2>套卷</h2><span class="hint">整卷模式 · 一页向下作答，交卷后自动判分</span></div>
+    <div class="paper-list">${PAPERS.map(paperCardHTML).join('')}</div>
+    <p class="note" style="margin-top:16px">套卷作答保存在本机浏览器；交卷后客观题自动判分，并记入错题/统计。主观题对照参考答案自评，不计入自动判分。</p>`;
+}
+function openPaper(pid){ S.paper=pid; S.view='paper'; render(); window.scrollTo(0,0); }
+function viewPaper(){
+  const paper=paperById(S.paper);
+  if(!paper) return `<div class="empty">找不到这套卷子。<br><br><button class="btn pri" onclick="go('papers')">回套卷列表</button></div>`;
+  const st=pstate(paper.id), stats=paperStats(paper);
+  const secs=(paper.sections||[]).map(function(sec){
+    const body=(sec.items||[]).map(function(it){ return paperItemHTML(sec,it,st); }).join('');
+    return `<section class="paper-sec"><h3>${esc(sec.title)}${sec.points!=null?'<span class="hint">每题 '+sec.points+' 分</span>':''}</h3>${body}</section>`;
+  }).join('');
+  return `<div class="paper-wrap">
+    <div class="paper-head">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+        <button class="btn" style="padding:6px 11px" onclick="go('papers')">← 套卷列表</button>
+        ${st.done?'<span class="pill exam">已交卷</span>':''}
+      </div>
+      <h1>${esc(paper.title)}</h1>
+      <p>${paper.year?esc(paper.year)+' · ':''}${stats.total} 题 · 自动判分 ${stats.autoFull} 分${stats.subj?' · 主观题 '+stats.subj+' 题':''}${paper.note?'<br>'+esc(paper.note):''}</p>
+    </div>
+    ${paperResultHTML(paper,st,stats)}
+    ${secs}
+    ${paperBarHTML(paper,st,stats)}
+  </div>`;
+}
+function paperResultHTML(paper,st,s){
+  if(!st.done) return '';
+  return `<div class="card paper-result">
+    <div class="score">${s.score} <small>/ ${s.autoFull} 分</small></div>
+    <p><b style="color:var(--ink)">已交卷</b> · 自动判分：答对 ${s.correct} / ${s.auto} 题（未答 ${s.autoUnanswered} 题按 0 分计${s.pending?'；另有 '+s.pending+' 题答案待核，不计分':''}）。</p>
+    ${s.subj?'<p>主观题 '+s.subj+' 题已显示参考答案，请在题目下方自评“记住了 / 没记住”。</p>':''}
+    <div class="pa"><button class="btn" onclick="pReset('${esc(paper.id)}')">再做一遍</button><button class="btn" onclick="go('papers')">返回套卷列表</button></div>
+  </div>`;
+}
+function paperBarText(paper,s){
+  return '<b>已答 '+s.answered+' / '+s.total+' 题</b> · 交卷后自动判分（客观题满分 '+s.autoFull+' 分）';
+}
+function paperBarHTML(paper,st,s){
+  if(st.done){
+    return `<div class="paper-bar"><div class="txt"><b>已交卷</b> · 自动判分 ${s.score} / ${s.autoFull} 分</div><button class="btn" onclick="go('papers')">返回列表</button><button class="btn" onclick="pReset('${esc(paper.id)}')">再做一遍</button></div>`;
+  }
+  return `<div class="paper-bar" id="paperBar"><div class="txt" id="paperBarTxt">${paperBarText(paper,s)}</div><button class="btn pri" onclick="pSubmit('${esc(paper.id)}')">交卷并判分</button></div>`;
+}
+function paperItemHTML(sec,it,st){
+  const pts=(it.points==null?(sec.points==null?1:sec.points):it.points);
+  if(it.g){
+    const pi=QIDX[it.g]; if(pi===undefined) return '';
+    const parent=Q[pi]; if(!parent.it) return '';
+    const shared=parent.t==='P';
+    const nos=Array.isArray(it.no)?it.no:[];
+    let inner='<div class="pq-top"><span class="pq-no">'+(nos.length?(nos[0]+'–'+nos[nos.length-1]+'.'):'')+'</span><span class="pill type">'+(shared?'配伍题':(TL[parent.t]||'组题'))+'</span><span class="pill">共 '+parent.it.length+' 题</span>'+(parent.u?'<span class="pill warn">待核</span>':'')+'</div>';
+    if(shared){
+      inner+='<div class="shared"><div class="lb">共用备选答案</div>'+(parent.o||[]).map(function(o,i){ return '<div class="sl"><b>'+LT[i]+'</b><span>'+html(o)+'</span></div>'; }).join('')+'</div>';
+    } else {
+      const ctx=parent.ctx||parent.s||'';
+      if(ctx) inner+='<div class="shared"><div class="lb">共用题干</div><div class="tx" style="font-size:14px;line-height:1.85;white-space:pre-wrap">'+html(ctx)+'</div></div>';
+    }
+    parent.it.forEach(function(ch,k){
+      const no=(nos[k]!=null?nos[k]:(ch.no!=null?ch.no:k+1));
+      inner+='<div class="pq-sub">'+paperNodeHTML(ch,parent,{no:no,pts:pts,shared:shared},st)+'</div>';
+    });
+    return '<div class="card pq" id="pq-'+esc(parent.i)+'">'+inner+'</div>';
+  }
+  const pi=QIDX[it.q]; if(pi===undefined) return '';
+  const q=Q[pi];
+  return '<div class="card pq" id="pq-'+esc(q.i)+'">'+paperNodeHTML(q,null,{no:(it.no!=null?it.no:(q.no!=null?q.no:'')),pts:pts,shared:false},st)+'</div>';
+}
+function paperNodeHTML(q,parent,meta,st){
+  const done=!!st.done;
+  const ans=st.ans[q.i];
+  const auto=pIsAuto(q);
+  const shared=parent && parent.t==='P';
+  const opts=pOpts(q,parent);
+  let top='<div class="pq-top"><span class="pq-no">'+(meta.no!==''&&meta.no!=null?meta.no+'.':'')+'</span>';
+  if(parent) top+='<span class="pill type">'+(shared?'配伍题':(TL[parent.t]||'组题'))+'</span>';
+  else top+='<span class="pill type">'+(TL[q.t]||q.t||'题')+'</span>';
+  top+='<span class="pill">'+meta.pts+' 分</span>'+(q.u?'<span class="pill warn">待核</span>':'')+'</div>';
+  let body='';
+  if(shared){
+    body+='<div class="qh" style="font-size:15.5px;line-height:1.8;margin:0 0 8px">'+html(q.s)+'</div>';
+    const pick=(typeof ans==='number')?ans:null;
+    body+='<div class="letterpick">'+opts.map(function(_,i){
+      let cls='';
+      if(done){ if(i===q.a) cls='ok'; else if(i===pick) cls='no'; }
+      else if(pick===i) cls='sel';
+      return '<button class="'+cls+'" '+(done?'disabled':'')+' onclick="pPick(\''+q.i+'\','+i+',false)">'+LT[i]+'</button>';
+    }).join('')+'</div>';
+  } else {
+    body+='<div class="stem">'+html(q.s)+'</div>';
+    if(auto && opts.length){
+      const multi=Array.isArray(q.a)||q.t==='M';
+      const sel=Array.isArray(ans)?ans:(ans!==undefined&&ans!==null?[ans]:[]);
+      body+='<div class="opts">'+opts.map(function(op,i){
+        let cls='opt';
+        if(done){
+          const corr=multi?(Array.isArray(q.a)&&q.a.indexOf(i)>=0):(i===q.a);
+          if(corr) cls+=' ok'; else if(sel.indexOf(i)>=0) cls+=' no'; else cls+=' dim';
+        } else if(sel.indexOf(i)>=0) cls+=' sel';
+        return '<button class="'+cls+(done?' lock':'')+'" '+(done?'disabled':'')+' onclick="pPick(\''+q.i+'\','+i+','+multi+')"><span class="k">'+LT[i]+'</span><span class="v">'+html(op)+'</span></button>';
+      }).join('')+'</div>';
+      if(multi && !done) body+='<div class="muted" style="font-size:12.5px;margin-top:2px">多选题：选好所有选项后，在页面底部交卷。</div>';
+    }
+  }
+  if(!auto){
+    if(done){
+      body+='<div class="paper-ref"><b>参考答案：</b>'+(q.a==null?'待核，见解析':html(q.a))+'</div>';
+      if(q.x) body+='<div class="explain">'+html(q.x)+'</div>';
+      const sf=st.self[q.i];
+      body+='<div class="self-row"><span class="muted">自评：</span><button class="btn'+(sf===1?' pri':'')+'" onclick="pSelf(\''+q.i+'\',1)">记住了 / 答对</button><button class="btn'+(sf===0?' no':'')+'" onclick="pSelf(\''+q.i+'\',0)">没记住 / 没答上</button></div>';
+    } else {
+      const val=(typeof ans==='string')?ans:'';
+      body+='<textarea class="paper-ans" placeholder="在这里写下要点（可选）；交卷后可对照参考答案自评" oninput="pText(\''+q.i+'\',this.value)">'+esc(val)+'</textarea>';
+    }
+  }
+  if(done && auto){
+    let line;
+    if(!pAnswered(q,st)) line='<span style="color:var(--sub)">未作答（按 0 分计）</span>';
+    else {
+      const ok=pCorrect(q,ans);
+      line='<b>'+(ok?'✓ 答对了':'✗ 答错了')+'</b>';
+      if(!ok) line+=' · 你的答案：'+esc(pPickLabel(q,parent,ans));
+    }
+    body+='<div class="ansline'+(pAnswered(q,st)?(pCorrect(q,ans)?' ok':' no'):'')+'">'+line+' · 正确答案：'+html(pAnsLabel(q,parent))+'</div>';
+    if(q.x) body+='<div class="explain">'+html(q.x)+'</div>';
+  }
+  return top+body;
+}
+function paperRefresh(){ const y=window.scrollY; render(); window.scrollTo(0,y); }
+function pPick(qid,idx,multi){
+  const paper=paperById(S.paper); if(!paper) return;
+  const st=pstate(paper.id); if(st.done) return;
+  const found=findByQid(qid); if(!found) return;
+  if(multi){
+    let cur=Array.isArray(st.ans[qid])?st.ans[qid].slice():[];
+    const pos=cur.indexOf(idx);
+    if(pos>=0) cur.splice(pos,1); else cur.push(idx);
+    st.ans[qid]=cur;
+  } else {
+    st.ans[qid]=idx;
+  }
+  save(); paperRefresh();
+}
+function pText(qid,val){
+  const paper=paperById(S.paper); if(!paper) return;
+  const st=pstate(paper.id); if(st.done) return;
+  st.ans[qid]=val; save();
+  const el=document.getElementById('paperBarTxt');
+  if(el) el.innerHTML=paperBarText(paper,paperStats(paper));
+}
+function pSelf(qid,ok){
+  const paper=paperById(S.paper); if(!paper) return;
+  const st=pstate(paper.id); if(!st.done) return;
+  st.self[qid]=ok?1:0; rec(qid,!!ok); save(); paperRefresh();
+}
+function pSubmit(pid){
+  const paper=paperById(pid); if(!paper) return;
+  const st=pstate(pid); if(st.done) return;
+  const s=paperStats(paper);
+  if(s.autoUnanswered>0 && !confirm('还有 '+s.autoUnanswered+' 道客观题未作答，未答题按 0 分计。确定交卷吗？')) return;
+  eachPaperNode(paper,function(q,parent){
+    if(!pIsAuto(q) || !pAnswered(q,st)) return;
+    rec(q.i,pCorrect(q,st.ans[q.i]));
+  });
+  st.done=true; st.submittedAt=Date.now(); save(); render(); window.scrollTo(0,0);
+}
+function pReset(pid){
+  if(!confirm('重做这套卷子？本卷作答、自评和本轮成绩会清空（已计入错题/统计的记录不撤销）。')) return;
+  delete ST.papers[pid]; save(); render(); window.scrollTo(0,0);
+}
+
+/* ==================== 错题 / 收藏 ==================== */
+function wrongEntries(){
+  const out=[];
+  Q.forEach(q=>{
+    [{id:q.i,sub:null,node:q}].concat((q.it||[]).map((x,i)=>({id:x.i,sub:i,node:x}))).forEach(o=>{
+      if(isWrong(o.id)) out.push({q,...o,n:ST.q[o.id].w,t:ST.q[o.id].t||0});
+    });
+  });
+  return out.sort((a,b)=>b.t-a.t);
+}
+function viewWrong(){
+  const list=wrongEntries();
+  if(!list.length) return `<div class="sec"><h2>错题本</h2></div><div class="empty">还没有错题。<br><br>答错会自动收进来，答对一次就移出。<br><br><button class="btn pri" onclick="go('home')">去刷题</button></div>`;
+  const byCh={}; list.forEach(e=>{ (byCh[e.q.c]=byCh[e.q.c]||[]).push(e); });
+  const groups=new Set(list.map(e=>e.q.i)).size;
+  return `<div class="sec"><h2>错题本</h2><span class="hint">${list.length} 题</span>
+    <button class="btn pri" style="margin-left:auto" onclick="startSession({sub:'wrong'})">错题重练（${groups} 组）</button></div>
+    ${Object.keys(byCh).map(c=>`<div class="pian"><div class="pian-h">${CH[c].n} · ${byCh[c].length}</div>
+      <div class="card">${byCh[c].map(e=>`<div class="row-item" onclick="openOne('${e.q.i}')">
+        <div class="idx">×${e.n}</div>
+        <div class="tx">${html(plain(e.sub===null?e.q.s:e.node.s))}</div>
+        <div class="tag"><span class="pill">${e.sub===null?TL[e.q.t]:'组题'}</span></div>
+      </div>`).join('')}</div></div>`).join('')}`;
+}
+function openOne(qi){
+  const idx=QIDX[qi]; if(idx===undefined) return;
+  S.s={list:[idx],pos:0,f:{},ans:{}}; S.view='practice'; render(); window.scrollTo(0,0);
+}
+function viewFav(){
+  const ids=Object.keys(ST.f);
+  if(!ids.length) return `<div class="sec"><h2>收藏</h2></div><div class="empty">还没有收藏。<br><br>做题时点右上角 ☆ 收藏，考前集中看一遍。</div>`;
+  const items=ids.map(id=>Q[QIDX[id]]).filter(Boolean);
+  return `<div class="sec"><h2>收藏</h2><span class="hint">${items.length} 题</span>
+    <button class="btn pri" style="margin-left:auto" onclick="startSession({sub:'fav'})">收藏重练</button></div>
+    <div class="card">${items.map(q=>`<div class="row-item" onclick="openOne('${q.i}')">
+      <div class="tx">${html(plain(q.s))}</div>
+      <div class="tag"><span class="pill type">${TL[q.t]}</span></div></div>`).join('')}</div>`;
+}
+
+/* ==================== 搜索 ==================== */
+function viewSearch(){
+  return `<div class="sec"><h2>搜索题目</h2><span class="hint">题干、选项、解析都能搜</span></div>
+  <div class="searchbox">
+    <input id="sq" placeholder="${esc(C.searchHint)}" value="${esc(S.q)}" oninput="onSearch(this.value)" autocomplete="off">
+    <button class="btn" onclick="S.q='';render()">清空</button>
+  </div>
+  <div id="sr">${searchResults()}</div>`;
+}
+let searchTimer=null;
+function onSearch(v){
+  S.q=v; clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{ const el=document.getElementById('sr'); if(el){ el.innerHTML=searchResults(); math(el); } },180);
+}
+function searchHits(kw,withX){
+  const out=[];
+  Q.forEach((q,i)=>{
+    const hay=q.s+' '+(q.o||[]).join(' ')+' '+(q.it||[]).map(x=>x.s).join(' ')+(withX?' '+q.x:'');
+    if(hay.indexOf(kw)>=0) out.push(i);
+  });
+  return out;
+}
+function searchResults(){
+  const kw=S.q.trim();
+  if(!kw) return '<div class="empty">输入关键词开始搜索。</div>';
+  const hits=searchHits(kw,true);
+  if(!hits.length) return '<div class="empty">没有找到含「'+esc(kw)+'」的题目。</div>';
+  const show=hits.slice(0,80);
+  return `<div class="muted" style="margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span>找到 ${hits.length} 题${hits.length>80?'（显示前 80）':''}</span>
+      <button class="btn" style="padding:4px 10px;font-size:12.5px" onclick="searchPractice()">按顺序练这些题</button>
+    </div>
+  <div class="card">${show.map(i=>{const q=Q[i];const inStem=(q.s+' '+(q.o||[]).join(' ')+' '+(q.it||[]).map(x=>x.s).join(' ')).indexOf(kw)>=0;
+    return `<div class="row-item" onclick="openOne('${q.i}')">
+    <div class="tx">${hl(plain(q.s),kw)}</div>
+    <div class="tag"><span class="pill">${TL[q.t]}</span>${!inStem?'<span class="pill">解析命中</span>':''}${q.r?'<span class="pill exam">真题</span>':''}</div></div>`}).join('')}</div>`;
+}
+function hl(s,kw){
+  const e=esc(s), k=esc(kw);
+  return k?e.split(k).join('<em>'+k+'</em>'):e;
+}
+function searchPractice(){
+  const kw=S.q.trim(); if(!kw) return;
+  const list=searchHits(kw,false);
+  if(!list.length){ alert('没有匹配到题干或选项的题目'); return; }
+  S.s={list:list.slice(0,200),pos:0,f:{},ans:{}}; S.view='practice'; render(); window.scrollTo(0,0);
+}
+
+/* ==================== 统计 ==================== */
+function viewMe(){
+  const ids=Object.keys(ST.q);
+  let n=0,c=0;
+  ids.forEach(id=>{const s=ST.q[id];n+=s.n;c+=s.c;});
+  const wn=wrongEntries().length;
+  const unv=Q.filter(q=>q.u).length;
+  return `<div class="sec"><h2>我的进度</h2></div>
+  <div class="stats">
+    <div class="stat"><b>${n}</b><span>累计作答</span></div>
+    <div class="stat"><b>${n?Math.round(c/n*100):0}%</b><span>正确率</span></div>
+    <div class="stat"><b>${ids.length}</b><span>做过的题</span></div>
+    <div class="stat"><b>${wn}</b><span>当前错题</span></div>
+  </div>
+  <div class="sec"><h2>章节进度</h2><span class="hint">做过的题 / 该章题数</span></div>
+  <div class="card" style="padding:4px 14px">
+    ${CH.map((c,i)=>{const d=CHN[i].done;return `<div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)">
+      <span style="flex:1;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.n}</span>
+      <span class="muted" style="font-variant-numeric:tabular-nums">${d}/${CHN[i].n}</span>
+      <span style="width:74px;height:4px;background:#eef1ee;border-radius:99px;overflow:hidden;flex:0 0 auto"><i style="display:block;height:100%;width:${Math.round(d/CHN[i].n*100)}%;background:var(--brand)"></i></span>
+    </div>`}).join('')}
+  </div>
+  <div class="sec"><h2>数据说明</h2></div>
+  <div class="card" style="padding:16px">
+    <p class="note">
+    ${C.aboutHTML || (`<b>题量：</b>${TOTAL} 道，分 ${CH.length} 章 ${PIAN.length} 篇；带病例背景的 ${CASES} 道，带真题/年级标记的 ${REAL} 道。<br>
+    <b>出处：</b>每题下方写有来源、章节、题号或年级，可回原材料核对。<br>
+    <b>答案说明：</b>答案来自题库自带答案，未逐题对照教材；标“待核”的题目请以教材为准。<br>
+    <b>记录只在本机：</b>作答、错题、收藏存在这台设备的浏览器里，换设备或清缓存会丢。`)}
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" onclick="exportWrong()">导出错题清单</button>
+      <button class="btn" onclick="if(confirm('清空全部作答记录、错题和收藏？不可恢复。')){localStorage.removeItem('${LS}');location.reload()}">清空记录</button>
+    </div>
+  </div>`;
+}
+function exportWrong(){
+  const list=wrongEntries();
+  if(!list.length){ alert('暂无错题'); return; }
+  const txt=list.map((e,i)=>`${i+1}. [${CH[e.q.c].n}] ${plain(e.sub===null?e.q.s:e.node.s)}\n    答案：${plain(label(e.q,e.node))}`).join('\n\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
+  a.download=C.exportName; a.click();
+}
+
+/* ==================== 键盘 ==================== */
+document.addEventListener('keydown',e=>{
+  if(S.view!=='practice'||!S.s) return;
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if(e.key==='ArrowRight'){ nav(1); }
+  else if(e.key==='ArrowLeft'){ nav(-1); }
+  else if(/^[1-8]$/.test(e.key)){
+    const btns=document.querySelectorAll('.opts .opt');
+    const b=btns[parseInt(e.key,10)-1];
+    if(b&&!b.classList.contains('lock')) b.click();
+  }
+});
+
+/* ==================== 字体切换 ==================== */
+function fxApply(f){
+  document.documentElement.setAttribute('data-font',f);
+  document.querySelectorAll('#fxMenu [data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+}
+function fxSet(f){
+  try{localStorage.setItem('ui_font',f);}catch(e){}
+  fxApply(f);
+  document.getElementById('fxMenu').classList.remove('show');
+}
+function fxToggle(){
+  document.getElementById('fxMenu').classList.toggle('show');
+}
+(function(){
+  let f='hei';
+  try{f=localStorage.getItem('ui_font')||'hei';}catch(e){}
+  if(!['hei','song','kai'].includes(f)) f='hei';
+  fxApply(f);
+  document.querySelectorAll('#fxMenu [data-f]').forEach(b=>b.onclick=()=>fxSet(b.dataset.f));
+  document.addEventListener('click',e=>{
+    const w=document.getElementById('fxFont');
+    if(w&&!w.contains(e.target)) document.getElementById('fxMenu').classList.remove('show');
+  });
+})();
+
+/* ==================== 配色切换（清爽 / 护眼 / 夜间） ==================== */
+const THEME_NAMES={light:'清爽',eye:'护眼',dark:'夜间'};
+const THEME_ORDER=['eye','light','dark'];
+function themeApply(t){
+  if(!THEME_NAMES[t]) t='eye';
+  document.documentElement.setAttribute('data-theme',t);
+  var b=document.getElementById('themeBtn');
+  if(b){ b.textContent=THEME_NAMES[t]; b.setAttribute('aria-label','切换配色：当前'+THEME_NAMES[t]); }
+  try{localStorage.setItem('wk-outline-theme',t);}catch(e){}
+}
+function themeCycle(){
+  var cur=document.documentElement.getAttribute('data-theme')||'eye';
+  var i=THEME_ORDER.indexOf(cur);
+  themeApply(THEME_ORDER[(i+1)%THEME_ORDER.length]);
+}
+(function(){var t='eye';try{t=localStorage.getItem('wk-outline-theme')||'eye';}catch(e){} themeApply(THEME_NAMES[t]?t:'eye');})();
+
+render();
+</script>
+</body>
+</html>

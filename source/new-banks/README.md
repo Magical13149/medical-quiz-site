@@ -20,5 +20,6 @@
 - `config.ls_key` 一定要唯一（建议 `mq_<slug>_v1`），不然别人的答题记录会串。
 - 同一个 slug 再上传一次 → 覆盖该题库页面。
 - 范例文件：`_template.json`（`_` 开头，不会被网站收录）。
+- 套卷（可选）：在 `data` 里加 `"papers": [...]`，题库首页/顶栏会出现「套卷」整卷模式（一页向下作答、交卷自动判分）。单个套卷的写法、`q/g/no/points` 字段和计分规则见仓库根 [`AI_RUNBOOK.md`](../../AI_RUNBOOK.md) 第 13 节；没有 `papers` 就保持旧界面。
 
 更高级的放法：建 `source/new-banks/<slug>/data.json` 和 `config.json` 两个文件也可以（脚本都认）。日常建议直接用上面的单文件。

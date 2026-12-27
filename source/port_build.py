@@ -100,6 +100,64 @@ def _make_new_bank(slug, data, cfg, data_rel='', cfg_rel=''):
             'data_rel': data_rel, 'cfg_rel': cfg_rel}
 
 
+def audit_papers(data):
+    """校验并统计 data.papers（套卷）；结构有误会直接让构建失败。"""
+    papers = data.get('papers') or []
+    if not isinstance(papers, list):
+        raise SystemExit('papers 必须是数组')
+    by_id = {}
+    parents = {}
+    for q in data.get('q') or []:
+        parents[q['i']] = q
+        by_id[q['i']] = q
+        for ch in q.get('it') or []:
+            by_id[ch['i']] = ch
+    out = []
+    seen = set()
+    for p in papers:
+        pid = p.get('id')
+        if not pid or pid in seen:
+            raise SystemExit(f'套卷缺少 id 或 id 重复：{pid!r}')
+        seen.add(pid)
+        total = auto = subj = pending = 0
+        auto_full = 0
+        for sec in p.get('sections') or []:
+            sec_pts = sec.get('points', 1)
+            for it in sec.get('items') or []:
+                pts = it.get('points', sec_pts)
+                if it.get('g'):
+                    parent = parents.get(it['g'])
+                    if not parent or not parent.get('it'):
+                        raise SystemExit(f'套卷 {pid}：共用题组不存在 {it["g"]}')
+                    if not isinstance(it.get('no'), list) or len(it['no']) != len(parent['it']):
+                        raise SystemExit(f'套卷 {pid}：题组 {it["g"]} 的 no 与子题数量不一致')
+                    nodes = parent['it']
+                elif it.get('q'):
+                    q = by_id.get(it['q'])
+                    if not q:
+                        raise SystemExit(f'套卷 {pid}：题目不存在 {it["q"]}')
+                    nodes = [q]
+                else:
+                    raise SystemExit(f'套卷 {pid}：每个 item 需要 q 或 g')
+                for node in nodes:
+                    total += 1
+                    a = node.get('a')
+                    if a is None:
+                        pending += 1
+                    elif isinstance(a, str):
+                        subj += 1
+                    else:
+                        auto += 1
+                        auto_full += pts
+        out.append({
+            'id': pid, 'title': p.get('title', ''),
+            'questions': total, 'auto_questions': auto, 'auto_full': auto_full,
+            'subjective': subj, 'pending': pending,
+            'sections': len(p.get('sections') or []),
+        })
+    return out
+
+
 def load_new_banks():
     """支持两种放法：
     1) 单文件：source/new-banks/<slug>.json = {"config": {...}, "data": {...}}
@@ -190,6 +248,7 @@ def main():
             raise SystemExit(f'{slug}: 题目 ID 有 {dup} 个重复')
 
         vreport, bad = validate(qs)
+        paper_report = audit_papers(data)
         types = {}
         for q in qs:
             types[q.get('t')] = types.get(q.get('t'), 0) + 1
@@ -229,6 +288,7 @@ def main():
             'preserved_frequency_chapters': sum(1 for c in data.get('ch', []) if c.get('f') is not None),
             'html_bytes': out.stat().st_size,
             'error_blocks': len(bad),
+            'papers': paper_report,
         }
 
         home = home_meta.get(slug) or {}

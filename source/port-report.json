@@ -25,8 +25,9 @@
    "validate_with_year": 5130,
    "validate_pending": 152,
    "preserved_frequency_chapters": 65,
-   "html_bytes": 1982847,
-   "error_blocks": 29
+   "html_bytes": 2003510,
+   "error_blocks": 29,
+   "papers": []
   },
   "neike": {
    "title": "内科学题库",
@@ -54,8 +55,9 @@
    "validate_with_year": 0,
    "validate_pending": 0,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 1057817,
-   "error_blocks": 6
+   "html_bytes": 1078480,
+   "error_blocks": 6,
+   "papers": []
   },
   "waike": {
    "title": "外科学题库",
@@ -89,8 +91,9 @@
    "validate_with_year": 0,
    "validate_pending": 5,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 4608766,
-   "error_blocks": 123
+   "html_bytes": 4629429,
+   "error_blocks": 123,
+   "papers": []
   },
   "shenjing": {
    "title": "神经病学题库",
@@ -117,13 +120,112 @@
    "validate_with_year": 0,
    "validate_pending": 206,
    "preserved_frequency_chapters": 19,
-   "html_bytes": 1244245,
-   "error_blocks": 0
+   "html_bytes": 1272274,
+   "error_blocks": 0,
+   "papers": [
+    {
+     "id": "xxt",
+     "title": "神经病学学习通选择题（203题）",
+     "questions": 203,
+     "auto_questions": 203,
+     "auto_full": 203,
+     "subjective": 0,
+     "pending": 0,
+     "sections": 1
+    }
+   ]
+  },
+  "jingshen": {
+   "title": "精神病学历年真题",
+   "source_url": null,
+   "ls_key": "mq_jingshen_v1",
+   "is_new": true,
+   "top_level_questions": 143,
+   "sub_questions": 40,
+   "chapters": 12,
+   "pians": 4,
+   "types": {
+    "S": 127,
+    "P": 6,
+    "M": 8,
+    "Q": 2
+   },
+   "id_duplicates": 0,
+   "validate_total": 143,
+   "validate_problems": {
+    "结构不全": 7
+   },
+   "validate_duplicate": 0,
+   "validate_real": 143,
+   "validate_case": 32,
+   "validate_with_year": 143,
+   "validate_pending": 1,
+   "preserved_frequency_chapters": 0,
+   "html_bytes": 154762,
+   "error_blocks": 7,
+   "papers": [
+    {
+     "id": "2021A",
+     "title": "2021级五年制临床医学本科《精神病学》试卷（A卷）",
+     "questions": 78,
+     "auto_questions": 76,
+     "auto_full": 80,
+     "subjective": 2,
+     "pending": 0,
+     "sections": 5
+    },
+    {
+     "id": "2019",
+     "title": "2019级期末考《精神病学》五年制临床医学原卷",
+     "questions": 92,
+     "auto_questions": 92,
+     "auto_full": 92,
+     "subjective": 0,
+     "pending": 0,
+     "sections": 2
+    }
+   ]
+  },
+  "shenjing-xxt": {
+   "title": "神经病学·学习通选择题",
+   "source_url": null,
+   "ls_key": "mq_shenjing_xxt_v1",
+   "is_new": true,
+   "top_level_questions": 204,
+   "sub_questions": 0,
+   "chapters": 13,
+   "pians": 7,
+   "types": {
+    "S": 204
+   },
+   "id_duplicates": 0,
+   "validate_total": 204,
+   "validate_problems": {},
+   "validate_duplicate": 0,
+   "validate_real": 0,
+   "validate_case": 33,
+   "validate_with_year": 0,
+   "validate_pending": 204,
+   "preserved_frequency_chapters": 0,
+   "html_bytes": 151701,
+   "error_blocks": 0,
+   "papers": [
+    {
+     "id": "xxt",
+     "title": "神经病学学习通选择题（204题）",
+     "questions": 204,
+     "auto_questions": 204,
+     "auto_full": 204,
+     "subjective": 0,
+     "pending": 0,
+     "sections": 1
+    }
+   ]
   }
  },
  "home": {
-  "banks": 4,
-  "questions": 14090,
-  "chapters": 193
+  "banks": 6,
+  "questions": 14437,
+  "chapters": 218
  }
 }

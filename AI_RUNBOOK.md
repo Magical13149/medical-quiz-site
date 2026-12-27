@@ -17,6 +17,7 @@
 | 改旧题、批量增删改题 | `source/data/{xy306,nk,wk,neuro}.data.json` | Actions 重建，旧链接不变 |
 | 改题目标题/文案/标签 | `source/config/{xk306,neike,waike,shenjing}.json` | 同上 |
 | 新建一整套题库 | 新增 `source/new-banks/<slug>.json` | 自动生成新页 + 主页新卡片 |
+| 给题库加「套卷」整卷模式 | `source/new-banks/<slug>.json` 或老题库 `data/*.json` 里的 `data.papers` | 首页/顶栏出现「套卷」入口；整卷下滑作答、交卷判分 |
 | 改页面样式/功能 | `source/template.html`、`source/home.template.html`、`source/port_build.py` | 同上 |
 | 改主页老四套卡片文案 | `source/home-meta.json` | 同上 |
 
@@ -54,11 +55,13 @@
 │  └─ new-banks/              ← 新题库入口（见第 4 节）
 │     ├─ AI_PROMPT.md         ← 给 PDF → JSON 的 AI 提示词
 │     ├─ _template.json       ← 新题库单文件样例
+│     ├─ jingshen.json        ← 精神病学历年真题（2 套卷）
+│     ├─ shenjing-xxt.json    ← 神经病学·学习通选择题（1 套卷）
 │     └─ README.md
 └─ .github/workflows/build.yml ← 自动重建 workflow
 ```
 
-四套老题库现在：`xk306` 5130 题 / 65 章，`neike` 2074 题 / 57 章，`waike` 4091 题 / 52 章（另有 882 道 `it` 子题），`shenjing` 2795 题 / 19 章。合计 14090 题、193 章。
+四套老题库现在：`xk306` 5130 题 / 65 章，`neike` 2074 题 / 57 章，`waike` 4091 题 / 52 章（另有 882 道 `it` 子题），`shenjing` 2795 题 / 19 章。另有新题库 `jingshen` 143 条（另有 40 道 `it` 子题，实际 170 题）/ 12 章、`shenjing-xxt` 204 题 / 13 章。主页 6 套题库，按题组计 14437 题、218 章。
 
 **四个 localStorage key 不能改**：`xk306_v2`、`nk_v1`、`wkt_v1`、`sjbx_v1`。
 改 `ls_key` 或改页面路径 = 所有人的作答记录对不上。
@@ -335,3 +338,65 @@ AI 要输出：
 - **如果从桌面原件重新覆盖这几个 html，backnav 会被冲掉**。注入/更新脚本：`projects/quiz-site/tools/inject_backnav.js`（幂等，已有块会原地替换；从工作区根目录运行）；验证脚本：`projects/quiz-site/tools/verify_backnav.js`。`tmp/inject_backnav.js` 也有同一份。
 - 其它说明：9 份精编页自带的收藏/草稿/笔迹 key 原本就带 `location.pathname` 作 scope，同域名下不会互相串；主题 key `wk-outline-theme` 是故意共用的。别改它们的存储逻辑。
 - 9 份文件很大（最大 32.8 MB），改的时候用脚本/文本替换，别用编辑器全文渲染；改完最好用无头浏览器抽查菜单/链接。 
+
+## 13. 套卷（整卷模式）与两个新题库（2026-12-27 晚）
+
+### 页面与交互
+
+- 套卷功能在 `source/template.html`。题库 `data.papers` 非空时，首页快捷区和顶栏才显示「套卷」；没有 `papers` 的题库完全保持旧样。
+- 入口：首页「套卷」卡片 / 顶栏「套卷」标签 → 套卷列表（显示年份、题量、自动判分满分、主观题、作答进度）→ 点一套卷进入整卷。
+- 整卷是**一页向下作答**（不是单题模式）：所有题目按卷面顺序铺在同一页；顶部有返回、卷名和说明；底部固定条显示「已答 x / y 题 · 交卷并判分」。
+- 作答草稿与交卷状态保存在 `localStorage[ls_key].papers`（同旧记录一个 key，`q/f/last` 结构不动）。刷新不丢；交卷后客观题自动判分，并把作答写入原本的 `ST.q` 错题/统计；「再做一遍」只清本卷作答/自评/成绩，不撤销已写入错题/统计的记录。
+- 客观题：单选、多选、判断、B1 配伍子题（`a` 为数字/数组/布尔值）自动判分，多选按“全对才得分”。主观题（`a` 为字符串，如问答题）不自动判分：交卷后显示参考答案，由用户点“记住了/没记住”自评。
+- A3 共用题干、B1 共用备选答案沿用 `g=1` 父题 + `it` 子题的旧结构；整卷里父题按组展示（共用题干框/共用备选答案框），子题按 `it` 顺序逐题计分。
+- `a` 为 `null` 的题（待核/缺答案）在套卷里不计入自动判分，标“待核”。
+
+### `data.papers` 格式
+
+```json
+"papers": [
+  {
+    "id": "2021A",
+    "title": "2021级五年制临床医学本科《精神病学》试卷（A卷）",
+    "short": "2021级 A 卷",
+    "year": "2021级",
+    "note": "卷尾附参考答案；卷面满分 100，自动判分统计客观题 80 分，问答题自评。",
+    "sections": [
+      {
+        "title": "一、单项选择题（A1型，第1～32题）",
+        "kind": "S",
+        "points": 1,
+        "items": [
+          {"q": "q0000", "no": 1, "points": 1},
+          {"g": "q0032", "no": [33, 34, 35, 36, 37], "points": 1}
+        ]
+      }
+    ]
+  }
+]
+```
+
+- `q`：独立题 ID（`D.q` 里的一级题）；`g`：共用题组父题 ID（该题必须有 `it` 子题）；二选一。
+- `no`：卷面题号；独立题给数字，题组给与 `it` 等长的数字数组。`points`：每题/每个子题分值；不写就用 `section.points`（再缺省为 1）。
+- `port_build.py` 的 `audit_papers()` 会校验卷 id 唯一、题目/题组引用存在、题组 `no` 数量匹配；出错会直接让构建失败。`source/port-report.json` 的 `banks.<slug>.papers` 会记录每套卷的题量、自动判分满分、主观题数、待核数。
+- 新题库直接把 `papers` 放在 `source/new-banks/<slug>.json` 的 `data` 里即可（`port_build.py` 会原样带入页面）；老题库放在 `source/data/<bank>.data.json` 顶层（不改旧 `q/ch/pian`）。
+- 新增题库的 `i` 由 `assign_ids()` 按 `q` 数组顺序重写为 `q0000…`；`papers` 里的 `q`/`g` 必须引用重写后的 ID。子题 ID 形如 `q0000-0`。编写新卷时建议先从 `q` 数组顺序算出 ID 再写 `papers`。
+
+### 本次新增的两个题库
+
+- `source/new-banks/jingshen.json`（`ls_key = mq_jingshen_v1`，主页卡片「精神病学历年真题」）：
+  - 来源：《精神病学历年真题.pdf》。收录 2021 级五年制临床医学本科《精神病学》A 卷（72 单选 + 4 多选 + 2 问答；卷尾参考答案）与 2019 级期末原卷（88 单选 + 4 多选；题后括号答案）。
+  - 数据结构：143 条一级题（127 单选 + 6 配伍题组父题 + 8 多选 + 2 问答）+ 40 道 A3/B1 子题，实际 170 题；12 章 / 4 篇。
+  - 套卷：`2021A`（78 题，自动判分 80 分，2 道问答各 10 分）、`2019`（92 题，自动判分 92 分；原卷缺 88/89/91 题干或选项、缺 92–96 题，未收录并在 `note` 里写明）。
+  - 2019 原卷第 63 题原卷把第五个选项也印成 D；按答案 E 把第二个 D 视为 E，已在 `x` 说明并标 `u=1`。PDF 第 1–3 页的 21/22 级回忆版片段因题目/选项/答案大多不完整，未收入题库（在 `about_html` 说明）。
+  - 校验：`validate_problems` 里 7 条“结构不全”是 7 个 A3 共用题干父题（本身无选项，占位结构），子题均有效；其余为 0。
+- `source/new-banks/shenjing-xxt.json`（`ls_key = mq_shenjing_xxt_v1`，主页卡片「神经病学·学习通选择题」）：
+  - 来源：《神经病学学习通选择题.docx》（209 道原始单选，标题「神经病学作业单选题」）。按题干去重后 204 道；其中 203 道沿用现有 `/shenjing/` 的学习通条目及答案，Docx 第 179 题（Alzheimer 病治疗不包括）现库缺失，按网络同题答案 C（化疗）补入并标 `u=1`，解析里注明。
+  - 13 章 / 7 篇，1 套卷 `xxt`（204 题，自动判分 204 分），全部标“待核”。`about_html` 说明它与旧神经病学题库中学习通题目重复、单独成区方便集中刷。
+- 现有 `source/data/neuro.data.json`：**只新增** 顶层 `papers`（`xxt`，203 题，按题干去掉原 206 条学习通里的 3 组重复）；旧 `q/ch/pian` 一字未改，`ls_key=sjbx_v1` 不变。`source/home-meta.json` 的 `shenjing.extra` 加了「含套卷」、描述补了一句。
+
+### 修改/验证
+
+- 重新生成：`python source/port_build.py`（会写 6 套题库页面、主页、`port-report.json`）。
+- 无头验证：`node projects/quiz-site/tools/verify_papers.js`（新题库首页/套卷列表/2021 A 卷整卷渲染/作答/交卷判分/刷新保留/重做/2019 卷缺题说明与 63 题修复/旧神经病学套卷/无套卷题库回归/旧单题模式/390px 无横向溢出）；另跑 `verify_port_site_cdp.js` 确认旧四套不回归。
+- 预览截图：`preview/papers-list.png`、`paper-2021-top.png`、`paper-2021-result.png`、`paper-2021-mobile.png`、`paper-shenjing-top.png`。
