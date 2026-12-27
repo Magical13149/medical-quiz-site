@@ -25,7 +25,7 @@
    "validate_with_year": 5130,
    "validate_pending": 152,
    "preserved_frequency_chapters": 65,
-   "html_bytes": 1983701,
+   "html_bytes": 1982847,
    "error_blocks": 29
   },
   "neike": {
@@ -54,7 +54,7 @@
    "validate_with_year": 0,
    "validate_pending": 0,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 1058671,
+   "html_bytes": 1057817,
    "error_blocks": 6
   },
   "waike": {
@@ -89,7 +89,7 @@
    "validate_with_year": 0,
    "validate_pending": 5,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 4609620,
+   "html_bytes": 4608766,
    "error_blocks": 123
   },
   "shenjing": {
@@ -117,7 +117,7 @@
    "validate_with_year": 0,
    "validate_pending": 206,
    "preserved_frequency_chapters": 19,
-   "html_bytes": 1245099,
+   "html_bytes": 1244245,
    "error_blocks": 0
   }
  },
