@@ -3,7 +3,7 @@
 **网站：** https://magical13149.github.io/medical-quiz-site/
 **仓库：** https://github.com/Magical13149/medical-quiz-site
 
-只需要浏览器，不用装软件。第一次先接受邀请，之后每次改完“等一下”就自动上线。
+如果需要把任务交给别的 AI（比如让 AI 从 PDF 生成新题库），把仓库根目录的 `AI_RUNBOOK.md` 一起给它。只需要浏览器，不用装软件。第一次先接受邀请，之后每次改完“等一下”就自动上线。
 
 ## 第一次：接受邀请
 

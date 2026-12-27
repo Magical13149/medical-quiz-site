@@ -1,0 +1,297 @@
+# 医学题库网站 · 给接手 AI 的完整操作手册
+
+> 读这份文件的 AI：用户会把这份手册、他的要求和题库文件（PDF/Word/JSON）一起给你。
+> 请按本手册替他把事情做完；如果你没有文件系统/浏览器/终端权限，就按第 9 节生成给真人执行的操作。
+> 更新日期：2026-12-27。
+
+## 0. 先记住三件事
+
+- **网站**： https://magical13149.github.io/medical-quiz-site/
+- **仓库**： https://github.com/Magical13149/medical-quiz-site （公开，`main` 分支）
+- **权威源文件是 `source/`**。根目录的 `index.html` 和四套 `*/index.html` 都是生成的，**不要手改**，改会被下次构建覆盖。
+
+这是纯静态站：没有后端、没有账号系统。访客的作答/错题/收藏存在各自浏览器的 localStorage。**把“改题库”和“给网站加登录/云同步”分开**；本手册只负责静态站能做的部分。
+
+| 你要做的事 | 改哪里 | 改完会自动怎样 |
+| --- | --- | --- |
+| 改旧题、批量增删改题 | `source/data/{xy306,nk,wk,neuro}.data.json` | Actions 重建，旧链接不变 |
+| 改题目标题/文案/标签 | `source/config/{xk306,neike,waike,shenjing}.json` | 同上 |
+| 新建一整套题库 | 新增 `source/new-banks/<slug>.json` | 自动生成新页 + 主页新卡片 |
+| 改页面样式/功能 | `source/template.html`、`source/home.template.html`、`source/port_build.py` | 同上 |
+| 改主页老四套卡片文案 | `source/home-meta.json` | 同上 |
+
+本地（仅站主电脑）：仓库在 `D:\文档\deepseek-harness\default-workspace\projects\quiz-site\site\`，更细的接手信息在 `HANDOFF.md`。
+
+## 1. 仓库结构
+
+```
+<仓库根 = 本地 site/ 文件夹>
+├─ index.html                 ← 主页目录（自动生成，由 home.template.html 生成）
+├─ xk306/index.html           ← 306 题库（自动生成）
+├─ neike/index.html           ← 内科学题库（自动生成）
+├─ waike/index.html           ← 外科学题库（自动生成）
+├─ shenjing/index.html         ← 神经病学题库（自动生成）
+├─ README.md                  ← 给同学看的说明
+├─ source/
+│  ├─ template.html           ← 所有题库页共用的 HTML/CSS/JS 模板
+│  ├─ medqb_common.py         ← 校验等公共函数
+│  ├─ port_build.py           ← 唯一构建脚本：读 data + config → 生成 4 页和主页
+│  ├─ data/                   ← 四套老题库数据（不要改名）
+│  │  ├─ xy306.data.json      ← 西医综合 306
+│  │  ├─ nk.data.json         ← 内科学
+│  │  ├─ wk.data.json         ← 外科学
+│  │  └─ neuro.data.json      ← 神经病学
+│  ├─ config/                 ← 四套老题库的页面配置
+│  │  ├─ xk306.json / neike.json / waike.json / shenjing.json
+│  │  └─ xy306.cfg.json / neuro.cfg.json   （旧配置备份，通常不用动）
+│  ├─ home.template.html      ← 主页模板（含 __CARDS__ / __TOTAL__ / __BANKS__ / __CHAPTERS__）
+│  ├─ home-meta.json          ← 四套老题库的主页卡片（title/icon/tag/extra/desc/color/soft）
+│  ├─ port-report.json        ← 生成结果 + validate() 校验统计（自动写）
+│  ├─ sources.json            ← 四套老题库的原站 URL 记录
+│  └─ new-banks/              ← 新题库入口（见第 4 节）
+│     ├─ AI_PROMPT.md         ← 给 PDF → JSON 的 AI 提示词
+│     ├─ _template.json       ← 新题库单文件样例
+│     └─ README.md
+└─ .github/workflows/build.yml ← 自动重建 workflow
+```
+
+四套老题库现在：`xk306` 5130 题 / 65 章，`neike` 2074 题 / 57 章，`waike` 4091 题 / 52 章（另有 882 道 `it` 子题），`shenjing` 2795 题 / 19 章。合计 14090 题、193 章。
+
+**四个 localStorage key 不能改**：`xk306_v2`、`nk_v1`、`wkt_v1`、`sjbx_v1`。
+改 `ls_key` 或改页面路径 = 所有人的作答记录对不上。
+
+## 2. 自动构建是怎么跑的
+
+`.github/workflows/build.yml` 的 `on.push.paths` 只监听 `source/**` 和 workflow。动作：
+
+1. 有人 push 改动了 `source/**` 到 `main`；
+2. GitHub Actions `Rebuild quiz pages` 运行 `python source/port_build.py`；
+3. 脚本生成：根目录 `index.html`、四套 `*/index.html`、`source/port-report.json`；
+4. 若有变化，`github-actions[bot]` 自动 commit 回来（`自动重建页面 [skip ci]`）；
+5. GitHub Pages 从 `main / (root)` 发布，**网址不变**，约 1–2 分钟生效。
+
+所以：**只改源文件 → commit → 等 Actions + Pages。** 不要手动去改根目录那五个 index.html。
+
+**手动触发**：仓库 Actions 页 → `Rebuild quiz pages` → Run workflow（`workflow_dispatch` 支持）。改 `source/**` 的 push 才自动触发；改文档/根目录文件不会触发。
+
+**本地重建**（仓库根目录，需要 Python 3.10+，只用标准库）：
+
+```bash
+python source/port_build.py
+```
+
+它会打印每套的题量、题型、validate() 的 `problems`，并重写上述 5 个 html 和 `source/port-report.json`。本地改了源文件后先跑这个看效果。Windows 的 Python 可以找站主机器上的 `C:\Users\16784\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe`，但不是必需路径。
+
+**校验注意**：`validate()` 只给省事警告，不阻止构建。`port-report.json` 的 `validate_problems` 有数字也要看：比如外科原数据就有“结构不全 66、选项异常 10”；不是本次改出来的。新增内容后，确认没有新的大量警告或 repeats。`port_build.py` 会在题目 `i` 重复或章节下标越界时直接报错（Action 变红）。
+
+## 3. 修改旧题库（批量增加 / 删除 / 改题）
+
+### 3.0 先做安全准备
+
+- 先问用户：哪一套（xk306/neike/waike/shenjing）、改哪些题、依据哪份文件、要不要保留原题号、是否允许删题。
+- 用 GitHub Desktop 或 git 先同步最新 `main`。
+- 大改/批改开分支：`git switch -c edit/<topic>`。只改一两题也可以改 main。
+- 永远先备份（git 本身就是备份）：改动前 `git status` 确认干净。
+- 绝不凭记忆改答案；答案只能来自用户给的材料。
+
+### 3.1 数据格式（四套老题库）
+
+每个 `source/data/*.data.json` 顶层：`pian`（篇名数组）、`ch`（[{n:章名, p:篇名}]）、`q`（题目数组）。
+
+每一道题 `q[]` 常见字段：
+
+| 字段 | 含义 |
+| --- | --- |
+| `i` | **唯一 ID**。改题时不要改；新增题要自己给一个本文件里没出现过的 ID |
+| `t` | 题型：S 单选、M 多选、J 判断、F 填空、T 名词解释、Q 问答、E 论述、P 配伍 |
+| `c` | 章节在 `ch` 里的下标（**从 0 开始**，不是章名） |
+| `s` | 题干 |
+| `o` | 选项文本数组；主观题 `[]` |
+| `a` | 答案：S=选项下标数字（0=A,1=B…）；M=下标数组；J=true/false；F/T/Q/E=答案字符串 |
+| `x` | 解析（无则 ""） |
+| `e` | 教材原文（无则 ""） |
+| `l` | 出处（来源+题号/页码） |
+| `r` | 真题标记 1/0（没有依据就 0） |
+| `y` | 年份/年级原文（无则 ""） |
+| `k` | 病例题 1/0 |
+| `g` | 共用题干/配伍组 1/0 |
+| `ctx` | 共用题干/病例背景 |
+| `it` | 子题数组；每个子题结构和题相同（有唯一 `i`）；没有就 [] |
+| `src` | 来源标签数组 |
+| `u` | 不确定/待核 1/0 |
+
+四套老数据并不全有所有字段（如内科没有 `src`、`it` 等）；**原样保留即可**；新增题最好补齐主要字段。别改老题目的 `i`/`c` 或既有 `f/fr/tag`（有考频的 306/神经）。`port_build.py` **不会**重算考频。
+删除章节时：删除 `ch` 中那项后，后面所有 q 的 `c` 必须重新编号；新增章节：append `{"n":"章名","p":"篇名"}` 到 `ch`，并让 q.c 指向新下标。
+改章节名只改 `ch[i].n` 就行。
+
+### 3.2 建议做法（让脚本改，别手抠 JSON）
+
+```python
+import json
+p = 'source/data/nk.data.json'
+d = json.load(open(p, encoding='utf-8'))
+
+# 找题：优先用 i；不知道 i 就按题干文字找，并把候选给用户确认
+hits = [q for q in d['q'] if '关键词' in q.get('s', '')]
+# 改：
+hits[0]['x'] = '新解析'
+# 新增：加到 d['q']，必须给全局唯一 i，例如 'nk-new-0001'，c 指向现有 ch 的下标
+# 删除：从 d['q'] 过滤掉明确确认的项
+
+json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+```
+
+批量替换时：先统计匹配数；和用户给的数目对不上就**停**，把候选列出来让用户选。不确定性大的同题多版本/单选多答案 → 不要乱改，标 `u=1` 并向用户报告。
+
+常见转换：
+- 来源答案是字母 `A-E` → `a` 要把字母转成下标：A→0、B→1…
+- 多选题 `a=[0,2,4]`；判断题 `a=true/false`。
+- 加新题到老题库：`i` 用带前缀的唯一串（如 `nk-new-0001`，先在整份文件里确认没重复）；`c` 是 0-based 的 `ch` 下标；可选字段填 ""/0/[]。
+- 不要手动改 `port-report.json` 里的总数（脚本重新算）。
+
+改完：
+
+1. 运行 `python source/port_build.py`，看总数变化是否等于用户要求的数量；
+2. 打开 `source/port-report.json` 看有没有新增 `validate_problems`；
+3. 本地可把 `index.html` 打开抽查（或起 `python -m http.server` 看）；
+4. `git add source/data/... && git commit -m "…" && git push origin main`（或推分支再 PR）；
+5. Actions 绿了后，线上刷新，链接不变。
+
+## 4. 新建一整套题库（主页会自动多一栏）
+
+**最省事的做法：一个文件 = 一整套题库。**
+
+### 4.1 格式
+
+`source/new-banks/<slug>.json`，其中 `<slug>` 是**小写英文/数字/连字符**（如 `yaolixue`）。文件为一整个 JSON：
+
+```json
+{
+  "config": { "...": "..." },
+  "data": { "pian": ["..."], "ch": [{"n": "章名", "p": "篇名"}], "q": [ ... ] }
+}
+```
+
+- `data.q` 的字段和旧题库同（见 3.1）；新题库**不需要给 `i`**，`port_build.py` 会自动 `assign_ids()`。
+- `config` 至少要有 `title`、`subject`、`ls_key`、`home`；其他语义同旧 config：
+  `subtitle`、`home_note_html`、`about_html`、`export_name`、`real_stat_label`、`real_card_title`、`real_card_sub`、`real_filter_label`、`hot_title`、`hot_hint`、`search_hint`。
+- `config.ls_key` 必须唯一，建议 `mq_<slug>_v1`。
+- `config.home` 控制主页卡片：`title`、`icon`(一个 emoji)、`tag`、`extra`(数组)、`desc`、`color`、`soft`。
+- 现成样例：`source/new-banks/_template.json`（下划线开头，不会当成题库）。
+- 把 PDF 变 JSON 的完整提示词：`source/new-banks/AI_PROMPT.md`。
+
+`port_build.py` 会自动发现 `source/new-banks/*.json`：生成 `site/<slug>/index.html`；在主页加一张卡片；主页上的题数/章数也自动算。**不需要改 `port_build.py` / `index.html` / `home-meta.json`。**
+
+### 4.2 三种执行方式
+
+- **你有文件/终端能力**：把 JSON 写入 `source/new-banks/<slug>.json` → `python source/port_build.py` 本地确认 → commit + push main → 等 Actions 绿；结果：`https://magical13149.github.io/medical-quiz-site/<slug>/`，主页多一张卡片。
+- **只有浏览器权限的人类（同学）**：GitHub 仓库 → `source/new-banks/` → **Add file → Upload files** → 上传 `<slug>.json` → Commit changes。等 1–2 分钟。
+- **AI 只能输出文本**：按第 9 节给真人可执行的步骤；并把整个 JSON 给他保存/上传。
+
+也支持目录形式 `source/new-banks/<slug>/data.json` + `config.json`（高级用法）。
+
+### 4.3 从 PDF 整理成 JSON 的质量检查
+
+- 题源里**没有答案**的题，`a` 用 `null`、`u` 设 1；不要编答案。没有依据不要把 `r` 设 1 或猜年份。
+- 核对：题量、章数、每个 `c` 在 `ch` 范围内、`S` 的 `a` 在 0..len(o)-1、`M` 的 `a` 是有效下标数组、选项至少 4 个（单选）。
+- 统计答案字母分布；如果某字母异常集中（比如全是 A），可能是解析错位，先别发布。
+- OCR 扫描件不可靠：标 `u=1`；没经用户同意不要用 OCR 数据冒充准确原文。
+- 用 `source/new-banks/AI_PROMPT.md` 让 PDF → JSON，默认输出就是合并的 `{config,data}` 一个文件。
+
+## 5. 给模板加新功能 / 改样式
+
+- 题库页模板：`source/template.html`（所有四套共用；里面有 `__SUBJECT__`、`__CFG__`、`__DATA__` 三个占位符，**不能删**）。
+- 主页模板：`source/home.template.html`（含 `__CARDS__`、`__TOTAL__`、`__BANKS__`、`__CHAPTERS__`）。
+- 数据→页面的脚本：`source/port_build.py`。它只生成，不联网。
+- 改完必须 `python source/port_build.py`：能跑通并输出四套题量；浏览器里抽查看原功能（选择判分、多选提交、问答自评、外科配伍、搜索、错题本、手机宽度）。
+- 样式/脚本最好只在模板里改；不要动 `data/*.json` 里的 ID、不要动 `ls_key`。
+- 大改 → 分支 + PR 让站主看；直接改 main 也可以，Actions 会自动更新。
+- 别引入不明第三方脚本/token；不要向 `source/` 里加会偷偷发数据的脚本。
+
+## 6. 版本控制 / 发布步骤（给有终端的人）
+
+先决条件：能写这个仓库（GitHub collaborator Write，或站主本人）。
+
+```bash
+git clone https://github.com/Magical13149/medical-quiz-site.git
+cd medical-quiz-site
+git switch -c edit/<topic>          # 大改时；小改可直接 main
+# 改 source/...
+python source/port_build.py         # 本地看校验
+git diff --stat
+git add source/...
+git commit -m "简短说明改了什么"
+git push -u origin edit/<topic>     # 分支：GitHub 上开 PR；合并到 main 才触发
+# 或直接：git push origin main
+```
+
+- GitHub Desktop 用法：Add Local Repository → 选仓库文件夹 → 改文件会出现在 Changes → 写 Summary → Commit to main → Push origin。
+- Actions 只在 `main` 的 `source/**` 改动时自动跑；分支/PR 本身不会部署。合并后才部署。
+- 同步：别人（访客）不需要任何操作，网页刷新就是新版；**网址不变**。
+- 不要改仓库名（会改网址 / localStorage 失效）；不要改 `site/.git`。
+- 推送被拒绝：先 `git pull --rebase`，别 `push --force`。冲突：保留两者内容或请站主处理。
+
+## 7. 怎么验证成功
+
+- Actions 页：`Rebuild quiz pages` 绿色。它可能自动产生一个 `自动重建页面 [skip ci]` commit（尤其是跨系统行尾/汇总文件有差）。
+- `source/port-report.json`：`banks` 内总数/章数/题型是否和用户要的一致；`validate_problems` 不应在新改动的内容中异常增加；`home` 总题数/总章数对。
+- 主页：看卡片数量、总题数、新卡片有没有出现（新建时）；点进页面：首页数字对、能点选项判分、搜索有结果。
+- 文件名就是 `/slug/`；新题库访问 `https://magical13149.github.io/medical-quiz-site/<slug>/`。
+- 等 1–2 分钟还旧内容：看 Actions 是否还在跑；看 Actions 是否失败；最后才考虑刷新缓存。
+
+## 8. 卡住了怎么办（AI/人共用）
+
+| 现象 | 先检查 | 下一步 |
+| --- | --- | --- |
+| 仓库页面没有铅笔/Add file / 权限被拒 | 是否登录了 GitHub；是否已接受邀请；是不是仓库 collaborator(Write) | 让站主去 **Settings → Collaborators → Add people** 加 GitHub 用户名；接受邀请邮件 |
+| 没有 GitHub 账号 | — | 先去 github.com 免费注册；把用户名发给站主，等邀请 |
+| Actions 跑红了 | Actions → 最新运行 → 日志；看错误像 JSON 语法/缺 `ch`/`q`/c 越界/id 重复 | 修 JSON/数据，再 commit；把报错原文复制给 AI |
+| 提交后网站没变 | 是不是只改了根目录生成页没改 `source/`？是不是在分支/PR 没合并？Actions 是否还在跑？ | 改源文件 / 合并 PR / 等 1–2 分钟 |
+| 推送非 fast-forward | 别人先推了 | `git pull --rebase`；不要强推；有冲突请站主 |
+| 文件太大无法网页编辑 | GitHub 编辑器提示 | 用 **Add file → Upload files** 上传同名文件，或让站主用 GitHub Desktop |
+| 改了文章后发现卡片文案没变 | 老四套改 `source/home-meta.json`；新题库改 JSON 的 `config.home` | `port_build.py` 会重写主页 |
+| 需要密码/2FA | — | **AI 绝不索要密码、验证码、token**；让真人自己登录/授权 |
+| 不确定某个答案是哪个 | 题源没有 | 不要猜；`u=1` 或先问用户；列出候选让他确认 |
+
+AI 如果卡在权限/验证码：立刻停下，告诉真人**你现在看到哪一步、要点击什么、输入什么（不能是密码）**；最好让真人发截图。不要假称“已经上传/已经提交”。
+
+## 9. 当 AI 不能操作网页时：给真人的精确交底模板
+
+AI 要输出：
+
+```
+目标：<一句话>
+要上传/修改的文件：<给出完整文件名和内容>
+1. 打开 https://github.com/Magical13149/medical-quiz-site
+2. 进 source/... 文件夹
+3. 点 Add file → Upload files（或选中文件点铅笔）
+4. 选 <文件名> → 写 Commit 说明 "<一句>" → Commit changes
+5. 等 1–2 分钟；看 Actions 是否绿；刷新 https://magical13149.github.io/medical-quiz-site/
+如果你看到 <错误>，截图发我。
+```
+
+- 需要让真人登录时：只说“请你在浏览器里登录 GitHub”；**不要**让他把密码/验证码发给你。
+- 真人操作前，最好先把要改的源文件内容备份/生成好。
+- 若用户仅提供 PDF 且无法运行代码：用第 4 节的 `AI_PROMPT.md` 让 AI（包括你自己）先产出一个 JSON；告诉用户保存成 `<slug>.json`，再按上面上传。
+
+## 10. 每次交付前自检清单
+
+- [ ] 改的是 `source/`，不是生成的根目录页面。
+- [ ] 旧题库 `i` 没变、`ls_key` 没变、旧 `f/fr/tag` 没乱动。
+- [ ] 新增题有唯一 `i`；删除/增加章节后所有 `q.c` 已重新对齐。
+- [ ] 运行过 `python source/port_build.py`（或已 push 等 Actions）。
+- [ ] `port-report.json` 题量/章数变化和用户要求一致。
+- [ ] 用户确认删除/改答案等高风险操作。
+- [ ] 告诉用户：网址不变；访客刷新即可；作答记录仍只在本机。
+- [ ] 如果没权限：给出精确的下一步和截图请求，不假装完成。
+
+## 附：当前四套的 `ls_key` / 数据 / 配置
+
+| 目录 / URL | 数据文件 | 配置 | localStorage key |
+| --- | --- | --- | --- |
+| `xk306/` | `source/data/xy306.data.json` | `source/config/xk306.json` | `xk306_v2` |
+| `neike/` | `source/data/nk.data.json` | `source/config/neike.json` | `nk_v1` |
+| `waike/` | `source/data/wk.data.json` | `source/config/waike.json` | `wkt_v1` |
+| `shenjing/` | `source/data/neuro.data.json` | `source/config/shenjing.json` | `sjbx_v1` |
+
+新题库：`source/new-banks/<slug>.json` → 自动 `ls_key = mq_<slug>_v1`（若 config 没写）。务必自己写一个唯一的 `ls_key`。
