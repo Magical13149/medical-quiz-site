@@ -28,16 +28,25 @@
 2. 把文件拖进去。**覆盖旧题**时要同名同位置；新加文件就放在对应文件夹里。
 3. 底部写一句“改了什么” → **Commit changes** → 等 1–2 分钟刷新网站。
 
+## 从 PDF 新建一整套题库（主页会自动多一栏）
+
+1. 把 PDF 连同 [`source/new-banks/AI_PROMPT.md`](https://github.com/Magical13149/medical-quiz-site/blob/main/source/new-banks/AI_PROMPT.md) 的提示词一起交给 AI，让它输出**一个 JSON**（里面含 `config` 和 `data`）。
+2. 把 JSON 存成小写拼音文件名，例如 `yaolixue.json`。
+3. 在 GitHub 打开 `source/new-banks/` → **Add file → Upload files** → 拖入这个 JSON → **Commit changes**。
+4. 等 1–2 分钟。Actions 会自动生成新题库页 `/<文件名>/`，并在主页自动多一张卡片（题数、章数、简介都从你的 JSON 里取）。
+
+想改主页卡片的名字、emoji、标签、简介：改 JSON 里的 `config.home`。可以照 `source/new-banks/_template.json` 的格式；所有字段在 AI 提示词里写全了。主页自动生成，**不需要手改 index.html**。
+
 ## 改功能 / 改样式
 
 - 页面外壳（样式、按钮、脚本）都在 `source/template.html`。
 - 把数据灌进模板的脚本是 `source/port_build.py`。
-- 目录页是根目录的 `index.html`。
+- 目录页模板是 `source/home.template.html`；四套老题库的卡片文案在 `source/home-meta.json`，新题库的卡片在它 JSON 的 `config.home` 里。
 - 大改建议先开一个分支（**Create a new branch**），改完提 **Pull request** 让站主检查后再合并。只是一两道小题就不用这么麻烦，直接 commit 到 main 就行。
 
-## 注意（三条）
+## 注意
 
-- 不要直接改 `xk306/`、`neike/`、`waike/`、`shenjing/` 里的 `index.html`：那些是自动生成的，下次构建会覆盖。要改题，改 `source/data/`。
+- 不要直接改根目录 `index.html`，也不要改 `xk306/`、`neike/`、`waike/`、`shenjing/` 里的 `index.html`：那些是自动生成的，下次构建会覆盖。要改题，改 `source/data/`；要改目录页，改 `source/home.template.html`。
 - 不要改 `source/config/*.json` 里的 `ls_key`（`xk306_v2`、`nk_v1`、`wkt_v1`、`sjbx_v1`）——会让大家的答题记录对不上。
 - 这是公开仓库，任何拿到链接的人都能看到题目；别把私密文件传进去。改坏了也不用怕，GitHub 有历史记录，可以恢复。
 

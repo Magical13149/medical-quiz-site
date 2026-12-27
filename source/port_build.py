@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把同学四套题库的 DATA 原样移植到我们自己最新的 medical-quiz-site 模板。
+"""把题库 DATA + CFG 注入模板，并生成主页目录卡片。
 
-为什么不直接再跑 build_site.py：
-- 同学四套的数据已经有自己的题目 i、章节 c、考频 f/fr/tag 等；重跑 assign_ids 会改题号，
-  重跑 attach_frequency 会把神经病学原有的考频改掉。
-- 所以这里只做「校验 + 直接注入模板」，不重算、不改动题目数据。
+四套老题库：source/data 与 source/config 里那四套（保持原来的 ID、考频不动）。
+新题库：放在 source/new-banks/<slug>/data.json + config.json 里，构建时会自动发现；
+       会自动补题目 i、补 pian，并出现在主页上（可加 config.home 定制卡片）。
 """
 from __future__ import annotations
 
+import html
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT.parent
 TEMPLATE = ROOT / 'template.html'
+HOME_TEMPLATE = ROOT / 'home.template.html'
+HOME_META = ROOT / 'home-meta.json'
 sys.path.insert(0, str(ROOT))
 
-from medqb_common import validate  # noqa: E402
+from medqb_common import assign_ids, validate  # noqa: E402
 
-BANKS = [
+LEGACY_BANKS = [
     ('xk306', 'data/xy306.data.json', 'config/xk306.json'),
     ('neike', 'data/nk.data.json', 'config/neike.json'),
     ('waike', 'data/wk.data.json', 'config/waike.json'),
@@ -36,6 +39,127 @@ FIELDS = [
     ('hot_hint', 'hotHint'), ('search_hint', 'searchHint'),
 ]
 
+NEW_DEFAULTS = {
+    'subtitle': '',
+    'home_note_html': '题目来自上传材料；答案未逐题核对教材。',
+    'about_html': '',
+    'ls_key': '',
+    'export_name': '',
+    'real_stat_label': '道真题',
+    'real_card_title': '真题专练',
+    'real_card_sub': '带年份/真题标记的题',
+    'real_filter_label': '只看真题',
+    'hot_title': '考频较高的章节',
+    'hot_hint': '按参考权重排序，仅供参考，不是官方考频',
+    'search_hint': '搜索题干、选项、解析',
+}
+
+PALETTE = ['#2563eb', '#0ea5a4', '#2f855a', '#7c3aed', '#b45309', '#be123c', '#0e7490', '#4f46e5']
+
+
+def default_config(slug: str, cfg: dict) -> dict:
+    cfg = dict(cfg)
+    if not cfg.get('title'):
+        cfg['title'] = slug + '题库'
+    if not cfg.get('subject'):
+        cfg['subject'] = cfg['title'].replace('题库', '') or slug
+    for key, val in NEW_DEFAULTS.items():
+        if not cfg.get(key):
+            cfg[key] = val
+    if not cfg.get('ls_key'):
+        # 新题库默认 key，建议同学自己写一个唯一的 mq_<slug>_v1
+        cfg['ls_key'] = 'mq_' + ''.join(ch if ch.isalnum() else '_' for ch in slug.lower()) + '_v1'
+    if not cfg.get('export_name'):
+        cfg['export_name'] = cfg['subject'] + '错题清单.txt'
+    return cfg
+
+
+SLUG_RE = re.compile(r'^[a-z0-9][a-z0-9_-]*$')
+
+
+def _make_new_bank(slug, data, cfg, data_rel='', cfg_rel=''):
+    if not SLUG_RE.match(slug):
+        print('WARN：新题库文件名必须是小写英文/数字（slug），已跳过：', slug)
+        return None
+    cfg = default_config(slug, cfg or {})
+    qs = data.get('q') or [] if isinstance(data, dict) else []
+    if not isinstance(qs, list) or not qs:
+        print('WARN：新题库没有 q，已跳过：', slug)
+        return None
+    # 新题库：允许 AI 没给 i；这里统一补。老四套不走这里。
+    assign_ids(qs)
+    data.setdefault('ch', [])
+    for c in data['ch']:
+        c.setdefault('p', '未分类')
+    if not data.get('pian'):
+        data['pian'] = list(dict.fromkeys(c['p'] for c in data['ch'])) or ['未分类']
+    for q in qs:
+        if isinstance(q.get('c'), int) and q['c'] >= len(data['ch']):
+            raise SystemExit(f'{slug}：题目 {q.get("i")} 的章节下标 c 越界')
+    return {'slug': slug, 'data': data, 'cfg': cfg, 'is_new': True,
+            'data_rel': data_rel, 'cfg_rel': cfg_rel}
+
+
+def load_new_banks():
+    """支持两种放法：
+    1) 单文件：source/new-banks/<slug>.json = {"config": {...}, "data": {...}}
+    2) 目录：source/new-banks/<slug>/data.json + config.json
+    """
+    out = []
+    d = ROOT / 'new-banks'
+    if not d.exists():
+        return out
+    for p in sorted(x for x in d.iterdir() if not x.name.startswith('_') and not x.name.startswith('.')):
+        try:
+            if p.is_dir():
+                data_p, cfg_p = p / 'data.json', p / 'config.json'
+                if not data_p.exists() or not cfg_p.exists():
+                    print('WARN：新题库目录缺少 data.json/config.json，已跳过：', p.name)
+                    continue
+                data = json.loads(data_p.read_text(encoding='utf-8'))
+                cfg = json.loads(cfg_p.read_text(encoding='utf-8'))
+                bank = _make_new_bank(p.name, data, cfg, str(data_p.relative_to(ROOT)),
+                                      str(cfg_p.relative_to(ROOT)))
+            elif p.suffix.lower() == '.json':
+                payload = json.loads(p.read_text(encoding='utf-8'))
+                bank = _make_new_bank(p.stem, payload.get('data') or {},
+                                      payload.get('config') or {}, str(p.relative_to(ROOT)))
+            else:
+                continue
+        except Exception as e:  # 某个坏文件不该拖垮其它题库
+            print('WARN：新题库读取失败，已跳过：', p.name, e)
+            continue
+        if bank:
+            out.append(bank)
+    return out
+
+
+def card_html(slug: str, data: dict, cfg: dict, home: dict, idx: int) -> str:
+    title = str(home.get('title') or cfg.get('title') or slug)
+    icon = str(home.get('icon') or '📚')
+    tag = str(home.get('tag') or '')
+    desc = str(home.get('desc') or cfg.get('subtitle') or '')
+    extra = home.get('extra') or []
+    if isinstance(extra, str):
+        extra = [extra]
+    color = str(home.get('color') or PALETTE[idx % len(PALETTE)])
+    soft = str(home.get('soft') or (color + '1f'))
+    total, chapters = len(data.get('q') or []), len(data.get('ch') or [])
+    esc = lambda s: html.escape(str(s), quote=True)
+    chips = [f'<span><b>{total}</b> 题</span>', f'<span><b>{chapters}</b> 章</span>']
+    chips += ['<span>' + esc(x) + '</span>' for x in extra]
+    tag_html = (f'<span class="tag">{esc(tag)}</span>' if tag else '')
+    return (
+        f'    <a class="card" href="./{esc(slug)}/" data-key="{esc(slug)}" data-name="{esc(title)}">\n'
+        f'      <span class="bar" style="background:{esc(color)}" aria-hidden="true"></span>\n'
+        f'      <div class="top"><div class="icon" style="background:{esc(soft)}">{icon}</div>'
+        f'<div><h2>{esc(title)}{tag_html}</h2></div></div>\n'
+        f'      <div class="meta">{"".join(chips)}</div>\n'
+        f'      <p class="desc">{esc(desc)}</p>\n'
+        f'      <div class="go">进入题库 →</div>\n'
+        f'    </a>'
+    )
+
 
 def main():
     template = TEMPLATE.read_text(encoding='utf-8')
@@ -43,11 +167,20 @@ def main():
         if token not in template:
             raise SystemExit('模板里找不到占位符 ' + token)
 
+    home_meta = json.loads(HOME_META.read_text(encoding='utf-8'))
     report = {'generated_at': '2026-12-27', 'banks': {}}
-    for slug, data_rel, cfg_rel in BANKS:
+    cards = []
+    all_banks = []
+
+    for slug, data_rel, cfg_rel in LEGACY_BANKS:
         data = json.loads((ROOT / data_rel).read_text(encoding='utf-8'))
         cfg = json.loads((ROOT / cfg_rel).read_text(encoding='utf-8'))
+        all_banks.append({'slug': slug, 'data': data, 'cfg': cfg, 'is_new': False})
 
+    all_banks += load_new_banks()
+
+    for idx, bank in enumerate(all_banks):
+        slug, data, cfg = bank['slug'], bank['data'], bank['cfg']
         qs = data['q']
         all_ids = [q['i'] for q in qs]
         for q in qs:
@@ -64,24 +197,22 @@ def main():
         front = {}
         for src_key, dst_key in FIELDS:
             front[dst_key] = cfg.get(src_key, '')
-        # 新模板 realCardSub 必须有值；原来的旧页没有这项时给个稳妥默认。
         if not front['realCardSub']:
             front['realCardSub'] = '带年份/真题标记的题'
-        # old pages had no aboutHTML -> let the new template fall back to its generic note
-        front['aboutHTML'] = cfg.get('about_html', '') or ''
 
-        html = (template
+        page = (template
                 .replace('__SUBJECT__', cfg['title'])
                 .replace('__CFG__', json.dumps(front, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
                 .replace('__DATA__', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
         out = SITE / slug / 'index.html'
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(html, encoding='utf-8')
+        out.write_text(page, encoding='utf-8')
 
         report['banks'][slug] = {
             'title': cfg['title'],
             'source_url': cfg.get('source_url'),
             'ls_key': cfg['ls_key'],
+            'is_new': bank['is_new'],
             'top_level_questions': len(qs),
             'sub_questions': sum(len(q.get('it') or []) for q in qs),
             'chapters': len(data.get('ch', [])),
@@ -97,12 +228,30 @@ def main():
             'validate_pending': vreport['pending'],
             'preserved_frequency_chapters': sum(1 for c in data.get('ch', []) if c.get('f') is not None),
             'html_bytes': out.stat().st_size,
+            'error_blocks': len(bad),
         }
+
+        home = home_meta.get(slug) or {}
+        if bank['is_new']:
+            home = dict(home, **(cfg.get('home') or {}))
+        cards.append(card_html(slug, data, cfg, home, idx))
         print(slug, cfg['title'], 'q=', len(qs), 'types=', types, 'problems=', vreport['problems'])
+
+    home_template = HOME_TEMPLATE.read_text(encoding='utf-8')
+    total_q = sum(len(b['data'].get('q') or []) for b in all_banks)
+    total_ch = sum(len(b['data'].get('ch') or []) for b in all_banks)
+    (SITE / 'index.html').write_text(
+        home_template
+        .replace('__TOTAL__', str(total_q))
+        .replace('__BANKS__', str(len(all_banks)))
+        .replace('__CHAPTERS__', str(total_ch))
+        .replace('__CARDS__', '\n\n'.join(cards)),
+        encoding='utf-8')
+    report['home'] = {'banks': len(all_banks), 'questions': total_q, 'chapters': total_ch}
 
     (ROOT / 'port-report.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print('wrote', ROOT / 'port-report.json')
+    print('wrote', ROOT / 'port-report.json', '/', SITE / 'index.html')
 
 
 if __name__ == '__main__':

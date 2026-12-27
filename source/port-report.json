@@ -5,6 +5,7 @@
    "title": "西医综合 306 真题题库",
    "source_url": "https://4mtydrxkdep34.doubao.link/app/app_17mrm7j30y6",
    "ls_key": "xk306_v2",
+   "is_new": false,
    "top_level_questions": 5130,
    "sub_questions": 0,
    "chapters": 65,
@@ -24,12 +25,14 @@
    "validate_with_year": 5130,
    "validate_pending": 152,
    "preserved_frequency_chapters": 65,
-   "html_bytes": 1979258
+   "html_bytes": 1980063,
+   "error_blocks": 29
   },
   "neike": {
    "title": "内科学题库",
    "source_url": "https://4mtydrxkdep34.doubao.link/app/app_17msw2fd29g",
    "ls_key": "nk_v1",
+   "is_new": false,
    "top_level_questions": 2074,
    "sub_questions": 0,
    "chapters": 57,
@@ -51,12 +54,14 @@
    "validate_with_year": 0,
    "validate_pending": 0,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 1054228
+   "html_bytes": 1055033,
+   "error_blocks": 6
   },
   "waike": {
    "title": "外科学题库",
    "source_url": "https://4mtydrxkdep34.doubao.link/app/app_17msxumyd39",
    "ls_key": "wkt_v1",
+   "is_new": false,
    "top_level_questions": 4091,
    "sub_questions": 882,
    "chapters": 52,
@@ -84,12 +89,14 @@
    "validate_with_year": 0,
    "validate_pending": 5,
    "preserved_frequency_chapters": 0,
-   "html_bytes": 4605177
+   "html_bytes": 4605982,
+   "error_blocks": 123
   },
   "shenjing": {
    "title": "神经病学题库",
    "source_url": "https://4mtydrxkdep34.doubao.link/app/app_17mre4c8kqy",
    "ls_key": "sjbx_v1",
+   "is_new": false,
    "top_level_questions": 2795,
    "sub_questions": 0,
    "chapters": 19,
@@ -110,7 +117,13 @@
    "validate_with_year": 0,
    "validate_pending": 206,
    "preserved_frequency_chapters": 19,
-   "html_bytes": 1240656
+   "html_bytes": 1241461,
+   "error_blocks": 0
   }
+ },
+ "home": {
+  "banks": 4,
+  "questions": 14090,
+  "chapters": 193
  }
 }
