@@ -46,6 +46,7 @@
 | 改旧题、批量增删改题 / 答案 / 解析 | `source/data/` 下对应题库的 `.data.json` | Actions 自动重建，旧链接不变 |
 | 改一套题库的标题、文案、标签、免责声明 | `source/config/` 下对应的 `.json` | 同上 |
 | 从 PDF / Word 新建一整套题库 | 新增 `source/new-banks/<slug>.json`（或 `<slug>/data.json` + `config.json`） | 自动生成 `/<slug>/` 新页面，并在主页多一张卡片，不用改 `port_build.py` |
+| 给题库加「套卷」整卷模式 | 题库 JSON 的 `data.papers`（老题库放 `source/data/*.data.json` 顶层的 `papers`） | 题库首页/顶栏出现「套卷」：一页向下作答、交卷自动判分 |
 | 改页面功能 / 样式 / 配色 | `source/template.html`（题库页）、`source/home.template.html`（目录页） | 四套题库页 / 目录页一起更新 |
 | 改主页老四套题库的卡片文案 | `source/home-meta.json` | 主页自动重建 |
 | 改提纲模块、上传者分区、9 份精编内容 | `outline/**`（手写静态页，不走 `port_build.py`） | 直接发布；9 份精编的返回菜单细节见 AI_RUNBOOK 第 12 节 |
