@@ -1,16 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="eye">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem("wk-outline-theme");if(t==="light"||t==="eye"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>我的医学题库 · 目录</title>
 <style>
   :root{
     --bg:#f3f5f8; --panel:#ffffff; --ink:#17202b; --muted:#637084;
     --line:#e3e8f0; --brand:#2563eb; --shadow:0 1px 2px rgba(16,32,64,.05),0 14px 36px rgba(16,32,64,.08);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{--bg:#0e1420;--panel:#161f2e;--ink:#e8eef8;--muted:#93a1b5;--line:#233047;--brand:#6f9bff;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 36px rgba(0,0,0,.35);}
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
@@ -53,6 +52,19 @@
   footer{margin-top:28px;color:var(--muted);font-size:12.5px;line-height:1.75}
   footer p{margin:0 0 5px}
   code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.94em;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:5px;padding:1px 5px}
+
+  /* 配色：清爽 / 护眼 / 夜间（与精编页共用 wk-outline-theme） */
+  html[data-theme="eye"]{--bg:#e6eee0;--panel:#f8fbf4;--ink:#1f2a22;--muted:#6d7c6d;--line:#d3dfca;--brand:#2f7a54;--shadow:0 1px 2px rgba(40,60,45,.05),0 8px 22px rgba(40,60,45,.06)}
+  html[data-theme="light"]{--bg:#fbfaf6;--panel:#fff;--ink:#22211d;--muted:#8b8a80;--line:#e6e3d9;--brand:#2f6df6;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05)}
+  html[data-theme="dark"]{--bg:#0d1014;--panel:#151a21;--ink:#e9edf3;--muted:#7d8797;--line:#232b36;--brand:#7ea6ff;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35)}
+  html{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+  .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .head-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;gap:8px;flex:none}
+  .theme-btn{font-family:inherit;display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow)}
+  .theme-btn:hover{border-color:var(--brand);color:var(--brand)}
+  .theme-btn:focus-visible{outline:3px solid #95b8ff;outline-offset:3px}
+  .toprow .theme-btn{padding:7px 11px;border-radius:10px;font-size:13px;box-shadow:none}
+
 </style>
 </head>
 <body>
@@ -64,7 +76,10 @@
         <h1>我的医学题库</h1>
         <p class="lead">题库各自独立，点进去就能刷题；作答记录保存在自己的浏览器里。</p>
       </div>
+      <div class="head-actions">
       <a class="outline-entry" href="./outline/" title="进入提纲总目录">📝 提纲模块 <span class="oe-arrow" aria-hidden="true">→</span></a>
+        <button class="theme-btn" id="themeBtn" type="button" onclick="themeCycle()" title="切换配色（清爽 / 护眼 / 夜间）" aria-label="切换配色">护眼</button>
+      </div>
     </div>
     <div class="stats" aria-label="题库统计">
       <span><b>__TOTAL__</b>道题</span>
@@ -108,5 +123,27 @@ __CARDS__
   }catch(e){}
 })();
 </script>
+
+<script>
+(function(){
+  var NAMES={light:'清爽',eye:'护眼',dark:'夜间'};
+  var ORDER=['eye','light','dark'];
+  var btn=document.getElementById('themeBtn');
+  function apply(t){
+    if(!NAMES[t]) t='eye';
+    document.documentElement.setAttribute('data-theme',t);
+    if(btn){ btn.textContent=NAMES[t]; btn.setAttribute('aria-label','切换配色：当前'+NAMES[t]); }
+    try{ localStorage.setItem('wk-outline-theme',t); }catch(e){}
+  }
+  window.themeCycle=function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'eye';
+    var i=ORDER.indexOf(cur);
+    apply(ORDER[(i+1)%ORDER.length]);
+  };
+  var cur='eye'; try{ cur=localStorage.getItem('wk-outline-theme')||'eye'; }catch(e){}
+  apply(NAMES[cur]?cur:'eye');
+})();
+</script>
+
 </body>
 </html>

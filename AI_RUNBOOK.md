@@ -298,3 +298,9 @@ AI 要输出：
 | `shenjing/` | `source/data/neuro.data.json` | `source/config/shenjing.json` | `sjbx_v1` |
 
 新题库：`source/new-banks/<slug>.json` → 自动 `ls_key = mq_<slug>_v1`（若 config 没写）。务必自己写一个唯一的 `ls_key`。
+
+## 11. 配色切换（2026-12-27 新增）
+
+- 页面主题：`data-theme` 为 `eye`（护眼，默认）/ `light`（清爽）/ `dark`（夜间），存于 `localStorage["wk-outline-theme"]`，与 9 份精编页共用。
+- 题库页主题在 `source/template.html` 的 `:root,html[data-theme="eye"]` / `html[data-theme="light"]` / `html[data-theme="dark"]` 变量；顶栏有 `#themeBtn`（`themeCycle()`）。主页模板和 outline 页也带同样的三套变量和 `themeBtn`。
+- 改配色时改这三组变量即可；别删掉 `data-theme` 属性和切换脚本。
