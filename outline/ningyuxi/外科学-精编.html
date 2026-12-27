@@ -608,9 +608,12 @@ sub{vertical-align:sub}
 .bn-sub .bn-item{font-size:13px;padding:7px 10px}
 .bn-group:hover>.bn-sub,.bn-group.open>.bn-sub,.bn-group:focus-within>.bn-sub{display:block}
 .bn-hr{height:1px;background:var(--line);margin:5px 4px}
+/* 返回菜单展开时层级高于目录收起键，菜单会盖住 ◀，避免浮在菜单上被误触 */
+.aside-toggle{z-index:55}
 @media (max-width:640px){
   .backnav-panel{max-width:84vw}
   .bn-sub{position:static;left:auto;top:auto;width:100%;min-width:0;max-width:none;margin:2px 0 4px 8px;padding:2px 0 2px 8px;border:0;border-left:2px solid var(--line);border-radius:0;box-shadow:none}
+  .bn-sub .bn-sub{margin-left:14px}
   .bn-group:hover>.bn-sub{display:none}
   .bn-group.open>.bn-sub,.bn-group:focus-within>.bn-sub{display:block}
 }
@@ -627,30 +630,28 @@ sub{vertical-align:sub}
         <div class="bn-group">
           <a class="bn-item bn-parent" href="../">📝 提纲总目录 <span class="bn-chev" aria-hidden="true">▸</span></a>
           <button class="bn-caret" type="button" aria-label="展开提纲分区" aria-expanded="false">▾</button>
-          <div class="bn-sub" role="menu">
-            <a class="bn-item" href="../ningyuxi/">宁雨昔</a>
+          <div class="bn-sub" role="menu" aria-label="提纲分区">
+            <div class="bn-group">
+              <a class="bn-item bn-parent" href="../ningyuxi/">宁雨昔 <span class="bn-chev" aria-hidden="true">▸</span></a>
+              <button class="bn-caret" type="button" aria-label="展开宁雨昔的提纲" aria-expanded="false">▾</button>
+              <div class="bn-sub" role="menu" aria-label="宁雨昔的提纲">
+            <a class="bn-item" href="./儿科学-精编.html">儿科学</a>
+            <a class="bn-item" href="./耳鼻喉科学-精编.html">耳鼻喉科学</a>
+            <a class="bn-item" href="./妇产科学-精编.html">妇产科学</a>
+            <a class="bn-item" href="./核医学-精编.html">核医学</a>
+            <a class="bn-item" href="./精神病学-精编.html">精神病学</a>
+            <a class="bn-item" href="./内科学-精编（完整版）.html">内科学（完整版）</a>
+            <a class="bn-item" href="./皮肤性病学-精编.html">皮肤性病学</a>
+            <a class="bn-item" href="./外科学-精编.html">外科学</a>
+            <a class="bn-item" href="./眼科学-精编.html">眼科学</a>
+              </div>
+            </div>
             <a class="bn-item" href="../sanae333/">sanae333</a>
             <a class="bn-item" href="../umikaaaa/">umikaaaa</a>
             <a class="bn-item" href="../sudingfang/">苏定方</a>
           </div>
         </div>
         <a class="bn-item" href="../../">🧭 刷题总目录</a>
-        <div class="bn-hr"></div>
-        <div class="bn-group">
-          <a class="bn-item bn-parent" href="../ningyuxi/">👤 宁雨昔 <span class="bn-chev" aria-hidden="true">▸</span></a>
-          <button class="bn-caret" type="button" aria-label="展开宁雨昔的提纲" aria-expanded="false">▾</button>
-          <div class="bn-sub" role="menu">
-        <a class="bn-item" href="./儿科学-精编.html">儿科学</a>
-        <a class="bn-item" href="./耳鼻喉科学-精编.html">耳鼻喉科学</a>
-        <a class="bn-item" href="./妇产科学-精编.html">妇产科学</a>
-        <a class="bn-item" href="./核医学-精编.html">核医学</a>
-        <a class="bn-item" href="./精神病学-精编.html">精神病学</a>
-        <a class="bn-item" href="./内科学-精编（完整版）.html">内科学（完整版）</a>
-        <a class="bn-item" href="./皮肤性病学-精编.html">皮肤性病学</a>
-        <a class="bn-item" href="./外科学-精编.html">外科学</a>
-        <a class="bn-item" href="./眼科学-精编.html">眼科学</a>
-          </div>
-        </div>
       </div>
     </div>
     <div class="brand">
@@ -4098,13 +4099,22 @@ sub{vertical-align:sub}
   }
   btn.addEventListener('click', function(e){ e.stopPropagation(); setOpen(!nav.classList.contains('open')); });
   document.addEventListener('click', function(e){ if(!nav.contains(e.target)) setOpen(false); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      if(nav.contains(document.activeElement)) document.activeElement.blur();
+      setOpen(false);
+    }
+  });
   nav.querySelectorAll('.bn-caret').forEach(function(c){
     c.addEventListener('click', function(e){
       e.preventDefault(); e.stopPropagation();
       var g=c.closest('.bn-group');
       var o=g.classList.toggle('open');
       c.setAttribute('aria-expanded', o ? 'true' : 'false');
+      if(!o){
+        g.querySelectorAll('.bn-group.open').forEach(function(x){ x.classList.remove('open'); });
+        g.querySelectorAll('.bn-caret').forEach(function(x){ x.setAttribute('aria-expanded','false'); });
+      }
     });
   });
   var back=nav.querySelector('[data-back]');

@@ -327,10 +327,11 @@ AI 要输出：
 ### 9 份精编页里的「← 返回」菜单（重要）
 
 - 每份精编页顶栏最左都有：`#backnav`（按钮 `#backnavBtn`）→ `#backnavPanel`；对应样式 `<style id="backnavStyle">`、脚本 `<script id="backnavScript">`。这些是在原文件基础上**注入**的，不是原模板自带。
-- 一级：↩ 回到上一步（`history.back()`，没有历史时回 `../`）、📝 提纲总目录（`../`）、🧭 刷题总目录（`../../`）、👤 宁雨昔（`../ningyuxi/`）。
+- 一级：↩ 回到上一步（`history.back()`，没有历史时回 `../`）、📝 提纲总目录（`../`）、🧭 刷题总目录（`../../`）。
 - 「提纲总目录」悬停/▾ 的二级：宁雨昔、sanae333、umikaaaa、苏定方。
-- 「宁雨昔」悬停/▾ 的二级：9 科（链接 `./文件名.html`；当前页由 JS 标 `is-cur` / `aria-current="page"`）。
-- 桌面 `:hover` 展开；窄屏用 `.bn-caret` 点开（`.bn-group.open`）；`Esc` 或点外面关闭。
-- **如果从桌面原件重新覆盖这几个 html，backnav 会被冲掉**。先给 DOM 注入同样的 `#backnavStyle`（在 `</head>` 前）、`#backnav`（在 `<div class="topbar-in">` 后）、`#backnavScript`（在 `</body>` 前）；注入脚本当时在 `tmp/inject_backnav.js`（**不在仓库里**，可能只在旧工作区）。`HANDOFF.md` 有记录；也可照现有 9 份文件里相同片段复制。
+- 二级里的「宁雨昔」悬停/▾ 再在它右边展开三级：9 科（链接 `./文件名.html`；当前页由 JS 标 `is-cur` / `aria-current="page"`）；其余 3 个分区是直接链接。
+- 桌面 `:hover` 逐级展开；窄屏用 `.bn-caret` 逐级点开（`.bn-group.open`，≤640px 内联缩进）；`Esc` 或点外面关闭（Esc 同时 blur，避免 `:focus-within` 撑住面板）。
+- `.aside-toggle` 在 `#backnavStyle` 里设 `z-index:55`，低于顶栏 `.topbar` 的 60：返回面板/二级展开时会盖住目录收起键，不会浮在菜单上被误触；菜单收起后收起键正常。
+- **如果从桌面原件重新覆盖这几个 html，backnav 会被冲掉**。注入/更新脚本：`projects/quiz-site/tools/inject_backnav.js`（幂等，已有块会原地替换；从工作区根目录运行）；验证脚本：`projects/quiz-site/tools/verify_backnav.js`。`tmp/inject_backnav.js` 也有同一份。
 - 其它说明：9 份精编页自带的收藏/草稿/笔迹 key 原本就带 `location.pathname` 作 scope，同域名下不会互相串；主题 key `wk-outline-theme` 是故意共用的。别改它们的存储逻辑。
 - 9 份文件很大（最大 32.8 MB），改的时候用脚本/文本替换，别用编辑器全文渲染；改完最好用无头浏览器抽查菜单/链接。 
