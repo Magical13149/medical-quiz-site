@@ -124,6 +124,35 @@
    "error_blocks": 0,
    "papers": []
   },
+  "binglixue": {
+   "title": "病理学题库",
+   "source_url": null,
+   "ls_key": "mq_binglixue_v1",
+   "is_new": true,
+   "top_level_questions": 3120,
+   "sub_questions": 0,
+   "chapters": 20,
+   "pians": 1,
+   "types": {
+    "M": 559,
+    "S": 2561
+   },
+   "id_duplicates": 0,
+   "validate_total": 3120,
+   "validate_problems": {
+    "选项异常": 54,
+    "结构不全": 14
+   },
+   "validate_duplicate": 0,
+   "validate_real": 0,
+   "validate_case": 138,
+   "validate_with_year": 0,
+   "validate_pending": 0,
+   "preserved_frequency_chapters": 0,
+   "html_bytes": 1318881,
+   "error_blocks": 68,
+   "papers": []
+  },
   "jingshen": {
    "title": "精神病学历年真题",
    "source_url": null,
@@ -205,6 +234,64 @@
     }
    ]
   },
+  "neike-ykb": {
+   "title": "内科学题库",
+   "source_url": null,
+   "ls_key": "mq_neike_ykb_v1",
+   "is_new": true,
+   "top_level_questions": 6815,
+   "sub_questions": 0,
+   "chapters": 138,
+   "pians": 9,
+   "types": {
+    "S": 6279,
+    "M": 536
+   },
+   "id_duplicates": 0,
+   "validate_total": 6815,
+   "validate_problems": {
+    "选项异常": 54,
+    "结构不全": 6
+   },
+   "validate_duplicate": 4,
+   "validate_real": 0,
+   "validate_case": 2558,
+   "validate_with_year": 0,
+   "validate_pending": 0,
+   "preserved_frequency_chapters": 0,
+   "html_bytes": 3304706,
+   "error_blocks": 60,
+   "papers": []
+  },
+  "shenghua": {
+   "title": "生物化学与分子生物学题库",
+   "source_url": null,
+   "ls_key": "mq_shenghua_v1",
+   "is_new": true,
+   "top_level_questions": 2825,
+   "sub_questions": 0,
+   "chapters": 27,
+   "pians": 1,
+   "types": {
+    "S": 2350,
+    "M": 475
+   },
+   "id_duplicates": 0,
+   "validate_total": 2825,
+   "validate_problems": {
+    "选项异常": 65,
+    "结构不全": 3
+   },
+   "validate_duplicate": 1,
+   "validate_real": 0,
+   "validate_case": 25,
+   "validate_with_year": 0,
+   "validate_pending": 0,
+   "preserved_frequency_chapters": 0,
+   "html_bytes": 1293628,
+   "error_blocks": 68,
+   "papers": []
+  },
   "shenjing-xxt": {
    "title": "神经病学·学习通选择题",
    "source_url": null,
@@ -240,11 +327,40 @@
      "sections": 1
     }
    ]
+  },
+  "waike-ykb": {
+   "title": "外科学题库",
+   "source_url": null,
+   "ls_key": "mq_waike_ykb_v1",
+   "is_new": true,
+   "top_level_questions": 4563,
+   "sub_questions": 0,
+   "chapters": 71,
+   "pians": 1,
+   "types": {
+    "S": 4071,
+    "M": 492
+   },
+   "id_duplicates": 0,
+   "validate_total": 4563,
+   "validate_problems": {
+    "选项异常": 35,
+    "结构不全": 3
+   },
+   "validate_duplicate": 4,
+   "validate_real": 0,
+   "validate_case": 1463,
+   "validate_with_year": 0,
+   "validate_pending": 0,
+   "preserved_frequency_chapters": 0,
+   "html_bytes": 2199426,
+   "error_blocks": 38,
+   "papers": []
   }
  },
  "home": {
-  "banks": 6,
-  "questions": 14488,
-  "chapters": 219
+  "banks": 10,
+  "questions": 31811,
+  "chapters": 475
  }
 }
