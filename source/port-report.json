@@ -292,6 +292,35 @@
    "error_blocks": 68,
    "papers": []
   },
+  "shengli": {
+   "title": "生理学题库",
+   "source_url": null,
+   "ls_key": "mq_shengli_v1",
+   "is_new": true,
+   "top_level_questions": 1150,
+   "sub_questions": 0,
+   "chapters": 12,
+   "pians": 1,
+   "types": {
+    "S": 921,
+    "M": 229
+   },
+   "id_duplicates": 0,
+   "validate_total": 1150,
+   "validate_problems": {
+    "选项异常": 7,
+    "结构不全": 4
+   },
+   "validate_duplicate": 8,
+   "validate_real": 0,
+   "validate_case": 0,
+   "validate_with_year": 0,
+   "validate_pending": 163,
+   "preserved_frequency_chapters": 0,
+   "html_bytes": 1693797,
+   "error_blocks": 11,
+   "papers": []
+  },
   "shenjing-xxt": {
    "title": "神经病学·学习通选择题",
    "source_url": null,
@@ -359,8 +388,8 @@
   }
  },
  "home": {
-  "banks": 10,
-  "questions": 31811,
-  "chapters": 475
+  "banks": 11,
+  "questions": 32961,
+  "chapters": 487
  }
 }
