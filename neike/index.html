@@ -26,6 +26,9 @@ body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;font-f
 .wrap{max-width:900px;margin:0 auto;padding:0 16px 90px}
 .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top-in{max-width:900px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.backdir{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--brand-d);text-decoration:none;font-size:18px;line-height:1;font-family:inherit}
+.backdir:hover{background:var(--brand-l);border-color:#bdcec7}
+.backdir:focus-visible{outline:3px solid #95b8ff;outline-offset:2px}
 .brand{font-weight:700;font-size:15px;letter-spacing:.4px;color:var(--brand-d);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px}
 .brand i{width:8px;height:18px;border-radius:3px;background:var(--brand);display:inline-block}
 .tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
@@ -183,6 +186,7 @@ button{font-family:inherit}
 <body>
 <header class="top">
   <div class="top-in">
+    <a class="backdir" href="../" title="返回题库总目录" aria-label="返回题库总目录"><span aria-hidden="true">←</span></a>
     <div class="brand" onclick="go('home')"><i></i>内科学题库</div>
     <nav class="tabs">
       <button class="tab" data-v="home" onclick="go('home')">首页</button>
