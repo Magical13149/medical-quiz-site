@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医学题库</title>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f3f5f2; --panel:#fffefb; --ink:#17201b; --muted:#69746c;
+    --line:#dfe4dc; --accent:#2f6d50; --accent-soft:#e4efe6;
+    --shadow:0 1px 2px rgba(23,32,27,.05),0 16px 42px rgba(23,32,27,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","Noto Sans SC","PingFang SC",sans-serif;}
+  .wrap{max-width:960px;margin:0 auto;padding:clamp(24px,6vw,72px) 20px 64px}
+  header{padding-bottom:22px}
+  .eyebrow{font-size:12px;letter-spacing:.18em;color:var(--muted);margin:0 0 8px}
+  h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+  .lead{color:var(--muted);margin:0;font-size:16px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:13px;color:var(--muted)}
+  .stat b{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:26px}
+  .card{display:block;position:relative;background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:24px 24px 22px;text-decoration:none;color:inherit;box-shadow:var(--shadow);
+    transition:transform .18s ease,border-color .18s ease}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .card:focus-visible{outline:3px solid #95b8a1;outline-offset:3px}
+  .bar{position:absolute;left:0;top:22px;bottom:22px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+  .card:nth-child(2) .bar{background:#b97417}
+  .tag{display:inline-block;font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:2px}
+  .card h2{font-size:23px;line-height:1.35;margin:0 0 8px;letter-spacing:-.01em}
+  .desc{color:var(--muted);font-size:14px;margin:0 0 16px;min-height:48px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;color:var(--muted);font-size:13px}
+  .meta span{background:var(--bg);border-radius:8px;padding:3px 8px}
+  .go{font-weight:650;color:var(--accent);font-size:15px}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer p{margin:0 0 7px}
+  code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.92em;background:#e9ede7;border-radius:5px;padding:1px 5px}
+  @media (prefers-reduced-motion: reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">MEDICAL QUIZ · 刷题</p>
+    <h1>医学题库</h1>
+    <p class="lead">两套刷题页：耳鼻咽喉头颈 80 题、核医学 200 题。一点就刷，手机也能看。</p>
+    <div class="stats" aria-label="站点统计">
+      <span class="stat"><b>2</b>套题库</span>
+      <span class="stat"><b>280</b>道题</span>
+      <span class="stat"><b>18</b>个章节</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="./erbihou/">
+      <span class="bar" aria-hidden="true"></span>
+      <h2>耳鼻咽喉头颈<span class="tag">80 题</span></h2>
+      <p class="desc">按耳科 / 鼻科 / 咽喉 / 头颈整理的 80 道单选，附答案和解析。</p>
+      <div class="meta"><span>80 题</span><span>4 章</span><span>单选</span><span>有解析</span></div>
+      <div class="go">进入题库 →</div>
+    </a>
+
+    <a class="card" href="./heyixue/">
+      <span class="bar" aria-hidden="true"></span>
+      <h2>核医学<span class="tag">200 题</span></h2>
+      <p class="desc">《核医学试题》A 型题 200 道，按 14 章整理，答案来自原卷参考答案。</p>
+      <div class="meta"><span>200 题</span><span>14 章</span><span>A 型题</span><span>原卷答案</span></div>
+      <div class="go">进入题库 →</div>
+    </a>
+  </main>
+
+  <footer>
+    <p><b>说明：</b>题目答案来自原始材料，均未逐题核对教材。核医学的章节归属沿用此前关键词分类，仍待人工确认。</p>
+    <p><b>记录只在本机：</b>作答、错题、收藏分别存在各自站点的浏览器 <code>localStorage</code> 里，换浏览器或清缓存会丢。</p>
+    <p><b>本站是静态页面：</b>把链接分享出去就能打开；题目更新后重新上传即可，网址不变。</p>
+  </footer>
+</div>
+</body>
+</html>

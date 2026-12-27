@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>核医学题库 · 刷题</title>
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root{
+  --bg:#f4f5f2;--card:#fff;--ink:#1b2420;--ink2:#3c4844;--sub:#68736e;--line:#e4e8e3;
+  --brand:#12695b;--brand-d:#0d5044;--brand-l:#e8f3ef;
+  --ok:#1c8a58;--ok-l:#eff9f3;--ok-b:#b9e2cb;
+  --no:#c0392b;--no-l:#fdf5f4;--no-b:#f2c7c0;
+  --exam:#a86400;--exam-l:#fdf4e3;
+  --sh:0 1px 2px rgba(24,40,34,.05),0 6px 18px rgba(24,40,34,.05);
+  --ui-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+html[data-font="song"]{--ui-font:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Source Han Serif CN",SimSun,"宋体",serif}
+html[data-font="kai"]{--ui-font:"Kaiti SC","STKaiti","KaiTi","KaiTi_GB2312","楷体","Noto Serif SC",SimSun,serif}
+html[data-font="song"] body,html[data-font="kai"] body{line-height:1.85}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;font-family:var(--ui-font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 90px}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:900px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:700;font-size:15px;letter-spacing:.4px;color:var(--brand-d);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px}
+.brand i{width:8px;height:18px;border-radius:3px;background:var(--brand);display:inline-block}
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:6px 11px;border-radius:8px;font-size:14px;color:var(--sub);cursor:pointer;white-space:nowrap;border:0;background:none;font-family:inherit}
+.tab.on{background:var(--brand);color:#fff;font-weight:600}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:.2px}
+.sec{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{font-size:17px}
+.sec .hint{font-size:12.5px;color:var(--sub)}
+.muted{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 8px;border-radius:99px;background:#f0f2ef;color:var(--sub);border:1px solid transparent;white-space:nowrap}
+.pill.exam{background:var(--exam-l);color:var(--exam);border-color:#f0dcb8}
+.pill.type{background:var(--brand-l);color:var(--brand-d)}
+.pill.warn{background:var(--no-l);color:var(--no);border-color:var(--no-b)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:14.5px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:#c9d4ce;background:#fbfcfb}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn.pri:hover{background:var(--brand-d);border-color:var(--brand-d)}
+.btn.no{background:var(--no-l);border-color:var(--no-b);color:var(--no)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{margin:18px 0 0;padding:22px;border-radius:18px;background:linear-gradient(135deg,#12695b,#17786a 55%,#1d8a76);color:#fff;box-shadow:0 10px 26px rgba(18,105,91,.22)}
+.hero h1{font-size:23px;letter-spacing:1px}
+.hero p{margin:6px 0 0;font-size:13.5px;opacity:.9}
+.hero .nums{display:flex;gap:24px;margin-top:16px;flex-wrap:wrap}
+.hero .num b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.hero .num span{display:block;font-size:12px;opacity:.82}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.quick .q{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 10px;text-align:center;cursor:pointer;box-shadow:var(--sh);transition:.15s}
+.quick .q:hover{transform:translateY(-1px);border-color:#cfdad4}
+.quick .q b{display:block;font-size:14px;margin-top:4px}
+.quick .q span{font-size:11.5px;color:var(--sub)}
+.quick .q .ic{font-size:19px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13.5px;cursor:pointer;color:var(--ink2);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:#c9d4ce}
+.chip b{font-weight:600}
+.chip i{font-style:normal;color:var(--sub);font-size:12px}
+.pian{margin-top:14px}
+.pian-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);padding:6px 2px;letter-spacing:.5px}
+.pian-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:.15s;min-width:0}
+.ch:hover{border-color:#bcd0c8;box-shadow:var(--sh)}
+.ch .n{font-size:14.5px;font-weight:600;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch .m{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--sub);flex-wrap:wrap}
+.ch .bar{height:4px;border-radius:99px;background:#eef1ee;overflow:hidden}
+.ch .bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.phead{position:sticky;top:47px;z-index:20;background:rgba(244,245,242,.97);backdrop-filter:blur(8px);padding:8px 0 6px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.phead .row{display:flex;align-items:center;gap:10px}
+.phead .cnt{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.phead .prog{flex:1;height:5px;background:#e6eae6;border-radius:99px;overflow:hidden}
+.phead .prog i{display:block;height:100%;background:var(--brand);transition:width .2s}
+.fbar{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+.fbar::-webkit-scrollbar{display:none}
+.fbar .f{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;white-space:nowrap}
+.fbar .f.on{background:var(--brand-l);border-color:#add0c6;color:var(--brand-d);font-weight:600}
+.qcard{padding:18px 18px 16px}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.stem{font-size:16.5px;line-height:1.85;letter-spacing:.2px}
+.case-tag{display:inline-block;font-size:11.5px;padding:0 6px;border-radius:4px;background:#eef3fb;color:#2b5f9e;margin-right:6px;vertical-align:1px}
+.opts{margin-top:16px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15.5px;line-height:1.65;margin-bottom:8px;cursor:pointer;color:var(--ink);transition:.12s}
+.opt:hover{border-color:#c3d2cb;background:#fcfdfc}
+.opt .k{flex:0 0 25px;height:25px;border-radius:50%;border:1px solid #d3dbd7;display:grid;place-items:center;font-size:13px;color:var(--sub);font-weight:600}
+.opt .v{flex:1;min-width:0}
+.opt.sel{border-color:var(--brand);background:var(--brand-l)}
+.opt.sel .k{background:var(--brand);border-color:var(--brand);color:#fff}
+.opt.ok{border-color:var(--ok-b);background:var(--ok-l)}
+.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no-b);background:var(--no-l)}
+.opt.no .k{background:var(--no);border-color:var(--no);color:#fff}
+.opt.dim{opacity:.6}
+.opt.lock{cursor:default}
+.judge{display:flex;gap:10px;margin-top:16px}
+.judge .btn{flex:1;padding:13px;font-size:16px}
+.fb{margin-top:16px;border-radius:12px;padding:14px 15px;border:1px solid var(--line);background:#fff}
+.fb.ok{border-color:var(--ok-b);background:var(--ok-l)}
+.fb.no{border-color:var(--no-b);background:var(--no-l)}
+.fb .res{font-size:14.5px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fb.ok .res{color:var(--ok)}
+.fb.no .res{color:var(--no)}
+.fb .ansline{font-size:14.5px;margin-bottom:10px;line-height:1.75}
+.fb .blk{margin-top:10px}
+.fb .blk .lb{font-size:11.5px;color:var(--sub);letter-spacing:1.5px;margin-bottom:4px}
+.fb .quote{border-left:3px solid #cfd8d3;background:rgba(255,255,255,.72);padding:8px 10px;border-radius:0 8px 8px 0;font-size:14px;line-height:1.78;color:var(--ink2)}
+.fb .loc{font-size:11.5px;color:var(--sub);margin-top:6px}
+.fb .tx{font-size:14.5px;line-height:1.8;color:var(--ink2);white-space:pre-wrap}
+.pnav{display:flex;align-items:center;gap:8px;margin-top:18px}
+.pnav .btn{flex:1;padding:12px}
+.pnav .mini{flex:0 0 auto;padding:12px 14px}
+.sub{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.sub.first{border-top:0;margin-top:16px;padding-top:0}
+.sub .qh{font-size:15.5px;line-height:1.8;margin-bottom:10px}
+.sub .qh b{color:var(--brand-d);margin-right:6px}
+.shared{margin-top:14px;background:#f8faf8;border:1px dashed #d7e0da;border-radius:12px;padding:12px 14px}
+.shared .lb{font-size:11.5px;color:var(--sub);letter-spacing:1.5px;margin-bottom:6px}
+.shared .sl{display:flex;gap:8px;font-size:14.5px;line-height:1.9;color:var(--ink2)}
+.shared .sl b{flex:0 0 16px;color:var(--sub);font-weight:600}
+.letterpick{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}
+.letterpick button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.letterpick button.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+.letterpick button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.letterpick button.no{background:var(--no);border-color:var(--no);color:#fff}
+.row-item{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
+.row-item:last-child{border-bottom:0}
+.row-item:hover{background:#fbfcfb}
+.row-item .idx{font-size:12px;color:var(--no);padding-top:3px;min-width:24px;font-variant-numeric:tabular-nums}
+.row-item .tx{flex:1;min-width:0;font-size:14.5px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row-item .tx em{font-style:normal;background:#fff3c4;padding:0 1px;border-radius:2px}
+.row-item .tag{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.searchbox{display:flex;gap:8px;margin:16px 0 10px}
+.searchbox input{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:11px;font-size:15px;background:#fff;font-family:inherit;outline:none}
+.searchbox input:focus{border-color:#9dc4b8;box-shadow:0 0 0 3px rgba(18,105,91,.08)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}
+.stat b{font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+.empty{padding:44px 20px;text-align:center;color:var(--sub);font-size:14px}
+.note{font-size:13px;color:var(--sub);line-height:1.9;margin:0}
+.note b{color:var(--ink2)}
+.mask{position:fixed;inset:0;background:rgba(20,30,26,.42);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.mask.hide{display:none}
+.sheet{background:#fff;width:100%;max-width:900px;max-height:76vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.sheet h3{padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px;display:flex;align-items:center}
+.sheet h3 button{margin-left:auto}
+.sheet .body{overflow:auto;padding:8px 10px 20px}
+.sheet .item{padding:11px 12px;border-radius:10px;font-size:14.5px;cursor:pointer;display:flex;gap:8px}
+.sheet .item:hover{background:var(--brand-l)}
+.sheet .item.on{background:var(--brand);color:#fff}
+.sheet .item small{color:inherit;opacity:.65;margin-left:auto;font-size:12px;white-space:nowrap}
+.sheet .grp{font-size:12px;color:var(--sub);letter-spacing:1px;padding:12px 12px 4px}
+@media (max-width:640px){
+  .wrap{padding:0 12px 80px}
+  .hero{padding:18px;border-radius:16px}
+  .hero h1{font-size:20px}
+  .quick{grid-template-columns:repeat(2,1fr)}
+  .chs{grid-template-columns:1fr}
+  .qcard{padding:15px 14px}
+  .stem{font-size:16px}
+  .opt{font-size:15.5px;padding:11px 12px}
+  .phead{top:46px}
+}
+/* 字体切换 */
+.fx-fw{position:fixed;right:14px;bottom:88px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fx-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.96);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--sh);display:grid;place-items:center;font-family:inherit}
+.fx-menu{display:none;flex-direction:column;gap:6px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--sh);backdrop-filter:blur(8px)}
+.fx-menu.show{display:flex}
+.fx-menu button{font-family:inherit;font-size:14px;padding:7px 14px;border-radius:8px;border:0;background:none;color:var(--sub);cursor:pointer;white-space:nowrap;text-align:center}
+.fx-menu button.on{background:var(--brand);color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand" onclick="go('home')"><i></i>核医学题库</div>
+    <nav class="tabs">
+      <button class="tab" data-v="home" onclick="go('home')">首页</button>
+      <button class="tab" data-v="wrong" onclick="go('wrong')">错题</button>
+      <button class="tab" data-v="fav" onclick="go('fav')">收藏</button>
+      <button class="tab" data-v="search" onclick="go('search')">搜索</button>
+      <button class="tab" data-v="me" onclick="go('me')">统计</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<div class="fx-fw" id="fxFont">
+  <div class="fx-menu" id="fxMenu">
+    <button data-f="hei">黑体（默认）</button>
+    <button data-f="song">宋体</button>
+    <button data-f="kai">楷体</button>
+  </div>
+  <button class="fx-btn" onclick="fxToggle()" title="切换字体" aria-label="切换字体">字</button>
+</div>
+<div class="mask hide" id="mask" onclick="if(event.target.id==='mask')closeSheet()">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script src="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script id="CFG" type="application/json">{"title":"核医学题库","subtitle":"《核医学试题》A 型题 200 道 · 按 14 章整理 —— 路线 2 · skill 全流程","ls":"mq_heyixue200_v1","homeNote":"题目来自《核医学试题》（raw/zhenTi.docx）的 A 型题 200 道，保留原题号；答案来自原卷「参考答案」，原文没有解析与年份标记。章节归类沿用之前的核医学关键词分类，待人工确认。原文有两处漏题号、五处选项分隔符丢失，解析时已按上下文修复并写入 build/route2-parse-report.json。作答记录只保存在本机浏览器。","aboutHTML":"本页走的是 medical-quiz-site 的全流程：extract_sources.py → parse_zhenti.py → build_site.py。校验启发式对 2 道短选项（如「0」「小」）给了提示，复核后属于正常选项。题目答案来自原卷，未逐题对照教材。记录保存在 localStorage 的 mq_heyixue200_v1。","exportName":"核医学错题清单.txt","realStatLabel":"道带真题标记的题","realCardTitle":"真题专练","realCardSub":"原文没有标记","realFilterLabel":"只看真题（原文未标）","hotTitle":"题量较多的章节","hotHint":"原文没有年份/真题标记，按章节题量排序，仅作参考","searchHint":"搜索题干、选项"}</script>
+<script id="DATA" type="application/json">{"pian":["核医学"],"ch":[{"n":"核医学物理基础","p":"核医学","f":0,"fr":0},{"n":"核医学仪器","p":"核医学","f":0,"fr":0},{"n":"放射性药物","p":"核医学","f":0,"fr":0},{"n":"体外分析技术","p":"核医学","f":0,"fr":0},{"n":"辐射防护","p":"核医学","f":0,"fr":0},{"n":"肿瘤显像","p":"核医学","f":0,"fr":0},{"n":"心血管系统","p":"核医学","f":0,"fr":0},{"n":"神经系统","p":"核医学","f":0,"fr":0},{"n":"骨骼系统","p":"核医学","f":0,"fr":0},{"n":"内分泌系统","p":"核医学","f":0,"fr":0},{"n":"泌尿系统","p":"核医学","f":0,"fr":0},{"n":"消化系统","p":"核医学","f":0,"fr":0},{"n":"呼吸系统","p":"核医学","f":0,"fr":0},{"n":"放射性核素治疗概论","p":"核医学","f":0,"fr":0}],"q":[{"t":"S","c":0,"s":"凡核内具有一定质子数、质量数以及一定能量状态的原子，即称为","o":["元素","核素","同位素","同质异能素","同量异位素"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 1 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0000"},{"t":"S","c":0,"s":"1H、2H、3H、4He、11C、12C、14C一共为几种核素","o":["1种","2种","3种","5种","7种"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 2 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0001"},{"t":"S","c":0,"s":"下列哪组是同位素","o":["131I和131Cs","131I和125I","131I和18F","99Tc和99mTc","99Tc和18F"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 3 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0002"},{"t":"S","c":0,"s":"下列那组是同质异能素","o":["131I和131Cs","131I和125I","131I和18F","99Tc和99mTc","99Tc和18F"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 4 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0003"},{"t":"S","c":0,"s":"下列何种是稳定性核素","o":["11C","12C","13N","14C","15O"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 5 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0004"},{"t":"S","c":0,"s":"下列何组均是放射性核素","o":["1H和2H","1H和3H","2H和3H","1H、2H、3H","3H和32P"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 6 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0005"},{"t":"S","c":0,"s":"原子核放射下列何种粒子为α衰变","o":["4He核","电子","正电子","光子（电磁辐射）","中子"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 7 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0006"},{"t":"S","c":0,"s":"原子核放射下列何种粒子为β-衰变","o":["4He核","电子","正电子","光子（电磁辐射）","中子"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 8 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0007"},{"t":"S","c":0,"s":"原子核放射下列何种粒子为β+衰变","o":["4He核","电子","正电子","光子（电磁辐射）","中子"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 9 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0008"},{"t":"S","c":0,"s":"原子核放射下列何种粒子为γ衰变","o":["4He核","电子","正电子","光子（电磁辐射）","中子"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 10 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0009"},{"t":"S","c":0,"s":"电子俘获是原子核俘获一个","o":["俄歇电子","康普顿电子","核外的内层电子","核外的外层电子","光电子"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 11 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0010"},{"t":"S","c":0,"s":"电子俘获使核内","o":["1个质子变成中子","1个中子变成质子","质子数不变","中子数不变","质子和中子均不变"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 12 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0011"},{"t":"S","c":0,"s":"电子俘获过程中核外电子迁移，其多余能量以下列何种形式放出","o":["散射光子","标识X线","光化辐射","光电子","康普顿电子"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 13 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0012"},{"t":"S","c":0,"s":"下列何种均是激发态核素","o":["99mTc和99Tc","113mIn和113In","99mTc和113mIn","99Tc和113In","：99mTc和113In"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 14 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0013"},{"t":"S","c":0,"s":"激发态的原子核跃迁到基态，其激发能直接传给核外壳层电子，使它能脱离原子核的束缚而成为自由电子，称为","o":["康普顿电子","光电子","俄歇电子","正电子","内转换电子"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 15 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0014"},{"t":"S","c":0,"s":"下列何种射线穿透力最强","o":["α线","负β线","正β线","γ线","内转换电子射线"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 16 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0015"},{"t":"S","c":0,"s":"下列何种射线穿透力最弱","o":["α线","负β线","正β线","γ线","标识X线"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 17 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0016"},{"t":"S","c":0,"s":"下列何种射线电离作用最强","o":["α线","负β线","正β线","γ线","标识X线"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 18 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0017"},{"t":"S","c":0,"s":"下列何种射线电离作用最弱","o":["α线","负β线","正β线","γ线","内转换电子射线"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 19 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0018"},{"t":"S","c":0,"s":"放射性核素的核衰变是总放射性核的数目随时间按下列规律衰减","o":["对数规律","半对数规律","指数规律","半指数规律","无规律"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 20 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0019"},{"t":"S","c":0,"s":"半衰期和衰变常数（λ）的关系是","o":["λ=0.693·T1/2","T1/2=0.693·λ","λ·T1/2=0.693","T1/2-λ=0.693","T1/2+λ=0.693"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 21 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0020"},{"t":"S","c":0,"s":"假如131I的物理半衰期为8天，3.7×107Bq131I经过16天放置后其放射性活度为","o":["0","4.625×106Bq","9.25×106Bq","1.85×107Bq","2.775×107Bq"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 22 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0021"},{"t":"S","c":0,"s":"物理半衰期(T1/2)、生物半衰期（Tb）、有效半衰期（Te）之间的关系是","o":["Te =( T1/2+ Tb)÷(T1/2·Tb)","Te = (T1/2·Tb)÷( T1/2+ Tb)","Tb = ( T1/2+ Te) ÷( T1/2- Te)","Tb = ( T1/2·Te) ÷( T1/2+Te)","Te =( T1/2-Tb)÷(T1/2·Tb)"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 23 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0022"},{"t":"S","c":0,"s":"假如131I的物理半衰期为8d，在甲状腺的Te为6d，可算出131I在甲状腺的Tb为","o":["12 d","18 d","24 d","36 d","48 d"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 24 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0023"},{"t":"S","c":0,"s":"放射性活度为100Bq，其表示每秒钟核衰变数为","o":["1×102次","1×104次","3.7×102次","3.7×104次","3.7×106次"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 25 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0024"},{"t":"S","c":0,"s":"带电粒子通过物质时，由于静电作用，使物质中原子的核外电子摆脱原子核的束缚而成为自由电子，这种作用称为","o":["激发","电离","韧致辐射","康普顿效应","淹没辐射"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 26 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0025"},{"t":"S","c":0,"s":"高速带电粒子穿过原子核电场时受阻，运动方向改变，同时其中一部分动能转化为光子放出称为","o":["康普顿效应","光电效应","韧致辐射","湮没辐射","弹性散射"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 27 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0026"},{"t":"S","c":0,"s":"光子和原子的K层或L层电子相互作用，把其全部能量交给电子，使他脱离原子而运动，称这种电子为","o":["光电子","康普顿电子","内转换电子","俄歇电子","散射光子"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 28 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0027"},{"t":"S","c":0,"s":"光子和原子中的1个电子发生弹性碰撞，光子本身能量减少，改变运动方向，称为","o":["标识X线","康普顿散射电子","光电效应","韧致辐射","湮没辐射"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 29 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0028"},{"t":"S","c":0,"s":"湮没辐射见于下列何种射线与物质的作用","o":["α线","负β线","正β线","γ线","标识X线"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 30 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0029"},{"t":"S","c":0,"s":"下列何种是照射量单位","o":["库仑/kg","西沃特","千电子伏特","戈瑞","Bq"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 31 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0030"},{"t":"S","c":0,"s":"下列何种是吸收剂量单位","o":["库仑/kg","西沃特","千电子伏特","戈瑞","Bq"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 32 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0031"},{"t":"S","c":0,"s":"下列何种是剂量当量单位","o":["库仑/kg","戈瑞","千电子伏特","西沃特","Bq"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 33 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0032"},{"t":"S","c":4,"s":"下列何种是正确的","o":["1戈瑞=1焦耳/克","1戈瑞=1焦耳/千克","1戈瑞=100焦耳/克","1戈瑞=100焦耳/千克","1戈瑞=1尔格/千克"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 34 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0033"},{"t":"S","c":4,"s":"下列何种是正确的","o":["1西沃特=100尔格/克","1西沃特=1尔格/克","1西沃特=1焦耳/克","1西沃特=1尔格/千克","1西沃特=1焦耳/千克"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 35 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0034"},{"t":"S","c":0,"s":"γ照相机进行脏器显像所用放射性药物，其放出射线最宜为","o":["γ射线能量小于100KeV，且伴有β线","γ射线能量100KeV-200KeV，且伴有β线","γ射线能量100KeV-200KeV，不伴有β线","γ射线能量大于200KeV，且伴有β线","γ射线能量大于500KeV，不伴有β线"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 36 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0035"},{"t":"S","c":0,"s":"核医学治疗中所用放射药物，主要利用其放出射线是","o":["α线","β-线","β+线","γ线","康普顿电子射线"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 37 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0036"},{"t":"S","c":0,"s":"下列何种核素发射γ线而同时发射β线","o":["99mTc","113mIn","123I","131I","111In"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 38 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0037"},{"t":"S","c":0,"s":"下列何种放射性核素系反应堆生产","o":["123I","131I","111In","201Tl","67Ga"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 39 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0038"},{"t":"S","c":0,"s":"下列何种核素均需加速器生产","o":["11C、13N、15O、18F","12C、13N、16O、18F","3H、12C、13N、16O","3H、12C、13N、15O","14C、13N、16O、18F"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 40 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0039"},{"t":"S","c":0,"s":"下列何种放射性核素需用核素发生器来获取","o":["125I","123I","131I","99mTc","111In"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 41 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0040"},{"t":"S","c":0,"s":"99mTc及其标记化合物是脏器显像中最常用的放射性药物，99mTc半衰期为","o":["3h","6h","12h","2.7d","8.1d"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 42 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0041"},{"t":"S","c":0,"s":"99mTc的γ射线能量为","o":["81KeV","110KeV","140KeV","270KeV","364KeV"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 43 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0042"},{"t":"S","c":0,"s":"125I是放射免疫测定中标记抗原的常用放射性核素，其半衰期","o":["8d","30d","40d","60d","80d"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 44 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0043"},{"t":"S","c":0,"s":"125I的γ线主要能量为","o":["3.6KeV","36 KeV","81 KeV","136 KeV","364 KeV"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 45 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0044"},{"t":"S","c":8,"s":"99mTcO4-离子在显像中主要用于","o":["肝显像","肾显像","甲状腺显像","骨显像","心肌显像"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 46 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0045"},{"t":"S","c":2,"s":"99mTc胶体在显像中主要用于","o":["肝显像","肾显像","甲状腺显像","骨显像","心肌显像"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 47 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0046"},{"t":"S","c":2,"s":"99mTc标记的DTPA在显像中主要用于","o":["肝显像","肾显像","甲状腺显像","骨显像","心肌显像"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 48 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0047"},{"t":"S","c":9,"s":"99mTc标记的磷酸盐在显像中主要用于","o":["肝显像","肾显像","甲状腺显像","骨显像","肾上腺显像"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 49 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0048"},{"t":"S","c":0,"s":"特定化学形式物质的放射性活度占总放射性活度的比例，称为","o":["放射性比度","放射性核纯度","放射性化学纯度","化学纯度","放射性浓度"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 50 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0049"},{"t":"S","c":1,"s":"下列何种仪器不能用于脏器显像","o":["脏器功能测定仪","脏器扫描仪","γ照相机","正电子照相机","ECT"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 51 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0050"},{"t":"S","c":1,"s":"99mTc标记的MIBI心肌断层显像是采用","o":["扫描机","γ照相机","正电子照相机","SPECT","PECT"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 52 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0051"},{"t":"S","c":1,"s":"18F-脱氧葡萄糖（DG）脑断层显像是采用","o":["脏器功能测定仪","γ照相机","正电子照相机","SPECT","PECT"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 53 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0052"},{"t":"S","c":1,"s":"γ照相机探头有效视野内最大计数率和最小计数率的差异程度，称为","o":["空间分辨率","能量分辨率","固有分辨率","积分均匀度","微分均匀度"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 54 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0053"},{"t":"S","c":1,"s":"γ照相机分辨两个点源或线源最小距离的能力，称为","o":["空间分辨率","能量分辨率","积分均匀度","微分均匀度","固有均匀度"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 55 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0054"},{"t":"S","c":1,"s":"γ照相机均匀度基本要求的指标是","o":["±1%","±2%","±3%","±5%","10%"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 56 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0055"},{"t":"S","c":1,"s":"SPECT均匀度基本要求的指标是","o":["±1%","±2%","±3%","±5%","10%"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 57 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0056"},{"t":"S","c":1,"s":"γ照相机脏器显像在采用平行孔准直器时探头与受检者体表面，在下列何种距离时灵敏度和分辨率均最高","o":["贴近","相距2.5cm","相距5cm","相距10cm","相距大于10cm"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 58 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0057"},{"t":"S","c":1,"s":"旋转中心测定是下列何种仪器的质量控制指标","o":["脏器功能测定仪","扫描机","γ照相机","正电子照相机","SPECT"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 59 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0058"},{"t":"S","c":0,"s":"PECT探测原理是基于","o":["光电效应","康普顿效应","湮没辐射","韧致辐射","电子对生成效应"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 60 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0059"},{"t":"S","c":7,"s":"下列何种脑显像剂能通过血脑屏障","o":["Na99mTcO4","99mTc-DTPA","99mTc-葡萄糖酸盐","99mTc-HMPAO","113mIn-DTPA"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 61 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0060"},{"t":"S","c":7,"s":"下列何种显像剂不能用于脑灌注显像","o":["99mTc-HMPAO","99mTc-ECD","99mTc-MAA","123I-IMP","123I-HIPDM"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 62 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0061"},{"t":"S","c":7,"s":"下列何种脑显像剂不是脑代谢显像剂","o":["18F-DG","13N-NH3","15O2","11C-烷基胺类","123I-IMP"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 63 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0062"},{"t":"S","c":0,"s":"放射性核素脑血管造影系","o":["静态显像","动态显像","断层显像","全身显像","非显像方法"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 64 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0063"},{"t":"S","c":7,"s":"采用不通过血脑屏障的脑显像剂进行脑静态显像阳性病灶放射性一般表现为","o":["减低区","缺损区","浓聚区","同正常","不浓聚"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 65 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0064"},{"t":"S","c":7,"s":"采用不通过血脑屏障显像剂的脑静态显像中脑瘤阳性率与下列关系是","o":["与病理性质有关、与部位和大小无关","与部位有关、与病理性质大小无关","与病灶大小有关、与病理性质和部位无关","与病理性质、大小、部位均有关","与病理性质、大小、部位均无关"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 66 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0065"},{"t":"S","c":7,"s":"采用不通过血脑屏障显像剂的脑静态显像中脑梗死阳性发现多见于起病后","o":["第一天内","第一周内","第2-4周","第五周后","第六周后"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 67 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0066"},{"t":"S","c":7,"s":"采用不通过血脑屏障显像剂的脑静态显像中脑病灶中心坏死、液化可表现为","o":["热鼻征","过度灌注征","轮圈征","新月征","分水岭征"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 68 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0067"},{"t":"S","c":7,"s":"SPECT在脑灌注显像中脑梗死灶显示灌注减低区范围较X线、CT为","o":["范围大，且发现早","范围小，且发现早","范围大，但发现晚","范围小，且发现晚","范围一样，但发现晚"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 69 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0068"},{"t":"S","c":7,"s":"SPECT在脑灌注显像中，脑梗死时交叉性小脑失联络征，表现为对侧小脑","o":["灌注增加","灌注减低","灌注不变","无灌注","外形扩大"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 70 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0069"},{"t":"S","c":7,"s":"癫痫病灶在SPECT脑灌注显像中血流灌注放射性表现为","o":["发作和间歇期均增高","发作和间歇期均减低","发作时增高，间歇期减低","发作时减低，间歇期增高","发作时增高，间歇时正常"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 71 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0070"},{"t":"S","c":7,"s":"癫痫灶在18F-DG的PECT脑代谢显像中葡萄糖代谢表现为","o":["发作和间歇期均增高","发作和间歇期均减低","发作时增高，间歇期减低","发作时减低，间歇期增高","发作时增高，间歇时正常"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 72 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0071"},{"t":"S","c":7,"s":"早老性痴呆SPECT脑灌注显像可见到","o":["轮圈征","分水岭征","月晕征","新月形征","热鼻征"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 73 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0072"},{"t":"S","c":1,"s":"震颤麻痹在脑SPECT灌注显像中脑血流灌注改变可见到","o":["基底节血流增高","基底节血流减低","小脑血流增高","枕叶血流增高","丘脑血流增高"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 74 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0073"},{"t":"S","c":1,"s":"脑外伤及其后遗症时脑SPECT可显示血流灌注缺损或减低区，其检出率","o":["高于CT、低于MRI","低于CT、高于MRI","高于CT和MRI","低于CT和MRI","高于CT与MRI相当"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 75 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0074"},{"t":"S","c":5,"s":"18F-DG用于PECT葡萄糖代谢显像，主要由于脱氧葡萄糖较葡萄糖","o":["进入脑组织快","进入脑组织多","在脑内代谢氟脱氧葡萄糖-6-磷酸能进一步代谢","在脑内代谢产物氟脱氧葡萄糖-6-磷酸不能进一步代谢","在脑内清除快"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 76 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0075"},{"t":"S","c":7,"s":"在脑神经受体显像中，应具备的条件方面，下面那一个是错误的","o":["脑内的分布应与受体的部位一致","高浓度的拮抗剂应阻滞其结合","受体结合位点很多，药物浓度很低时，不易饱和","受体结合位点很少，药物浓度低时易饱和","放射性显像剂能特异地结合在神经受体上"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 77 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0076"},{"t":"S","c":7,"s":"交通性脑积水在脑池显像中异常的典型表现，下列哪个是错误的","o":["脑室显影","脑室不显影","24h上矢状窦无放射性积聚","48h上矢状窦无放射性积聚","脑脊液清除缓慢"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 78 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0077"},{"t":"S","c":7,"s":"脑脊液鼻漏显示漏道需用下列何种检查","o":["脑静态显像","SPECT脑灌注显像","脑池显像","脑室显像","放射性核素脑血管造影"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 79 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0078"},{"t":"S","c":7,"s":"脑积水行脑室分流手术后观察分流导管通畅与否，可用","o":["脑静态显像","SPECT脑灌注显像","脑池显像","脑室显像","放射性核素脑血管造影"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 80 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0079"},{"t":"S","c":6,"s":"先天性心脏病时了解有无左向右分流或右向左分流，宜用","o":["心肌平面显像","心肌断层显像","首次通过法心血管造影","平衡法心血池显像","平衡法心血池体层显像"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 81 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0080"},{"t":"S","c":6,"s":"心电图门控采集技术最常用于下列哪个显像","o":["首次通过法心功能显像","平衡法心功能显像","心肌平面显像","心肌断层显像","心肌热区显像"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 82 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0081"},{"t":"S","c":2,"s":"平衡法心功能显像采用下列那种显像剂","o":["99mTcO4-","99mTc –红细胞","99mTc–PYP","99mTc-MAA","99mTc-DTPA"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 83 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0082"},{"t":"S","c":6,"s":"下列那一种心肌灌注显像剂，在心肌中具有再分布特点","o":["201Tl","99mTc-TBI","99mTc-CPI","99mTc-MIBI","99mTc-PYP"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 84 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0083"},{"t":"S","c":6,"s":"一般认为静息时以左心室射血分数判定异常的标准是","o":["<40%","<45%","<50%","55%","60%"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 85 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0084"},{"t":"S","c":6,"s":"运动高峰时左心室射血分数较静息时为下列哪个增加值是判断异常的标准","o":["<2.5%","<5%","<10%","<15%","20%"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 86 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0085"},{"t":"S","c":6,"s":"采用心室面积轴线缩短法判断左心室室壁运动异常的缩短率标准是","o":["<5%","<10%","<15%","<20%","<30%"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 87 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0086"},{"t":"S","c":6,"s":"局部心室壁运动呈反向搏动常提示","o":["肥厚性心肌病","扩张性心肌病","缺血性心肌病","预激综合征","心室壁瘤"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 88 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0087"},{"t":"S","c":6,"s":"在位相显像分析的主要诊断应用中下列哪个是错的","o":["冠状动脉粥样硬化性心脏病","先天性心脏病的异常分流","传导阻滞","预激综合征","心室壁瘤"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 89 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0088"},{"t":"S","c":6,"s":"位相直方图左、右心室位相的相角程的正常值为","o":["<300","<400","<500","<700","<900"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 90 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0089"},{"t":"S","c":6,"s":"心室壁瘤在位相直方图中特征性表现为","o":["相角程缩小","相角程增宽","心室峰增高","出现附加峰","心室峰减低"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 91 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0090"},{"t":"S","c":6,"s":"心肌梗死灶在心肌灌注显像中表现为","o":["静息时减低、运动时有填充","运动时减低、静息时填充","静息和运动时均减低、无差别","静息和运动时均增加、无差别","静息减低、运动增高"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 92 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0091"},{"t":"S","c":6,"s":"冠状动脉粥样硬化性心脏病心肌缺血时心肌灌注显像表现缺血区为","o":["静息时减低、运动时有填充","运动时减低、静息时填充","静息和运动时均减低、无差别","静息和运动时均增加、无差别","静息减低、运动增高"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 93 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0092"},{"t":"S","c":6,"s":"心肌灌注断层显像采用Bulli,S eye处理和显示，下列哪个不是Bulli,S eye的同义词","o":["牛眼图","靶心图","位相图","极坐标靶心图","牛眼靶心图"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 94 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0093"},{"t":"S","c":6,"s":"下列何种情况可以表明病灶心肌缺血，但活力存在","o":["201Tl显像在运动负荷时和静息再分布显像中均呈放射性缺损区","99mTc-MIBI显像在运动负荷和静息时均呈放射性缺损区","201Tl及18F-DG显像均为放射性缺损区","201Tl显像和18F-DG显像中均呈放射性缺损区","99mTc-MIBI显像呈放射性减低区，18F-DG显像呈放射性增高区"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 95 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0094"},{"t":"S","c":6,"s":"下列何种情况可以表明病灶心肌已无活力","o":["201Tl显像在运动负荷时呈放射性缺损区、静息再分布时见放射性填充","99mTc-MIBI显像在运动负荷时呈放射性缺损区、静息显像中可见放射性填充","201Tl及18F-DG显像均为放射性缺损区","201Tl显像时呈放射性减低区，18F-DG显像呈放射性增高区","99mTc-MIBI显像呈放射性减低区，18F-DG显像呈放射性增高区"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 96 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0095"},{"t":"S","c":2,"s":"急性心肌梗死99mTc-PYP显像中下列那一期间无阳性发现","o":["起病24h内","起病后1-2天","起病后3-6天","起病后7-14天","起病后14天以上"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 97 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0096"},{"t":"S","c":2,"s":"下列那一个是心肌梗死“热区”显像剂","o":["99mTc-MIBI","99mTc-ECD","99mTc-DTPA","99mTc-植酸盐","抗肌凝蛋白单克隆抗体"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 98 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0097"},{"t":"S","c":6,"s":"下列何种断面图象显示左心室心肌壁为环状","o":["短轴断面","水平长轴断面","垂直长轴断面","横断面","任何角度的断面"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 99 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0098"},{"t":"S","c":1,"s":"Bulli,S eye系主要采用下列何种断面将三维图象转变为二维图象","o":["短轴断面","水平长轴断面","垂直长轴断面","横断面","任何角度的断面"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 100 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0099"},{"t":"S","c":2,"s":"肺灌显像剂常用99mTc-MAA，其颗粒大小需控制在","o":["<10μm","10-60μm","60-100μm","100-300μm","300μm以上"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 101 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0100"},{"t":"S","c":2,"s":"肺灌显像剂注入颗粒数宜为","o":["1万-10万","10万-20万","20万-70万","70万-120万","120万以上"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 102 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0101"},{"t":"S","c":12,"s":"一般下列那一种不是肺灌注显像的适应症","o":["肺栓塞","肺肿瘤","过敏性肺炎","肺源性心脏病","肺气肿"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 103 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0102"},{"t":"S","c":2,"s":"下列那一种肺显像方法不能获得有关通气方面的信息","o":["133Xe吸入","133Xe 生理盐水静脉注射","99mTc-DTPA气溶胶吸入","99mTc微球静脉注射","81mKr吸入"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 104 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0103"},{"t":"S","c":2,"s":"用于肺吸入显像的99mTc-DTPA气溶胶直径是","o":["<1μm","<2μm","<5μm","<10μm","<20μm"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 105 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0104"},{"t":"S","c":2,"s":"肺栓塞在肺显像中的典型表现为","o":["99mTc-MAA灌注显像中有缺损区，99mTc-DTPA气溶胶吸入显像中无缺损区","99mTc-MAA灌注显像中无缺损区，99mTc-DTPA气溶胶吸入显像中有缺损区","99mTc-MAA灌注显像和99mTc-DTPA气溶胶吸入显像均有缺损区","99mTc-MAA灌注显像中有缺损区，99mTc-DTPA气溶胶吸入显像中有增高区","99mTc-MAA灌注显像中有增高区，99mTc-DTPA气溶胶吸入显像中有缺损区"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 106 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0105"},{"t":"S","c":2,"s":"肺肿瘤在肺显像中的典型表现","o":["99mTc-MAA灌注显像中有缺损区，99mTc-DTPA气溶胶吸入显像中无缺损区","99mTc-MAA灌注显像中无缺损区，99mTc-DTPA气溶胶吸入显像中有缺损区","99mTc-MAA灌注显像和99mTc-DTPA气溶胶吸入显像均有缺损区","99mTc-MAA灌注显像中有缺损区，99mTc-DTPA气溶胶吸入显像中有增高区","99mTc-MAA灌注显像中有增高区，99mTc-DTPA气溶胶吸入显像中有缺损区"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 107 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0106"},{"t":"S","c":12,"s":"对肺栓塞的诊断的灵敏度上，肺灌注显像较X线平片","o":["明显高","明显低","相仿","两者均不灵敏","均灵敏"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 108 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0107"},{"t":"S","c":12,"s":"中央型肺癌肺灌注显像显示病灶范围往往较X线平片所见为","o":["稍小","小","明显小","大","相仿"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 109 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0108"},{"t":"S","c":12,"s":"肺动脉高压时肺灌注显像表现为","o":["两肺上部放射性增高","两肺下部放射性增高","两肺上部放射性减低","两肺下部放射性减低","两肺中部放射性增高"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 110 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0109"},{"t":"S","c":2,"s":"肝脏显像剂 99mTc胶体的颗粒大小为","o":["100nm","300nm","500nm","1000nm","3000nm"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 111 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0110"},{"t":"S","c":2,"s":"肝胶体显像剂静脉注射后由肝内那种细胞摄取而显影","o":["肝细胞","肝巨噬细胞","胆管细胞","肝癌细胞","血管上皮细胞"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 112 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0111"},{"t":"S","c":11,"s":"肝、胆显像剂静脉注射后由肝内那种细胞摄取、分泌而显影","o":["肝细胞","肝巨噬细胞","胆管细胞","转移性肿瘤","血管上皮细胞"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 113 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0112"},{"t":"S","c":2,"s":"下列显像剂用于肝脏显像时，那一个不被脾摄取","o":["99mTc胶体","113mIn胶体","99mTc 植酸盐","99mTc–HIDA","胶体198Au"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 114 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0113"},{"t":"S","c":11,"s":"肝占位病变的直径何种大小才能在肝显像中显示","o":[">0.1cm",">0.2cm",">0.5cm",">1cm",">2.5-3cm"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 115 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0114"},{"t":"S","c":9,"s":"何种类型原发性肝癌在肝显像中不容易发现占位病变","o":["巨块型","结节型","弥漫型","混合型","巨块型伴周围肝组织侵润"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 116 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0115"},{"t":"S","c":11,"s":"下列何种是肝显像诊断肝内占位性病变的主要依据","o":["位置异常","大小异常","形态异常","局限性放射性稀疏和缺损区","弥漫性放射性稀疏"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 117 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0116"},{"t":"S","c":11,"s":"当肝显像已显示肝内占位性病变时，一般来说下列那一点是不正确的","o":["可定位诊断","可定性诊断","可显示占位性病变大小","可了解占位性病变单发或多发","可显示占位性病变的形态"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 118 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0117"},{"t":"S","c":11,"s":"晚期肝硬化在肝显像中下列那一点不是其典型表现","o":["肝影缩小","肝形态正常","弥漫性斑点稀疏","脾肿大","肝形态异常"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 119 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0118"},{"t":"S","c":11,"s":"肝显像中较罕见的是在肝脏内可观察到放射性增加的区域，此表现常见于","o":["原发性肝细胞肝癌","急性肝炎","慢性肝炎","脂肪肝","Budd-Chiari综合征"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 120 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0119"},{"t":"S","c":2,"s":"下列哪个不是肝血池显像剂","o":["99mTc–RBC","99mTc–HSA","99mTc–PYP","113mIn输铁蛋白","111In输铁蛋白"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 121 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0120"},{"t":"S","c":11,"s":"肝血池显像中肝血管瘤处血池放射性较周围肝组织为","o":["增高","相似","稍低","较低","缺损"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 122 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0121"},{"t":"S","c":11,"s":"肝血池显像中肝囊肿处血池放射性较周围肝组织为","o":["增高","相似","稍低","较低","缺损"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 123 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0122"},{"t":"S","c":11,"s":"肝血池显像中原发性肝细胞肝癌处血池放射性较周围肝组织为","o":["增高","相似","较低","明显低","缺损"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 124 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0123"},{"t":"S","c":11,"s":"肝血池显像中转移性肝肿瘤处血池放射性较周围组织为","o":["增高","相似","较低","明显低","缺损"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 125 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0124"},{"t":"S","c":2,"s":"99mTc-PMT延迟显像中下列何种肝脏疾病病灶处可呈放射性增高","o":["肝血管瘤","肝囊肿","原发性肝细胞肝癌","转移性肝肿瘤","肝硬变"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 126 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0125"},{"t":"S","c":2,"s":"下列何种不是胆管系统显像剂","o":["99mTc –HIDA","99mTc –EHIDA","99mTc –BIDA","99mTc –PMT","99mTc-植酸盐"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 127 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0126"},{"t":"S","c":11,"s":"99mTc –HIDA静脉注射后在肝、胆显像的正常表现中，下列哪个是错的","o":["3-5min肝影最清晰","5-10min胆管及胆总管显影","10min 前胆囊显影","20-30min十二指肠显影","30min后肠道放射性逐渐增强"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 128 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0127"},{"t":"S","c":11,"s":"急性胆囊炎在胆管系统显像中胆囊表现","o":["于10min前显影","于20min前显影","于30 min前显影","延迟1-2h显影","胆囊持续不显影"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 129 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0128"},{"t":"S","c":11,"s":"慢性胆囊炎在胆管系统显像中胆囊表现","o":["于10min前显影","于20min前显影","于30 min前显影","延迟1-2h显影","胆囊持续不显影"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 130 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0129"},{"t":"S","c":11,"s":"完全性阻塞性黄疸在胆管系统显像中表现为","o":["10min 内肠道无放射性","20min 内肠道无放射性","30min 内肠道无放射性","60min 内肠道无放射性","肠道持续无放射性"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 131 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0130"},{"t":"S","c":11,"s":"肝细胞性黄疸在胆管系统显像中一般来说下列哪个表现是错误的","o":["心区放射性增高","肝显影差","肝显影增大","胆管系统显影不佳","肠道持续无放射性"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 132 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0131"},{"t":"S","c":0,"s":"下列那种显像剂不用于放射性核素消化道出血显像","o":["99mTc-植酸盐","99mTc硫胶体","99mTc –Rbc","99mTc –HAS","TcO4"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 133 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0132"},{"t":"S","c":2,"s":"诊断美克尔憩室的放射性显像剂是","o":["99mTc-植酸盐","99mTc硫胶体","99mTc –Rbc","99mTc –MIBI","TcO4"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 134 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0133"},{"t":"S","c":2,"s":"诊断Barrett，S食管的放射性显像剂是","o":["99mTc-植酸盐","99mTc硫胶体","99mTc–Rbc","99mTc–MIBI","TcO4"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 135 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0134"},{"t":"S","c":2,"s":"下列哪个显像剂是经过肾小球滤过，并快速排泄而用于肾动态显像的","o":["131I-OIH","99mTc-DTPA","99mTc-MAG3","99mTc-DMSA","99mTc-EC"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 136 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0135"},{"t":"S","c":2,"s":"下列哪个不是经过肾小管分泌排泄的肾动态显像剂","o":["131I-OIH","99mTc-DTPA","99mTc-MAG3","99mTc-EC","123I-OIH"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 137 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0136"},{"t":"S","c":2,"s":"下列哪个显像剂是与肾小管上皮细胞结合而用于肾实质静态显像或体层显像","o":["131I-OIH","99mTc-DTPA","99mTc-MAG3","99mTc-EC","99mTc-DMSA"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 138 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0137"},{"t":"S","c":0,"s":"在肾显像中同时要获得肾图曲线，需用下列何种显像","o":["肾静态显像","肾灌注显像","肾动态显像","SPECT肾断层显像","放射性核素肾血管造影"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 139 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0138"},{"t":"S","c":10,"s":"下列哪个不是肾静态显像的指征","o":["肾占位病变的诊断","先天性肾脏异常的诊断","上尿路梗阻的诊断","肾脏血供和功能受损的诊断","肾梗死"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 140 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0139"},{"t":"S","c":1,"s":"SPECT肾断层显像主要用于","o":["肾盂结石","急性肾炎","肾占位病变","肾病综合征","慢性肾炎"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 141 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0140"},{"t":"S","c":10,"s":"下列哪个不是患侧肾动脉狭窄在肾动态显像的表现","o":["肾影缩小","肾影增大","显影延迟","消退延迟","肾显影差"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 142 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0141"},{"t":"S","c":10,"s":"在肾静态显像中下列何病一般不会出现放射性缺损","o":["肾癌","肾囊肿","急性肾炎","肾梗死","肾脓肿"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 143 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0142"},{"t":"S","c":10,"s":"下列肾移植术后并发症中哪个在肾图中一般不会出现第三段持续上升的异常曲线","o":["排异反应早期","输尿管梗阻","肾动脉血栓形成","尿漏","急性肾小管坏死"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 144 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0143"},{"t":"S","c":10,"s":"下列肾移植术后并发排异反应在肾动态显像中无下列哪个表现","o":["肾影增大","肾显影较差","放射性持续在肾实质中","放射性持续聚集在增大的肾盂中","膀胱/肾比值降低"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 145 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0144"},{"t":"S","c":10,"s":"肾移植术后并发输尿管梗阻在肾动态显像中表现","o":["肾盂不显影","肾盂影无扩大","肾盂影消退快","肾实质不显影","膀胱/肾比值降低"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 146 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0145"},{"t":"S","c":10,"s":"肾移植术后并发肾动脉血栓形成时无下列何种表现","o":["肾无血流灌注","肾灌注显像不显影","肾动态功能显像尚好","肾动态显像时不显影","肾静态显像时不显影"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 147 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0146"},{"t":"S","c":10,"s":"有效肾血浆流量（ERPF）测定的正常值约为","o":["50-100ml/min","100-200ml/min","200-300ml/min","300-400ml/min","600-750ml/min"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 148 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0147"},{"t":"S","c":10,"s":"肾小球滤过率测定的正常值约为","o":["50-100ml/min","100-120ml/min","120-200ml/min","200-300ml/min","300-400ml/min"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 149 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0148"},{"t":"S","c":10,"s":"肾血管性高血压时巯甲丙脯酸介入的肾图较无介入时为","o":["改善","明显好转","无变化","变差","伴ERPF增高"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 150 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0149"},{"t":"S","c":2,"s":"下列哪个不是骨显像剂","o":["99mTc-MDP","99mTc-HMDP","99mTc-HEDP","99mTc-PMT","99mTc-PYP"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 151 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0150"},{"t":"S","c":2,"s":"99mTc标记的磷酸盐化合物用于骨显像地机制中下列那个是错误的","o":["离子交换进入骨中羟基磷灰石晶体","羟基磷灰石晶体表面吸附","与骨胶质结合","与未成熟的骨母质结合","羟基磷灰石晶体吸附和骨胶质结合"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 152 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0151"},{"t":"S","c":8,"s":"在病理情况下造成骨病灶处出现放射性异常增高区的下列哪个因素是错的","o":["血供增多","无机盐代谢增强","血管通透性增加","摄取增多","有关酶的活性降低"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 153 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0152"},{"t":"S","c":8,"s":"骨显像显示骨病灶与X线诊断相比较，其灵敏度和特异性是","o":["灵敏度和特异性均高","灵敏度和特异性均低","灵敏度高而特异性低","灵敏度低而特异性高","灵敏度和特异性均相仿"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 154 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0153"},{"t":"S","c":8,"s":"骨显像中异常放射性增高区是","o":["仅见于骨肿瘤","仅见于骨外伤","仅见于骨炎症","均可见于骨肿瘤、炎症、外伤","均不见于骨肿瘤、炎症、外伤"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 155 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0154"},{"t":"S","c":8,"s":"骨显像对骨转移性肿瘤的诊断，尤其是原发病灶肯定时寻找骨转移灶颇具临床价值，是由于","o":["灵敏度高","可显示全身骨病灶","提供放射性核素治疗的依据","以上均是","以上均不是"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 156 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0155"},{"t":"S","c":8,"s":"骨显像用于原发性骨肿瘤，主要是","o":["良恶性鉴别","定性诊断","排除炎症性骨病变","排除外伤性骨病变","了解肿瘤确切范围和其他骨组织情况"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 157 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0156"},{"t":"S","c":13,"s":"下列哪个可用于转移性骨肿瘤的放射性核素治疗","o":["99mTc-HMDP","113mIn-DTPMP","153Sm-EDTMP","87mSrCl2","Na18F"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 158 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0157"},{"t":"S","c":13,"s":"转移性骨肿瘤在骨显像中转移灶那种表现适宜用放射性核素治疗","o":["呈放射性减低区","呈放射性缺损区","呈放射性增高区","无放射性减低","无放射性增高"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 159 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0158"},{"t":"S","c":13,"s":"放射性核素治疗转移性骨肿瘤中一般认为下列那种不对","o":["止痛","减轻症状","抑制肿瘤生长","姑息治疗","根除"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 160 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0159"},{"t":"S","c":9,"s":"Graves病在核医学检查中无下列那种表现","o":["甲状腺吸碘率增高","吸碘高峰前移","T3、T4增高","FT3、FT4增高","TSH增高"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 161 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0160"},{"t":"S","c":9,"s":"妊娠伴Graves病的核医学诊断宜用下列何种检查","o":["甲状腺吸碘试验","T3抑制试验","过氯酸钾排泌试验","TT3和TT4测定","FT3和FT4测定"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 162 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0161"},{"t":"S","c":9,"s":"碘甲状腺机能亢进时下列那点是错的","o":["甲状腺吸碘率增高","T3正常","TT4增高","γT3增高","T4/T3比值增高"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 163 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0162"},{"t":"S","c":9,"s":"原发性甲减时下列那点是错的","o":["甲状腺吸碘率减低","T3减低","T4减低","γT3减低","TSH减低"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 164 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0163"},{"t":"S","c":9,"s":"继发性甲减时下列那点是错的","o":["甲状腺吸碘率减低","T3减低","T4减低","γT3减低","TSH增高"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 165 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0164"},{"t":"S","c":9,"s":"单纯性甲状腺肿时下列那点是错的","o":["甲状腺吸碘率增高","吸碘高峰前移","T3抑制试验正常","T3、T4正常","TSH正常"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 166 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0165"},{"t":"S","c":9,"s":"T3抑制试验应用中下列那点是错的","o":["甲状腺吸碘率增高时，甲亢与单纯性甲状腺肿相鉴别","内分泌性突眼的诊断","甲亢治愈和停药的参考指标","了解碘在甲状腺的有机化障碍","有助于功能自主性甲状腺瘤诊断"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 167 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0166"},{"t":"S","c":9,"s":"T3抑制试验中抑制率的正常值为","o":["<25%","25%-30%","30%-35%","35%-45%",">50%"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 168 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0167"},{"t":"S","c":9,"s":"下列哪个疾病无甲状腺吸碘率增高的表现","o":["甲状腺功能亢进","单纯性甲状腺肿","亚急性甲状腺炎","Pendred综合征","缺碘性甲状腺肿"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 169 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0168"},{"t":"S","c":9,"s":"下列哪个疾病无甲状腺吸碘率减低的表现","o":["原发性甲状腺功能减退","继发性甲状腺功能减退","外源性甲状腺激素摄入过多","先天性甲状腺过氧化酶缺陷","亚急性甲状腺炎"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 170 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0169"},{"t":"S","c":9,"s":"亚急性甲状腺炎时无下列何种表现","o":["甲状腺吸碘率增高","T3增高","T4增高","FT3增高","甲状腺触痛"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 171 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0170"},{"t":"S","c":9,"s":"过氯酸钾排泌试验判断异常的标准是","o":["<1%","<2%","<5%","<10%",">10%"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 172 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0171"},{"t":"S","c":9,"s":"过氯酸钾排泌试验正常可见于下列何种情况","o":["慢性淋巴细胞性甲状腺炎","先天性甲状腺过氧化酶缺陷","甲亢未治疗","甲亢用药中","甲亢131I治疗后"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 173 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0172"},{"t":"S","c":9,"s":"下列何种不是甲状腺显像剂","o":["99mTcO4- 口服","99mTc植酸盐","Na123I","Na131I","99mTcO4-静脉注射"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 174 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0173"},{"t":"S","c":9,"s":"99mTcO4-在甲状腺内是","o":["仅被甲状腺组织吸附","参与甲状腺激素合成","以甲状腺激素形式潴留","参与甲状腺激素代谢","参与甲状腺激素分泌"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 175 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0174"},{"t":"S","c":9,"s":"下列何种情况下甲状腺显像不宜用99mTcO4-作显像剂","o":["甲状腺癌肿","甲状腺自主性高功能腺瘤","局部甲状腺组织增生","甲状腺囊肿","诊断异位甲状腺肿和寻找甲状腺癌的转移灶"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 176 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0175"},{"t":"S","c":9,"s":"甲状腺显像呈“冷结节”中甲状腺癌一般约占","o":["5%左右","10%左右","20%左右","50%左右","绝大多数"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 177 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0176"},{"t":"S","c":9,"s":"甲状腺显像中下列那种情况不呈现“冷结节”","o":["囊肿","腺瘤出血","腺瘤退行性变","高功能腺瘤","亚急性甲状腺炎"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 178 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0177"},{"t":"S","c":9,"s":"T3抑制显像用于下列何种情况时鉴别诊断","o":["热结节","温结节","凉结节","冷结节","仅结节显影周围组织不显影"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 179 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0178"},{"t":"S","c":9,"s":"自主性高功能腺瘤无下列何种表现","o":["甲状腺显影呈热结节，周围甲状腺组织为低放射区","甲状腺显影呈热结节，T3抑制显像示结节处不受抑制","甲状腺显影呈热结节，T3抑制显像示结节处受抑制","仅甲状腺显影，而周围甲状腺组织不显影","仅腺瘤显影，而周围甲状腺组织经TSH兴奋试验才显影"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 180 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0179"},{"t":"S","c":9,"s":"甲状腺结节大于2厘米时，下列何种情况可呈温结节","o":["甲状腺囊肿","自主性高功能腺瘤","腺瘤","甲状腺癌","腺瘤出血"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 181 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0180"},{"t":"S","c":13,"s":"甲状腺髓样癌无下列何种表现","o":["甲状腺131I显像呈热结节","甲状腺99mTc显像呈冷结节","131I-MIBI显像呈热结节","血中降钙素含量增高","131I治疗无效"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 182 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0181"},{"t":"S","c":9,"s":"TRH兴奋试验正常范围是","o":["高峰时间30min，TSH增加幅值为13-40µIU/ml","高峰时间30min，TSH增加幅值为6-12µIU/ml","高峰时间60min，TSH增加幅值为13-40µIU/ml","高峰时间60min，TSH增加幅值为6-12µIU/ml","高峰时间90min，TSH增加幅值为6-12µIU/ml"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 183 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0182"},{"t":"S","c":9,"s":"原发性甲状腺功能减退时，TRH兴奋试验表现为","o":["正常反应","增高反应","低弱反应","无反应","延迟反应"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 184 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0183"},{"t":"S","c":9,"s":"Graves病时，TRH兴奋试验表现为","o":["正常反应","增高反应","低弱反应或无反应","延迟反应","延迟增高反应"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 185 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0184"},{"t":"S","c":9,"s":"下列哪个不是肾上腺皮质显像剂","o":["131I-19位碘代胆固醇","131I-6位碘代胆固醇","131I-6β-碘代胆固醇","123I-6β-碘代胆固醇","131I-MIBG"],"a":4,"x":"","e":"","l":"《核医学试题》A型题 第 186 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0185"},{"t":"S","c":9,"s":"下列哪个是肾上腺髓质显像剂","o":["131I-6位碘代胆固醇","131I-MIBG","131I-IMP","131I-HIPDM","131I-HAS"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 187 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0186"},{"t":"S","c":9,"s":"131I治疗甲状腺功能亢进中下列哪个不是适应症条件","o":["<25岁","Graves病","抗甲状腺药物无效","抗甲状腺药物过敏","手术复发、禁忌或不愿手术者"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 188 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0187"},{"t":"S","c":9,"s":"131I治疗甲状腺癌的必要条件是","o":["131I全身显像中发现聚碘的转移灶","转移灶存在但不摄碘","癌肿位于甲状腺但无转移","甲状腺髓样癌","甲状腺髓样癌转移"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 189 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0188"},{"t":"S","c":9,"s":"131I治疗自主性高功能腺瘤方面，下列哪个是错的","o":["131I治疗剂量小于一般Graves病的治疗","治疗后甲低发生率低于Graves病的治疗","131I治疗前服用甲状腺素片或T3可减少甲低的发生率","参考结节大小确定131I 的治疗剂量","治疗效果良好"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 190 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0189"},{"t":"S","c":2,"s":"下列何种不是骨髓造影剂","o":["111Incl3","52Fe枸橼酸盐","99mTc-MDP","99mTc硫胶体","99mTc植酸盐"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 191 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0190"},{"t":"S","c":2,"s":"下列何种是脾脏显像剂","o":["99mTc-RBC","99mTc热变性RBC","99mTc-EHIDA","99mTc-PMT","123I-IMP"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 192 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0191"},{"t":"S","c":2,"s":"下列哪个是淋巴显像剂","o":["99mTc-EHIDA","99mTc-PMT","TcO4-","99mTc-DX","123I-IMP"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 193 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0192"},{"t":"S","c":3,"s":"放射免疫试剂盒的质量控制中，双抗体法的非特异性结合率应为","o":["<1%","<2%","<5%","<10%","<15%"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 194 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0193"},{"t":"S","c":3,"s":"放射免疫试剂盒的质量控制中，变异系数应为","o":["<1%","<2%","<5%","<10%","<15%"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 195 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0194"},{"t":"S","c":3,"s":"放射免疫试剂盒的质量控制中，交叉反应率应为","o":["<1%","<2%","<5%","<10%","<15%"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 196 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0195"},{"t":"S","c":3,"s":"放射免疫试剂盒的质量控制中，效应误差系数应为","o":["<0.004","<0.04","<0.4","<4","<40"],"a":1,"x":"","e":"","l":"《核医学试题》A型题 第 197 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0196"},{"t":"S","c":4,"s":"下列哪个不属于外照射的防护的基本原则","o":["屏蔽防护","距离防护","时间防护","口罩、橡皮手套防护","铅围裙防护"],"a":3,"x":"","e":"","l":"《核医学试题》A型题 第 198 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0197"},{"t":"S","c":4,"s":"下列哪个不属于内照射的防护原则","o":["铅玻璃屏蔽","分区封围隔离","避免放射性污染环境","口罩防护","橡皮手套防护"],"a":0,"x":"","e":"","l":"《核医学试题》A型题 第 199 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0198"},{"t":"S","c":0,"s":"放射性废物处理中放置衰变法需放置多长时间才能作一般废物处理","o":["2个半衰期","5个半衰期","10个半衰期","15个半衰期","20个半衰期"],"a":2,"x":"","e":"","l":"《核医学试题》A型题 第 200 题","r":0,"y":"","k":0,"g":0,"ctx":"","src":["核医学试题"],"u":0,"it":[],"i":"q0199"}]}</script>
+<script>
+/* ==================== 配置与数据 ==================== */
+const C = JSON.parse(document.getElementById('CFG').textContent);
+const D = JSON.parse(document.getElementById('DATA').textContent);
+const Q = D.q, CH = D.ch, PIAN = D.pian;
+const TL = {S:'单选题',M:'多选题',J:'判断题',F:'填空题',T:'名词解释',Q:'问答题',E:'论述题',P:'配伍题'};
+const LT = ['A','B','C','D','E','F','G','H'];
+const QIDX = {}; Q.forEach((q,i)=>{ QIDX[q.i]=i; (q.it||[]).forEach(x=>{QIDX[x.i]=i}); });
+
+const CHN = CH.map(()=>({n:0,r:0,done:0,k:0}));
+Q.forEach(q=>{ CHN[q.c].n++; if(q.r)CHN[q.c].r++; if(q.k)CHN[q.c].k++; });
+const TOTAL = Q.length, REAL = Q.filter(q=>q.r).length, CASES = Q.filter(q=>q.k).length;
+const GROUPS = Q.filter(q=>q.g).length;
+
+/* ==================== 存储 ==================== */
+const LS=C.ls;
+let ST = {q:{},f:{},last:null};
+try{ const raw=localStorage.getItem(LS); if(raw){ const o=JSON.parse(raw); ST.q=o.q||{}; ST.f=o.f||{}; ST.last=o.last||null; } }catch(e){}
+function save(){ try{ localStorage.setItem(LS,JSON.stringify(ST)); }catch(e){} }
+function rec(id,ok){
+  const s=ST.q[id]||{n:0,c:0,w:0};
+  s.n++; ok?s.c++:s.w++; s.last=ok?1:0; s.t=Date.now();
+  ST.q[id]=s; save();
+}
+const isWrong=id=>{const s=ST.q[id];return s&&s.last===0};
+const isFav=id=>!!ST.f[id];
+
+/* ==================== 工具 ==================== */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fixEsc(s){return String(s).split(/(\$[^$]*\$)/).map((p,i)=>i%2?p:p.replace(/\\([_~%&{}])/g,'$1')).join('')}
+function plain(s){
+  return String(s||'').replace(/\$/g,'')
+   .replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\leq?/g,'≤').replace(/\\geq?/g,'≥')
+   .replace(/\\sim/g,'~').replace(/\\pm/g,'±').replace(/\\mathrm\{([^}]*)\}/g,'$1').replace(/\\text\{([^}]*)\}/g,'$1')
+   .replace(/\\[_~%]/g,m=>m[1]).replace(/[\^_]\{([^}]*)\}/g,'$1').replace(/\\[a-zA-Z]+/g,'').replace(/[{}]/g,'');
+}
+function html(s){return esc(fixEsc(s)).replace(/\n/g,'<br>')}
+function math(el){ if(!window.renderMathInElement) return;
+  try{ renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:false},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']}); }catch(e){}
+}
+function label(q,node){
+  const o=(node.o&&node.o.length)?node.o:(q.o||[]), a=node.a;
+  if(a===null||a===undefined) return '';
+  if(typeof a==='boolean') return a?'正确':'错误';
+  if(Array.isArray(a)) return a.map(i=>LT[i]).join('、');
+  if(o.length) return LT[a]+'. '+o[a];
+  return String(a);
+}
+function typeTag(q){
+  if(q.g&&q.t==='P') return '配伍题';
+  if(q.g) return '共用题干·'+TL[q.t];
+  return TL[q.t];
+}
+function examN(q){ return (q.src||[]).filter(s=>/级|真题|考题|试卷/.test(s)).length; }
+function examChip(q){
+  if(!q.r) return '';
+  const n=Math.max(examN(q),1);
+  return '<span class="pill exam">真题'+(n>1?' ×'+n:'')+'</span>';
+}
+
+/* ==================== 路由 ==================== */
+const S = {view:'home', s:null, q:''};
+function recalc(){
+  CHN.forEach(c=>c.done=0);
+  Q.forEach(q=>{ const ids=[q.i].concat((q.it||[]).map(x=>x.i)); if(ids.some(id=>ST.q[id])) CHN[q.c].done++; });
+}
+function go(v){ S.view=v; render(); window.scrollTo(0,0); }
+function render(){
+  recalc();
+  const app=document.getElementById('app');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===S.view));
+  if(S.view==='home') app.innerHTML=viewHome();
+  else if(S.view==='practice') app.innerHTML=viewPractice();
+  else if(S.view==='wrong') app.innerHTML=viewWrong();
+  else if(S.view==='fav') app.innerHTML=viewFav();
+  else if(S.view==='search') app.innerHTML=viewSearch();
+  else app.innerHTML=viewMe();
+  math(app);
+}
+
+/* ==================== 首页 ==================== */
+const TYPE_ORDER=['S','M','J','F','T','Q','E','P'];
+function chapterRows(){
+  return CH.map((c,i)=>({
+    i,name:c.n,p:c.p,tt:CHN[i].n,d:CHN[i].done,r:CHN[i].r,
+    fr:c.fr||0,f:c.f||0,tag:c.tag||''
+  }));
+}
+function freqPill(c){
+  if(c.tag) return `<span class="pill exam" title="按来源层级、年级/真题标注、病例题等信号综合计算，非官方考频">${c.tag}</span>`;
+  return '';
+}
+function viewHome(){
+  const done=Object.keys(ST.q).length;
+  const types=TYPE_ORDER.filter(t=>Q.some(q=>q.t===t))
+    .map(t=>[t,Q.filter(q=>q.t===t).length]);
+  const rows=chapterRows();
+  const hasFreq=rows.some(c=>c.f>0);
+  const hot=rows.slice().sort((a,b)=>
+    hasFreq ? (b.f-a.f || b.fr-a.fr || b.tt-a.tt) : (b.r-a.r || b.tt-a.tt)
+  ).slice(0,6);
+  const cards=[
+    REAL?`<div class="q" onclick="startSession({r:1})"><div class="ic">📄</div><b>${esc(C.realCardTitle)}</b><span>${esc(C.realCardSub)} ${REAL} 题</span></div>`:'',
+    CASES?`<div class="q" onclick="startSession({k:1})"><div class="ic">🩺</div><b>案例题</b><span>${CASES} 题</span></div>`:'',
+    `<div class="q" onclick="startSession({},'random',20)"><div class="ic">🎲</div><b>随机 20 题</b><span>跨章节</span></div>`,
+    `<div class="q" onclick="resumeLast()"><div class="ic">↩︎</div><b>继续上次</b><span>${ST.last?'有记录':'暂无'}</span></div>`
+  ].join('');
+  return `
+  <div class="hero">
+    <h1>${esc(C.title)}</h1>
+    <p>${esc(C.subtitle||'')}</p>
+    <div class="nums">
+      <div class="num"><b>${TOTAL}</b><span>道题</span></div>
+      <div class="num"><b>${REAL}</b><span>${esc(C.realStatLabel)}</span></div>
+      <div class="num"><b>${CH.length}</b><span>章</span></div>
+      <div class="num"><b>${done}</b><span>已做</span></div>
+    </div>
+  </div>
+  <div class="quick">${cards}</div>
+
+  <div class="sec"><h2>按题型</h2><span class="hint">点一下直接进入该题型</span></div>
+  <div class="chips">
+    ${types.map(([t,n])=>`<button class="chip" onclick="startSession({t:'${t}'})"><b>${TL[t]}</b><i>${n}</i></button>`).join('')}
+  </div>
+
+  <div class="sec"><h2>${esc(C.hotTitle)}</h2><span class="hint">${esc(C.hotHint)}</span></div>
+  <div class="chs">
+    ${hot.map(c=>`<div class="ch" onclick="startSession({c:${c.i}})">
+      <div class="n">${esc(c.name)}</div>
+      <div class="m"><span>${c.tt}题</span>${freqPill(c)}${c.fr?`<span class="pill exam">真题 ${c.fr}</span>`:(c.r?`<span class="pill exam">真题 ${c.r}</span>`:'')}</div></div>`).join('')}
+  </div>
+
+  <div class="sec"><h2>全部章节</h2><span class="hint">${CH.length} 章 · ${TOTAL} 题</span></div>
+  ${PIAN.map(p=>{
+    const list=rows.filter(c=>c.p===p);
+    if(!list.length) return '';
+    return `<div class="pian"><div class="pian-h">${esc(p)}</div><div class="chs">
+      ${list.map(c=>`<div class="ch" onclick="startSession({c:${c.i}})">
+        <div class="n">${esc(c.name)}</div>
+        <div class="m"><span>${c.tt}题</span>${freqPill(c)}${(c.fr||c.r)?`<span class="pill exam">真题 ${c.fr||c.r}</span>`:''}${c.d?`<span>已做 ${c.d}</span>`:''}</div>
+        <div class="bar"><i style="width:${c.tt?Math.round(c.d/c.tt*100):0}%"></i></div>
+      </div>`).join('')}
+    </div></div>`;
+  }).join('')}
+
+  ${C.homeNote?`<p class="note" style="margin-top:24px">${C.homeNote}</p>`:''}`;
+}
+
+/* ==================== 会话 ==================== */
+function match(q,f){
+  if(f.c!=null&&q.c!==f.c) return false;
+  if(f.t&&q.t!==f.t) return false;
+  if(f.r&&!q.r) return false;
+  if(f.k&&!q.k) return false;
+  const ids=[q.i].concat((q.it||[]).map(x=>x.i));
+  if(f.sub==='wrong'&&!ids.some(isWrong)) return false;
+  if(f.sub==='fav'&&!isFav(q.i)) return false;
+  if(f.undone&&ids.some(id=>ST.q[id])) return false;
+  return true;
+}
+function startSession(f,ord,limit){
+  f=Object.assign({},f||{});
+  let list=[]; Q.forEach((q,i)=>{ if(match(q,f)) list.push(i); });
+  if(ord==='random'||f.mode==='random'){ for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];} }
+  if(limit) list=list.slice(0,limit);
+  if(!list.length){ alert('这个条件下暂时没有题目'); return; }
+  S.s={list,pos:0,f,ans:{}};
+  S.view='practice'; render(); window.scrollTo(0,0);
+  remember();
+}
+function remember(){ if(S.s) ST.last={f:S.s.f,pos:S.s.pos,size:S.s.list.length}; save(); }
+function resumeLast(){
+  if(!ST.last){ alert('还没有练习记录，先从下面挑一章开始吧'); return; }
+  startSession(ST.last.f||{});
+  const p=Math.min(ST.last.pos||0,S.s.list.length-1);
+  S.s.pos=p; render();
+}
+function nav(d){
+  const s=S.s; if(!s) return;
+  const p=s.pos+d; if(p<0||p>=s.list.length) return;
+  s.pos=p; remember(); render();
+}
+function jump(i){ if(!S.s) return; S.s.pos=i; remember(); render(); }
+function toggleFilter(k,v){
+  const f=Object.assign({},S.s.f);
+  if(k==='mode'){ f.mode=f.mode==='random'?undefined:'random'; }
+  else if(k==='sub'){ f.sub=f.sub===v?undefined:v; }
+  else if(k==='c'){ delete f.c; }
+  else if(k==='t'){ delete f.t; }
+  else { if(f[k]) delete f[k]; else f[k]=1; }
+  startSession(f);
+}
+function toggleFav(id){ if(ST.f[id]) delete ST.f[id]; else ST.f[id]=Date.now(); save(); render(); }
+
+/* ==================== 练习视图 ==================== */
+function viewPractice(){
+  const s=S.s;
+  if(!s||!s.list.length) return '<div class="empty">还没有开始练习。<br><br><button class="btn pri" onclick="go(\'home\')">回首页选题</button></div>';
+  const q=Q[s.list[s.pos]], f=s.f, done=s.pos+1;
+  return `
+  <div class="phead">
+    <div class="row">
+      <button class="btn" style="padding:7px 11px" onclick="go('home')">返回</button>
+      <span class="cnt">${done} / ${s.list.length}</span>
+      <div class="prog"><i style="width:${done/s.list.length*100}%"></i></div>
+      <button class="btn" style="padding:7px 11px" onclick="quickSheet()">目录</button>
+      <button class="btn" style="padding:7px 11px" onclick="toggleFav('${q.i}')">${isFav(q.i)?'★':'☆'}</button>
+    </div>
+    <div class="fbar">
+      <button class="f ${f.mode==='random'?'on':''}" onclick="toggleFilter('mode')">${f.mode==='random'?'随机':'顺序'}</button>
+      <button class="f ${f.r?'on':''}" onclick="toggleFilter('r')">${esc(C.realFilterLabel)}</button>
+      <button class="f ${f.undone?'on':''}" onclick="toggleFilter('undone')">只看未做</button>
+      <button class="f ${f.sub==='wrong'?'on':''}" onclick="toggleFilter('sub','wrong')">只看错题</button>
+      ${f.c!=null?`<button class="f on" onclick="toggleFilter('c')">${CH[f.c].n} ×</button>`:''}
+      ${f.t?`<button class="f on" onclick="toggleFilter('t')">${TL[f.t]} ×</button>`:''}
+    </div>
+  </div>
+  ${cardHTML(q)}`;
+}
+function cardHTML(q){
+  const st=S.s.ans[q.i]||{};
+  let body='';
+  if(q.g){
+    const shared=(q.t==='P');
+    if(shared) body+=`<div class="shared"><div class="lb">共用备选答案</div>${q.o.map((o,i)=>`<div class="sl"><b>${LT[i]}</b><span>${html(o)}</span></div>`).join('')}</div>`;
+    q.it.forEach((sub,si)=>{
+      const sst=st['s'+si]||{};
+      body+=`<div class="sub ${si===0?'first':''}">${subHTML(q,sub,sst,si,shared)}</div>`;
+    });
+  }else{
+    body=optsHTML(q,q,st.main||{},null);
+  }
+  return `<div class="card qcard">
+    <div class="qmeta">
+      <span class="pill type">${typeTag(q)}</span>
+      <span class="pill">${CH[q.c].n}</span>
+      ${examChip(q)}
+      ${q.y?`<span class="pill">${esc(q.y)}</span>`:''}
+      ${q.u?'<span class="pill warn">待核</span>':''}
+    </div>
+    ${q.ctx?`<div class="shared" style="margin:0 0 12px"><div class="lb">病 例</div><div class="tx" style="font-size:14px;line-height:1.85">${html(q.ctx)}</div></div>`:''}
+    <div class="stem">${q.k?'<span class="case-tag">案例</span>':''}${html(q.s)}</div>
+    ${body}
+    <div class="pnav">
+      <button class="btn" onclick="nav(-1)" ${S.s.pos<=0?'disabled':''}>上一题</button>
+      <button class="btn mini" onclick="jump(Math.floor(Math.random()*S.s.list.length))">随机</button>
+      <button class="btn pri" onclick="nav(1)" ${S.s.pos>=S.s.list.length-1?'disabled':''}>下一题</button>
+    </div>
+  </div>`;
+}
+function subHTML(q,sub,st,si,shared){
+  let inner='';
+  if(shared){
+    const answered=!!st.done, a=sub.a, pick=st.pick;
+    inner+=`<div class="letterpick">${q.o.map((_,i)=>{
+      let cls='';
+      if(answered){ if(i===a) cls='ok'; else if(i===pick) cls='no'; }
+      else if(pick===i) cls='sel';
+      return `<button class="${cls}" onclick="pickOne('${q.i}',${si},${i})">${LT[i]}</button>`;
+    }).join('')}</div>`;
+    if(answered) inner+=fbHTML(q,sub,st,si);
+  }else{
+    inner=optsHTML(q,sub,st,si);
+  }
+  return `<div class="qh"><b>${si+1}.</b>${html(sub.s)}</div>${inner}`;
+}
+
+/* 选项 / 判定 / 自评 */
+function optsHTML(q,node,st,si){
+  const o=(node.o&&node.o.length)?node.o:(q.o||[]);
+  const a=node.a;
+  const siA=(si===undefined||si===null)?'null':si;
+  const answered=!!st.done, revealed=!!st.revealed;
+
+  if(typeof a==='boolean'){
+    let h='<div class="judge">';
+    [true,false].forEach(v=>{
+      let cls='btn', style='';
+      if(answered){
+        if(v===a) cls+=' pri';
+        else if(v===st.pick) style='border-color:var(--no-b);color:var(--no);background:var(--no-l)';
+      }
+      h+=`<button class="${cls}" style="${style}" onclick="answerJudge('${q.i}',${siA},${v})" ${answered?'disabled':''}>${v?'正确':'错误'}</button>`;
+    });
+    h+='</div>';
+    if(answered) h+=fbHTML(q,node,st,si);
+    return h;
+  }
+
+  const self=(!o.length && !Array.isArray(a));
+  if(self){
+    if(!answered&&!revealed){
+      return `<div style="margin-top:16px">
+        <button class="btn pri" style="width:100%" onclick="reveal('${q.i}',${siA})">显示参考答案</button>
+        <div class="muted" style="margin-top:8px">先在纸上写出要点，再展开对答案，最后按实际掌握情况自评。</div>
+      </div>`;
+    }
+    return fbHTML(q,node,st,si);
+  }
+
+  const multi=Array.isArray(a);
+  const sel=st.picks||[];
+  let h=`<div class="opts">${o.map((op,i)=>{
+    let cls='opt';
+    if(answered){
+      const corr=multi?a.includes(i):(i===a);
+      if(corr) cls+=' ok'; else if(sel.includes(i)) cls+=' no'; else cls+=' dim';
+    }else if(sel.includes(i)) cls+=' sel';
+    return `<button class="${cls}${answered?' lock':''}" onclick="pickOpt('${q.i}',${siA},${i},${multi})">
+      <span class="k">${LT[i]}</span><span class="v">${html(op)}</span></button>`;
+  }).join('')}</div>`;
+  if(multi&&!answered){
+    h+=`<button class="btn pri" style="width:100%;margin-top:4px" onclick="submitMulti('${q.i}',${siA})">提交（已选 ${sel.length} 项）</button>`;
+  }
+  if(answered) h+=fbHTML(q,node,st,si);
+  return h;
+}
+
+/* ---------- 状态读写 ---------- */
+function slot(qi,si){
+  const c=S.s.ans[qi]||(S.s.ans[qi]={});
+  const key=(si===undefined||si===null)?'main':'s'+si;
+  return {c,key};
+}
+function nodeOf(qi,si){
+  const q=Q[QIDX[qi]]||Q[S.s.list[S.s.pos]];
+  return (si===undefined||si===null)?q:q.it[si];
+}
+function pickOpt(qi,si,idx,multi){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  if(Array.isArray(node.a)){
+    const st=sp.c[sp.key]||(sp.c[sp.key]={picks:[]});
+    st.picks=st.picks||[];
+    const p=st.picks.indexOf(idx);
+    if(p>=0) st.picks.splice(p,1); else st.picks.push(idx);
+    render(); return;
+  }
+  sp.c[sp.key]={done:true,picks:[idx],pick:idx,ok:idx===node.a};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function pickOne(qi,si,idx){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  sp.c[sp.key]={done:true,picks:[idx],pick:idx,ok:idx===node.a};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function submitMulti(qi,si){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  const st=sp.c[sp.key]||{picks:[]};
+  const picks=st.picks||[];
+  if(!picks.length) return;
+  const a=node.a;
+  const ok=picks.length===a.length&&picks.every(v=>a.includes(v));
+  sp.c[sp.key]={done:true,picks,pick:picks,ok};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function answerJudge(qi,si,v){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  sp.c[sp.key]={done:true,pick:v,ok:(v===node.a)};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function reveal(qi,si){ const sp=slot(qi,si); sp.c[sp.key]={revealed:true}; render(); }
+function selfMark(qi,si,ok){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  sp.c[sp.key]={done:true,ok:!!ok,self:true,revealed:true};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function record(qi,si,st){
+  if(st.ok===true||st.ok===false){
+    const id=(si===undefined||si===null)?qi:nodeOf(qi,si).i;
+    rec(id,st.ok);
+  }
+}
+
+/* ---------- 解析 ---------- */
+function fbHTML(q,node,st,si){
+  const done=!!st.done, revealed=!!st.revealed;
+  if(!done&&!revealed) return '';
+  const siA=(si===undefined||si===null)?'null':si;
+  const ok=st.ok;
+  const ans=label(q,node);
+  const ev=(node.e||q.e||'').trim();
+  const loc=(node.l||q.l||'').trim();
+  const ex=(node.x||'').trim();
+  const pend=(node.a===null||node.a===undefined);
+  let head='';
+  if(done) head=`<div class="res">${ok?'✓ 答对了':'✗ 答错了'}${st.self?`<span class="pill">${ok?'自评：记得':'自评：没记住'}</span>`:''}</div>`;
+  else head='<div class="res" style="color:var(--sub)">参考答案</div>';
+  let h=`<div class="fb ${done?(ok?'ok':'no'):''}">${head}
+    <div class="ansline"><b>答案：</b>${pend?'<span class="pill warn">原题答案缺失，见解析</span>':html(ans)}</div>`;
+  if(ex) h+=`<div class="blk"><div class="lb">解 析</div><div class="tx">${html(ex)}</div></div>`;
+  if(ev) h+=`<div class="blk"><div class="lb">教材原文</div><div class="quote">${html(ev)}</div></div>`;
+  if(loc) h+=`<div class="loc">${html(loc)}</div>`;
+  if(!done){
+    h+=`<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn" style="flex:1" onclick="selfMark('${q.i}',${siA},0)">没答上来</button>
+      <button class="btn pri" style="flex:1" onclick="selfMark('${q.i}',${siA},1)">答对了</button>
+    </div>`;
+  }
+  return h+'</div>';
+}
+
+/* ==================== 目录 / 跳转 ==================== */
+function quickSheet(){
+  const f=S.s.f;
+  let h=`<h3>跳到哪一章<button class="btn" style="padding:4px 10px" onclick="closeSheet()">关闭</button></h3><div class="body">`;
+  h+=`<div class="item ${f.c==null?'on':''}" onclick="pickChapter(null)"><span>全部章节</span><small>${TOTAL}题</small></div>`;
+  PIAN.forEach(p=>{
+    h+=`<div class="grp">${p}</div>`;
+    CH.forEach((c,i)=>{ if(c.p!==p) return;
+      h+=`<div class="item ${f.c===i?'on':''}" onclick="pickChapter(${i})"><span>${c.n}</span><small>${CHN[i].n}题</small></div>`;
+    });
+  });
+  h+='</div>';
+  document.getElementById('sheet').innerHTML=h;
+  document.getElementById('mask').classList.remove('hide');
+}
+function pickChapter(i){ closeSheet(); const f=Object.assign({},S.s.f); if(i===null) delete f.c; else f.c=i; startSession(f); }
+function closeSheet(){ document.getElementById('mask').classList.add('hide'); }
+
+/* ==================== 错题 / 收藏 ==================== */
+function wrongEntries(){
+  const out=[];
+  Q.forEach(q=>{
+    [{id:q.i,sub:null,node:q}].concat((q.it||[]).map((x,i)=>({id:x.i,sub:i,node:x}))).forEach(o=>{
+      if(isWrong(o.id)) out.push({q,...o,n:ST.q[o.id].w,t:ST.q[o.id].t||0});
+    });
+  });
+  return out.sort((a,b)=>b.t-a.t);
+}
+function viewWrong(){
+  const list=wrongEntries();
+  if(!list.length) return `<div class="sec"><h2>错题本</h2></div><div class="empty">还没有错题。<br><br>答错会自动收进来，答对一次就移出。<br><br><button class="btn pri" onclick="go('home')">去刷题</button></div>`;
+  const byCh={}; list.forEach(e=>{ (byCh[e.q.c]=byCh[e.q.c]||[]).push(e); });
+  const groups=new Set(list.map(e=>e.q.i)).size;
+  return `<div class="sec"><h2>错题本</h2><span class="hint">${list.length} 题</span>
+    <button class="btn pri" style="margin-left:auto" onclick="startSession({sub:'wrong'})">错题重练（${groups} 组）</button></div>
+    ${Object.keys(byCh).map(c=>`<div class="pian"><div class="pian-h">${CH[c].n} · ${byCh[c].length}</div>
+      <div class="card">${byCh[c].map(e=>`<div class="row-item" onclick="openOne('${e.q.i}')">
+        <div class="idx">×${e.n}</div>
+        <div class="tx">${html(plain(e.sub===null?e.q.s:e.node.s))}</div>
+        <div class="tag"><span class="pill">${e.sub===null?TL[e.q.t]:'组题'}</span></div>
+      </div>`).join('')}</div></div>`).join('')}`;
+}
+function openOne(qi){
+  const idx=QIDX[qi]; if(idx===undefined) return;
+  S.s={list:[idx],pos:0,f:{},ans:{}}; S.view='practice'; render(); window.scrollTo(0,0);
+}
+function viewFav(){
+  const ids=Object.keys(ST.f);
+  if(!ids.length) return `<div class="sec"><h2>收藏</h2></div><div class="empty">还没有收藏。<br><br>做题时点右上角 ☆ 收藏，考前集中看一遍。</div>`;
+  const items=ids.map(id=>Q[QIDX[id]]).filter(Boolean);
+  return `<div class="sec"><h2>收藏</h2><span class="hint">${items.length} 题</span>
+    <button class="btn pri" style="margin-left:auto" onclick="startSession({sub:'fav'})">收藏重练</button></div>
+    <div class="card">${items.map(q=>`<div class="row-item" onclick="openOne('${q.i}')">
+      <div class="tx">${html(plain(q.s))}</div>
+      <div class="tag"><span class="pill type">${TL[q.t]}</span></div></div>`).join('')}</div>`;
+}
+
+/* ==================== 搜索 ==================== */
+function viewSearch(){
+  return `<div class="sec"><h2>搜索题目</h2><span class="hint">题干、选项、解析都能搜</span></div>
+  <div class="searchbox">
+    <input id="sq" placeholder="${esc(C.searchHint)}" value="${esc(S.q)}" oninput="onSearch(this.value)" autocomplete="off">
+    <button class="btn" onclick="S.q='';render()">清空</button>
+  </div>
+  <div id="sr">${searchResults()}</div>`;
+}
+let searchTimer=null;
+function onSearch(v){
+  S.q=v; clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{ const el=document.getElementById('sr'); if(el){ el.innerHTML=searchResults(); math(el); } },180);
+}
+function searchHits(kw,withX){
+  const out=[];
+  Q.forEach((q,i)=>{
+    const hay=q.s+' '+(q.o||[]).join(' ')+' '+(q.it||[]).map(x=>x.s).join(' ')+(withX?' '+q.x:'');
+    if(hay.indexOf(kw)>=0) out.push(i);
+  });
+  return out;
+}
+function searchResults(){
+  const kw=S.q.trim();
+  if(!kw) return '<div class="empty">输入关键词开始搜索。</div>';
+  const hits=searchHits(kw,true);
+  if(!hits.length) return '<div class="empty">没有找到含「'+esc(kw)+'」的题目。</div>';
+  const show=hits.slice(0,80);
+  return `<div class="muted" style="margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span>找到 ${hits.length} 题${hits.length>80?'（显示前 80）':''}</span>
+      <button class="btn" style="padding:4px 10px;font-size:12.5px" onclick="searchPractice()">按顺序练这些题</button>
+    </div>
+  <div class="card">${show.map(i=>{const q=Q[i];const inStem=(q.s+' '+(q.o||[]).join(' ')+' '+(q.it||[]).map(x=>x.s).join(' ')).indexOf(kw)>=0;
+    return `<div class="row-item" onclick="openOne('${q.i}')">
+    <div class="tx">${hl(plain(q.s),kw)}</div>
+    <div class="tag"><span class="pill">${TL[q.t]}</span>${!inStem?'<span class="pill">解析命中</span>':''}${q.r?'<span class="pill exam">真题</span>':''}</div></div>`}).join('')}</div>`;
+}
+function hl(s,kw){
+  const e=esc(s), k=esc(kw);
+  return k?e.split(k).join('<em>'+k+'</em>'):e;
+}
+function searchPractice(){
+  const kw=S.q.trim(); if(!kw) return;
+  const list=searchHits(kw,false);
+  if(!list.length){ alert('没有匹配到题干或选项的题目'); return; }
+  S.s={list:list.slice(0,200),pos:0,f:{},ans:{}}; S.view='practice'; render(); window.scrollTo(0,0);
+}
+
+/* ==================== 统计 ==================== */
+function viewMe(){
+  const ids=Object.keys(ST.q);
+  let n=0,c=0;
+  ids.forEach(id=>{const s=ST.q[id];n+=s.n;c+=s.c;});
+  const wn=wrongEntries().length;
+  const unv=Q.filter(q=>q.u).length;
+  return `<div class="sec"><h2>我的进度</h2></div>
+  <div class="stats">
+    <div class="stat"><b>${n}</b><span>累计作答</span></div>
+    <div class="stat"><b>${n?Math.round(c/n*100):0}%</b><span>正确率</span></div>
+    <div class="stat"><b>${ids.length}</b><span>做过的题</span></div>
+    <div class="stat"><b>${wn}</b><span>当前错题</span></div>
+  </div>
+  <div class="sec"><h2>章节进度</h2><span class="hint">做过的题 / 该章题数</span></div>
+  <div class="card" style="padding:4px 14px">
+    ${CH.map((c,i)=>{const d=CHN[i].done;return `<div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)">
+      <span style="flex:1;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.n}</span>
+      <span class="muted" style="font-variant-numeric:tabular-nums">${d}/${CHN[i].n}</span>
+      <span style="width:74px;height:4px;background:#eef1ee;border-radius:99px;overflow:hidden;flex:0 0 auto"><i style="display:block;height:100%;width:${Math.round(d/CHN[i].n*100)}%;background:var(--brand)"></i></span>
+    </div>`}).join('')}
+  </div>
+  <div class="sec"><h2>数据说明</h2></div>
+  <div class="card" style="padding:16px">
+    <p class="note">
+    ${C.aboutHTML || (`<b>题量：</b>${TOTAL} 道，分 ${CH.length} 章 ${PIAN.length} 篇；带病例背景的 ${CASES} 道，带真题/年级标记的 ${REAL} 道。<br>
+    <b>出处：</b>每题下方写有来源、章节、题号或年级，可回原材料核对。<br>
+    <b>答案说明：</b>答案来自题库自带答案，未逐题对照教材；标“待核”的题目请以教材为准。<br>
+    <b>记录只在本机：</b>作答、错题、收藏存在这台设备的浏览器里，换设备或清缓存会丢。`)}
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" onclick="exportWrong()">导出错题清单</button>
+      <button class="btn" onclick="if(confirm('清空全部作答记录、错题和收藏？不可恢复。')){localStorage.removeItem('${LS}');location.reload()}">清空记录</button>
+    </div>
+  </div>`;
+}
+function exportWrong(){
+  const list=wrongEntries();
+  if(!list.length){ alert('暂无错题'); return; }
+  const txt=list.map((e,i)=>`${i+1}. [${CH[e.q.c].n}] ${plain(e.sub===null?e.q.s:e.node.s)}\n    答案：${plain(label(e.q,e.node))}`).join('\n\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
+  a.download=C.exportName; a.click();
+}
+
+/* ==================== 键盘 ==================== */
+document.addEventListener('keydown',e=>{
+  if(S.view!=='practice'||!S.s) return;
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if(e.key==='ArrowRight'){ nav(1); }
+  else if(e.key==='ArrowLeft'){ nav(-1); }
+  else if(/^[1-8]$/.test(e.key)){
+    const btns=document.querySelectorAll('.opts .opt');
+    const b=btns[parseInt(e.key,10)-1];
+    if(b&&!b.classList.contains('lock')) b.click();
+  }
+});
+
+/* ==================== 字体切换 ==================== */
+function fxApply(f){
+  document.documentElement.setAttribute('data-font',f);
+  document.querySelectorAll('#fxMenu [data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+}
+function fxSet(f){
+  try{localStorage.setItem('ui_font',f);}catch(e){}
+  fxApply(f);
+  document.getElementById('fxMenu').classList.remove('show');
+}
+function fxToggle(){
+  document.getElementById('fxMenu').classList.toggle('show');
+}
+(function(){
+  let f='hei';
+  try{f=localStorage.getItem('ui_font')||'hei';}catch(e){}
+  if(!['hei','song','kai'].includes(f)) f='hei';
+  fxApply(f);
+  document.querySelectorAll('#fxMenu [data-f]').forEach(b=>b.onclick=()=>fxSet(b.dataset.f));
+  document.addEventListener('click',e=>{
+    const w=document.getElementById('fxFont');
+    if(w&&!w.contains(e.target)) document.getElementById('fxMenu').classList.remove('show');
+  });
+})();
+
+render();
+</script>
+</body>
+</html>
