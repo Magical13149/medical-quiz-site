@@ -1,0 +1,42 @@
+name: Rebuild quiz pages
+
+# 同学只改 source/ 下的源数据或模板，本流程自动重新生成根目录的题库页面。
+# 根目录的 4 个 index.html 仍由 GitHub Pages 的 main / (root) 发布，所以网址不变。
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'source/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-quiz-pages
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate pages from source
+        run: python source/port_build.py
+      - name: Commit generated pages
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html xk306/index.html neike/index.html waike/index.html shenjing/index.html source/port-report.json
+          if git diff --cached --quiet; then
+            echo 'No generated-file changes.'
+            exit 0
+          fi
+          git commit -m '自动重建页面 [skip ci]'
+          git push

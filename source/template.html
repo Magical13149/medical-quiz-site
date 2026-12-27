@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>__SUBJECT__ · 刷题</title>
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root{
+  --bg:#f4f5f2;--card:#fff;--ink:#1b2420;--ink2:#3c4844;--sub:#68736e;--line:#e4e8e3;
+  --brand:#12695b;--brand-d:#0d5044;--brand-l:#e8f3ef;
+  --ok:#1c8a58;--ok-l:#eff9f3;--ok-b:#b9e2cb;
+  --no:#c0392b;--no-l:#fdf5f4;--no-b:#f2c7c0;
+  --exam:#a86400;--exam-l:#fdf4e3;
+  --sh:0 1px 2px rgba(24,40,34,.05),0 6px 18px rgba(24,40,34,.05);
+  --ui-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+html[data-font="song"]{--ui-font:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Source Han Serif CN",SimSun,"宋体",serif}
+html[data-font="kai"]{--ui-font:"Kaiti SC","STKaiti","KaiTi","KaiTi_GB2312","楷体","Noto Serif SC",SimSun,serif}
+html[data-font="song"] body,html[data-font="kai"] body{line-height:1.85}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;font-family:var(--ui-font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 90px}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:900px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:700;font-size:15px;letter-spacing:.4px;color:var(--brand-d);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px}
+.brand i{width:8px;height:18px;border-radius:3px;background:var(--brand);display:inline-block}
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:6px 11px;border-radius:8px;font-size:14px;color:var(--sub);cursor:pointer;white-space:nowrap;border:0;background:none;font-family:inherit}
+.tab.on{background:var(--brand);color:#fff;font-weight:600}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:.2px}
+.sec{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{font-size:17px}
+.sec .hint{font-size:12.5px;color:var(--sub)}
+.muted{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 8px;border-radius:99px;background:#f0f2ef;color:var(--sub);border:1px solid transparent;white-space:nowrap}
+.pill.exam{background:var(--exam-l);color:var(--exam);border-color:#f0dcb8}
+.pill.type{background:var(--brand-l);color:var(--brand-d)}
+.pill.warn{background:var(--no-l);color:var(--no);border-color:var(--no-b)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:14.5px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:#c9d4ce;background:#fbfcfb}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn.pri:hover{background:var(--brand-d);border-color:var(--brand-d)}
+.btn.no{background:var(--no-l);border-color:var(--no-b);color:var(--no)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{margin:18px 0 0;padding:22px;border-radius:18px;background:linear-gradient(135deg,#12695b,#17786a 55%,#1d8a76);color:#fff;box-shadow:0 10px 26px rgba(18,105,91,.22)}
+.hero h1{font-size:23px;letter-spacing:1px}
+.hero p{margin:6px 0 0;font-size:13.5px;opacity:.9}
+.hero .nums{display:flex;gap:24px;margin-top:16px;flex-wrap:wrap}
+.hero .num b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.hero .num span{display:block;font-size:12px;opacity:.82}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.quick .q{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 10px;text-align:center;cursor:pointer;box-shadow:var(--sh);transition:.15s}
+.quick .q:hover{transform:translateY(-1px);border-color:#cfdad4}
+.quick .q b{display:block;font-size:14px;margin-top:4px}
+.quick .q span{font-size:11.5px;color:var(--sub)}
+.quick .q .ic{font-size:19px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13.5px;cursor:pointer;color:var(--ink2);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:#c9d4ce}
+.chip b{font-weight:600}
+.chip i{font-style:normal;color:var(--sub);font-size:12px}
+.pian{margin-top:14px}
+.pian-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);padding:6px 2px;letter-spacing:.5px}
+.pian-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:.15s;min-width:0}
+.ch:hover{border-color:#bcd0c8;box-shadow:var(--sh)}
+.ch .n{font-size:14.5px;font-weight:600;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch .m{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--sub);flex-wrap:wrap}
+.ch .bar{height:4px;border-radius:99px;background:#eef1ee;overflow:hidden}
+.ch .bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.phead{position:sticky;top:47px;z-index:20;background:rgba(244,245,242,.97);backdrop-filter:blur(8px);padding:8px 0 6px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.phead .row{display:flex;align-items:center;gap:10px}
+.phead .cnt{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.phead .prog{flex:1;height:5px;background:#e6eae6;border-radius:99px;overflow:hidden}
+.phead .prog i{display:block;height:100%;background:var(--brand);transition:width .2s}
+.fbar{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+.fbar::-webkit-scrollbar{display:none}
+.fbar .f{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;white-space:nowrap}
+.fbar .f.on{background:var(--brand-l);border-color:#add0c6;color:var(--brand-d);font-weight:600}
+.qcard{padding:18px 18px 16px}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.stem{font-size:16.5px;line-height:1.85;letter-spacing:.2px}
+.case-tag{display:inline-block;font-size:11.5px;padding:0 6px;border-radius:4px;background:#eef3fb;color:#2b5f9e;margin-right:6px;vertical-align:1px}
+.opts{margin-top:16px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15.5px;line-height:1.65;margin-bottom:8px;cursor:pointer;color:var(--ink);transition:.12s}
+.opt:hover{border-color:#c3d2cb;background:#fcfdfc}
+.opt .k{flex:0 0 25px;height:25px;border-radius:50%;border:1px solid #d3dbd7;display:grid;place-items:center;font-size:13px;color:var(--sub);font-weight:600}
+.opt .v{flex:1;min-width:0}
+.opt.sel{border-color:var(--brand);background:var(--brand-l)}
+.opt.sel .k{background:var(--brand);border-color:var(--brand);color:#fff}
+.opt.ok{border-color:var(--ok-b);background:var(--ok-l)}
+.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no-b);background:var(--no-l)}
+.opt.no .k{background:var(--no);border-color:var(--no);color:#fff}
+.opt.dim{opacity:.6}
+.opt.lock{cursor:default}
+.judge{display:flex;gap:10px;margin-top:16px}
+.judge .btn{flex:1;padding:13px;font-size:16px}
+.fb{margin-top:16px;border-radius:12px;padding:14px 15px;border:1px solid var(--line);background:#fff}
+.fb.ok{border-color:var(--ok-b);background:var(--ok-l)}
+.fb.no{border-color:var(--no-b);background:var(--no-l)}
+.fb .res{font-size:14.5px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fb.ok .res{color:var(--ok)}
+.fb.no .res{color:var(--no)}
+.fb .ansline{font-size:14.5px;margin-bottom:10px;line-height:1.75}
+.fb .blk{margin-top:10px}
+.fb .blk .lb{font-size:11.5px;color:var(--sub);letter-spacing:1.5px;margin-bottom:4px}
+.fb .quote{border-left:3px solid #cfd8d3;background:rgba(255,255,255,.72);padding:8px 10px;border-radius:0 8px 8px 0;font-size:14px;line-height:1.78;color:var(--ink2)}
+.fb .loc{font-size:11.5px;color:var(--sub);margin-top:6px}
+.fb .tx{font-size:14.5px;line-height:1.8;color:var(--ink2);white-space:pre-wrap}
+.pnav{display:flex;align-items:center;gap:8px;margin-top:18px}
+.pnav .btn{flex:1;padding:12px}
+.pnav .mini{flex:0 0 auto;padding:12px 14px}
+.sub{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.sub.first{border-top:0;margin-top:16px;padding-top:0}
+.sub .qh{font-size:15.5px;line-height:1.8;margin-bottom:10px}
+.sub .qh b{color:var(--brand-d);margin-right:6px}
+.shared{margin-top:14px;background:#f8faf8;border:1px dashed #d7e0da;border-radius:12px;padding:12px 14px}
+.shared .lb{font-size:11.5px;color:var(--sub);letter-spacing:1.5px;margin-bottom:6px}
+.shared .sl{display:flex;gap:8px;font-size:14.5px;line-height:1.9;color:var(--ink2)}
+.shared .sl b{flex:0 0 16px;color:var(--sub);font-weight:600}
+.letterpick{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}
+.letterpick button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.letterpick button.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+.letterpick button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.letterpick button.no{background:var(--no);border-color:var(--no);color:#fff}
+.row-item{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
+.row-item:last-child{border-bottom:0}
+.row-item:hover{background:#fbfcfb}
+.row-item .idx{font-size:12px;color:var(--no);padding-top:3px;min-width:24px;font-variant-numeric:tabular-nums}
+.row-item .tx{flex:1;min-width:0;font-size:14.5px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row-item .tx em{font-style:normal;background:#fff3c4;padding:0 1px;border-radius:2px}
+.row-item .tag{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.searchbox{display:flex;gap:8px;margin:16px 0 10px}
+.searchbox input{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:11px;font-size:15px;background:#fff;font-family:inherit;outline:none}
+.searchbox input:focus{border-color:#9dc4b8;box-shadow:0 0 0 3px rgba(18,105,91,.08)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}
+.stat b{font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+.empty{padding:44px 20px;text-align:center;color:var(--sub);font-size:14px}
+.note{font-size:13px;color:var(--sub);line-height:1.9;margin:0}
+.note b{color:var(--ink2)}
+.mask{position:fixed;inset:0;background:rgba(20,30,26,.42);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.mask.hide{display:none}
+.sheet{background:#fff;width:100%;max-width:900px;max-height:76vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.sheet h3{padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px;display:flex;align-items:center}
+.sheet h3 button{margin-left:auto}
+.sheet .body{overflow:auto;padding:8px 10px 20px}
+.sheet .item{padding:11px 12px;border-radius:10px;font-size:14.5px;cursor:pointer;display:flex;gap:8px}
+.sheet .item:hover{background:var(--brand-l)}
+.sheet .item.on{background:var(--brand);color:#fff}
+.sheet .item small{color:inherit;opacity:.65;margin-left:auto;font-size:12px;white-space:nowrap}
+.sheet .grp{font-size:12px;color:var(--sub);letter-spacing:1px;padding:12px 12px 4px}
+@media (max-width:640px){
+  .wrap{padding:0 12px 80px}
+  .hero{padding:18px;border-radius:16px}
+  .hero h1{font-size:20px}
+  .quick{grid-template-columns:repeat(2,1fr)}
+  .chs{grid-template-columns:1fr}
+  .qcard{padding:15px 14px}
+  .stem{font-size:16px}
+  .opt{font-size:15.5px;padding:11px 12px}
+  .phead{top:46px}
+}
+/* 字体切换 */
+.fx-fw{position:fixed;right:14px;bottom:88px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fx-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.96);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--sh);display:grid;place-items:center;font-family:inherit}
+.fx-menu{display:none;flex-direction:column;gap:6px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--sh);backdrop-filter:blur(8px)}
+.fx-menu.show{display:flex}
+.fx-menu button{font-family:inherit;font-size:14px;padding:7px 14px;border-radius:8px;border:0;background:none;color:var(--sub);cursor:pointer;white-space:nowrap;text-align:center}
+.fx-menu button.on{background:var(--brand);color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand" onclick="go('home')"><i></i>__SUBJECT__</div>
+    <nav class="tabs">
+      <button class="tab" data-v="home" onclick="go('home')">首页</button>
+      <button class="tab" data-v="wrong" onclick="go('wrong')">错题</button>
+      <button class="tab" data-v="fav" onclick="go('fav')">收藏</button>
+      <button class="tab" data-v="search" onclick="go('search')">搜索</button>
+      <button class="tab" data-v="me" onclick="go('me')">统计</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<div class="fx-fw" id="fxFont">
+  <div class="fx-menu" id="fxMenu">
+    <button data-f="hei">黑体（默认）</button>
+    <button data-f="song">宋体</button>
+    <button data-f="kai">楷体</button>
+  </div>
+  <button class="fx-btn" onclick="fxToggle()" title="切换字体" aria-label="切换字体">字</button>
+</div>
+<div class="mask hide" id="mask" onclick="if(event.target.id==='mask')closeSheet()">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script src="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script id="CFG" type="application/json">__CFG__</script>
+<script id="DATA" type="application/json">__DATA__</script>
+<script>
+/* ==================== 配置与数据 ==================== */
+const C = JSON.parse(document.getElementById('CFG').textContent);
+const D = JSON.parse(document.getElementById('DATA').textContent);
+const Q = D.q, CH = D.ch, PIAN = D.pian;
+const TL = {S:'单选题',M:'多选题',J:'判断题',F:'填空题',T:'名词解释',Q:'问答题',E:'论述题',P:'配伍题'};
+const LT = ['A','B','C','D','E','F','G','H'];
+const QIDX = {}; Q.forEach((q,i)=>{ QIDX[q.i]=i; (q.it||[]).forEach(x=>{QIDX[x.i]=i}); });
+
+const CHN = CH.map(()=>({n:0,r:0,done:0,k:0}));
+Q.forEach(q=>{ CHN[q.c].n++; if(q.r)CHN[q.c].r++; if(q.k)CHN[q.c].k++; });
+const TOTAL = Q.length, REAL = Q.filter(q=>q.r).length, CASES = Q.filter(q=>q.k).length;
+const GROUPS = Q.filter(q=>q.g).length;
+
+/* ==================== 存储 ==================== */
+const LS=C.ls;
+let ST = {q:{},f:{},last:null};
+try{ const raw=localStorage.getItem(LS); if(raw){ const o=JSON.parse(raw); ST.q=o.q||{}; ST.f=o.f||{}; ST.last=o.last||null; } }catch(e){}
+function save(){ try{ localStorage.setItem(LS,JSON.stringify(ST)); }catch(e){} }
+function rec(id,ok){
+  const s=ST.q[id]||{n:0,c:0,w:0};
+  s.n++; ok?s.c++:s.w++; s.last=ok?1:0; s.t=Date.now();
+  ST.q[id]=s; save();
+}
+const isWrong=id=>{const s=ST.q[id];return s&&s.last===0};
+const isFav=id=>!!ST.f[id];
+
+/* ==================== 工具 ==================== */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fixEsc(s){return String(s).split(/(\$[^$]*\$)/).map((p,i)=>i%2?p:p.replace(/\\([_~%&{}])/g,'$1')).join('')}
+function plain(s){
+  return String(s||'').replace(/\$/g,'')
+   .replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\leq?/g,'≤').replace(/\\geq?/g,'≥')
+   .replace(/\\sim/g,'~').replace(/\\pm/g,'±').replace(/\\mathrm\{([^}]*)\}/g,'$1').replace(/\\text\{([^}]*)\}/g,'$1')
+   .replace(/\\[_~%]/g,m=>m[1]).replace(/[\^_]\{([^}]*)\}/g,'$1').replace(/\\[a-zA-Z]+/g,'').replace(/[{}]/g,'');
+}
+function html(s){return esc(fixEsc(s)).replace(/\n/g,'<br>')}
+function math(el){ if(!window.renderMathInElement) return;
+  try{ renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:false},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']}); }catch(e){}
+}
+function label(q,node){
+  const o=(node.o&&node.o.length)?node.o:(q.o||[]), a=node.a;
+  if(a===null||a===undefined) return '';
+  if(typeof a==='boolean') return a?'正确':'错误';
+  if(Array.isArray(a)) return a.map(i=>LT[i]).join('、');
+  if(o.length) return LT[a]+'. '+o[a];
+  return String(a);
+}
+function typeTag(q){
+  if(q.g&&q.t==='P') return '配伍题';
+  if(q.g) return '共用题干·'+TL[q.t];
+  return TL[q.t];
+}
+function examN(q){ return (q.src||[]).filter(s=>/级|真题|考题|试卷/.test(s)).length; }
+function examChip(q){
+  if(!q.r) return '';
+  const n=Math.max(examN(q),1);
+  return '<span class="pill exam">真题'+(n>1?' ×'+n:'')+'</span>';
+}
+
+/* ==================== 路由 ==================== */
+const S = {view:'home', s:null, q:''};
+function recalc(){
+  CHN.forEach(c=>c.done=0);
+  Q.forEach(q=>{ const ids=[q.i].concat((q.it||[]).map(x=>x.i)); if(ids.some(id=>ST.q[id])) CHN[q.c].done++; });
+}
+function go(v){ S.view=v; render(); window.scrollTo(0,0); }
+function render(){
+  recalc();
+  const app=document.getElementById('app');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===S.view));
+  if(S.view==='home') app.innerHTML=viewHome();
+  else if(S.view==='practice') app.innerHTML=viewPractice();
+  else if(S.view==='wrong') app.innerHTML=viewWrong();
+  else if(S.view==='fav') app.innerHTML=viewFav();
+  else if(S.view==='search') app.innerHTML=viewSearch();
+  else app.innerHTML=viewMe();
+  math(app);
+}
+
+/* ==================== 首页 ==================== */
+const TYPE_ORDER=['S','M','J','F','T','Q','E','P'];
+function chapterRows(){
+  return CH.map((c,i)=>({
+    i,name:c.n,p:c.p,tt:CHN[i].n,d:CHN[i].done,r:CHN[i].r,
+    fr:c.fr||0,f:c.f||0,tag:c.tag||''
+  }));
+}
+function freqPill(c){
+  if(c.tag) return `<span class="pill exam" title="按来源层级、年级/真题标注、病例题等信号综合计算，非官方考频">${c.tag}</span>`;
+  return '';
+}
+function viewHome(){
+  const done=Object.keys(ST.q).length;
+  const types=TYPE_ORDER.filter(t=>Q.some(q=>q.t===t))
+    .map(t=>[t,Q.filter(q=>q.t===t).length]);
+  const rows=chapterRows();
+  const hasFreq=rows.some(c=>c.f>0);
+  const hot=rows.slice().sort((a,b)=>
+    hasFreq ? (b.f-a.f || b.fr-a.fr || b.tt-a.tt) : (b.r-a.r || b.tt-a.tt)
+  ).slice(0,6);
+  const cards=[
+    REAL?`<div class="q" onclick="startSession({r:1})"><div class="ic">📄</div><b>${esc(C.realCardTitle)}</b><span>${esc(C.realCardSub)} ${REAL} 题</span></div>`:'',
+    CASES?`<div class="q" onclick="startSession({k:1})"><div class="ic">🩺</div><b>案例题</b><span>${CASES} 题</span></div>`:'',
+    `<div class="q" onclick="startSession({},'random',20)"><div class="ic">🎲</div><b>随机 20 题</b><span>跨章节</span></div>`,
+    `<div class="q" onclick="resumeLast()"><div class="ic">↩︎</div><b>继续上次</b><span>${ST.last?'有记录':'暂无'}</span></div>`
+  ].join('');
+  return `
+  <div class="hero">
+    <h1>${esc(C.title)}</h1>
+    <p>${esc(C.subtitle||'')}</p>
+    <div class="nums">
+      <div class="num"><b>${TOTAL}</b><span>道题</span></div>
+      <div class="num"><b>${REAL}</b><span>${esc(C.realStatLabel)}</span></div>
+      <div class="num"><b>${CH.length}</b><span>章</span></div>
+      <div class="num"><b>${done}</b><span>已做</span></div>
+    </div>
+  </div>
+  <div class="quick">${cards}</div>
+
+  <div class="sec"><h2>按题型</h2><span class="hint">点一下直接进入该题型</span></div>
+  <div class="chips">
+    ${types.map(([t,n])=>`<button class="chip" onclick="startSession({t:'${t}'})"><b>${TL[t]}</b><i>${n}</i></button>`).join('')}
+  </div>
+
+  <div class="sec"><h2>${esc(C.hotTitle)}</h2><span class="hint">${esc(C.hotHint)}</span></div>
+  <div class="chs">
+    ${hot.map(c=>`<div class="ch" onclick="startSession({c:${c.i}})">
+      <div class="n">${esc(c.name)}</div>
+      <div class="m"><span>${c.tt}题</span>${freqPill(c)}${c.fr?`<span class="pill exam">真题 ${c.fr}</span>`:(c.r?`<span class="pill exam">真题 ${c.r}</span>`:'')}</div></div>`).join('')}
+  </div>
+
+  <div class="sec"><h2>全部章节</h2><span class="hint">${CH.length} 章 · ${TOTAL} 题</span></div>
+  ${PIAN.map(p=>{
+    const list=rows.filter(c=>c.p===p);
+    if(!list.length) return '';
+    return `<div class="pian"><div class="pian-h">${esc(p)}</div><div class="chs">
+      ${list.map(c=>`<div class="ch" onclick="startSession({c:${c.i}})">
+        <div class="n">${esc(c.name)}</div>
+        <div class="m"><span>${c.tt}题</span>${freqPill(c)}${(c.fr||c.r)?`<span class="pill exam">真题 ${c.fr||c.r}</span>`:''}${c.d?`<span>已做 ${c.d}</span>`:''}</div>
+        <div class="bar"><i style="width:${c.tt?Math.round(c.d/c.tt*100):0}%"></i></div>
+      </div>`).join('')}
+    </div></div>`;
+  }).join('')}
+
+  ${C.homeNote?`<p class="note" style="margin-top:24px">${C.homeNote}</p>`:''}`;
+}
+
+/* ==================== 会话 ==================== */
+function match(q,f){
+  if(f.c!=null&&q.c!==f.c) return false;
+  if(f.t&&q.t!==f.t) return false;
+  if(f.r&&!q.r) return false;
+  if(f.k&&!q.k) return false;
+  const ids=[q.i].concat((q.it||[]).map(x=>x.i));
+  if(f.sub==='wrong'&&!ids.some(isWrong)) return false;
+  if(f.sub==='fav'&&!isFav(q.i)) return false;
+  if(f.undone&&ids.some(id=>ST.q[id])) return false;
+  return true;
+}
+function startSession(f,ord,limit){
+  f=Object.assign({},f||{});
+  let list=[]; Q.forEach((q,i)=>{ if(match(q,f)) list.push(i); });
+  if(ord==='random'||f.mode==='random'){ for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];} }
+  if(limit) list=list.slice(0,limit);
+  if(!list.length){ alert('这个条件下暂时没有题目'); return; }
+  S.s={list,pos:0,f,ans:{}};
+  S.view='practice'; render(); window.scrollTo(0,0);
+  remember();
+}
+function remember(){ if(S.s) ST.last={f:S.s.f,pos:S.s.pos,size:S.s.list.length}; save(); }
+function resumeLast(){
+  if(!ST.last){ alert('还没有练习记录，先从下面挑一章开始吧'); return; }
+  startSession(ST.last.f||{});
+  const p=Math.min(ST.last.pos||0,S.s.list.length-1);
+  S.s.pos=p; render();
+}
+function nav(d){
+  const s=S.s; if(!s) return;
+  const p=s.pos+d; if(p<0||p>=s.list.length) return;
+  s.pos=p; remember(); render();
+}
+function jump(i){ if(!S.s) return; S.s.pos=i; remember(); render(); }
+function toggleFilter(k,v){
+  const f=Object.assign({},S.s.f);
+  if(k==='mode'){ f.mode=f.mode==='random'?undefined:'random'; }
+  else if(k==='sub'){ f.sub=f.sub===v?undefined:v; }
+  else if(k==='c'){ delete f.c; }
+  else if(k==='t'){ delete f.t; }
+  else { if(f[k]) delete f[k]; else f[k]=1; }
+  startSession(f);
+}
+function toggleFav(id){ if(ST.f[id]) delete ST.f[id]; else ST.f[id]=Date.now(); save(); render(); }
+
+/* ==================== 练习视图 ==================== */
+function viewPractice(){
+  const s=S.s;
+  if(!s||!s.list.length) return '<div class="empty">还没有开始练习。<br><br><button class="btn pri" onclick="go(\'home\')">回首页选题</button></div>';
+  const q=Q[s.list[s.pos]], f=s.f, done=s.pos+1;
+  return `
+  <div class="phead">
+    <div class="row">
+      <button class="btn" style="padding:7px 11px" onclick="go('home')">返回</button>
+      <span class="cnt">${done} / ${s.list.length}</span>
+      <div class="prog"><i style="width:${done/s.list.length*100}%"></i></div>
+      <button class="btn" style="padding:7px 11px" onclick="quickSheet()">目录</button>
+      <button class="btn" style="padding:7px 11px" onclick="toggleFav('${q.i}')">${isFav(q.i)?'★':'☆'}</button>
+    </div>
+    <div class="fbar">
+      <button class="f ${f.mode==='random'?'on':''}" onclick="toggleFilter('mode')">${f.mode==='random'?'随机':'顺序'}</button>
+      <button class="f ${f.r?'on':''}" onclick="toggleFilter('r')">${esc(C.realFilterLabel)}</button>
+      <button class="f ${f.undone?'on':''}" onclick="toggleFilter('undone')">只看未做</button>
+      <button class="f ${f.sub==='wrong'?'on':''}" onclick="toggleFilter('sub','wrong')">只看错题</button>
+      ${f.c!=null?`<button class="f on" onclick="toggleFilter('c')">${CH[f.c].n} ×</button>`:''}
+      ${f.t?`<button class="f on" onclick="toggleFilter('t')">${TL[f.t]} ×</button>`:''}
+    </div>
+  </div>
+  ${cardHTML(q)}`;
+}
+function cardHTML(q){
+  const st=S.s.ans[q.i]||{};
+  let body='';
+  if(q.g){
+    const shared=(q.t==='P');
+    if(shared) body+=`<div class="shared"><div class="lb">共用备选答案</div>${q.o.map((o,i)=>`<div class="sl"><b>${LT[i]}</b><span>${html(o)}</span></div>`).join('')}</div>`;
+    q.it.forEach((sub,si)=>{
+      const sst=st['s'+si]||{};
+      body+=`<div class="sub ${si===0?'first':''}">${subHTML(q,sub,sst,si,shared)}</div>`;
+    });
+  }else{
+    body=optsHTML(q,q,st.main||{},null);
+  }
+  return `<div class="card qcard">
+    <div class="qmeta">
+      <span class="pill type">${typeTag(q)}</span>
+      <span class="pill">${CH[q.c].n}</span>
+      ${examChip(q)}
+      ${q.y?`<span class="pill">${esc(q.y)}</span>`:''}
+      ${q.u?'<span class="pill warn">待核</span>':''}
+    </div>
+    ${q.ctx?`<div class="shared" style="margin:0 0 12px"><div class="lb">病 例</div><div class="tx" style="font-size:14px;line-height:1.85">${html(q.ctx)}</div></div>`:''}
+    <div class="stem">${q.k?'<span class="case-tag">案例</span>':''}${html(q.s)}</div>
+    ${body}
+    <div class="pnav">
+      <button class="btn" onclick="nav(-1)" ${S.s.pos<=0?'disabled':''}>上一题</button>
+      <button class="btn mini" onclick="jump(Math.floor(Math.random()*S.s.list.length))">随机</button>
+      <button class="btn pri" onclick="nav(1)" ${S.s.pos>=S.s.list.length-1?'disabled':''}>下一题</button>
+    </div>
+  </div>`;
+}
+function subHTML(q,sub,st,si,shared){
+  let inner='';
+  if(shared){
+    const answered=!!st.done, a=sub.a, pick=st.pick;
+    inner+=`<div class="letterpick">${q.o.map((_,i)=>{
+      let cls='';
+      if(answered){ if(i===a) cls='ok'; else if(i===pick) cls='no'; }
+      else if(pick===i) cls='sel';
+      return `<button class="${cls}" onclick="pickOne('${q.i}',${si},${i})">${LT[i]}</button>`;
+    }).join('')}</div>`;
+    if(answered) inner+=fbHTML(q,sub,st,si);
+  }else{
+    inner=optsHTML(q,sub,st,si);
+  }
+  return `<div class="qh"><b>${si+1}.</b>${html(sub.s)}</div>${inner}`;
+}
+
+/* 选项 / 判定 / 自评 */
+function optsHTML(q,node,st,si){
+  const o=(node.o&&node.o.length)?node.o:(q.o||[]);
+  const a=node.a;
+  const siA=(si===undefined||si===null)?'null':si;
+  const answered=!!st.done, revealed=!!st.revealed;
+
+  if(typeof a==='boolean'){
+    let h='<div class="judge">';
+    [true,false].forEach(v=>{
+      let cls='btn', style='';
+      if(answered){
+        if(v===a) cls+=' pri';
+        else if(v===st.pick) style='border-color:var(--no-b);color:var(--no);background:var(--no-l)';
+      }
+      h+=`<button class="${cls}" style="${style}" onclick="answerJudge('${q.i}',${siA},${v})" ${answered?'disabled':''}>${v?'正确':'错误'}</button>`;
+    });
+    h+='</div>';
+    if(answered) h+=fbHTML(q,node,st,si);
+    return h;
+  }
+
+  const self=(!o.length && !Array.isArray(a));
+  if(self){
+    if(!answered&&!revealed){
+      return `<div style="margin-top:16px">
+        <button class="btn pri" style="width:100%" onclick="reveal('${q.i}',${siA})">显示参考答案</button>
+        <div class="muted" style="margin-top:8px">先在纸上写出要点，再展开对答案，最后按实际掌握情况自评。</div>
+      </div>`;
+    }
+    return fbHTML(q,node,st,si);
+  }
+
+  const multi=Array.isArray(a);
+  const sel=st.picks||[];
+  let h=`<div class="opts">${o.map((op,i)=>{
+    let cls='opt';
+    if(answered){
+      const corr=multi?a.includes(i):(i===a);
+      if(corr) cls+=' ok'; else if(sel.includes(i)) cls+=' no'; else cls+=' dim';
+    }else if(sel.includes(i)) cls+=' sel';
+    return `<button class="${cls}${answered?' lock':''}" onclick="pickOpt('${q.i}',${siA},${i},${multi})">
+      <span class="k">${LT[i]}</span><span class="v">${html(op)}</span></button>`;
+  }).join('')}</div>`;
+  if(multi&&!answered){
+    h+=`<button class="btn pri" style="width:100%;margin-top:4px" onclick="submitMulti('${q.i}',${siA})">提交（已选 ${sel.length} 项）</button>`;
+  }
+  if(answered) h+=fbHTML(q,node,st,si);
+  return h;
+}
+
+/* ---------- 状态读写 ---------- */
+function slot(qi,si){
+  const c=S.s.ans[qi]||(S.s.ans[qi]={});
+  const key=(si===undefined||si===null)?'main':'s'+si;
+  return {c,key};
+}
+function nodeOf(qi,si){
+  const q=Q[QIDX[qi]]||Q[S.s.list[S.s.pos]];
+  return (si===undefined||si===null)?q:q.it[si];
+}
+function pickOpt(qi,si,idx,multi){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  if(Array.isArray(node.a)){
+    const st=sp.c[sp.key]||(sp.c[sp.key]={picks:[]});
+    st.picks=st.picks||[];
+    const p=st.picks.indexOf(idx);
+    if(p>=0) st.picks.splice(p,1); else st.picks.push(idx);
+    render(); return;
+  }
+  sp.c[sp.key]={done:true,picks:[idx],pick:idx,ok:idx===node.a};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function pickOne(qi,si,idx){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  sp.c[sp.key]={done:true,picks:[idx],pick:idx,ok:idx===node.a};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function submitMulti(qi,si){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  const st=sp.c[sp.key]||{picks:[]};
+  const picks=st.picks||[];
+  if(!picks.length) return;
+  const a=node.a;
+  const ok=picks.length===a.length&&picks.every(v=>a.includes(v));
+  sp.c[sp.key]={done:true,picks,pick:picks,ok};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function answerJudge(qi,si,v){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  sp.c[sp.key]={done:true,pick:v,ok:(v===node.a)};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function reveal(qi,si){ const sp=slot(qi,si); sp.c[sp.key]={revealed:true}; render(); }
+function selfMark(qi,si,ok){
+  const node=nodeOf(qi,si), sp=slot(qi,si);
+  sp.c[sp.key]={done:true,ok:!!ok,self:true,revealed:true};
+  record(qi,si,sp.c[sp.key]); render();
+}
+function record(qi,si,st){
+  if(st.ok===true||st.ok===false){
+    const id=(si===undefined||si===null)?qi:nodeOf(qi,si).i;
+    rec(id,st.ok);
+  }
+}
+
+/* ---------- 解析 ---------- */
+function fbHTML(q,node,st,si){
+  const done=!!st.done, revealed=!!st.revealed;
+  if(!done&&!revealed) return '';
+  const siA=(si===undefined||si===null)?'null':si;
+  const ok=st.ok;
+  const ans=label(q,node);
+  const ev=(node.e||q.e||'').trim();
+  const loc=(node.l||q.l||'').trim();
+  const ex=(node.x||'').trim();
+  const pend=(node.a===null||node.a===undefined);
+  let head='';
+  if(done) head=`<div class="res">${ok?'✓ 答对了':'✗ 答错了'}${st.self?`<span class="pill">${ok?'自评：记得':'自评：没记住'}</span>`:''}</div>`;
+  else head='<div class="res" style="color:var(--sub)">参考答案</div>';
+  let h=`<div class="fb ${done?(ok?'ok':'no'):''}">${head}
+    <div class="ansline"><b>答案：</b>${pend?'<span class="pill warn">原题答案缺失，见解析</span>':html(ans)}</div>`;
+  if(ex) h+=`<div class="blk"><div class="lb">解 析</div><div class="tx">${html(ex)}</div></div>`;
+  if(ev) h+=`<div class="blk"><div class="lb">教材原文</div><div class="quote">${html(ev)}</div></div>`;
+  if(loc) h+=`<div class="loc">${html(loc)}</div>`;
+  if(!done){
+    h+=`<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn" style="flex:1" onclick="selfMark('${q.i}',${siA},0)">没答上来</button>
+      <button class="btn pri" style="flex:1" onclick="selfMark('${q.i}',${siA},1)">答对了</button>
+    </div>`;
+  }
+  return h+'</div>';
+}
+
+/* ==================== 目录 / 跳转 ==================== */
+function quickSheet(){
+  const f=S.s.f;
+  let h=`<h3>跳到哪一章<button class="btn" style="padding:4px 10px" onclick="closeSheet()">关闭</button></h3><div class="body">`;
+  h+=`<div class="item ${f.c==null?'on':''}" onclick="pickChapter(null)"><span>全部章节</span><small>${TOTAL}题</small></div>`;
+  PIAN.forEach(p=>{
+    h+=`<div class="grp">${p}</div>`;
+    CH.forEach((c,i)=>{ if(c.p!==p) return;
+      h+=`<div class="item ${f.c===i?'on':''}" onclick="pickChapter(${i})"><span>${c.n}</span><small>${CHN[i].n}题</small></div>`;
+    });
+  });
+  h+='</div>';
+  document.getElementById('sheet').innerHTML=h;
+  document.getElementById('mask').classList.remove('hide');
+}
+function pickChapter(i){ closeSheet(); const f=Object.assign({},S.s.f); if(i===null) delete f.c; else f.c=i; startSession(f); }
+function closeSheet(){ document.getElementById('mask').classList.add('hide'); }
+
+/* ==================== 错题 / 收藏 ==================== */
+function wrongEntries(){
+  const out=[];
+  Q.forEach(q=>{
+    [{id:q.i,sub:null,node:q}].concat((q.it||[]).map((x,i)=>({id:x.i,sub:i,node:x}))).forEach(o=>{
+      if(isWrong(o.id)) out.push({q,...o,n:ST.q[o.id].w,t:ST.q[o.id].t||0});
+    });
+  });
+  return out.sort((a,b)=>b.t-a.t);
+}
+function viewWrong(){
+  const list=wrongEntries();
+  if(!list.length) return `<div class="sec"><h2>错题本</h2></div><div class="empty">还没有错题。<br><br>答错会自动收进来，答对一次就移出。<br><br><button class="btn pri" onclick="go('home')">去刷题</button></div>`;
+  const byCh={}; list.forEach(e=>{ (byCh[e.q.c]=byCh[e.q.c]||[]).push(e); });
+  const groups=new Set(list.map(e=>e.q.i)).size;
+  return `<div class="sec"><h2>错题本</h2><span class="hint">${list.length} 题</span>
+    <button class="btn pri" style="margin-left:auto" onclick="startSession({sub:'wrong'})">错题重练（${groups} 组）</button></div>
+    ${Object.keys(byCh).map(c=>`<div class="pian"><div class="pian-h">${CH[c].n} · ${byCh[c].length}</div>
+      <div class="card">${byCh[c].map(e=>`<div class="row-item" onclick="openOne('${e.q.i}')">
+        <div class="idx">×${e.n}</div>
+        <div class="tx">${html(plain(e.sub===null?e.q.s:e.node.s))}</div>
+        <div class="tag"><span class="pill">${e.sub===null?TL[e.q.t]:'组题'}</span></div>
+      </div>`).join('')}</div></div>`).join('')}`;
+}
+function openOne(qi){
+  const idx=QIDX[qi]; if(idx===undefined) return;
+  S.s={list:[idx],pos:0,f:{},ans:{}}; S.view='practice'; render(); window.scrollTo(0,0);
+}
+function viewFav(){
+  const ids=Object.keys(ST.f);
+  if(!ids.length) return `<div class="sec"><h2>收藏</h2></div><div class="empty">还没有收藏。<br><br>做题时点右上角 ☆ 收藏，考前集中看一遍。</div>`;
+  const items=ids.map(id=>Q[QIDX[id]]).filter(Boolean);
+  return `<div class="sec"><h2>收藏</h2><span class="hint">${items.length} 题</span>
+    <button class="btn pri" style="margin-left:auto" onclick="startSession({sub:'fav'})">收藏重练</button></div>
+    <div class="card">${items.map(q=>`<div class="row-item" onclick="openOne('${q.i}')">
+      <div class="tx">${html(plain(q.s))}</div>
+      <div class="tag"><span class="pill type">${TL[q.t]}</span></div></div>`).join('')}</div>`;
+}
+
+/* ==================== 搜索 ==================== */
+function viewSearch(){
+  return `<div class="sec"><h2>搜索题目</h2><span class="hint">题干、选项、解析都能搜</span></div>
+  <div class="searchbox">
+    <input id="sq" placeholder="${esc(C.searchHint)}" value="${esc(S.q)}" oninput="onSearch(this.value)" autocomplete="off">
+    <button class="btn" onclick="S.q='';render()">清空</button>
+  </div>
+  <div id="sr">${searchResults()}</div>`;
+}
+let searchTimer=null;
+function onSearch(v){
+  S.q=v; clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{ const el=document.getElementById('sr'); if(el){ el.innerHTML=searchResults(); math(el); } },180);
+}
+function searchHits(kw,withX){
+  const out=[];
+  Q.forEach((q,i)=>{
+    const hay=q.s+' '+(q.o||[]).join(' ')+' '+(q.it||[]).map(x=>x.s).join(' ')+(withX?' '+q.x:'');
+    if(hay.indexOf(kw)>=0) out.push(i);
+  });
+  return out;
+}
+function searchResults(){
+  const kw=S.q.trim();
+  if(!kw) return '<div class="empty">输入关键词开始搜索。</div>';
+  const hits=searchHits(kw,true);
+  if(!hits.length) return '<div class="empty">没有找到含「'+esc(kw)+'」的题目。</div>';
+  const show=hits.slice(0,80);
+  return `<div class="muted" style="margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span>找到 ${hits.length} 题${hits.length>80?'（显示前 80）':''}</span>
+      <button class="btn" style="padding:4px 10px;font-size:12.5px" onclick="searchPractice()">按顺序练这些题</button>
+    </div>
+  <div class="card">${show.map(i=>{const q=Q[i];const inStem=(q.s+' '+(q.o||[]).join(' ')+' '+(q.it||[]).map(x=>x.s).join(' ')).indexOf(kw)>=0;
+    return `<div class="row-item" onclick="openOne('${q.i}')">
+    <div class="tx">${hl(plain(q.s),kw)}</div>
+    <div class="tag"><span class="pill">${TL[q.t]}</span>${!inStem?'<span class="pill">解析命中</span>':''}${q.r?'<span class="pill exam">真题</span>':''}</div></div>`}).join('')}</div>`;
+}
+function hl(s,kw){
+  const e=esc(s), k=esc(kw);
+  return k?e.split(k).join('<em>'+k+'</em>'):e;
+}
+function searchPractice(){
+  const kw=S.q.trim(); if(!kw) return;
+  const list=searchHits(kw,false);
+  if(!list.length){ alert('没有匹配到题干或选项的题目'); return; }
+  S.s={list:list.slice(0,200),pos:0,f:{},ans:{}}; S.view='practice'; render(); window.scrollTo(0,0);
+}
+
+/* ==================== 统计 ==================== */
+function viewMe(){
+  const ids=Object.keys(ST.q);
+  let n=0,c=0;
+  ids.forEach(id=>{const s=ST.q[id];n+=s.n;c+=s.c;});
+  const wn=wrongEntries().length;
+  const unv=Q.filter(q=>q.u).length;
+  return `<div class="sec"><h2>我的进度</h2></div>
+  <div class="stats">
+    <div class="stat"><b>${n}</b><span>累计作答</span></div>
+    <div class="stat"><b>${n?Math.round(c/n*100):0}%</b><span>正确率</span></div>
+    <div class="stat"><b>${ids.length}</b><span>做过的题</span></div>
+    <div class="stat"><b>${wn}</b><span>当前错题</span></div>
+  </div>
+  <div class="sec"><h2>章节进度</h2><span class="hint">做过的题 / 该章题数</span></div>
+  <div class="card" style="padding:4px 14px">
+    ${CH.map((c,i)=>{const d=CHN[i].done;return `<div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)">
+      <span style="flex:1;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.n}</span>
+      <span class="muted" style="font-variant-numeric:tabular-nums">${d}/${CHN[i].n}</span>
+      <span style="width:74px;height:4px;background:#eef1ee;border-radius:99px;overflow:hidden;flex:0 0 auto"><i style="display:block;height:100%;width:${Math.round(d/CHN[i].n*100)}%;background:var(--brand)"></i></span>
+    </div>`}).join('')}
+  </div>
+  <div class="sec"><h2>数据说明</h2></div>
+  <div class="card" style="padding:16px">
+    <p class="note">
+    ${C.aboutHTML || (`<b>题量：</b>${TOTAL} 道，分 ${CH.length} 章 ${PIAN.length} 篇；带病例背景的 ${CASES} 道，带真题/年级标记的 ${REAL} 道。<br>
+    <b>出处：</b>每题下方写有来源、章节、题号或年级，可回原材料核对。<br>
+    <b>答案说明：</b>答案来自题库自带答案，未逐题对照教材；标“待核”的题目请以教材为准。<br>
+    <b>记录只在本机：</b>作答、错题、收藏存在这台设备的浏览器里，换设备或清缓存会丢。`)}
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" onclick="exportWrong()">导出错题清单</button>
+      <button class="btn" onclick="if(confirm('清空全部作答记录、错题和收藏？不可恢复。')){localStorage.removeItem('${LS}');location.reload()}">清空记录</button>
+    </div>
+  </div>`;
+}
+function exportWrong(){
+  const list=wrongEntries();
+  if(!list.length){ alert('暂无错题'); return; }
+  const txt=list.map((e,i)=>`${i+1}. [${CH[e.q.c].n}] ${plain(e.sub===null?e.q.s:e.node.s)}\n    答案：${plain(label(e.q,e.node))}`).join('\n\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
+  a.download=C.exportName; a.click();
+}
+
+/* ==================== 键盘 ==================== */
+document.addEventListener('keydown',e=>{
+  if(S.view!=='practice'||!S.s) return;
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if(e.key==='ArrowRight'){ nav(1); }
+  else if(e.key==='ArrowLeft'){ nav(-1); }
+  else if(/^[1-8]$/.test(e.key)){
+    const btns=document.querySelectorAll('.opts .opt');
+    const b=btns[parseInt(e.key,10)-1];
+    if(b&&!b.classList.contains('lock')) b.click();
+  }
+});
+
+/* ==================== 字体切换 ==================== */
+function fxApply(f){
+  document.documentElement.setAttribute('data-font',f);
+  document.querySelectorAll('#fxMenu [data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+}
+function fxSet(f){
+  try{localStorage.setItem('ui_font',f);}catch(e){}
+  fxApply(f);
+  document.getElementById('fxMenu').classList.remove('show');
+}
+function fxToggle(){
+  document.getElementById('fxMenu').classList.toggle('show');
+}
+(function(){
+  let f='hei';
+  try{f=localStorage.getItem('ui_font')||'hei';}catch(e){}
+  if(!['hei','song','kai'].includes(f)) f='hei';
+  fxApply(f);
+  document.querySelectorAll('#fxMenu [data-f]').forEach(b=>b.onclick=()=>fxSet(b.dataset.f));
+  document.addEventListener('click',e=>{
+    const w=document.getElementById('fxFont');
+    if(w&&!w.contains(e.target)) document.getElementById('fxMenu').classList.remove('show');
+  });
+})();
+
+render();
+</script>
+</body>
+</html>

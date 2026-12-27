@@ -1,0 +1,17 @@
+{
+  "subject": "外科学",
+  "title": "外科学题库",
+  "subtitle": "《外科学》第10版 · 按章节与题型整理的刷题本",
+  "ls_key": "wkt_v1",
+  "home_note_html": "题目与解析整理自外科学试题库、协和题库、各年级历年真题等材料，每题附《外科学》第10版对应原文可回查。答案存疑的题带「待核」标记，说明见「统计」页。",
+  "about_html": "",
+  "export_name": "外科学错题清单.txt",
+  "real_stat_label": "道历年真题",
+  "real_card_title": "真题专练",
+  "real_card_sub": "历年真题",
+  "real_filter_label": "只看真题",
+  "hot_title": "真题命中最多的章节",
+  "hot_hint": "按真题数排序，仅供参考先后",
+  "search_hint": "如：甲状腺危象、休克、腹膜刺激征",
+  "source_url": "https://4mtydrxkdep34.doubao.link/app/app_17msxumyd39"
+}

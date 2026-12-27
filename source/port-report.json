@@ -1,0 +1,116 @@
+{
+ "generated_at": "2026-12-27",
+ "banks": {
+  "xk306": {
+   "title": "西医综合 306 真题题库",
+   "source_url": "https://4mtydrxkdep34.doubao.link/app/app_17mrm7j30y6",
+   "ls_key": "xk306_v2",
+   "top_level_questions": 5130,
+   "sub_questions": 0,
+   "chapters": 65,
+   "pians": 6,
+   "types": {
+    "S": 4219,
+    "M": 911
+   },
+   "id_duplicates": 0,
+   "validate_total": 5130,
+   "validate_problems": {
+    "选项异常": 29
+   },
+   "validate_duplicate": 0,
+   "validate_real": 5130,
+   "validate_case": 825,
+   "validate_with_year": 5130,
+   "validate_pending": 152,
+   "preserved_frequency_chapters": 65,
+   "html_bytes": 1979975
+  },
+  "neike": {
+   "title": "内科学题库",
+   "source_url": "https://4mtydrxkdep34.doubao.link/app/app_17msw2fd29g",
+   "ls_key": "nk_v1",
+   "top_level_questions": 2074,
+   "sub_questions": 0,
+   "chapters": 57,
+   "pians": 8,
+   "types": {
+    "S": 1983,
+    "T": 34,
+    "Q": 57
+   },
+   "id_duplicates": 0,
+   "validate_total": 2074,
+   "validate_problems": {
+    "结构不全": 3,
+    "选项异常": 3
+   },
+   "validate_duplicate": 1,
+   "validate_real": 73,
+   "validate_case": 384,
+   "validate_with_year": 0,
+   "validate_pending": 0,
+   "preserved_frequency_chapters": 0,
+   "html_bytes": 1054945
+  },
+  "waike": {
+   "title": "外科学题库",
+   "source_url": "https://4mtydrxkdep34.doubao.link/app/app_17msxumyd39",
+   "ls_key": "wkt_v1",
+   "top_level_questions": 4091,
+   "sub_questions": 882,
+   "chapters": 52,
+   "pians": 7,
+   "types": {
+    "S": 2083,
+    "M": 391,
+    "P": 248,
+    "F": 298,
+    "T": 212,
+    "Q": 725,
+    "E": 82,
+    "J": 52
+   },
+   "id_duplicates": 0,
+   "validate_total": 4091,
+   "validate_problems": {
+    "主观题题干或答案过短": 47,
+    "结构不全": 66,
+    "选项异常": 10
+   },
+   "validate_duplicate": 166,
+   "validate_real": 933,
+   "validate_case": 417,
+   "validate_with_year": 0,
+   "validate_pending": 5,
+   "preserved_frequency_chapters": 0,
+   "html_bytes": 4605894
+  },
+  "shenjing": {
+   "title": "神经病学题库",
+   "source_url": "https://4mtydrxkdep34.doubao.link/app/app_17mre4c8kqy",
+   "ls_key": "sjbx_v1",
+   "top_level_questions": 2795,
+   "sub_questions": 0,
+   "chapters": 19,
+   "pians": 7,
+   "types": {
+    "S": 1300,
+    "T": 281,
+    "Q": 451,
+    "M": 390,
+    "F": 373
+   },
+   "id_duplicates": 0,
+   "validate_total": 2795,
+   "validate_problems": {},
+   "validate_duplicate": 0,
+   "validate_real": 45,
+   "validate_case": 304,
+   "validate_with_year": 0,
+   "validate_pending": 206,
+   "preserved_frequency_chapters": 19,
+   "html_bytes": 1241373
+  }
+ }
+}
