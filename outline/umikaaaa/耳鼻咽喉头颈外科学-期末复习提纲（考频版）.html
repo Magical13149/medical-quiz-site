@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="eye">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>耳鼻咽喉头颈外科学 · 期末复习提纲（考频版）｜umikaaaa</title>
+<style>
+/* ============ 基础排版 ============ */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  width: 178mm; /* 防止封面 210mm 撑大正文宽度，保证右页边距与页码不溢出 */
+  color: #22333d;
+  font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+  font-size: 10.2pt;
+  line-height: 1.78;
+  background: #eef2f3;
+}
+p { margin: 0 0 2.6mm; text-align: justify; }
+strong { color: #17324a; font-weight: 700; }
+em { font-style: normal; color: #b04c40; font-weight: 600; }
+ul, ol { margin: 0 0 2.8mm 5.2mm; padding: 0; }
+li { margin: 0.8mm 0; }
+a { color: inherit; text-decoration: none; }
+
+/* ============ 页面 ============ */
+@page {
+  size: A4;
+  margin: 17mm 16mm 15mm 16mm;
+}
+@page cover {
+  size: A4;
+  margin: 0;
+}
+@page toc {
+  size: A4;
+  margin: 17mm 16mm 15mm 16mm;
+  @bottom-center { content: "目 录"; font-family: "Noto Sans CJK SC"; font-size: 7.5pt; color: #94a3ab; letter-spacing: .25em; }
+}
+@page body {
+  @top-left {
+    content: string(chapter, last);
+    font-family: "Noto Sans CJK SC";
+    font-size: 7.2pt;
+    color: #8c9ca5;
+    letter-spacing: .04em;
+    vertical-align: bottom;
+    padding-bottom: 2.5mm;
+  }
+  @top-right {
+    content: "耳鼻咽喉头颈外科学 · 期末复习提纲";
+    font-family: "Noto Sans CJK SC";
+    font-size: 7.2pt;
+    color: #a0adb4;
+    letter-spacing: .04em;
+    vertical-align: bottom;
+    padding-bottom: 2.5mm;
+  }
+  @bottom-center {
+    content: "— " counter(page) " —";
+    font-family: "Noto Sans CJK SC";
+    font-size: 8pt;
+    color: #8c9ca5;
+    letter-spacing: .08em;
+  }
+}
+
+/* ============ 封面 ============ */
+.cover {
+  page: cover;
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  color: #f6fbfa;
+  background:
+    radial-gradient(circle at 86% 18%, rgba(38, 107, 115, .55) 0, rgba(38, 107, 115, 0) 36%),
+    radial-gradient(circle at 8% 88%, rgba(199, 90, 77, .28) 0, rgba(199, 90, 77, 0) 38%),
+    #122c3b;
+}
+.cover .topline {
+  position: absolute; left: 0; top: 0; width: 210mm; height: 5.5mm;
+  background: linear-gradient(90deg, #1f7b74 0%, #1f7b74 30%, #d59a45 30%, #d59a45 55%, #c75a4d 55%, #c75a4d 78%, #4f7fa6 78%, #4f7fa6 100%);
+}
+.cover .inner { position: absolute; left: 22mm; top: 33mm; width: 166mm; }
+.cover .eyebrow {
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 9.2pt;
+  letter-spacing: .28em;
+  color: #9bcfc9;
+  text-transform: uppercase;
+}
+.cover h1 {
+  margin: 17mm 0 0;
+  font-family: "Noto Serif CJK SC", serif;
+  font-size: 43pt;
+  line-height: 1.24;
+  letter-spacing: .035em;
+  font-weight: 700;
+  color: #ffffff;
+}
+.cover .subtitle {
+  margin-top: 7mm;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 20pt;
+  font-weight: 500;
+  letter-spacing: .18em;
+  color: #e8b06b;
+}
+.cover .rule { width: 28mm; height: 1.2mm; background: #c75a4d; margin: 8mm 0 7mm; }
+.cover .desc {
+  width: 122mm;
+  font-size: 10.8pt;
+  line-height: 1.95;
+  color: #c9d8df;
+  letter-spacing: .02em;
+}
+.cover .chips { margin-top: 11mm; }
+.cover .chip {
+  display: inline-block;
+  margin: 0 2mm 2.2mm 0;
+  padding: 1.1mm 3mm;
+  border: .45pt solid rgba(200, 222, 228, .42);
+  border-radius: 10mm;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 7.6pt;
+  color: #d6e8ec;
+  letter-spacing: .05em;
+}
+.cover .bottom {
+  position: absolute;
+  left: 22mm;
+  bottom: 18mm;
+  width: 166mm;
+  border-top: .5pt solid rgba(184, 211, 218, .30);
+  padding-top: 4mm;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 7.8pt;
+  color: #90aeb9;
+  letter-spacing: .05em;
+}
+.cover .bottom b { color: #e8b06b; font-weight: 500; }
+.cover .art { position: absolute; right: -10mm; bottom: 26mm; width: 104mm; height: 104mm; opacity: .9; }
+
+/* ============ 屏幕上把书页居中 ============ */
+.book { width: 100%; margin: 0 auto; background: #fffefb; }
+@media screen {
+  body { width: auto; padding: 22px 0 60px; }
+  .book { width: 210mm; box-shadow: 0 14px 44px rgba(21, 43, 56, .16); }
+  .cover { margin: 0; }
+}
+
+/* ============ 目录 ============ */
+.toc-page { page: toc; padding-top: 2mm; }
+.toc-head { margin-bottom: 7mm; }
+.toc-head .k {
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 8pt; color: #c75a4d; letter-spacing: .24em;
+}
+.toc-head h2 {
+  break-after: avoid;
+  margin: 2mm 0 0; padding: 0; border: none;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 26pt; letter-spacing: .08em; color: #17324a;
+}
+.toc-head p { margin-top: 2mm; font-size: 9.2pt; color: #6b7c86; }
+.toc-flow { column-count: 2; column-gap: 11mm; column-fill: balance; }
+.toc-group { margin-bottom: 2.9mm; break-inside: avoid; }
+.toc-group-title {
+  font-family: "Noto Sans CJK SC", sans-serif;
+  margin: 0 0 .9mm; padding-bottom: .7mm;
+  border-bottom: .7pt solid #cfe0dd;
+}
+.toc-group-title a {
+  display: block; font-size: 8.2pt; font-weight: 700; color: #1f7b74;
+  letter-spacing: .14em; line-height: 1.5;
+}
+.toc-group-title a::after {
+  content: target-counter(attr(href), page);
+  float: right; letter-spacing: 0;
+  font-size: 8pt; color: #7fa8a2;
+}
+.toc-page a.lvl1 {
+  display: block;
+  font-family: "Noto Sans CJK SC", sans-serif; font-weight: 700;
+  font-size: 9.4pt; color: #17324a; line-height: 1.4;
+  padding: .6mm 0;
+  border-bottom: .35pt dotted #dce6e8;
+}
+.toc-page a.lvl2 {
+  display: block; font-size: 8.6pt; color: #3d515c; line-height: 1.38;
+  padding: .4mm 0 .4mm 4mm;
+  border-bottom: .35pt dotted #e4ecee;
+}
+.toc-page a.lvl1::after, .toc-page a.lvl2::after {
+  content: target-counter(attr(href), page);
+  float: right;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 7.9pt; color: #8b9ba4;
+}
+.toc-note {
+  margin-top: 4mm; padding: 3mm 4.5mm;
+  background: #f5f8f7; border-left: 2.5pt solid #d59a45;
+  font-size: 8.4pt; color: #5c6e78; line-height: 1.65;
+}
+
+/* ============ 正文结构 ============ */
+.chapter {
+  page: body;
+  break-before: page;
+  position: relative;
+}
+.chapter-head {
+  display: table;
+  width: 100%;
+  border-bottom: 2pt solid #1f7b74;
+  padding-bottom: 4.5mm;
+  margin-bottom: 7mm;
+}
+.chapter-head .num {
+  display: table-cell;
+  width: 36mm;
+  vertical-align: bottom;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 52pt;
+  line-height: .86;
+  font-weight: 900;
+  color: #1f7b74;
+  letter-spacing: -.04em;
+}
+.chapter-head .txt { display: table-cell; vertical-align: bottom; }
+.chapter-head .kicker {
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 7.8pt; letter-spacing: .26em; color: #8a9ba3;
+  margin-bottom: 1.2mm;
+}
+.chapter-head h1 {
+  margin: 0;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 25pt;
+  line-height: 1.2;
+  letter-spacing: .06em;
+  color: #17324a;
+}
+.chapter-head .sub { margin: 1.6mm 0 0; font-size: 9pt; color: #6a7c86; }
+
+h2 {
+  margin: 7.5mm 0 3mm;
+  padding-left: 3.8mm;
+  border-left: 3pt solid #1f7b74;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 15.2pt;
+  line-height: 1.35;
+  color: #17324a;
+  letter-spacing: .015em;
+  break-after: avoid;
+}
+h2 .no {
+  margin-right: 2mm;
+  font-size: 10pt; color: #1f7b74; letter-spacing: 0;
+}
+h3 {
+  margin: 5mm 0 2mm;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 11.2pt;
+  line-height: 1.45;
+  color: #25505d;
+  break-after: avoid;
+}
+h3 .dot {
+  display: inline-block; width: 2.1mm; height: 2.1mm; border-radius: 50%;
+  background: #d59a45; margin-right: 2mm; vertical-align: 1px;
+}
+.lead {
+  margin: 0 0 4mm;
+  padding: 2.8mm 4mm;
+  background: #f6f9f8;
+  border-radius: 1.4mm;
+  color: #435761;
+  font-size: 10.3pt;
+  line-height: 1.72;
+}
+.note { font-size: 8.5pt; color: #73848d; line-height: 1.6; }
+.kicker-inline {
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 7.6pt; letter-spacing: .16em; color: #b07b2e;
+}
+
+/* ============ 标签 ============ */
+.freq {
+  display: inline-block;
+  margin-left: 1.5mm;
+  padding: .35mm 1.8mm .45mm;
+  border-radius: 10mm;
+  background: #c75a4d;
+  color: #fff;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 7.1pt;
+  font-weight: 700;
+  letter-spacing: .04em;
+  vertical-align: 2px;
+}
+.freq.a { background: #c28a35; }
+.freq.b { background: #2a827b; }
+.freq.c { background: #83929a; }
+.freq.ghost { background: transparent; color: #7c8d95; border: .4pt solid #c5d2d6; }
+.tag {
+  display: inline-block;
+  margin: 0 1.2mm 1mm 0;
+  padding: .3mm 1.7mm .4mm;
+  border: .4pt solid #cbd9dd;
+  border-radius: 1mm;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 7.1pt;
+  color: #4f6570;
+  letter-spacing: .02em;
+  vertical-align: 1px;
+}
+.tag.y { border-color: #e3c18e; background: #fff8eb; color: #8b6221; }
+.tag.g { border-color: #aed3cc; background: #f1faf7; color: #1f6b66; }
+
+/* ============ 盒子 ============ */
+.keybox {
+  margin: 3.5mm 0 4.5mm;
+  padding: 3.8mm 4.6mm 2.6mm;
+  background: #f3f9f6;
+  border-left: 3pt solid #1f7b74;
+  border-radius: 1.2mm;
+  break-inside: avoid;
+}
+.keybox .label, .warnbox .label, .exambox .label, .mnemonic .label {
+  display: block;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 7.4pt; font-weight: 700; letter-spacing: .14em;
+  margin-bottom: 1.2mm;
+}
+.keybox .label { color: #1f7b74; }
+.keybox p:last-child, .warnbox p:last-child, .exambox p:last-child, .mnemonic p:last-child { margin-bottom: 0; }
+
+.warnbox {
+  margin: 3.5mm 0 4.5mm;
+  padding: 3.6mm 4.6mm 2.4mm;
+  background: #fff8ef;
+  border-left: 3pt solid #c75a4d;
+  border-radius: 1.2mm;
+  break-inside: avoid;
+}
+.warnbox .label { color: #b04c40; }
+
+.exambox {
+  margin: 3.6mm 0 4.5mm;
+  padding: 3.4mm 4.4mm 2.2mm;
+  background: #fffefb;
+  border: .55pt solid #e6d6bf;
+  border-radius: 1.2mm;
+  break-inside: avoid;
+}
+.exambox .label { color: #a36a1f; }
+.exambox .q {
+  margin: 0 0 1.2mm;
+  padding-left: 0;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  color: #40525b;
+  background: none;
+}
+.exambox .q b { color: #17324a; }
+.exambox .q:last-child { margin-bottom: 0; }
+
+.mnemonic {
+  margin: 3.5mm 0 4.2mm;
+  padding: 3.4mm 4.6mm 2.2mm;
+  background: #fffbea;
+  border: .6pt dashed #d9ba75;
+  border-radius: 1.4mm;
+  break-inside: avoid;
+}
+.mnemonic .label { color: #9a6d21; }
+.mnemonic .big { font-family: "Noto Sans CJK SC", sans-serif; font-size: 10.5pt; color: #6e4a12; letter-spacing: .02em; }
+
+/* ============ 表格 ============ */
+table.t {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3mm 0 4.5mm;
+  font-size: 9pt;
+  line-height: 1.56;
+}
+table.t th {
+  padding: 2.1mm 2.3mm;
+  background: #edf5f3;
+  color: #17324a;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 1pt solid #bfd7d3;
+  vertical-align: bottom;
+}
+table.t td {
+  padding: 1.8mm 2.3mm;
+  border-bottom: .4pt solid #e0e9eb;
+  vertical-align: top;
+}
+table.t tr:nth-child(even) td { background: #fbfcfc; }
+table.t td.c, table.t th.c { text-align: center; }
+table.t .hl { background: #fff6e6 !important; }
+table.t strong { color: #17324a; }
+table.t.small { font-size: 8.5pt; }
+table.t.mid { font-size: 8.7pt; }
+table.t { break-inside: auto; }
+table.t thead { display: table-header-group; }
+table.t tr { break-inside: avoid; }
+
+/* ============ 两栏 ============ */
+.cols { display: table; width: 100%; table-layout: fixed; margin: 0 0 4mm; }
+.col { display: table-cell; width: 50%; vertical-align: top; }
+.col:first-child { padding-right: 3.2mm; }
+.col:last-child { padding-left: 3.2mm; }
+.mini {
+  height: 100%;
+  padding: 3.2mm 3.8mm 2mm;
+  border: .45pt solid #dce7e9;
+  border-radius: 1.6mm;
+  background: #fcfdfd;
+  break-inside: avoid;
+}
+.mini h4 {
+  margin: 0 0 1.5mm;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 9.4pt; color: #1f5b61; letter-spacing: .04em;
+}
+.mini p, .mini li { font-size: 8.9pt; line-height: 1.65; }
+.mini ul { margin-left: 4.2mm; margin-bottom: 1.4mm; }
+
+/* ============ 图 ============ */
+.figure {
+  margin: 4mm 0 4.5mm;
+  padding: 2.8mm 3.2mm 2.2mm;
+  border: .45pt solid #dbe5e8;
+  border-radius: 1.8mm;
+  background: #ffffff;
+  break-inside: avoid;
+  text-align: center;
+}
+.figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+.figcap {
+  margin-top: 1.6mm;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 7.6pt;
+  color: #7a8b93;
+  line-height: 1.5;
+  text-align: left;
+}
+.figcap b { color: #3d5661; font-weight: 500; }
+
+/* ============ 特殊 ============ */
+.kpi-row { display: table; width: 100%; table-layout: fixed; margin: 4mm 0 5mm; border-spacing: 2.2mm 0; }
+.kpi {
+  display: table-cell;
+  padding: 3mm 3mm 2.2mm;
+  background: #f4f8f7;
+  border-top: 2pt solid #1f7b74;
+  vertical-align: top;
+}
+.kpi .n { font-family: "Noto Sans CJK SC", sans-serif; font-size: 20pt; font-weight: 800; color: #17324a; line-height: 1.1; }
+.kpi .t { font-family: "Noto Sans CJK SC", sans-serif; font-size: 7.6pt; color: #6b7d86; letter-spacing: .08em; margin-top: 1mm; }
+
+.timeline { margin: 3mm 0 4mm; }
+.tl-item { display: table; width: 100%; margin-bottom: 2.4mm; }
+.tl-num {
+  display: table-cell; width: 10mm; vertical-align: top;
+  font-family: "Noto Sans CJK SC", sans-serif; font-size: 9pt; font-weight: 700; color: #c75a4d;
+}
+.tl-body { display: table-cell; vertical-align: top; font-size: 9.2pt; line-height: 1.62; }
+
+.path { margin: 3mm 0 5mm; }
+.path .step {
+  display: inline-block;
+  padding: 1.4mm 3mm;
+  margin: 0 1.2mm 1.8mm 0;
+  background: #f0f7f5;
+  border: .45pt solid #c7e1da;
+  border-radius: 1.2mm;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 8.3pt;
+  color: #245a5a;
+}
+.path .arrow { color: #b58b4b; font-family: "Noto Sans CJK SC", sans-serif; font-size: 9pt; margin-right: 1.2mm; }
+
+/* 章节主题色 */
+.ch1 h2 { border-color: #1f7b74; } .ch1 h2 .no { color: #1f7b74; } .ch1 .chapter-head { border-color: #1f7b74; } .ch1 .chapter-head .num { color: #1f7b74; }
+.ch2 h2 { border-color: #c28a35; } .ch2 h2 .no { color: #c28a35; } .ch2 .chapter-head { border-color: #c28a35; } .ch2 .chapter-head .num { color: #c28a35; }
+.ch3 h2 { border-color: #c75a4d; } .ch3 h2 .no { color: #c75a4d; } .ch3 .chapter-head { border-color: #c75a4d; } .ch3 .chapter-head .num { color: #c75a4d; }
+.ch4 h2 { border-color: #467ba8; } .ch4 h2 .no { color: #467ba8; } .ch4 .chapter-head { border-color: #467ba8; } .ch4 .chapter-head .num { color: #467ba8; }
+.ch5 h2 { border-color: #75628f; } .ch5 h2 .no { color: #75628f; } .ch5 .chapter-head { border-color: #75628f; } .ch5 .chapter-head .num { color: #75628f; }
+.ch6 h2 { border-color: #4e7f5c; } .ch6 h2 .no { color: #4e7f5c; } .ch6 .chapter-head { border-color: #4e7f5c; } .ch6 .chapter-head .num { color: #4e7f5c; }
+.ch7 h2 { border-color: #17324a; } .ch7 h2 .no { color: #17324a; } .ch7 .chapter-head { border-color: #17324a; } .ch7 .chapter-head .num { color: #17324a; }
+.ch1 .lead { background: #f1f8f6; }
+.ch2 .lead { background: #fdf7ec; }
+.ch3 .lead { background: #fdf2ef; }
+.ch4 .lead { background: #f1f6fb; }
+.ch5 .lead { background: #f5f2f9; }
+.ch6 .lead { background: #f3f8f2; }
+
+/* 小标签列 */
+.bullets-tight li { margin: .45mm 0; }
+.two-note { font-size: 8.8pt; color: #5e707a; }
+
+/* ============ 收尾页 ============ */
+.closing { display: flex; flex-direction: column; justify-content: center; min-height: 240mm; break-before: page; }
+.closing h2 { margin-top: 0; }
+.closing-sign {
+  margin-top: 13mm; text-align: center;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 8.2pt; color: #93a4ac; letter-spacing: .2em;
+}
+
+.endmark {
+  margin: 9mm 0 0; text-align: center;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  font-size: 7.6pt; color: #b3c0c6; letter-spacing: .3em;
+}
+.endmark::before, .endmark::after {
+  content: ""; display: inline-block; width: 16mm; height: 0;
+  border-top: .6pt solid #dfe7ea; vertical-align: middle; margin: 0 4mm;
+}
+
+.toc-legend { margin-top: 5mm; padding: 3mm 0 0; border-top: .7pt solid #e2eaec; break-inside: avoid; }
+.toc-legend-title {
+  font-family: "Noto Sans CJK SC", sans-serif; font-size: 7.6pt; font-weight: 700;
+  color: #8b9aa3; letter-spacing: .18em; margin-bottom: 2mm;
+}
+.toc-legend .lg-i { display: inline-block; width: 49.5%; white-space: nowrap; }
+.toc-legend p { margin: 0 0 1.6mm; font-size: 8.4pt; color: #4c616c; line-height: 1.5; }
+.toc-legend p.lg-tags { margin-top: 1mm; }
+.toc-legend p.lg-note { font-size: 7.8pt; color: #93a3ab; margin-bottom: 0; }
+.toc-legend .tag { margin-right: 1.6mm; font-size: 7.6pt; padding: 0 2mm; }
+
+:root {
+  --panel: #fffefb; --line: #dfe7ea; --ink2: #33474f;
+  --muted: #8b9ba4; --accent: #1f7b74; --accent-soft: #e9f3f1; --accent2: #14605a;
+}
+</style>
+<style id="backnavStyle">
+.backnav{position:relative;flex:0 0 auto;display:flex;align-items:center}
+.backnav .backnav-btn{font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:33px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink2);font-size:13.5px;cursor:pointer;white-space:nowrap;transition:.16s}
+.backnav .backnav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.backnav::after{content:"";display:none;position:absolute;left:0;top:100%;width:100%;height:10px}
+.backnav:hover::after,.backnav.open::after{display:block}
+.backnav-panel{display:none;position:absolute;left:0;top:calc(100% + 8px);min-width:230px;max-width:min(310px,88vw);padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 46px rgba(20,35,25,.18);z-index:120}
+.backnav:hover>.backnav-panel,.backnav.open>.backnav-panel,.backnav:focus-within>.backnav-panel{display:block}
+.bn-item{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:13.5px;line-height:1.4;white-space:nowrap}
+.bn-item:hover{background:var(--accent-soft);color:var(--accent2)}
+.bn-item.is-cur{background:var(--accent-soft);color:var(--accent2);font-weight:650}
+.bn-group{position:relative;display:flex;align-items:center;flex-wrap:wrap;border-radius:8px}
+.bn-group>.bn-parent{flex:1;min-width:0}
+.bn-chev{color:var(--muted);font-size:12px;margin-left:auto}
+.bn-caret{border:0;background:none;padding:8px 9px;color:var(--muted);cursor:pointer;border-radius:6px;font-family:inherit;font-size:12px;line-height:1}
+.bn-caret:hover{background:var(--accent-soft);color:var(--accent2)}
+.bn-sub{display:none;position:absolute;left:100%;top:-6px;min-width:188px;max-width:min(280px,86vw);padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 46px rgba(20,35,25,.18);z-index:130}
+.bn-sub .bn-item{font-size:13px;padding:7px 10px}
+.bn-group:hover>.bn-sub,.bn-group.open>.bn-sub,.bn-group:focus-within>.bn-sub{display:block}
+.bn-hr{height:1px;background:var(--line);margin:5px 4px}
+/* 返回菜单展开时层级高于目录收起键，菜单会盖住 ◀，避免浮在菜单上被误触 */
+.aside-toggle{z-index:55}
+@media (max-width:640px){
+  .backnav-panel{max-width:84vw}
+  .bn-sub{position:static;left:auto;top:auto;width:100%;min-width:0;max-width:none;margin:2px 0 4px 8px;padding:2px 0 2px 8px;border:0;border-left:2px solid var(--line);border-radius:0;box-shadow:none}
+  .bn-sub .bn-sub{margin-left:14px}
+  .bn-group:hover>.bn-sub{display:none}
+  .bn-group.open>.bn-sub,.bn-group:focus-within>.bn-sub{display:block}
+}
+@media print{.backnav{display:none!important}}
+</style>
+<style id="sitebarStyle">
+/* ============ 站点栏（仅屏幕；打印隐藏） ============ */
+@media screen {
+  body { padding-top: 0; }
+  .sitebar {
+    position: sticky; top: 0; z-index: 110;
+    background: rgba(246, 249, 248, .93);
+    -webkit-backdrop-filter: saturate(1.4) blur(8px);
+    backdrop-filter: saturate(1.4) blur(8px);
+    border-bottom: 1px solid #e1e9eb;
+  }
+  .sitebar-in { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 8px 16px; }
+  .sb-crumb { font: 600 12.5px/1 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei UI", sans-serif; color: #7d8f99; letter-spacing: .04em; white-space: nowrap; }
+  .sb-spacer { flex: 1 1 auto; }
+  .sb-tip { display: none; font: 12px/1.4 system-ui, -apple-system, "Microsoft YaHei UI", sans-serif; color: #96a7af; }
+  .sb-btn {
+    font: 600 13px/1 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+    color: #14605a; background: #fffefb; border: 1px solid #dbe6e7; border-radius: 9px;
+    padding: 8px 12px; text-decoration: none; white-space: nowrap;
+  }
+  .sb-btn:hover { border-color: #1f7b74; }
+  .sb-btn:focus-visible { outline: 3px solid #95b8ff; outline-offset: 2px; }
+  @media (max-width: 820px) { .sb-tip { display: inline; } .sb-crumb { display: none; } }
+}
+@media print { .sitebar { display: none !important; } }
+</style>
+<style id="fitStyle">
+@media screen and (max-width: 860px) {
+  body { overflow-x: hidden; }
+  .book { margin-left: 4px; }
+}
+@media print { .book { transform: none !important; margin-bottom: 0 !important; } }
+</style>
+</head>
+<body>
+<div class="sitebar" id="sitebar">
+  <div class="sitebar-in">
+    <div class="backnav" id="backnav">
+      <button class="backnav-btn" id="backnavBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="backnavPanel">← 返回</button>
+      <div class="backnav-panel" id="backnavPanel" role="menu" aria-label="返回导航">
+        <a class="bn-item" href="../" data-back="1">↩ 回到上一步</a>
+        <div class="bn-group">
+          <a class="bn-item bn-parent" href="../">📝 提纲总目录 <span class="bn-chev" aria-hidden="true">▸</span></a>
+          <button class="bn-caret" type="button" aria-label="展开提纲分区" aria-expanded="false">▾</button>
+          <div class="bn-sub" role="menu" aria-label="提纲分区">
+            <a class="bn-item" href="../ningyuxi/">宁雨昔</a>
+            <a class="bn-item" href="../sanae333/">sanae333</a>
+            <div class="bn-group">
+              <a class="bn-item bn-parent" href="../umikaaaa/">umikaaaa <span class="bn-chev" aria-hidden="true">▸</span></a>
+              <button class="bn-caret" type="button" aria-label="展开 umikaaaa 的提纲" aria-expanded="false">▾</button>
+              <div class="bn-sub" role="menu" aria-label="umikaaaa 的提纲">
+                <a class="bn-item" href="./耳鼻咽喉头颈外科学-期末复习提纲（考频版）.html">耳鼻咽喉头颈外科学 · 期末复习提纲（考频版）</a>
+                <a class="bn-item" href="./精神病学-期末冲刺复习提纲（精简背诵版）.html">精神病学 · 期末冲刺复习提纲（精简背诵版）</a>
+              </div>
+            </div>
+            <a class="bn-item" href="../sudingfang/">苏定方</a>
+          </div>
+        </div>
+        <div class="bn-hr"></div>
+        <a class="bn-item" href="../../">🧭 刷题总目录</a>
+      </div>
+    </div>
+    <span class="sb-crumb">📚 提纲 / umikaaaa</span>
+    <span class="sb-spacer"></span>
+    <span class="sb-tip">A4 排版，手机上建议看 PDF</span>
+    <a class="sb-btn" href="./耳鼻咽喉头颈外科学-期末复习提纲.pdf" download>⬇ 下载 PDF</a>
+  </div>
+</div>
+<div class="book">
+
+<!-- ==================== 封面 ==================== -->
+<section class="cover">
+  <div class="topline"></div>
+  <div class="inner">
+    <div class="eyebrow">FJMU · Otorhinolaryngology</div>
+    <h1>耳鼻咽喉<br>头颈外科学</h1>
+    <div class="subtitle">期末复习提纲</div>
+    <div class="rule"></div>
+    <div class="desc">
+      按福建医科大学历年真题重排：先背 <b>S 级</b>，再搭 <b>A 级</b>框架，最后用案例模板收口。每一个高频考点都标了考频、题型与一句话抓分点。
+    </div>
+    <div class="chips">
+      <span class="chip">2010—2026 真题线索</span>
+      <span class="chip">第 9 版教材页码</span>
+      <span class="chip">名解 · 简答 · 问答 · 案例</span>
+      <span class="chip">易混对比 · 记忆锚点</span>
+    </div>
+  </div>
+  <svg class="art" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#7fb5b4" stroke-width="1.2" opacity=".55">
+      <circle cx="225" cy="195" r="150"/>
+      <circle cx="225" cy="195" r="120"/>
+      <circle cx="225" cy="195" r="90"/>
+      <circle cx="225" cy="195" r="62"/>
+    </g>
+    <path d="M105 275 C 150 190, 210 150, 300 120" fill="none" stroke="#e8b06b" stroke-width="1.8" opacity=".8"/>
+    <path d="M128 310 C 170 220, 230 185, 320 160" fill="none" stroke="#c75a4d" stroke-width="1.4" opacity=".7"/>
+    <g fill="#9ec9c3" opacity=".6">
+      <circle cx="225" cy="45" r="3"/><circle cx="337" cy="105" r="3"/><circle cx="380" cy="210" r="3"/>
+      <circle cx="330" cy="310" r="3"/><circle cx="215" cy="355" r="3"/><circle cx="105" cy="295" r="3"/>
+    </g>
+    <g stroke="#b9d7d5" stroke-width="2" opacity=".32">
+      <line x1="238" y1="160" x2="238" y2="235"/><line x1="250" y1="175" x2="250" y2="220"/>
+      <line x1="262" y1="148" x2="262" y2="245"/><line x1="274" y1="180" x2="274" y2="215"/>
+    </g>
+  </svg>
+  <div class="bottom">
+    <b>复习范围</b>　五年制临床医学 · 5+3 · 五官影像 · 儿科/麻醉等重点兼顾　｜　<b>依据</b>　历年真题、戴春峰笔记、庄言笔记、白皮书及第 9 版教材
+  </div>
+</section>
+
+<!-- ==================== 目录 ==================== -->
+<section class="toc-page">
+  <div class="toc-head">
+    <div class="k">CONTENTS</div>
+    <h2>目录</h2>
+    <p>页码对应 PDF 实际页序；点击条目可跳转。</p>
+  </div>
+  <div class="toc-flow">
+      <div class="toc-group">
+        <h3 class="toc-group-title"> 开 始 之 前 </h3>
+        <a class="lvl1" href="#map">考频地图与使用说明</a>
+        <a class="lvl1" href="#s0">总论：四类题的答题模板</a>
+      </div>
+      <div class="toc-group">
+        <h3 class="toc-group-title"><a href="#ch1">第 一 篇 · 鼻 科 学</a></h3>
+        <a class="lvl2" href="#s1-1">1.1 应用解剖与生理</a>
+        <a class="lvl2" href="#s1-2">1.2 鼻出血（S）</a>
+        <a class="lvl2" href="#s1-3">1.3 鼻外伤与脑脊液鼻漏</a>
+        <a class="lvl2" href="#s1-4">1.4 鼻疖与鼻前庭炎</a>
+        <a class="lvl2" href="#s1-5">1.5 鼻炎谱系与鼻息肉</a>
+        <a class="lvl2" href="#s1-6">1.6 鼻窦炎（含真菌性）</a>
+        <a class="lvl2" href="#s1-7">1.7 鼻源性并发症（S）</a>
+        <a class="lvl2" href="#s1-8">1.8 鼻腔鼻窦肿瘤</a>
+        <a class="lvl2" href="#s1-9">1.9 鼻科易混速查与真题</a>
+      </div>
+      <div class="toc-group">
+        <h3 class="toc-group-title"><a href="#ch2">第 二 篇 · 咽 科 学</a></h3>
+        <a class="lvl2" href="#s2-1">2.1 应用解剖与生理</a>
+        <a class="lvl2" href="#s2-2">2.2 咽炎</a>
+        <a class="lvl2" href="#s2-3">2.3 扁桃体炎与切除术（S）</a>
+        <a class="lvl2" href="#s2-4">2.4 腺样体肥大与小儿 OSAHS</a>
+        <a class="lvl2" href="#s2-5">2.5 咽部脓肿</a>
+        <a class="lvl2" href="#s2-6">2.6 鼻咽纤维血管瘤</a>
+        <a class="lvl2" href="#s2-7">2.7 鼻咽癌（S）</a>
+        <a class="lvl2" href="#s2-8">2.8 成人 OSAHS</a>
+        <a class="lvl2" href="#s2-9">2.9 下咽与扁桃体肿瘤</a>
+        <a class="lvl2" href="#s2-10">2.10 咽科易混速查与真题</a>
+      </div>
+      <div class="toc-group">
+        <h3 class="toc-group-title"><a href="#ch3">第 三 篇 · 喉 科 学</a></h3>
+        <a class="lvl2" href="#s3-1">3.1 应用解剖与生理</a>
+        <a class="lvl2" href="#s3-2">3.2 急性会厌炎</a>
+        <a class="lvl2" href="#s3-3">3.3 小儿急性喉炎</a>
+        <a class="lvl2" href="#s3-4">3.4 喉阻塞（S）</a>
+        <a class="lvl2" href="#s3-5">3.5 气管切开术</a>
+        <a class="lvl2" href="#s3-6">3.6 喉癌（S）</a>
+        <a class="lvl2" href="#s3-7">3.7 喉麻痹与喉返神经</a>
+        <a class="lvl2" href="#s3-8">3.8 声带良性病变</a>
+        <a class="lvl2" href="#s3-9">3.9 喉外伤、烫伤与水肿</a>
+        <a class="lvl2" href="#s3-10">3.10 喉科易混速查与真题</a>
+      </div>
+      <div class="toc-group">
+        <h3 class="toc-group-title"><a href="#ch4">第 四 篇 · 耳 科 学</a></h3>
+        <a class="lvl2" href="#s4-1">4.1 应用解剖与生理</a>
+        <a class="lvl2" href="#s4-2">4.2 听力检查与音叉试验</a>
+        <a class="lvl2" href="#s4-3">4.3 外耳疾病</a>
+        <a class="lvl2" href="#s4-4">4.4 分泌性中耳炎</a>
+        <a class="lvl2" href="#s4-5">4.5 急性化脓性中耳炎</a>
+        <a class="lvl2" href="#s4-6">4.6 慢性化脓性中耳炎与胆脂瘤</a>
+        <a class="lvl2" href="#s4-7">4.7 耳源性并发症（S）</a>
+        <a class="lvl2" href="#s4-8">4.8 周围性面瘫</a>
+        <a class="lvl2" href="#s4-9">4.9 耳硬化与梅尼埃病</a>
+        <a class="lvl2" href="#s4-10">4.10 眩晕、耳聋与耳肿瘤</a>
+        <a class="lvl2" href="#s4-11">4.11 耳科易混速查与真题</a>
+      </div>
+      <div class="toc-group">
+        <h3 class="toc-group-title"><a href="#ch5">第 五 篇 · 气 管 食 管</a></h3>
+        <a class="lvl2" href="#s5-1">5.1 气管支气管异物</a>
+        <a class="lvl2" href="#s5-2">5.2 食管异物与腐蚀伤</a>
+        <a class="lvl2" href="#s5-3">5.3 易混速查与真题</a>
+      </div>
+      <div class="toc-group">
+        <h3 class="toc-group-title"><a href="#ch6">第 六 篇 · 颈 科 学</a></h3>
+        <a class="lvl2" href="#s6-1">6.1 颈部解剖与淋巴结</a>
+        <a class="lvl2" href="#s6-2">6.2 颈部肿块</a>
+        <a class="lvl2" href="#s6-3">6.3 先天性病变与良性肿瘤</a>
+      </div>
+      <div class="toc-group">
+        <h3 class="toc-group-title"><a href="#ch7">考 前 冲 刺</a></h3>
+        <a class="lvl2" href="#s7-1">7.1 必背名解 28 条</a>
+        <a class="lvl2" href="#s7-2">7.2 必背问答 16 题</a>
+        <a class="lvl2" href="#s7-3">7.3 案例模板 6 类</a>
+        <a class="lvl2" href="#s7-4">7.4 数字与时间清单</a>
+        <a class="lvl2" href="#s7-5">7.5 最后 24 小时</a>
+      </div>
+      <div class="toc-group">
+        <h3 class="toc-group-title"><a href="#app">附 录 · 真题来源与说明</a></h3>
+      </div>
+      <div class="toc-legend">
+        <div class="toc-legend-title">标 签 怎 么 读</div>
+        <p><span class="lg-i"><span class="freq s">S</span> 必背 · ≥10 次</span><span class="lg-i"><span class="freq a">A</span> 高频 · 5～9 次</span></p>
+        <p><span class="lg-i"><span class="freq b">B</span> 常考 · 2～4 次</span><span class="lg-i"><span class="freq c">C</span> 了解 · ≤1 次</span></p>
+        <p class="lg-tags"><span class="tag">选择题</span><span class="tag y">简答</span><span class="tag y">问答</span><span class="tag g">案例</span><span class="tag">教材 P236</span></p>
+        <p class="lg-note">标签＝题型提示；“教材 P…”是第 9 版页码，便于回查原文。</p>
+      </div>
+  </div>
+  <div class="toc-note">
+    <b>读法建议：</b>第一遍只看每节的 <b>S / A 标签 + 浅色“一句话” + 表格</b>；第二遍背“易错”和“真题”；第三遍只翻第 7 章。考频是<b>优先级</b>，不是押题；页码与表述以所用教材为准。
+  </div>
+</section>
+
+<!-- ==================== 考频地图 ==================== -->
+<section class="chapter" id="map">
+  <div class="chapter-head" style="border-color:#17324a;">
+    <div class="num" style="color:#17324a;font-size:42pt;">00</div>
+    <div class="txt">
+      <div class="kicker">START HERE · 先看地图再背</div>
+      <h1 style="font-size:23pt; string-set: chapter '考频地图';">考频地图与使用说明</h1>
+      <p class="sub">把有限的时间，压在反复出现在卷面上的那 20% 上。</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    历年主观题的最大特点是<strong>“原题复现 + 换年份再考”</strong>：<b>OMC、耳源性并发症、鼻咽癌、喉阻塞、扁桃体切除术、鼻出血、喉癌</b>七个主题几乎撑起主观题半壁江山。先把这七个主题背到能默写，再补 A 级框架，最后用案例模板把零散知识串起来。
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="n">7</div><div class="t">S 级 · 必须默写</div></div>
+    <div class="kpi"><div class="n">14</div><div class="t">A 级 · 高频框架</div></div>
+    <div class="kpi"><div class="n">17</div><div class="t">年 · 2010—2026</div></div>
+    <div class="kpi"><div class="n">40+</div><div class="t">道 · 主观题线索</div></div>
+  </div>
+
+  <h3><span class="dot"></span>S 级：七个“看到题干就该有画面”的考点</h3>
+  <table class="t mid">
+    <thead><tr><th style="width:6%">序</th><th style="width:23%">考点</th><th style="width:11%">考频量级</th><th>一句话抓分点</th><th style="width:18%">常考题型</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td><strong>窦口鼻道复合体 OMC</strong></td><td><strong>≈18 次</strong></td><td>以筛漏斗为中心；中鼻甲、钩突、筛泡、半月裂 + 额窦/前组筛窦/上颌窦开口；异常→通气引流障碍→鼻窦炎；FESS 的核心。</td><td>名解、简答、问答</td></tr>
+      <tr><td class="c">2</td><td><strong>耳源性颅内外并发症</strong></td><td><strong>≈17 次</strong></td><td>三条途径（骨壁、解剖通道/骨缝、血行）；颅内五类 + 颅外（Bezold、迷路炎、面瘫等）；胆脂瘤是最常见病因。</td><td>问答、案例</td></tr>
+      <tr><td class="c">3</td><td><strong>鼻咽癌</strong></td><td><strong>≈15 次</strong></td><td>咽隐窝；EBV；低分化鳞癌；回吸涕血、耳闷/分泌性中耳炎、颈淋巴结 60%、脑神经 V/VI 先受累；首选放疗。</td><td>问答、案例</td></tr>
+      <tr><td class="c">4</td><td><strong>喉阻塞分度与处理</strong></td><td><strong>≈14 次</strong></td><td>吸气性呼吸困难 + 吸气性喘鸣 + 四凹征 + 声嘶 + 发绀；四度；口诀“Ⅰ不切、Ⅱ备切、Ⅲ切、Ⅳ急”。</td><td>问答、案例</td></tr>
+      <tr><td class="c">5</td><td><strong>扁桃体切除术</strong></td><td><strong>≈13 次</strong></td><td>适应证 5 条、禁忌证 6 条；急性炎症消退后 2～3 周；出血分原发（24h 内）与继发（5～6 天）。</td><td>简答、问答</td></tr>
+      <tr><td class="c">6</td><td><strong>鼻出血</strong></td><td><strong>≈11 次</strong></td><td>前部 Little 区、后部 Woodruff 静脉丛；局部 + 全身病因；填塞 48～72h、内镜止血、血管结扎/栓塞。</td><td>问答、案例</td></tr>
+      <tr><td class="c">7</td><td><strong>喉癌</strong></td><td><strong>≈11 次</strong></td><td>声门型 60%、声门上型 30%、声门下型少；声嘶早；活检确诊；部分切除/全切 + 放疗；声门上型易颈淋巴结转移。</td><td>问答、案例</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="dot"></span>A 级：把框架补成“能写满一页”的 14 个主题</h3>
+  <table class="t small">
+    <thead><tr><th style="width:26%">考点</th><th style="width:10%">量级</th><th>必须能写出的骨架</th><th style="width:16%">题型</th></tr></thead>
+    <tbody>
+      <tr><td><strong>梅尼埃病</strong></td><td>≈8</td><td>膜迷路积水；发作性旋转性眩晕、波动性低频感音神经性聋、耳鸣、耳胀；甘油试验；低盐/倍他司汀/鼓室注药/手术。</td><td>名解、问答</td></tr>
+      <tr><td><strong>咽淋巴环</strong></td><td>≈8</td><td>内环：腺样体、咽鼓管扁桃体、腭扁桃体、舌扁桃体、咽侧索、咽后壁淋巴滤泡；外环：咽后、下颌下、颏下、颈深上淋巴结。</td><td>名解、简答</td></tr>
+      <tr><td><strong>气管切开术</strong></td><td>≈7</td><td>适应证 5 条；3～4 气管环；并发症（皮下气肿最常见、气胸、出血、拔管困难）；紧急环甲膜切开。</td><td>简答、问答</td></tr>
+      <tr><td><strong>鼻源性眶内/颅内并发症</strong></td><td>≈7</td><td>眶内 5 类、颅内 5 类；筛窦炎最常见；眶尖综合征；海绵窦血栓。</td><td>问答</td></tr>
+      <tr><td><strong>急性化脓性中耳炎感染途径</strong></td><td>≈6</td><td>咽鼓管途径（最常见，婴幼儿短宽平）；外耳道-鼓膜途径；血行途径。</td><td>简答、问答</td></tr>
+      <tr><td><strong>鼻窦分组与窦口</strong></td><td>≈6</td><td>前组：额、前筛、上颌→中鼻道；后组：后筛→上鼻道，蝶→蝶筛隐窝。</td><td>简答、问答</td></tr>
+      <tr><td><strong>分泌性中耳炎</strong></td><td>≈6</td><td>传导性聋 + 鼓室积液；咽鼓管障碍；B 型导抗图；先保守 3 个月；穿刺/切开/置管；成人单侧查鼻咽。</td><td>名解、问答、案例</td></tr>
+      <tr><td><strong>气管支气管异物</strong></td><td>≈5</td><td>四期；气管拍击音；支气管→肺气肿/肺不张；右主支气管粗短直；支气管镜。</td><td>问答、案例</td></tr>
+      <tr><td><strong>食管四狭窄</strong></td><td>≈5</td><td>16 / 23 / 27 / 40 cm；入口最窄、异物最常见；主动脉弓、左主支气管、膈。</td><td>问答</td></tr>
+      <tr><td><strong>腺样体面容</strong></td><td>≈5</td><td>长期张口呼吸→上颌骨变长、腭骨高拱、牙列不齐、上切牙突出、唇厚、表情缺乏。</td><td>名解</td></tr>
+      <tr><td><strong>小儿喉解剖特点</strong></td><td>≈5</td><td>喉腔小、黏膜下疏松、软骨软、位置高、淋巴丰富、咳嗽反射差、易喉痉挛→炎症易梗阻。</td><td>简答</td></tr>
+      <tr><td><strong>咽的生理功能</strong></td><td>≈5</td><td>呼吸、言语形成、吞咽、防御保护、调节中耳气压、扁桃体免疫。</td><td>问答</td></tr>
+      <tr><td><strong>耳硬化 / 卡哈切迹</strong></td><td>≈5</td><td>骨迷路密质骨灶性疏松；双耳进行性传导性聋；Willis 误听、Schwartz 征；0.5～2kHz 骨导下降；镫骨手术。</td><td>名解、简答</td></tr>
+      <tr><td><strong>急性会厌炎</strong></td><td>≈5</td><td>流感嗜血杆菌；剧烈咽痛、吞咽困难、含物音、吸气性喘鸣；会厌充血水肿如球；抗生素 + 激素 + 气道。</td><td>案例、简答</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>命题规律 · 四条</h4>
+        <ul class="bullets-tight">
+          <li><b>主观题高度重复。</b>七年内已考过的题，换年份再考的概率远高于新题。</li>
+          <li><b>“四大件”必有一考：</b>鼻咽癌、喉阻塞、耳源性并发症、OMC。</li>
+          <li><b>名解喜欢考“边界型”概念：</b>OMC、咽峡、咽淋巴环、利特尔区、中鼻甲基板、卡哈切迹、Bezold 脓肿。</li>
+          <li><b>案例集中在六个病：</b>急性会厌炎/喉阻塞、鼻咽癌、慢性化脓性中耳炎/胆脂瘤、喉癌、小儿 OSAHS、鼻出血。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>使用说明 · 三层</h4>
+        <ul class="bullets-tight">
+          <li><b>第一层｜只看标签：</b>S 级全部默写；A 级能列 5 点；B/C 级眼熟。</li>
+          <li><b>第二层｜看对比表：</b>鼻窦炎头痛时间、慢性鼻炎两型、胆脂瘤三型、眩晕三病、喉阻塞四度。</li>
+          <li><b>第三层｜用案例模板：</b>第 7 章六类模板，每类按“诊断—依据—检查—治疗”默一遍。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mnemonic">
+    <span class="label">考频怎么读</span>
+    <p><b>S</b>＝必背（历年主观题约 ≥10 次）；<b>A</b>＝高频（约 5～9 次）；<b>B</b>＝常考（约 2～4 次）；<b>C</b>＝了解（约 1 次或仅选择题）。数字为<b>量级</b>：依据《历年考题汇编》原标注次数，并补充 2019—2026 年试卷；同一考点同卷多次出现只计 1 次；部分年份/轨别只有选择题回忆，未计入，所以是<b>保守下限</b>，用于排序而非押题。</p>
+  </div>
+  <div class="endmark">本篇完</div>
+</section>
+
+<!-- ==================== 总论 ==================== -->
+<section class="chapter" id="s0">
+  <div class="chapter-head" style="border-color:#d59a45;">
+    <div class="num" style="color:#d59a45;font-size:38pt;">0</div>
+    <div class="txt">
+      <div class="kicker">EXAM TECHNIQUES</div>
+      <h1 style="font-size:23pt; string-set: chapter '总论：答题模板';">总论：四类题的答题模板</h1>
+      <p class="sub">把“会”变成“得分”，靠的是结构，不是字数。</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    耳鼻喉主观题的评分点是“关键词 + 层次”。同样背了 10 个点，写成一段话可能只得 6 分；写成“定义—分点—小结”往往能拿满。下面四套模板，考前至少各练一遍。
+  </div>
+
+  <h3><span class="dot"></span>1. 名词解释（3～5 分）</h3>
+  <div class="keybox">
+    <span class="label">一句话公式</span>
+    <p><b>“是什么 + 在哪里/由什么构成 + 有什么临床意义”</b>。三句话，不超过 80 字；先下定义，再补关键结构或最常部位，最后点一句“是……的好发部位/手术标志/首选治疗”。</p>
+    <p class="note">例：OMC＝以筛漏斗为中心的一组解剖结构的共同称谓，包括中鼻甲、钩突、筛泡、半月裂及额窦、前组筛窦、上颌窦自然开口；其异常直接影响鼻窦通气引流，是鼻窦炎发病的关键区域，也是 FESS 的核心。</p>
+  </div>
+
+  <h3><span class="dot"></span>2. 简答 / 问答（5～10 分）</h3>
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>结构：总—分—总</h4>
+        <ul class="bullets-tight">
+          <li><b>总：</b>一句话定义或总的原则。</li>
+          <li><b>分：</b>用 ①②③ 分点；每点先写“关键词”，再补半句解释。</li>
+          <li><b>总：</b>一句“因此……”或“治疗上以……为核心”。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>字数与点数的关系</h4>
+        <ul class="bullets-tight">
+          <li>5 分题：3～5 个点，每点 1 行。</li>
+          <li>10 分题：6～8 个点，每点 2 行；或“分度/分型”用表格。</li>
+          <li>不会的题：先写定义和病因，再写“检查/治疗”，不要留白。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="dot"></span>3. 案例 / 病例分析（10 分）</h3>
+  <div class="keybox">
+    <span class="label">五段式模板</span>
+    <p><b>① 最可能诊断</b>（病名 + 并发症/分度）→ <b>② 诊断依据</b>（病史、症状、体征、辅助检查，分条写）→ <b>③ 进一步检查</b>（专科检查 + 影像 + 病理 + 实验室）→ <b>④ 鉴别诊断</b>（2～3 个，写“鉴别点”）→ <b>⑤ 治疗原则</b>（一般/药物/手术/并发症，先原则后措施）。</p>
+    <p class="note">题干出现“儿童”“单侧”“发热 + 呼吸困难”“回吸涕血 + 耳闷”等题眼，先标出来，诊断几乎就锁定了。</p>
+  </div>
+
+  <h3><span class="dot"></span>4. 分度 / 分型题（高频）</h3>
+  <div class="warnbox">
+    <span class="label">不要写成长段落</span>
+    <p>喉阻塞四度、慢性化脓性中耳炎三型、鼻窦炎头痛时间、眩晕鉴别——<b>一律用表格</b>。表格的“安静时/活动时”“有无缺氧”“处理”是三列核心，阅卷老师一眼就能找到得分点。</p>
+  </div>
+
+  <div class="exambox">
+    <span class="label">真题示范 · 2025-2026 五年制</span>
+    <p class="q"><b>问：</b>简述喉阻塞的 4 度分级临床表现。（8 分）</p>
+    <p class="q"><b>答：</b>①一度：安静时无呼吸困难，活动/哭闹时出现轻度吸气性呼吸困难、轻度喉喘鸣及软组织凹陷；②二度：安静时有轻度呼吸困难、喉喘鸣、三凹征，活动加重，但不影响睡眠和进食，无烦躁，脉搏正常；③三度：安静时呼吸困难明显、喉喘鸣响、四凹征显著，出现烦躁不安、不易入睡、不愿进食、脉搏加快等缺氧表现；④四度：呼吸极度困难，坐卧不安、手足乱动、出冷汗、面色苍白或发绀、定向力丧失、心律不齐、脉搏细数，可昏迷、大小便失禁，若不及时抢救可窒息死亡。</p>
+  </div>
+
+  <div class="mnemonic">
+    <span class="label">考场顺序</span>
+    <p class="big">先判题型 → 再列关键词 → 分点编号 → 能画表就画表 → 最后补一句原则。</p>
+  </div>
+  <div class="endmark">本篇完</div>
+</section>
+
+<!-- ==================== 第一篇 鼻科学 ==================== -->
+<section class="chapter ch1" id="ch1">
+  <div class="chapter-head">
+    <div class="num">01</div>
+    <div class="txt">
+      <div class="kicker">PART ONE · RHINOLOGY</div>
+      <h1 style="string-set: chapter '鼻科学';">鼻科学</h1>
+      <p class="sub">一张窦口地图 + 四条主线：出血、炎症、并发症、肿瘤。</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    鼻科看起来碎，其实只考四件事：<b>谁开口在哪里</b>（解剖一票否决）、<b>鼻出血怎么止</b>、<b>鼻窦炎怎么分</b>、<b>感染/肿瘤往哪跑</b>。把“开口地图”背成条件反射，后面所有并发症都能顺着窦口推出来。
+  </div>
+
+  <h2 id="s1-1"><span class="no">1.1</span>应用解剖与生理 <span class="freq ghost">选择题高频</span></h2>
+  <p class="lead">先背下面 10 个“条件反射”。选择题的解剖题，绝大多数都在这 10 条里绕。</p>
+  <div class="keybox">
+    <span class="label">10 个必须条件反射</span>
+    <p><b>①</b> 鼻泪水管 → <em>下鼻道</em>（不是上鼻道）。<b>②</b> 额窦、前组筛窦、上颌窦 → <em>中鼻道</em>。<b>③</b> 后组筛窦 → <em>上鼻道</em>。<b>④</b> 蝶窦 → <em>蝶筛隐窝</em>。<b>⑤</b> 上鼻甲、中鼻甲属于<em>筛骨</em>；下鼻甲是<em>独立骨片</em>。<b>⑥</b> 中鼻甲基板分隔<em>前、后组筛窦</em>。<b>⑦</b> 鼻阈是鼻前庭与固有鼻腔的分界、鼻前庭最窄处。<b>⑧</b> Little 区在<em>鼻中隔前下部</em>；Woodruff 静脉丛在<em>下鼻甲后端/鼻咽</em>。<b>⑨</b> 上颌窦窦口<em>高</em>，所以引流最差。<b>⑩</b> 嗅区黏膜是<em>假复层无纤毛柱状上皮</em>。</p>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="680" height="330" fill="#fbfdfc"/>
+      <text x="26" y="24" font-family="Noto Sans CJK SC" font-size="12" fill="#7a8b93" letter-spacing="2">鼻腔外侧壁 · 窦口地图</text>
+      <text x="472" y="24" font-family="Noto Sans CJK SC" font-size="11" fill="#b07b2e">“谁开口在哪里”一次记清</text>
+
+      <rect x="28" y="38" width="150" height="38" rx="5" fill="#eef4fa" stroke="#b9d0e3"/>
+      <text x="103" y="62" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="13" fill="#28506d">蝶筛隐窝</text>
+      <line x1="178" y1="57" x2="228" y2="57" stroke="#8fa9ba" stroke-width="1.2"/>
+      <rect x="228" y="38" width="156" height="38" rx="5" fill="#ffffff" stroke="#b9d0e3"/>
+      <text x="306" y="62" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="13" fill="#28506d">蝶窦</text>
+      <text x="400" y="62" font-family="Noto Sans CJK SC" font-size="10" fill="#8a9ba3">后组 · 单独开口</text>
+
+      <rect x="28" y="88" width="150" height="38" rx="5" fill="#eef4fa" stroke="#b9d0e3"/>
+      <text x="103" y="112" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="13" fill="#28506d">上鼻道</text>
+      <line x1="178" y1="107" x2="228" y2="107" stroke="#8fa9ba" stroke-width="1.2"/>
+      <rect x="228" y="88" width="156" height="38" rx="5" fill="#ffffff" stroke="#b9d0e3"/>
+      <text x="306" y="112" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="13" fill="#28506d">后组筛窦</text>
+      <text x="400" y="112" font-family="Noto Sans CJK SC" font-size="10" fill="#8a9ba3">后组</text>
+
+      <rect x="28" y="138" width="150" height="112" rx="5" fill="#e8f5f1" stroke="#8ec7bd" stroke-width="1.4"/>
+      <text x="103" y="163" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="13" font-weight="700" fill="#1f6b66">中鼻道</text>
+      <text x="103" y="185" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="12" fill="#1f6b66">＝ OMC</text>
+      <text x="103" y="207" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="9.5" fill="#4d7d77">前组鼻窦的共同出口</text>
+      <text x="103" y="224" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="9.5" fill="#4d7d77">筛漏斗 → 半月裂</text>
+
+      <path d="M178 158 L208 158 L208 156 L228 156" fill="none" stroke="#5fa79d" stroke-width="1.2"/>
+      <path d="M178 194 L208 194 L208 190 L228 190" fill="none" stroke="#5fa79d" stroke-width="1.2"/>
+      <path d="M178 228 L208 228 L208 224 L228 224" fill="none" stroke="#5fa79d" stroke-width="1.2"/>
+      <rect x="228" y="143" width="150" height="32" rx="4" fill="#ffffff" stroke="#8ec7bd"/>
+      <text x="303" y="164" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="12.5" fill="#245a5a">额窦</text>
+      <rect x="228" y="179" width="150" height="32" rx="4" fill="#ffffff" stroke="#8ec7bd"/>
+      <text x="303" y="200" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="12.5" fill="#245a5a">前组筛窦</text>
+      <rect x="228" y="215" width="150" height="32" rx="4" fill="#ffffff" stroke="#8ec7bd"/>
+      <text x="303" y="236" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="12.5" fill="#245a5a">上颌窦</text>
+      <text x="394" y="164" font-family="Noto Sans CJK SC" font-size="10" fill="#8a9ba3">前组</text>
+      <text x="394" y="200" font-family="Noto Sans CJK SC" font-size="10" fill="#8a9ba3">前组</text>
+      <text x="394" y="236" font-family="Noto Sans CJK SC" font-size="10" fill="#8a9ba3">前组 · 窦口最高</text>
+
+      <rect x="28" y="262" width="150" height="38" rx="5" fill="#f3f0f8" stroke="#c5b5d8"/>
+      <text x="103" y="286" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="13" fill="#5b4b72">下鼻道</text>
+      <line x1="178" y1="281" x2="228" y2="281" stroke="#9f92b3" stroke-width="1.2"/>
+      <rect x="228" y="262" width="150" height="38" rx="5" fill="#ffffff" stroke="#c5b5d8"/>
+      <text x="303" y="286" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="13" fill="#5b4b72">鼻泪管</text>
+      <text x="400" y="286" font-family="Noto Sans CJK SC" font-size="10" fill="#8a9ba3">唯一开口于此的结构</text>
+
+      <rect x="512" y="138" width="142" height="108" rx="6" fill="#fffaf0" stroke="#e6cfa4"/>
+      <text x="583" y="160" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="11.5" font-weight="700" fill="#8b6221">OMC 为什么重要</text>
+      <text x="583" y="182" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="9.5" fill="#7a6238">狭窄 → 通气引流障碍</text>
+      <text x="583" y="200" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="9.5" fill="#7a6238">→ 鼻窦炎</text>
+      <text x="583" y="224" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="9.5" fill="#7a6238">FESS 的核心就是开放此区</text>
+    </svg>
+    <div class="figcap"><b>图 1</b>　鼻窦开口示意（按文字重绘，非原书图）。临床最易错：鼻泪管开口于下鼻道；后组筛窦开口于上鼻道；蝶窦开口于蝶筛隐窝。</div>
+  </div>
+
+  <h3><span class="dot"></span>鼻腔与鼻窦：必须能画出的骨架</h3>
+  <ul>
+    <li><b>外鼻：</b>骨支架＝鼻骨＋额骨鼻部＋上颌骨额突；软骨支架＝鼻外侧软骨＋大翼软骨。面部静脉无瓣膜 → <em>危险三角区</em>感染可逆行至海绵窦。</li>
+    <li><b>鼻腔：</b>鼻前庭（有鼻毛、皮脂腺、汗腺；鼻阈为最窄处）＋固有鼻腔（前界鼻内孔，后界后鼻孔）。内侧壁为鼻中隔：<b>筛骨垂直板＋犁骨＋鼻中隔软骨</b>。</li>
+    <li><b>外侧壁：</b>上、中、下三个鼻甲与三个鼻道；上、中鼻甲属筛骨，下鼻甲为独立骨片；中鼻甲后端有蝶腭孔，内有蝶腭动脉、神经。</li>
+    <li><b>上颌窦五壁：</b>前壁（尖牙窝、眶下孔）、后外壁（翼腭窝、颞下窝，严重出血可结扎上颌动脉）、内壁（中、下鼻道外侧壁）、上壁（眶底）、底壁（牙槽突）。</li>
+    <li><b>筛窦：</b>前、后组；中鼻甲基板为分界；<em>Onodi 气房</em>为后组筛窦过度气化，视神经管突入，手术易伤视神经。</li>
+    <li><b>生理：</b>呼吸、保护、嗅觉、共鸣；鼻周期约 <b>2～7 小时</b>；鼻肺反射（鼻黏膜三叉神经→迷走神经→支气管）。</li>
+  </ul>
+
+  <div class="warnbox">
+    <span class="label">选择题最爱设的三个坑</span>
+    <p><b>①</b> “鼻泪管开口于上鼻道”是错的，应<em>下鼻道</em>。<b>②</b> “中鼻甲是独立骨片”是错的，中鼻甲属筛骨；下鼻甲才是独立骨片。<b>③</b> “上鼻甲开口蝶窦”是错的；蝶窦开口于<em>蝶筛隐窝</em>，上鼻道引流后组筛窦。此外，中鼻甲的内侧是筛板，手术必须在其<em>外侧</em>操作。</p>
+  </div>
+
+  <h2 id="s1-2"><span class="no">1.2</span>鼻出血 <span class="freq">S · 必背</span></h2>
+  <p><span class="tag y">问答</span><span class="tag g">案例</span><span class="tag">教材 P236</span></p>
+  <p class="lead"><b>一句话：</b>前部 Little 区（青少年），后部 Woodruff 静脉丛（中老年高血压）；先止血、再查因，填塞物 48～72 小时取出。</p>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>出血部位</h4>
+        <ul class="bullets-tight">
+          <li><b>前部：</b>鼻中隔前下部 <em>Little 区</em>（利特尔区）／克氏静脉丛；儿童、青少年最多见。</li>
+          <li><b>后部：</b>下鼻甲后端附近的 <em>Woodruff 静脉丛</em>、鼻中隔后部动脉；中老年、高血压多见，出血凶、不易止。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>病因：局部 vs 全身</h4>
+        <ul class="bullets-tight">
+          <li><b>局部：</b>外伤、炎症、鼻中隔偏曲/糜烂/穿孔、肿瘤、鼻腔异物。</li>
+          <li><b>全身：</b>高血压/动脉硬化、血液病、急性发热性传染病、肝肾病、维生素 C/K/P/Ca 缺乏、内分泌、遗传性出血性毛细血管扩张症、抗凝药。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <table class="t mid">
+    <thead><tr><th style="width:20%">处理层次</th><th>具体措施</th><th style="width:26%">关键点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>一般处理</strong></td><td>镇静、半卧位、评估出血量与气道；查血压、血常规、凝血；老年后部出血警惕休克。</td><td>先救命，再找出血点</td></tr>
+      <tr><td><strong>局部止血</strong></td><td>指压法（Little 区少量）、1% 麻黄碱/羟甲唑啉棉片、烧灼法（明确出血点）、<b>前鼻孔填塞</b>、<b>后鼻孔填塞</b>、鼻内镜下电凝/止血、血管结扎/栓塞。</td><td>填塞物 48～72h 取出；后部出血常需后鼻孔填塞</td></tr>
+      <tr><td><strong>全身治疗</strong></td><td>补液、输血、止血药、控制血压；停用抗凝药需权衡。</td><td>血液病以渗血为主，双侧多见</td></tr>
+      <tr><td><strong>特殊情况</strong></td><td>鼻中隔偏曲→矫正；遗传性出血性毛细血管扩张症→鼻中隔植皮成形；反复 Little 区出血→硬化剂/黏膜下剥离。</td><td>血管结扎不适用于凝血障碍</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2020 5+3 简答：</b>简述鼻出血的治疗原则和止血方法。</p>
+    <p class="q"><b>2017 5+3 问答：</b>鼻出血常见的原因有哪些？</p>
+    <p class="q"><b>2019 五临 单选：</b>鼻出血最常见的部位是——<b>鼻中隔前下部</b>。</p>
+  </div>
+
+  <div class="warnbox">
+    <span class="label">易错</span>
+    <p>“后鼻孔填塞”不是首选用于所有鼻出血：<b>青少年的 Little 区出血</b>先指压/局部收敛/烧灼；<b>老年高血压后部出血</b>才常需后鼻孔填塞或内镜止血。填塞时间过长（>72h）增加感染、缺氧风险。</p>
+  </div>
+
+  <h2 id="s1-3"><span class="no">1.3</span>鼻外伤与脑脊液鼻漏</h2>
+  <p><span class="tag">选择题</span><span class="tag y">简答</span><span class="tag">教材 P193 / P5（笔记）</span></p>
+  <p class="lead"><b>一句话：</b>鼻骨复位不迟于伤后 2 周；鼻中隔血肿尽早切开引流；外伤后清水样鼻漏→查脑脊液。</p>
+
+  <table class="t mid">
+    <thead><tr><th style="width:21%">疾病</th><th>关键表现</th><th style="width:34%">处理</th></tr></thead>
+    <tbody>
+      <tr><td><strong>鼻骨骨折</strong></td><td>鼻出血（最常见）、鼻梁歪斜/塌陷、局部压痛、骨擦音、皮下气肿；儿童青枝骨折多。</td><td>闭合复位：伤后尽早；肿胀明显者 1 周后复诊，<b>不超过 2 周</b>；鼻中隔血肿/脓肿尽早切开。</td></tr>
+      <tr><td><strong>击出性骨折</strong></td><td>眶下壁薄弱处爆裂，眶内容物（眶脂肪、下直肌）疝入上颌窦；眼球内陷、复视、眶下麻木。</td><td>视损伤程度；早期激素/手术修复眶壁、还纳内容物。</td></tr>
+      <tr><td><strong>额窦骨折</strong></td><td>前壁：线性/凹陷/粉碎；后壁：易伴脑膜撕裂、脑脊液鼻漏、颅内感染。</td><td>前壁线性观察；凹陷/粉碎及时手术；后壁评估脑脊液漏与颅内并发症。</td></tr>
+      <tr><td><strong>脑脊液鼻漏</strong></td><td>外伤最常见（筛窦/筛板）；单侧清水样液体，低头/压颈时增多；可伴嗅觉减退、反复脑膜炎。</td><td>半坐位、限水钠、避免用力；<b>保守 4 周</b>；不愈/颅内积气/脑膜脑膨出/反复脑膜炎→手术修补。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="keybox">
+    <span class="label">脑脊液鼻漏的“确诊 + 定位”</span>
+    <p><b>确诊：</b>鼻腔流出液葡萄糖定量 <em>&gt;1.65 mmol/L</em>（约 1.7；需排除血液、泪液污染）；β₂-转铁蛋白更具特异性。<b>定位：</b>体位变化→鼻窦；嗅觉丧失→筛板；单侧视力障碍→蝶窦/后组筛窦/鞍结节；眶下神经区麻木→额窦后壁。</p>
+  </div>
+
+  <h2 id="s1-4"><span class="no">1.4</span>鼻疖与鼻前庭炎 <span class="freq b">B</span></h2>
+  <p><span class="tag">选择题高频</span><span class="tag y">名解</span></p>
+  <p class="lead"><b>一句话：</b>鼻疖＝鼻前庭毛囊/皮脂腺/汗腺的局限性化脓性炎症，金葡菌；<em>严禁挤压</em>，以免海绵窦血栓性静脉炎。</p>
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>鼻疖</h4>
+        <ul class="bullets-tight">
+          <li>红肿热痛结节，成熟见黄色脓头；可伴低热。</li>
+          <li><b>最严重并发症：</b>海绵窦血栓性静脉炎——寒战高热、剧烈头痛、眼睑/结膜水肿、眼球突出固定、视盘水肿。</li>
+          <li><b>治疗：</b>未成熟热敷/抗生素软膏，<em>不可切开、不可挤压</em>；成熟待自然溃破或轻刺脓头；全身抗生素。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>鼻前庭炎</h4>
+        <ul class="bullets-tight">
+          <li>鼻分泌物刺激、挖鼻、粉尘；急性红肿痛、皲裂；慢性干痒、痂皮、鼻毛稀少。</li>
+          <li>治疗：去除病因、生理盐水清洗、抗生素软膏；糜烂处硝酸银烧灼。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="warnbox">
+    <span class="label">为什么不能挤</span>
+    <p>鼻部静脉<b>无瓣膜</b>，血液可双向流动；感染经内眦静脉、眼上/下静脉逆行→<em>海绵窦</em>。所以“危险三角区”的疖肿，挤压是绝对禁忌。</p>
+  </div>
+
+  <h2 id="s1-5"><span class="no">1.5</span>鼻炎谱系与鼻息肉 <span class="freq b">B</span></h2>
+  <p><span class="tag y">名解</span><span class="tag">简答</span><span class="tag">选择题</span></p>
+  <p class="lead"><b>一句话：</b>慢性鼻炎看“鼻塞是交替还是持续、下鼻甲软不软、对麻黄碱有没有反应”；变应性鼻炎看“痒、嚏、清涕、鼻塞 + IgE”；鼻息肉看“双侧、荔枝肉样、嗅觉减退”。</p>
+
+  <h3><span class="dot"></span>慢性单纯性 vs 慢性肥厚性鼻炎</h3>
+  <table class="t mid">
+    <thead><tr><th style="width:20%">鉴别点</th><th>慢性单纯性鼻炎</th><th>慢性肥厚性鼻炎</th></tr></thead>
+    <tbody>
+      <tr><td><strong>鼻塞</strong></td><td>间歇性、交替性（寒冷/静坐加重）</td><td><b>持续性</b></td></tr>
+      <tr><td><strong>鼻涕</strong></td><td>略多，黏液性</td><td>不多，黏液/黏脓性，不易擤出</td></tr>
+      <tr><td><strong>嗅觉</strong></td><td>不明显减退</td><td>可有减退</td></tr>
+      <tr><td><strong>下鼻甲</strong></td><td>肿胀、暗红、表面光滑；<b>柔软有弹性</b></td><td>肥厚、暗红、表面不平呈结节/桑葚样；<b>硬实无弹性</b></td></tr>
+      <tr><td><strong>麻黄碱反应</strong></td><td>明显</td><td>小或无</td></tr>
+      <tr><td><strong>治疗</strong></td><td>病因 + 鼻用激素/盐水冲洗，保守</td><td>以手术为主（保留下鼻甲黏膜的骨质切除/外移）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>急性鼻炎</h4>
+        <ul class="bullets-tight">
+          <li><b>鼻病毒</b>最常见；早期干燥/灼热，继而鼻塞、水样涕，1～2 周转黏液脓性。</li>
+          <li>自限性；对症为主，勿长期用减充血剂。</li>
+          <li>并发症：鼻窦炎、中耳炎、咽炎/喉炎/支气管炎。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>萎缩性鼻炎</h4>
+        <ul class="bullets-tight">
+          <li>黏膜萎缩、鼻腔宽大、干痂、恶臭（臭鼻症）、嗅觉减退。</li>
+          <li>治疗：冲洗、润滑、维生素、手术缩小鼻腔。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="dot"></span>变应性鼻炎（AR） <span class="freq b">B</span></h3>
+  <div class="keybox">
+    <span class="label">名解模板</span>
+    <p>变应性鼻炎是特应性个体接触变应原后，由 <b>IgE 介导的Ⅰ型变态反应</b>，以鼻痒、阵发性连续喷嚏、大量清水样涕、鼻塞为主要表现的鼻黏膜慢性炎症。典型体征：鼻黏膜<em>苍白、水肿</em>，鼻道大量水样分泌物。</p>
+  </div>
+  <table class="t small">
+    <thead><tr><th style="width:22%">环节</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>诊断</strong></td><td>症状 ≥2 项（鼻痒、喷嚏、清水涕、鼻塞），持续/反复；变应原皮肤点刺 ≥（++）或血清特异性 IgE 阳性；鼻黏膜炎性改变。</td></tr>
+      <tr><td><strong>治疗</strong></td><td>①避免变应原；②<em>鼻用糖皮质激素</em>为中重度一线；③抗组胺药（轻度/间歇性首选，或联合）；④减充血剂仅短期（儿童连续使用≤7 天）；⑤白三烯受体拮抗剂；⑥特异性免疫治疗；⑦手术仅用于结构异常/药物无效。</td></tr>
+      <tr><td><strong>鉴别</strong></td><td>血管运动性鼻炎：无变态反应证据，皮试/IgE 阴性，鼻黏膜暗红/充血，以某单一症状为主。</td></tr>
+    </tbody>
+  </table>
+  <div class="warnbox">
+    <span class="label">鼻炎用药的红灯</span>
+    <p><b>鼻用减充血剂</b>连续使用一般不超过 7 天，长期用→药物性鼻炎（反跳性鼻塞）。<b>鼻用激素</b>起效慢（数天至 2 周），不是“立刻通鼻”的药，但它是 AR 和 CRS 的一线维持药。</p>
+  </div>
+
+  <h3><span class="dot"></span>鼻息肉</h3>
+  <p><span class="tag">选择题</span><span class="tag y">简答</span></p>
+  <div class="keybox">
+    <span class="label">高频特征</span>
+    <p>多<b>双侧</b>；持续性鼻塞、闭塞性鼻音、嗅觉减退；鼻腔内<em>荔枝肉样、半透明、光滑、柔软</em>肿物；可伴支气管哮喘。<b>阿司匹林三联征</b>＝阿司匹林耐受不良＋鼻息肉＋支气管哮喘。治疗以<em>鼻内镜手术</em>为主，术中彻底清除息肉、开放窦口、尽可能保留黏膜。</p>
+  </div>
+  <div class="warnbox">
+    <span class="label">单侧鼻息肉的警报</span>
+    <p>成人<b>单侧</b>鼻息肉、儿童鼻息肉、反复复发/触之易出血者，必须排除：<em>内翻性乳头状瘤、鼻腔鼻窦恶性肿瘤、脑膜脑膨出、鼻咽纤维血管瘤</em>。不要直接当“息肉”切。</p>
+  </div>
+
+  <h2 id="s1-6"><span class="no">1.6</span>鼻窦炎（含真菌性） <span class="freq a">A</span></h2>
+  <p><span class="tag y">问答</span><span class="tag g">案例</span><span class="tag">教材 P201 / P167</span></p>
+  <p class="lead"><b>一句话：</b>急性看“时间 + 部位”（上颌窦午后重、额窦晨起重）；慢性看“≥12 周 + 2 个症状 + 必须有鼻塞/脓涕”；真菌性看“免疫状态”。</p>
+
+  <h3><span class="dot"></span>急性鼻窦炎：头痛的“时间表”</h3>
+  <table class="t mid">
+    <thead><tr><th style="width:20%">鼻窦</th><th style="width:36%">疼痛部位</th><th>时间规律</th></tr></thead>
+    <tbody>
+      <tr><td><strong>急性上颌窦炎</strong></td><td>上颌窦前壁（尖牙窝）、额部、上颌磨牙区</td><td><b>晨起轻，午后重</b>（下午最明显）</td></tr>
+      <tr><td><strong>急性额窦炎</strong></td><td>前额部</td><td><b>晨起重，午后轻</b>，夜间可消失，次日重复</td></tr>
+      <tr><td><strong>急性筛窦炎</strong></td><td>内眦、鼻根部，程度较轻</td><td>晨起明显，午后减轻</td></tr>
+      <tr><td><strong>急性蝶窦炎</strong></td><td>眼球后、枕部</td><td>晨起轻，午后重</td></tr>
+    </tbody>
+  </table>
+  <p><b>治疗：</b>根除病因、解除鼻腔/鼻窦引流和通气障碍、控制感染、预防并发症。抗生素（细菌感染）、鼻用激素、黏液促排剂、鼻腔冲洗；上颌窦穿刺冲洗（窦口引流不畅时）；儿童注意腺样体、感染灶。</p>
+
+  <h3><span class="dot"></span>慢性鼻窦炎（CRS）：诊断标准要背数字</h3>
+  <div class="keybox">
+    <span class="label">诊断四选二，且必须含一个主要症状</span>
+    <p><b>病程 ≥12 周</b>；主要症状＝<em>鼻塞</em>、<em>黏液脓性鼻涕</em>；次要症状＝嗅觉减退、头面部闷胀/疼痛。满足 2 项且至少 1 项为主要症状；鼻内镜见中鼻道/嗅裂脓性分泌物或息肉；鼻窦 CT 辅助。<b>不伴息肉</b>先规范药物治疗 ≥12 周，无效再手术；<b>伴息肉</b>或解剖异常者以 FESS 为主。</p>
+  </div>
+  <div class="mnemonic">
+    <span class="label">FESS 三原则</span>
+    <p>①彻底清除不可逆病变，尽量保留窦内黏膜（尤其中鼻甲）；②以筛窦为中心，开放上颌窦、额窦自然开口，建立通畅引流；③建立良好鼻腔通气。</p>
+  </div>
+
+  <h3><span class="dot"></span>真菌性鼻窦炎：先分“侵袭 / 非侵袭”</h3>
+  <table class="t small">
+    <thead><tr><th style="width:22%">类型</th><th style="width:28%">宿主/特点</th><th>治疗原则</th></tr></thead>
+    <tbody>
+      <tr><td><strong>真菌球</strong>（非侵袭）</td><td>免疫正常；上颌窦最多；CT 可有钙化/高密度影</td><td><b>手术彻底清除真菌团块 + 通畅引流</b>；一般无需全身抗真菌药。</td></tr>
+      <tr><td><strong>变应性真菌性鼻窦炎</strong>（非侵袭）</td><td>特应性体质；息肉、黏稠真菌性分泌物</td><td>手术清理 + 鼻用/全身激素；抗真菌药为辅助。</td></tr>
+      <tr><td><strong>急性暴发性</strong>（侵袭）</td><td>免疫抑制/糖尿病酮症；进展快，可侵犯眼眶/颅内</td><td><b>急诊手术清创 + 全身抗真菌</b>（两性霉素 B/伏立康唑等）+ 纠正免疫状态。</td></tr>
+      <tr><td><strong>慢性侵袭性</strong>（侵袭）</td><td>免疫轻度低下/正常；缓慢破坏骨壁</td><td>根治性手术 + 长期抗真菌。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2025-2026 五年制 问答：</b>简述真菌性鼻窦炎的临床分型和治疗原则。</p>
+    <p class="q"><b>2021 5+3 问答：</b>真菌性鼻-鼻窦炎临床分型。</p>
+    <p class="q"><b>2020 5+3 问答：</b>慢性鼻窦炎诊断依据。</p>
+  </div>
+
+  <h3><span class="dot"></span>儿童鼻窦炎与上颌窦穿刺</h3>
+  <ul>
+    <li><b>儿童：</b>上颌窦、筛窦出生即存在，2 岁左右额窦发育，3～4 岁蝶窦发育；儿童鼻窦炎易并发中耳炎、下呼吸道感染、眶蜂窝织炎、上颌骨骨髓炎、海绵窦血栓。行 FESS 的指征：规范保守无效、伴鼻息肉、出现眶内/眶周并发症、腺样体肥大（<b>高热、精神萎靡不是手术指征</b>）。</li>
+    <li><b>上颌窦穿刺：</b>下鼻甲前端外侧约 1～1.5 cm 处进针；并发症＝面颊部皮下气肿/感染、眶内气肿/感染、翼腭窝感染、<b>气栓</b>（最严重）。</li>
+  </ul>
+
+  <h3><span class="dot"></span>鼻窦囊肿：三句话</h3>
+  <p><b>黏液囊肿</b>最常见于<em>筛窦</em>（单侧、膨胀性、可压迫眶内/颅内）；<b>浆液囊肿（黏膜囊肿）</b>最常见于<em>上颌窦</em>（多无症状）；<b>骨瘤</b>最常见于<em>额窦</em>。这是选择题的经典“三连”。</p>
+
+  <h2 id="s1-7"><span class="no">1.7</span>鼻源性并发症 <span class="freq">S · 必背</span></h2>
+  <p><span class="tag y">问答</span><span class="tag g">案例</span><span class="tag">教材 P228</span></p>
+  <p class="lead"><b>一句话：</b>筛窦炎最易向外“走”——向上入眶、向后入颅；记住眶内 5 类、颅内 5 类，以及“眶尖综合征”和“海绵窦血栓”两张脸。</p>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>鼻源性眶内并发症（5 类）</h4>
+        <ol class="bullets-tight">
+          <li>眶周蜂窝织炎</li>
+          <li>眶壁骨膜下脓肿</li>
+          <li>眶内蜂窝织炎</li>
+          <li>眶内脓肿</li>
+          <li>球后视神经炎</li>
+        </ol>
+        <p><b>眶尖综合征：</b>Ⅱ、Ⅲ、Ⅳ、Ⅴ₁、Ⅵ 脑神经受累 → 视力下降、眼肌麻痹、上睑下垂、眼球突出、疼痛。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>鼻源性颅内并发症（5 类）</h4>
+        <ol class="bullets-tight">
+          <li>硬脑膜外脓肿</li>
+          <li>硬脑膜下脓肿</li>
+          <li>化脓性脑膜炎</li>
+          <li>脑脓肿</li>
+          <li>海绵窦血栓性静脉炎</li>
+        </ol>
+        <p><b>海绵窦血栓：</b>寒战高热、剧烈头痛、眼睑/结膜水肿、眼球突出固定、视盘水肿，可致失明、危及生命。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="keybox">
+    <span class="label">感染扩散途径</span>
+    <p>①直接经骨壁缺损/破坏；②经解剖通道（如筛板、眶上裂、蝶腭孔）或未闭骨缝；③经静脉/淋巴逆行（静脉无瓣膜）。<b>筛窦炎</b>是鼻源性眶内、颅内并发症最常见的原发灶。</p>
+  </div>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2015 五年制 问答：</b>鼻源性眶内和颅内并发症有哪些？</p>
+    <p class="q"><b>2019 五年制影像 简答：</b>鼻源性眶内、颅内并发症。</p>
+    <p class="q"><b>2021 五年制影像 简答：</b>鼻源性眶内颅内并发症。</p>
+  </div>
+
+  <h2 id="s1-8"><span class="no">1.8</span>鼻腔鼻窦肿瘤 <span class="freq b">B</span></h2>
+  <p><span class="tag y">问答</span><span class="tag">选择题</span></p>
+  <p class="lead"><b>一句话：</b>上颌窦癌早看“眶下麻木、磨牙痛、单侧血涕”，晚看“向前颊、向后翼腭窝、向上眶、向下腭、向内鼻腔”；<em>Ohngren 线</em>把上颌窦分成前下与后上。</p>
+
+  <h3><span class="dot"></span>上颌窦癌：按“壁”记症状</h3>
+  <table class="t mid">
+    <thead><tr><th style="width:19%">侵犯方向</th><th>临床表现</th><th style="width:27%">诊断价值</th></tr></thead>
+    <tbody>
+      <tr><td><strong>早期（窦内）</strong></td><td>单侧脓血涕/鼻出血、鼻塞；<b>眶下区疼痛/麻木</b>；上颌磨牙疼痛、松动。</td><td>眶下麻木、拔牙后牙痛不缓解——<b>早期重要线索</b></td></tr>
+      <tr><td><strong>前壁</strong></td><td>面颊部隆起、皮下肿块，晚期溃破成瘘。</td><td>面颊畸形</td></tr>
+      <tr><td><strong>后外壁</strong></td><td>侵入翼腭窝/翼内肌 → <b>张口困难</b>、顽固神经痛。</td><td>提示晚期、预后差</td></tr>
+      <tr><td><strong>上壁</strong></td><td>侵入眼眶 → 眼球向上移位、突出、复视、流泪。</td><td>眼部症状</td></tr>
+      <tr><td><strong>下壁</strong></td><td>侵入牙槽/硬腭 → 牙齿松动、硬腭隆起、菜花样肿块。</td><td>口腔症状</td></tr>
+      <tr><td><strong>内壁</strong></td><td>侵入鼻腔 → 单侧进行性鼻塞、脓血涕、鼻内肿物。</td><td>鼻内镜检查</td></tr>
+    </tbody>
+  </table>
+
+  <div class="keybox">
+    <span class="label">Ohngren 线（恶性平面）</span>
+    <p>自<em>下颌角</em>至同侧<em>内眦</em>作一假想平面，将上颌窦分为<b>前下区</b>与<b>后上区</b>；后上区肿瘤更易侵入眼眶、翼腭窝、颅底，预后较差。治疗以<em>手术为主的综合治疗</em>（术前/术后放疗 + 上颌骨切除 + 颈清扫）。</p>
+  </div>
+
+  <h3><span class="dot"></span>其他三个必须认识“长相”的肿瘤</h3>
+  <table class="t small">
+    <thead><tr><th style="width:24%">肿瘤</th><th>关键点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>内翻性乳头状瘤</strong></td><td>多见于<em>鼻腔外侧壁</em>；单侧、易出血、术后易复发、可恶变；治疗为根治性切除（鼻内镜/鼻侧切开），病理确诊。</td></tr>
+      <tr><td><strong>鼻窦骨瘤</strong></td><td>最常见于<em>额窦</em>；CT 高密度；小者观察，大者/有症状手术。</td></tr>
+      <tr><td><strong>鼻咽纤维血管瘤</strong></td><td>见于咽科；10～25 岁男性，反复大出血，<b>严禁活检</b>。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2018 5+3 问答：</b>上颌窦癌晚期破坏窦壁，可引起哪些邻近部位并发症？</p>
+    <p class="q"><b>2019 五年制 单选：</b>鼻及鼻窦内翻性乳头状瘤好发于——<b>鼻腔外侧壁</b>。</p>
+  </div>
+
+  <h2 id="s1-9"><span class="no">1.9</span>鼻科易混速查与真题</h2>
+  <table class="t small">
+    <thead><tr><th style="width:24%">易混点</th><th>区分句</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Little vs Woodruff</strong></td><td>Little 在鼻中隔前下部（青少年、前部出血）；Woodruff 在下鼻甲后端/鼻咽（中老年、后部出血）。</td></tr>
+      <tr><td><strong>前组 vs 后组鼻窦</strong></td><td>前组（额、前筛、上颌）→中鼻道；后组（后筛、蝶）→上鼻道/蝶筛隐窝。</td></tr>
+      <tr><td><strong>上颌窦炎 vs 额窦炎</strong></td><td>上颌窦“晨轻午后重”；额窦“晨重午后轻”。</td></tr>
+      <tr><td><strong>鼻息肉 vs 内翻性乳头状瘤</strong></td><td>息肉多双侧、荔枝肉样、不易出血；内翻性乳头状瘤多单侧、易出血、易复发、可恶变。</td></tr>
+      <tr><td><strong>变应性鼻炎 vs 血管运动性鼻炎</strong></td><td>AR 有 IgE/皮试阳性、黏膜苍白水肿；血管运动性无变态反应证据、黏膜暗红。</td></tr>
+      <tr><td><strong>鼻源性眶内 vs 颅内</strong></td><td>眶内 5 类止于球后视神经炎；颅内 5 类含脑脓肿、海绵窦血栓。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">本章真题速览</span>
+    <p class="q"><b>2025-2026：</b>名解 OMC、利特尔区；问答 真菌性鼻窦炎分型与治疗。</p>
+    <p class="q"><b>2020 5+3：</b>简答 鼻出血治疗原则与止血方法、OMC；问答 慢性鼻窦炎诊断依据。</p>
+    <p class="q"><b>2019 五年制：</b>单选 鼻内镜区分前后筛窦的标志（筛前动脉？——注意：分隔前后筛的是<b>中鼻甲基板</b>）、鼻出血部位、脑脊液鼻漏最常见类型（外伤性）。</p>
+  </div>
+
+  <div class="mnemonic">
+    <span class="label">鼻科收口三句话</span>
+    <p class="big">开口记地图，出血分前后，并发症看筛窦；炎症按时间，肿瘤按骨壁。</p>
+  </div>
+  <div class="endmark">本篇完</div>
+</section>
+
+<!-- ==================== 第二篇 咽科学 ==================== -->
+<section class="chapter ch2" id="ch2">
+  <div class="chapter-head">
+    <div class="num">02</div>
+    <div class="txt">
+      <div class="kicker">PART TWO · PHARYNGOLOGY</div>
+      <h1 style="string-set: chapter '咽科学';">咽科学</h1>
+      <p class="sub">咽淋巴环是名解常客，扁桃体切除是问答常客，鼻咽癌是案例常客。</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    咽科的主线只有三条：<b>炎症（咽炎、扁桃体炎、腺样体）</b>、<b>脓肿（扁周、咽旁、咽后）</b>、<b>肿瘤（鼻咽纤维血管瘤、鼻咽癌）</b>。再加一个 OSAHS。把“咽峡—咽淋巴环—咽隐窝”三个解剖坐标记牢，后面的病都有落点。
+  </div>
+
+  <h2 id="s2-1"><span class="no">2.1</span>应用解剖与生理</h2>
+  <p><span class="tag">选择题</span><span class="tag y">名解</span><span class="tag g">简答</span></p>
+  <p class="lead"><b>一句话：</b>鼻咽看“咽隐窝 + 咽鼓管咽口 + 腺样体”，口咽看“咽峡 + 腭扁桃体”，喉咽看“会厌谷 + 梨状窝”；内环是“腺样体、咽鼓管扁桃体、腭扁桃体、舌扁桃体、咽侧索、咽后壁淋巴滤泡”。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="680" height="360" fill="#fffdf8"/>
+      <ellipse cx="340" cy="178" rx="142" ry="138" fill="#f6fbf9" stroke="#8ec7bd" stroke-dasharray="5 4"/>
+      <ellipse cx="340" cy="178" rx="170" ry="160" fill="none" stroke="#e6d6bf" stroke-dasharray="2 5"/>
+
+      <rect x="268" y="24" width="144" height="34" rx="17" fill="#ffffff" stroke="#5fa79d"/>
+      <text x="340" y="46" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="12.5" fill="#245a5a">腺样体（咽扁桃体）</text>
+
+      <rect x="92" y="72" width="128" height="34" rx="17" fill="#ffffff" stroke="#5fa79d"/>
+      <text x="156" y="94" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="11.5" fill="#245a5a">咽鼓管扁桃体</text>
+      <rect x="460" y="72" width="128" height="34" rx="17" fill="#ffffff" stroke="#5fa79d"/>
+      <text x="524" y="94" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="11.5" fill="#245a5a">咽鼓管扁桃体</text>
+
+      <rect x="38" y="166" width="104" height="34" rx="17" fill="#ffffff" stroke="#5fa79d"/>
+      <text x="90" y="188" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="12" fill="#245a5a">腭扁桃体</text>
+      <rect x="538" y="166" width="104" height="34" rx="17" fill="#ffffff" stroke="#5fa79d"/>
+      <text x="590" y="188" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="12" fill="#245a5a">腭扁桃体</text>
+
+      <rect x="72" y="266" width="116" height="34" rx="17" fill="#ffffff" stroke="#5fa79d"/>
+      <text x="130" y="288" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="12" fill="#245a5a">咽侧索</text>
+      <rect x="492" y="266" width="130" height="34" rx="17" fill="#ffffff" stroke="#5fa79d"/>
+      <text x="557" y="288" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="10.5" fill="#245a5a">咽后壁淋巴滤泡</text>
+
+      <rect x="268" y="300" width="144" height="34" rx="17" fill="#ffffff" stroke="#5fa79d"/>
+      <text x="340" y="322" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="12.5" fill="#245a5a">舌扁桃体</text>
+
+      <circle cx="340" cy="177" r="74" fill="#eaf6f2" stroke="#bfe0d8"/>
+      <text x="340" y="160" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="13" font-weight="700" fill="#1f6b66">咽淋巴环</text>
+      <text x="340" y="181" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="11" fill="#3d7b73">Waldeyer 环</text>
+      <text x="340" y="202" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="9" fill="#6f8f8a">内环 → 外环 → 颈深淋巴结</text>
+
+      <line x1="268" y1="58" x2="250" y2="74" stroke="#9fc9c0"/>
+      <line x1="412" y1="58" x2="430" y2="74" stroke="#9fc9c0"/>
+      <line x1="220" y1="89" x2="220" y2="166" stroke="#9fc9c0"/>
+      <line x1="460" y1="89" x2="460" y2="166" stroke="#9fc9c0"/>
+      <line x1="142" y1="183" x2="180" y2="183" stroke="#9fc9c0"/>
+      <line x1="538" y1="183" x2="500" y2="183" stroke="#9fc9c0"/>
+      <line x1="188" y1="283" x2="220" y2="260" stroke="#9fc9c0"/>
+      <line x1="492" y1="283" x2="460" y2="260" stroke="#9fc9c0"/>
+      <line x1="340" y1="300" x2="340" y2="272" stroke="#9fc9c0"/>
+    </svg>
+    <div class="figcap"><b>图 2</b>　咽淋巴环（Waldeyer 环）组成。内环包括腺样体、咽鼓管扁桃体、腭扁桃体、舌扁桃体、咽侧索及咽后壁淋巴滤泡；外环包括咽后、下颌下、颏下及颈深上淋巴结。<b>颌下淋巴结不属于内环</b>，这是选择题的常设错误项。</div>
+  </div>
+
+  <table class="t mid">
+    <thead><tr><th style="width:16%">分区</th><th style="width:25%">界线</th><th>核心结构</th></tr></thead>
+    <tbody>
+      <tr><td><strong>鼻咽</strong></td><td>颅底 → 软腭平面</td><td>腺样体（顶后壁）、咽鼓管咽口、咽鼓管圆枕、<b>咽隐窝</b>（咽鼓管圆枕后上方，上邻破裂孔，鼻咽癌好发）；前壁为后鼻孔。</td></tr>
+      <tr><td><strong>口咽</strong></td><td>软腭 → 会厌上缘</td><td>咽峡、腭扁桃体、咽侧索、舌根；前壁为咽峡。</td></tr>
+      <tr><td><strong>喉咽</strong></td><td>会厌上缘 → 环状软骨下缘（C6）</td><td>会厌谷、梨状窝；梨状窝内有喉上神经内支走行。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>咽峡（名解）</h4>
+        <p>由上方<em>悬雍垂和软腭游离缘</em>、下方<em>舌背</em>、两侧<em>腭舌弓和腭咽弓</em>共同构成的环形狭窄部分，是口腔与口咽的分界。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>咽隐窝（选择题）</h4>
+        <p>位于咽鼓管圆枕后上方与咽后壁之间的凹陷，上方紧邻<em>颅底破裂孔</em>；是<em>鼻咽癌</em>最好发部位，也是鼻咽癌侵入颅内的通道。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="keybox">
+    <span class="label">咽的生理功能（6 条，简答常考）</span>
+    <p>①呼吸；②言语形成；③吞咽；④防御保护；⑤调节中耳气压；⑥扁桃体的免疫功能。</p>
+  </div>
+
+  <h2 id="s2-2"><span class="no">2.2</span>咽炎</h2>
+  <p><span class="tag">选择题</span><span class="tag">简答</span></p>
+  <p class="lead"><b>一句话：</b>急性咽炎＝病毒/链球菌，咽痛、空咽明显，全身轻；慢性咽炎＝异物感、干痒、灼热，<em>全身症状不明显</em>，检查见淋巴滤泡增生。</p>
+
+  <table class="t mid">
+    <thead><tr><th style="width:18%">类型</th><th>要点</th><th style="width:27%">治疗</th></tr></thead>
+    <tbody>
+      <tr><td><strong>急性咽炎</strong></td><td>病毒（柯萨奇、腺病毒、副流感）或细菌（溶血性链球菌）；起病急，咽干灼热→咽痛，吞咽时加重；可伴发热、下颌角淋巴结肿痛。</td><td>对症、休息、含漱；细菌感染用抗生素；警惕急性扁桃体炎、会厌炎。</td></tr>
+      <tr><td><strong>慢性单纯性咽炎</strong></td><td>咽黏膜弥漫充血，咽后壁少量黏稠分泌物；悬雍垂增粗。</td><td>去因、含漱、含片、中医中药。</td></tr>
+      <tr><td><strong>慢性肥厚性咽炎</strong></td><td>黏膜肥厚，咽后壁淋巴滤泡颗粒状增生、融合；咽侧索肥厚。</td><td>上述 + 硝酸银/激光/冷冻处理淋巴滤泡（范围不宜过广）。</td></tr>
+      <tr><td><strong>萎缩性/干燥性咽炎</strong></td><td>黏膜萎缩变薄、干燥、痂皮，咽腔宽大。</td><td>冲洗、润滑、维生素；少见。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warnbox">
+    <span class="label">急性咽炎 vs 急性扁桃体炎</span>
+    <p>急性扁桃体炎以<em>咽剧痛 + 扁桃体肿大 + 表面脓点/渗出</em>为特征，大多为乙型溶血性链球菌；急性咽炎病变广泛于咽黏膜，扁桃体本身不明显化脓。急性扁桃体炎全身症状更重（高热、畏寒）。</p>
+  </div>
+
+  <h2 id="s2-3"><span class="no">2.3</span>扁桃体炎与扁桃体切除术 <span class="freq">S · 必背</span></h2>
+  <p><span class="tag g">问答</span><span class="tag y">名解</span><span class="tag">教材 P281</span></p>
+  <p class="lead"><b>一句话：</b>急性扁桃体炎＝乙型溶血性链球菌，首选青霉素；扁桃体切除适应证 5 条、禁忌证 6 条；术后出血分原发（24h 内）与继发（5～6 天）。</p>
+
+  <h3><span class="dot"></span>急性扁桃体炎</h3>
+  <table class="t small">
+    <thead><tr><th style="width:20%">项目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><strong>病原体</strong></td><td><em>乙型溶血性链球菌</em>为主；也可为葡萄球菌、肺炎链球菌、病毒。</td></tr>
+      <tr><td><strong>病理分型</strong></td><td>急性卡他性（轻，病变限于黏膜表面）；急性滤泡性；急性隐窝性（后两者为化脓性）。</td></tr>
+      <tr><td><strong>临床表现</strong></td><td>剧烈咽痛、吞咽困难、下颌角淋巴结肿痛；畏寒、高热、头痛、乏力。检查见扁桃体肿大、表面黄白色脓点或隐窝口豆渣样渗出物（不超过扁桃体范围、易拭去）。</td></tr>
+      <tr><td><strong>并发症</strong></td><td>局部：扁桃体周脓肿、咽旁脓肿、急性中耳炎、鼻窦炎；全身：风湿热、关节炎、心肌炎、肾炎（与Ⅲ型超敏反应相关）。</td></tr>
+      <tr><td><strong>治疗</strong></td><td>休息、对症；<b>青霉素</b>为首选抗生素；反复发作/有并发症者炎症消退 2～3 周后手术。</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="dot"></span>扁桃体切除术：适应证与禁忌证</h3>
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>适应证（5 条）</h4>
+        <ol class="bullets-tight">
+          <li>慢性扁桃体炎<em>反复急性发作</em>，或多次并发<em>扁桃体周脓肿</em>。</li>
+          <li>扁桃体<em>过度肥大</em>，妨碍吞咽、呼吸、发声；常伴腺样体肥大。</li>
+          <li>已成为其他脏器病变的<em>病灶</em>（风湿热、肾炎等），或与邻近病变有关（中耳炎、鼻窦炎）。</li>
+          <li>扁桃体良性肿瘤（可连同扁桃体切除）；恶性肿瘤慎重。</li>
+          <li>白喉带菌者，保守治疗无效。</li>
+        </ol>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>禁忌证（6 条）</h4>
+        <ol class="bullets-tight">
+          <li>急性炎症期（消退后 2～3 周再手术）。</li>
+          <li>造血系统疾病/凝血功能障碍。</li>
+          <li>严重全身性疾病（活动性结核、风湿性心脏病、肾炎、高血压等）。</li>
+          <li>急性传染病流行期/上呼吸道感染期间。</li>
+          <li>月经期/月经前期、妊娠期。</li>
+          <li>家属免疫球蛋白缺乏/自身免疫病高发，白细胞特别低。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="keybox">
+    <span class="label">手术相关数字与并发症</span>
+    <p><b>时机：</b>急性炎症消退后 <em>2～3 周</em>；<b>麻醉：</b>小儿多全身麻醉；<b>术式：</b>剥离术、挤切术。<b>并发症：</b>术后出血（原发：术后 24h 内；继发：术后 5～6 天，白膜脱落时）、伤口感染、肺部并发症（吸入性肺炎、肺不张）。<b>血供 5 支：</b>面动脉扁桃体支、腭升动脉、腭降动脉、咽升动脉扁桃体支、舌背动脉。</p>
+  </div>
+
+  <h3><span class="dot"></span>慢性扁桃体炎</h3>
+  <p>反复急性发作史；间歇期咽干、发痒、异物感、刺激性咳嗽；扁桃体表面瘢痕/不平、隐窝口脓栓；可伴下颌角淋巴结肿大。病理分增生型（儿童多）、纤维型（成人多）、隐窝型。治疗以手术为主。</p>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2020 5+3 简答：</b>扁桃体切除术适应症。</p>
+    <p class="q"><b>2021 5+3 问答：</b>扁桃体切除适应症。</p>
+    <p class="q"><b>2018 5+3 问答：</b>扁桃体切除术禁忌症。</p>
+    <p class="q"><b>2017 5+3 简答：</b>扁桃体的供血动脉。</p>
+  </div>
+
+  <h2 id="s2-4"><span class="no">2.4</span>腺样体肥大与小儿 OSAHS <span class="freq a">A</span></h2>
+  <p><span class="tag y">名解</span><span class="tag g">案例</span><span class="tag">教材 P285</span></p>
+  <p class="lead"><b>一句话：</b>儿童鼻塞、张口呼吸、打鼾→先想腺样体肥大；长期张口呼吸→<em>腺样体面容</em>；腺样体肥大可堵塞咽鼓管咽口→分泌性中耳炎。</p>
+
+  <div class="keybox">
+    <span class="label">腺样体面容（名解）</span>
+    <p>腺样体肥大时，长期张口呼吸影响颌面骨发育，出现<em>上颌骨变长、腭骨高拱、牙列不齐、上切牙突出、唇厚、缺乏表情</em>的面容。</p>
+  </div>
+
+  <table class="t small">
+    <thead><tr><th style="width:18%">项目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><strong>临床表现</strong></td><td>鼻塞、闭塞性鼻音、张口呼吸、睡眠打鼾/憋气；耳部：分泌性中耳炎、化脓性中耳炎；全身：发育迟缓、注意力不集中、遗尿；伴扁桃体肥大。</td></tr>
+      <tr><td><strong>诊断</strong></td><td>鼻咽镜见顶后壁橘瓣样淋巴组织增生；鼻咽侧位 X 线/CT 评估阻塞程度；合并 OSAHS 时行 PSG。</td></tr>
+      <tr><td><strong>治疗</strong></td><td>中重度 OSAHS、反复/慢性中耳炎、鼻窦炎、腺样体面容→<em>腺样体切除术</em>；常同时切除肥大扁桃体；轻症可鼻用激素/白三烯受体拮抗剂观察。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2025-2026 五年制 案例（儿童）：</b>5 岁，睡眠张口呼吸、打鼾 1 年余，扁桃体 III 度，腺样体堵塞后鼻孔约 85%。——首选方案：<b>腺样体 + 扁桃体切除术</b>（中重度 OSAHS 一线）；轻中度才先保守 1～3 个月。</p>
+    <p class="q"><b>2020 五年制影像 名解：</b>腺样体面容。</p>
+  </div>
+
+  <h2 id="s2-5"><span class="no">2.5</span>咽部脓肿：三个“位置”三种“危险” <span class="freq b">B</span></h2>
+  <p><span class="tag g">问答</span><span class="tag g">案例</span></p>
+  <p class="lead"><b>一句话：</b>扁桃体周脓肿——单侧、悬雍垂偏、张口困难；咽旁脓肿——扁桃体被推向中线但<em>本身不红</em>；咽后脓肿——3 岁以内、咽后壁隆起、最怕破裂窒息。</p>
+
+  <table class="t mid">
+    <thead><tr><th style="width:16%">脓肿</th><th style="width:28%">定位/来源</th><th>题眼</th><th style="width:25%">处理</th></tr></thead>
+    <tbody>
+      <tr><td><strong>扁桃体周脓肿</strong></td><td>扁桃体周围间隙；多继发于急性扁桃体炎，单侧</td><td>急性扁桃体炎 3～4 天后症状加重；一侧咽痛、吞唾困难、<b>张口困难（翼内肌受累）</b>、含物音；悬雍垂向健侧偏，扁桃体被推向前下；穿刺抽脓。</td><td>抗生素 + 穿刺抽脓/切开排脓（前上型：最隆起处；后上型：腭咽弓处）；炎症消退 2 周后扁桃体切除。</td></tr>
+      <tr><td><strong>咽旁脓肿</strong></td><td>咽旁间隙；茎突前隙/后隙</td><td>咽侧/颈侧剧痛、吞咽困难、<b>张口困难</b>；患侧咽侧壁隆起，<b>扁桃体被推向中线但本身无红肿</b>；可侵蚀颈内动脉→致死性大出血，颈内静脉→血栓。</td><td>足量抗生素；脓肿形成→颈外入路切开排脓（忌经口盲目切，避免大血管损伤）。</td></tr>
+      <tr><td><strong>咽后脓肿</strong></td><td>咽后间隙（颊咽筋膜与椎前筋膜之间）；<b>3 岁以内</b>淋巴化脓</td><td>起病急、发热、咽痛拒食、头偏向患侧、呼吸困难；咽后壁隆起、充血；X 线侧位可见液平。成人多为颈椎结核（慢性冷脓肿）。</td><td>一经确诊<em>仰卧头低位</em>切开排脓，防止脓液吸入窒息；抗生素；结核抗痨。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warnbox">
+    <span class="label">最容易混的一句</span>
+    <p><b>扁桃体周脓肿</b>：扁桃体本身肿大、被推向内下，悬雍垂偏健侧；<b>咽旁脓肿</b>：咽侧壁隆起，扁桃体被推向<em>中线</em>但<em>扁桃体本身无明显红肿</em>；<b>咽后脓肿</b>：咽后壁隆起，多见于婴幼儿，危险是窒息和纵隔炎。</p>
+  </div>
+
+  <h2 id="s2-6"><span class="no">2.6</span>鼻咽纤维血管瘤 <span class="freq b">B</span></h2>
+  <p><span class="tag y">名解</span><span class="tag g">简答</span><span class="tag">教材 P294</span></p>
+  <p class="lead"><b>一句话：</b>10～25 岁青年男性，反复鼻腔/口腔大出血 + 鼻塞；肿瘤血管丰富，<em>严禁活检</em>；CT/MRI + DSA 栓塞后手术。</p>
+  <div class="keybox">
+    <span class="label">名解模板</span>
+    <p>鼻咽纤维血管瘤是鼻咽部最常见的良性肿瘤，由致密结缔组织、大量弹性纤维和血管组成，好发于 10～25 岁青年男性，故又称“男性青春期出血性鼻咽血管纤维瘤”。临床以反复展性鼻出血、鼻塞为主；<b>禁忌活检</b>，治疗以手术为主，术前可 DSA 栓塞减少出血。</p>
+  </div>
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2018 五年制 简答：</b>鼻咽纤维血管瘤。</p>
+    <p class="q"><b>2019 五年制 单选：</b>鼻咽纤维血管瘤患者不宜进行的检查——<b>鼻咽部活检</b>。</p>
+  </div>
+
+  <h2 id="s2-7"><span class="no">2.7</span>鼻咽癌 <span class="freq">S · 必背</span></h2>
+  <p><span class="tag g">问答</span><span class="tag g">案例</span><span class="tag y">名解</span><span class="tag">教材 P297</span></p>
+  <p class="lead"><b>一句话：</b>咽隐窝 + EBV + 低分化鳞癌；五大表现＝回吸涕血/鼻塞、耳闷/听力下降、颈淋巴结（60% 首发）、脑神经（V/VI 先）、远处转移；<em>首选放疗</em>，活检确诊。</p>
+
+  <table class="t mid">
+    <thead><tr><th style="width:18%">维度</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>病因</strong></td><td>遗传因素、<em>EB 病毒</em>感染、环境（腌制食品、亚硝胺）。</td></tr>
+      <tr><td><strong>好发部位/病理</strong></td><td>咽隐窝及顶后壁；绝大多数为<em>低分化鳞癌</em>。</td></tr>
+      <tr><td><strong>鼻部</strong></td><td>早期回吸涕中带血/擤涕带血；瘤体增大→单侧→双侧鼻塞。</td></tr>
+      <tr><td><strong>耳部</strong></td><td>压迫/阻塞咽鼓管咽口→耳鸣、耳闷、听力下降、<b>分泌性中耳炎</b>；成人单侧 OME 必须查鼻咽。</td></tr>
+      <tr><td><strong>颈部</strong></td><td>颈深上群淋巴结肿大，<em>约 60% 为首发症状</em>；单侧→双侧，质硬、固定、无痛。</td></tr>
+      <tr><td><strong>脑神经</strong></td><td>经破裂孔/颈内动脉管侵入颅内，先累及 <b>V、VI</b>（面部麻木、复视、外展受限），继而 II、III、IV（头痛、上睑下垂、视力下降）；咽旁/淋巴结压迫 IX、X、XII（软腭瘫痪、呛咳、声嘶、伸舌偏斜）。</td></tr>
+      <tr><td><strong>远处转移</strong></td><td>骨、肺、肝。</td></tr>
+      <tr><td><strong>诊断</strong></td><td>鼻内镜/鼻咽镜 + <b>鼻咽部活检（确诊）</b>；EBV 血清学/EBV DNA 辅助；MRI/CT 评估范围；胸部/腹部影像排查转移。</td></tr>
+      <tr><td><strong>治疗</strong></td><td><em>放疗为首选</em>；中晚期同步放化疗；放疗后残留/复发可手术。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">真题回放 · 案例</span>
+    <p class="q"><b>2025-2026 五年制 案例：</b>男，32 岁，左鼻塞、耳闷 3 个月，按“鼻炎”治疗无效；近 1 个月耳闷加重、听力下降、偶涕中带血；鼻咽镜见左侧咽隐窝菜花样肿物，易出血。<br><b>问：</b>最可能诊断？进一步检查？治疗原则？<br><b>答：</b>鼻咽癌；鼻咽部活检（确诊）+ EBV 检测 + 鼻咽/颈部 MRI（范围）+ 胸部/腹部影像（转移）；以放疗为主的综合治疗，中晚期同步化疗。</p>
+    <p class="q"><b>2017 5+3 案例：</b>男，55 岁，左耳胀、耳鸣 4 个月，回吸涕带血，左颈淋巴结肿大固定，中耳 CT 见鼻咽部软组织影堵塞咽鼓管。<b>诊断：鼻咽癌。</b></p>
+  </div>
+
+  <div class="warnbox">
+    <span class="label">临床陷阱</span>
+    <p><b>成人单侧分泌性中耳炎</b>≠“普通中耳炎”。必须做鼻咽镜排除鼻咽癌。鼻咽癌首次活检阴性不能完全排除，必要时<em>多次活检</em>。</p>
+  </div>
+
+  <h2 id="s2-8"><span class="no">2.8</span>成人 OSAHS <span class="freq b">B</span></h2>
+  <p><span class="tag y">名解</span><span class="tag g">问答</span><span class="tag">教材 P303</span></p>
+  <p class="lead"><b>一句话：</b>睡眠打鼾 + 呼吸暂停 + 白天嗜睡；PSG 是金标准，AHI ≥5 诊断；治疗靠减重、CPAP、UPPP，儿童首选腺样体/扁桃体切除。</p>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>定义（名解）</h4>
+        <p>阻塞性睡眠呼吸暂停低通气综合征是指睡眠时上气道塌陷阻塞引起的<em>呼吸暂停和低通气</em>，常伴打鼾、睡眠结构紊乱、夜间低氧、白天嗜睡等，并可导致高血压、冠心病、2 型糖尿病等多系统损害。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>诊断数字</h4>
+        <ul class="bullets-tight">
+          <li>呼吸暂停：气流停止 <b>≥10 秒</b>。</li>
+          <li>AHI ≥5 次/小时，以阻塞性为主。</li>
+          <li>分度：轻 5～15，中 15～30，重 &gt;30。</li>
+          <li><b>PSG</b> 是诊断金标准。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p><b>治疗：</b>减重、戒酒、侧卧；CPAP（中重度一线）；口腔矫治器；手术——儿童腺样体/扁桃体切除，成人 UPPP（悬雍垂腭咽成形术，扩大口咽气道），严重者气管切开/颌骨前移。</p>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2022 5+3 名解：</b>OSAHS。</p>
+    <p class="q"><b>2019 五年制 单选：</b>OSAHS 诊断金标准——多导睡眠监测（PSG）。</p>
+  </div>
+
+  <h2 id="s2-9"><span class="no">2.9</span>下咽癌与扁桃体肿瘤（速览）</h2>
+  <p><span class="tag">选择题</span><span class="tag">案例</span></p>
+  <ul>
+    <li><b>下咽癌：</b>梨状窝最常见；95% 为鳞癌；易黏膜下浸润和颈淋巴结转移；早期仅咽异物感/吞咽不适，晚期吞咽痛、耳痛、声嘶、呼吸困难；治疗以手术 + 放化疗综合。</li>
+    <li><b>扁桃体恶性肿瘤：</b>单侧扁桃体迅速肿大、溃烂、触之硬、易出血，伴同侧下颌角淋巴结肿大；确诊靠活检。淋巴瘤/未分化癌对放疗敏感。</li>
+    <li><b>咽旁间隙肿瘤：</b>80% 良性，其中 50% 来自涎腺（混合瘤），30% 神经源性；咽异物感、颈部肿块、脑神经受累。</li>
+  </ul>
+
+  <h2 id="s2-10"><span class="no">2.10</span>咽科易混速查与真题</h2>
+  <table class="t small">
+    <thead><tr><th style="width:25%">易混点</th><th>区分句</th></tr></thead>
+    <tbody>
+      <tr><td><strong>咽峡 vs 咽淋巴环</strong></td><td>咽峡是“悬雍垂+软腭+舌背+两弓”的环形狭窄；咽淋巴环是黏膜下淋巴组织的环形排列（内环/外环）。</td></tr>
+      <tr><td><strong>腺样体 vs 腭扁桃体</strong></td><td>腺样体=咽扁桃体，位于鼻咽顶后壁；腭扁桃体位于口咽扁桃体窝；“扁桃体”默认指腭扁桃体。</td></tr>
+      <tr><td><strong>扁周 vs 咽旁 vs 咽后脓肿</strong></td><td>扁周：悬雍垂偏、扁桃体被推；咽旁：咽侧壁隆起、扁桃体本身不红；咽后：咽后壁隆起、婴幼儿、窒息风险。</td></tr>
+      <tr><td><strong>鼻咽纤维血管瘤 vs 鼻咽癌</strong></td><td>纤维血管瘤：青年男性、反复大出血、<b>禁活检</b>；鼻咽癌：中老年、回吸涕血、颈淋巴结、<b>必须活检</b>。</td></tr>
+      <tr><td><strong>腺样体面容 vs 鼻息肉面容</strong></td><td>腺样体面容＝长脸、高拱腭、牙列不齐、唇厚；鼻息肉严重者“蛙鼻”，不伴典型腺样体面容。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">本章真题速览</span>
+    <p class="q"><b>2025-2026：</b>名解 咽淋巴环；案例 鼻咽癌。</p>
+    <p class="q"><b>2020 5+3：</b>名解/简答 咽隐窝、腺样体面容、咽淋巴环；问答 食管四狭窄、慢性扁桃体炎临床表现。</p>
+    <p class="q"><b>2019 五年制影像：</b>简答 咽淋巴内环构成、OMC、扁桃体肿大分度。</p>
+    <p class="q"><b>2018 五年制：</b>简答 咽峡、鼻咽纤维血管瘤、变应性鼻炎、OSAHS？——以原卷为准。</p>
+  </div>
+
+  <div class="mnemonic">
+    <span class="label">咽科收口三句话</span>
+    <p class="big">内环六个结构，扁桃体切除五适六禁；咽旁看扁桃体红不红，鼻咽癌看耳闷 + 涕血 + 颈淋巴结。</p>
+  </div>
+  <div class="endmark">本篇完</div>
+</section>
+
+<!-- ==================== 第三篇 喉科学 ==================== -->
+<section class="chapter ch3" id="ch3">
+  <div class="chapter-head">
+    <div class="num">03</div>
+    <div class="txt">
+      <div class="kicker">PART THREE · LARYNGOLOGY</div>
+      <h1 style="string-set: chapter '喉科学';">喉科学</h1>
+      <p class="sub">喉阻塞是“分度—处理”一条线；喉癌是“分型—表现—治疗”一条线；急性会厌炎是案例必练。</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    喉科的关键词是<strong>“气道”</strong>。任何病，先问一句：会不会堵？堵到几度？要不要切？把喉阻塞四度和气管切开术背熟，喉科主观题就稳了一半；另一半是喉癌分型和急性会厌炎。
+  </div>
+
+  <h2 id="s3-1"><span class="no">3.1</span>应用解剖与生理</h2>
+  <p><span class="tag">选择题高频</span><span class="tag">简答</span></p>
+  <p class="lead"><b>一句话：</b>环状软骨是唯一完整环；环杓后肌是唯一外展肌；环甲肌由喉上神经外支支配；其余喉内肌由喉返神经支配。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="680" height="320" fill="#fffaf9"/>
+      <text x="30" y="26" font-family="Noto Sans CJK SC" font-size="11" fill="#9a7a76" letter-spacing="2">喉腔三区 ·  Clin corr.</text>
+      <line x1="56" y1="48" x2="56" y2="282" stroke="#c75a4d" stroke-width="1.2"/>
+      <line x1="50" y1="48" x2="62" y2="48" stroke="#c75a4d" stroke-width="1.2"/>
+      <line x1="50" y1="282" x2="62" y2="282" stroke="#c75a4d" stroke-width="1.2"/>
+      <text x="30" y="172" font-family="Noto Sans CJK SC" font-size="12" fill="#c75a4d" transform="rotate(-90 30 172)">喉 腔</text>
+
+      <rect x="88" y="44" width="330" height="66" rx="5" fill="#fff3f0" stroke="#e6b8af"/>
+      <text x="106" y="70" font-family="Noto Sans CJK SC" font-size="14" font-weight="700" fill="#a4473c">声门上区</text>
+      <text x="106" y="92" font-family="Noto Sans CJK SC" font-size="10.5" fill="#7d5a54">喉入口 · 室带 · 喉前庭 · 喉室</text>
+
+      <rect x="88" y="118" width="330" height="66" rx="5" fill="#fff8ec" stroke="#e4c793"/>
+      <text x="106" y="144" font-family="Noto Sans CJK SC" font-size="14" font-weight="700" fill="#94651f">声门区</text>
+      <text x="106" y="166" font-family="Noto Sans CJK SC" font-size="10.5" fill="#7c633f">声带 · 声门裂 · Reinke 层</text>
+
+      <rect x="88" y="192" width="330" height="60" rx="5" fill="#f1f6fb" stroke="#b9cfe2"/>
+      <text x="106" y="216" font-family="Noto Sans CJK SC" font-size="14" font-weight="700" fill="#346087">声门下区</text>
+      <text x="106" y="238" font-family="Noto Sans CJK SC" font-size="10.5" fill="#536d80">声带以下 → 环状软骨下缘</text>
+
+      <rect x="452" y="44" width="200" height="58" rx="4" fill="#ffffff" stroke="#e6b8af"/>
+      <text x="466" y="66" font-family="Noto Sans CJK SC" font-size="10.5" fill="#8a4d43">急性会厌炎 · 喉癌声门上型</text>
+      <text x="466" y="86" font-family="Noto Sans CJK SC" font-size="9.5" fill="#9a7771">异物/水肿也常卡在这里</text>
+
+      <rect x="452" y="118" width="200" height="58" rx="4" fill="#ffffff" stroke="#e4c793"/>
+      <text x="466" y="140" font-family="Noto Sans CJK SC" font-size="10.5" fill="#7d5a21">声带小结 · 息肉 · 喉癌声门型</text>
+      <text x="466" y="160" font-family="Noto Sans CJK SC" font-size="9.5" fill="#927b55">声嘶出现最早</text>
+
+      <rect x="452" y="192" width="200" height="58" rx="4" fill="#ffffff" stroke="#b9cfe2"/>
+      <text x="466" y="214" font-family="Noto Sans CJK SC" font-size="10.5" fill="#3b5f7b">小儿急性喉炎 · 声门下狭窄</text>
+      <text x="466" y="234" font-family="Noto Sans CJK SC" font-size="9.5" fill="#688196">黏膜下组织疏松，易梗阻</text>
+
+      <path d="M418 77 L440 73 L440 77" fill="none" stroke="#c9a39b"/>
+      <path d="M418 151 L440 147 L440 151" fill="none" stroke="#cfb184"/>
+      <path d="M418 222 L440 218 L440 222" fill="none" stroke="#a9bfd3"/>
+      <text x="88" y="288" font-family="Noto Sans CJK SC" font-size="10" fill="#8c9ba2">环状软骨＝喉唯一完整软骨环；损伤后易喉狭窄</text>
+    </svg>
+    <div class="figcap"><b>图 3</b>　喉腔三区与临床落点（示意重绘）。声门上区黏膜下组织疏松，急性会厌炎可迅速窒息；声门区是声带病变和喉癌声门型所在；声门下区是小儿急性喉炎水肿的主要部位。</div>
+  </div>
+
+  <h3><span class="dot"></span>喉内肌：四组功能，一张表</h3>
+  <table class="t mid">
+    <thead><tr><th style="width:22%">功能</th><th style="width:25%">肌肉</th><th>记忆/神经</th></tr></thead>
+    <tbody>
+      <tr><td><strong>声门外展（开大）</strong></td><td><b>环杓后肌</b>（唯一）</td><td>喉返神经；损伤→声带不能外展，双侧麻痹→呼吸困难</td></tr>
+      <tr><td><strong>声门内收（关闭）</strong></td><td>环杓侧肌、杓横肌/杓斜肌</td><td>喉返神经</td></tr>
+      <tr><td><strong>声带紧张</strong></td><td><b>环甲肌</b></td><td><em>喉上神经外支</em>；损伤→不能发高音</td></tr>
+      <tr><td><strong>声带松弛</strong></td><td>甲杓肌</td><td>喉返神经</td></tr>
+    </tbody>
+  </table>
+
+  <div class="keybox">
+    <span class="label">喉的神经：感觉与运动的分界</span>
+    <p><b>喉上神经内支：</b>声带以上喉黏膜的感觉；喉上神经<em>外支</em>→环甲肌。<b>喉返神经：</b>支配除环甲肌以外的所有喉内肌，并司声带以下黏膜感觉。左侧绕<em>主动脉弓</em>，右侧绕<em>锁骨下动脉</em>；左侧更长、更易受累。</p>
+  </div>
+
+  <h3><span class="dot"></span>小儿喉的解剖特点：为什么一发炎就梗阻</h3>
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>七个原因，缩成“三小一松”</h4>
+        <ul class="bullets-tight">
+          <li><b>腔小：</b>喉腔尤其是声门区窄小。</li>
+          <li><b>组织松：</b>黏膜下淋巴组织/腺体丰富，黏膜疏松，炎症易肿胀。</li>
+          <li><b>软骨软：</b>喉软骨未钙化，支撑力差。</li>
+          <li><b>位置高：</b>3 个月环状软骨相当于 C4 下缘，6 岁降至 C5。</li>
+          <li>咳嗽反射弱、分泌物不易排出；免疫/神经调节不成熟，易喉痉挛。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>生理功能（4 条）</h4>
+        <ul class="bullets-tight">
+          <li>呼吸功能</li>
+          <li>发音功能</li>
+          <li>保护下呼吸道（括约肌作用）</li>
+          <li>屏气功能（增加胸腹压）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="s3-2"><span class="no">3.2</span>急性会厌炎 <span class="freq a">A</span></h2>
+  <p><span class="tag g">案例</span><span class="tag g">简答</span><span class="tag">选择题</span></p>
+  <p class="lead"><b>一句话：</b>剧烈咽痛 + 吞咽困难 + 含物音 + 吸气性喘鸣，<em>很少声嘶</em>；会厌充血水肿如球；首要任务是<em>保持气道通畅</em>。</p>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>病因与病理</h4>
+        <ul class="bullets-tight">
+          <li><b>感染：</b>B 型流感嗜血杆菌最常见；也可病毒、葡萄球菌、链球菌。</li>
+          <li><b>变态反应：</b>药物/食物过敏，起病更急。</li>
+          <li>病理：急性卡他型、水肿型、溃疡型。</li>
+          <li>儿童/成人均可，起病急，常在夜间突发。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>临床表现</h4>
+        <ul class="bullets-tight">
+          <li><b>全身：</b>畏寒、高热、精神萎靡。</li>
+          <li><b>局部：</b>剧烈喉痛、吞咽困难、流涎、<b>含物音</b>、吸气性呼吸困难/喘鸣。</li>
+          <li><b>声嘶少见</b>（病变在声门上）。</li>
+          <li>严重者迅速窒息、休克。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="keybox">
+    <span class="label">诊断与治疗</span>
+    <p><b>检查：</b>间接/纤维喉镜见会厌<em>充血肿胀如球</em>（高度水肿时苍白）；颈部侧位 X 线可见“拇指征”；<b>不要强行压舌</b>，以免诱发窒息。<b>治疗：</b>①<em>气道</em>：密切监护，呼吸困难进行性加重→气管插管/气管切开；②<em>抗生素</em>：足量（三代头孢）+ 糖皮质激素；③雾化、保持气道湿化；④变态反应者肾上腺素。抗生素和激素是同步的，但“最重要”的是<em>缓解呼吸困难</em>。</p>
+  </div>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2022 5+3 案例：</b>27 岁，受凉后咽痛 2 天，高热，呼吸困难，三凹征，说话含糊，扁桃体 II 度无脓点，会厌充血水肿呈球形。——诊断：<b>急性会厌炎（伴喉阻塞）</b>；治疗：气道 + 抗生素 + 激素。</p>
+    <p class="q"><b>2020 5+3 简答：</b>急性会厌炎的临床表现和治疗原则。</p>
+  </div>
+
+  <h2 id="s3-3"><span class="no">3.3</span>小儿急性喉炎 <span class="freq a">A</span></h2>
+  <p><span class="tag g">问答</span><span class="tag">选择题</span><span class="tag">教材 P329</span></p>
+  <p class="lead"><b>一句话：</b>6 个月～3 岁，犬吠样咳嗽 + 声嘶 + 吸气性喉喘鸣 + 三凹征；夜间加重；<em>声门下水肿</em>是梗阻的关键。</p>
+
+  <table class="t small">
+    <thead><tr><th style="width:18%">项目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><strong>病因</strong></td><td>多继发于急性鼻炎/咽炎，病毒（副流感病毒最常见）；也可细菌。</td></tr>
+      <tr><td><strong>临床表现</strong></td><td>起病急，发热；<b>犬吠样咳嗽</b>、声嘶、吸气性喉喘鸣、吸气性呼吸困难/三凹征；夜间加重；重者烦躁、发绀、呼吸循环衰竭。</td></tr>
+      <tr><td><strong>为什么易梗阻</strong></td><td>小儿喉腔小、声门下组织疏松、黏膜下淋巴/腺体丰富、软骨软、咳嗽反射差、易喉痉挛。</td></tr>
+      <tr><td><strong>治疗</strong></td><td>安静休息、吸氧、雾化；<b>足量抗生素 + 糖皮质激素</b>；重度梗阻及时气管切开/插管。</td></tr>
+      <tr><td><strong>鉴别</strong></td><td>急性会厌炎：高热、咽痛、含物音、很少声嘶；喉异物：异物史 + 呛咳；喉痉挛：夜间突发、短促、可自行缓解、无声嘶。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2025-2026 五年制 问答：</b>小儿急性喉炎容易发生呼吸困难的原因有哪些？</p>
+    <p class="q"><b>2025-2026 五年制 单选：</b>小儿急性喉炎最具特征的表现——<b>犬吠样咳嗽</b>。</p>
+  </div>
+
+  <h2 id="s3-4"><span class="no">3.4</span>喉阻塞 <span class="freq">S · 必背</span></h2>
+  <p><span class="tag g">问答</span><span class="tag g">案例</span><span class="tag">教材 P360</span></p>
+  <p class="lead"><b>一句话：</b>吸气性呼吸困难 + 吸气性喉喘鸣 + 四凹征 + 声嘶 + 发绀；分四度；<em>Ⅰ不切、Ⅱ备切、Ⅲ切、Ⅳ急</em>。</p>
+
+  <h3><span class="dot"></span>临床表现与四度</h3>
+  <table class="t mid">
+    <thead><tr><th style="width:9%">分度</th><th style="width:34%">安静时</th><th style="width:26%">活动/缺氧</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><strong>Ⅰ度</strong></td><td>安静时无呼吸困难；活动/哭闹时轻度吸气性呼吸困难、轻度喉喘鸣、轻度软组织凹陷。</td><td>无缺氧症状</td><td>明确病因，对因治疗；一般不做气管切开。</td></tr>
+      <tr><td class="c"><strong>Ⅱ度</strong></td><td>安静时也有轻度吸气性呼吸困难、喉喘鸣、三凹征。</td><td>活动时加重，但不影响睡眠和进食，无烦躁，脉搏正常。</td><td>对因 + 对症；<b>做好气管切开准备</b>。</td></tr>
+      <tr><td class="c"><strong>Ⅲ度</strong></td><td>吸气性呼吸困难明显，喉喘鸣响，四凹征显著。</td><td>烦躁不安、不易入睡、不愿进食、脉搏加快。</td><td>密切观察下积极治疗；无效/肿瘤→<b>气管切开</b>。</td></tr>
+      <tr><td class="c"><strong>Ⅳ度</strong></td><td>呼吸极度困难，坐卧不安、手足乱动、出冷汗、面色苍白/发绀、定向力丧失。</td><td>心律不齐、脉搏细数、血压下降、昏迷、大小便失禁。</td><td><b>立即气管切开</b>；来不及先<em>环甲膜切开</em>。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>病因（7 类）</h4>
+        <ul class="bullets-tight">
+          <li>炎症：小儿急性喉炎、急性会厌炎、喉白喉。</li>
+          <li>外伤、异物、水肿（过敏/血管神经性）。</li>
+          <li>肿瘤：喉癌、乳头状瘤、甲状腺肿瘤。</li>
+          <li>畸形：喉蹼、瘢痕狭窄。</li>
+          <li>双侧声带外展瘫痪。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>三凹征 vs 四凹征</h4>
+        <ul class="bullets-tight">
+          <li><b>三凹：</b>胸骨上窝、锁骨上窝、肋间隙。</li>
+          <li><b>四凹：</b>三凹 + 剑突下/上腹部。</li>
+          <li>儿童更明显（肌张力弱）。</li>
+          <li>“四凹征”不是“四度”，别混。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="dot"></span>呼吸困难三型鉴别</h3>
+  <table class="t small">
+    <thead><tr><th style="width:16%">类型</th><th style="width:26%">机制/病因</th><th>特点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>吸气性</strong></td><td>咽、喉、气管上段梗阻</td><td>吸气延长、费力；吸气性喉喘鸣；三凹/四凹征明显；常见于喉阻塞。</td></tr>
+      <tr><td><strong>呼气性</strong></td><td>小支气管梗阻（哮喘、肺气肿）</td><td>呼气延长、费力；呼气性哮鸣；无三凹征；肺充气过度。</td></tr>
+      <tr><td><strong>混合性</strong></td><td>气管中下段/上下呼吸道均有病变</td><td>吸气、呼气均费力；常见于喉气管支气管炎、重症肺炎。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="mnemonic">
+    <span class="label">分度口诀</span>
+    <p class="big">Ⅰ安静无、活动有；Ⅱ安静有、活动重；Ⅲ明显缺氧烦；Ⅳ极度衰竭衰。</p>
+  </div>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2025-2026 五年制 问答：</b>简述喉阻塞的 4 度分级临床表现。</p>
+    <p class="q"><b>2021 5+3 问答：</b>喉阻塞的分度。</p>
+    <p class="q"><b>2019 五年制影像 问答：</b>喉阻塞分度及其处理原则。</p>
+    <p class="q"><b>2017 五年制 问答：</b>喉梗阻分度和治疗原则。</p>
+  </div>
+
+  <h2 id="s3-5" style="break-before: page;"><span class="no">3.5</span>气管切开术 <span class="freq a">A</span></h2>
+  <p><span class="tag g">问答</span><span class="tag g">简答</span><span class="tag">教材 P363</span></p>
+  <p class="lead"><b>一句话：</b>三、四度喉阻塞；下呼吸道分泌物潴留；预防性切开；长期机械通气；颈部外伤。切开<em>第 3～4 气管环</em>，不切第 1 环、不低于第 5 环。</p>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>适应证（5 条）</h4>
+        <ol class="bullets-tight">
+          <li>喉阻塞：任何原因的三、四度，尤其病因不能很快解除。</li>
+          <li>下呼吸道分泌物潴留：昏迷、颅脑病变、神经麻痹、严重外伤、呼吸道烧伤。</li>
+          <li>预防性：口颌面/咽喉手术，防止血液误吸或术后肿胀。</li>
+          <li>需长期呼吸机辅助通气。</li>
+          <li>颈部外伤累及咽喉/气管/颈段食管。</li>
+        </ol>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>并发症（5 条）</h4>
+        <ul class="bullets-tight">
+          <li><b>皮下气肿</b>（最常见）</li>
+          <li>纵隔气肿、气胸</li>
+          <li>出血（术中/术后）</li>
+          <li>拔管困难</li>
+          <li>伤口感染、气管狭窄、气管食管瘘（少见）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="keybox">
+    <span class="label">手术要点</span>
+    <p>体位：仰卧、垫肩、头后仰；<b>安全三角</b>＝胸骨上窝为顶、两侧胸锁乳突肌前缘为边；沿颈正中线白线分离，勿偏；切开前空针穿刺确认气管；切开 <b>3～4 环</b>；小儿勿太低（避免损伤无名血管/食管）；插入套管后确认内管、固定。</p>
+  </div>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2022 5+3 简答：</b>气管切开术的适应症。</p>
+    <p class="q"><b>2019 五年制 单选：</b>行气管切开时，气管前壁一般切开——<b>第 3～4 环</b>。</p>
+  </div>
+
+  <h2 id="s3-6"><span class="no">3.6</span>喉癌 <span class="freq">S · 必背</span></h2>
+  <p><span class="tag g">问答</span><span class="tag g">案例</span><span class="tag">教材 P345</span></p>
+  <p class="lead"><b>一句话：</b>90% 以上为鳞癌；声门型 60%（声嘶早、转移少）、声门上型 30%（咽异物感、易颈转移）、声门下型少（晚期才症状）；活检确诊；手术 + 放疗。</p>
+
+  <table class="t mid">
+    <thead><tr><th style="width:14%">类型</th><th style="width:13%">比例</th><th>早期表现</th><th style="width:28%">特点/转移</th></tr></thead>
+    <tbody>
+      <tr><td><strong>声门型</strong></td><td>约 60%</td><td><b>声嘶</b>，进行性加重；肿瘤增大→喉喘鸣、呼吸困难、血痰。</td><td>分化较好；早期淋巴转移少；前联合受累/声带固定提示进展。</td></tr>
+      <tr><td><strong>声门上型</strong></td><td>约 30%</td><td>咽异物感、喉部不适；晚期咽痛、痰中带血、声嘶、呼吸困难。</td><td>分化较差；<b>颈淋巴结转移早</b>（颈深上群）；吞咽困难多见。</td></tr>
+      <tr><td><strong>声门下型</strong></td><td>约 6%</td><td>早期无症状；晚期咳嗽、血痰、呼吸困难、声嘶。</td><td>易向下侵犯气管；转移至喉前/气管旁淋巴结。</td></tr>
+      <tr><td><strong>跨声门型</strong></td><td>少见</td><td>早期隐蔽；声嘶时已有声带固定，喉镜可看不见肿瘤。</td><td>广泛浸润声门旁间隙。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="keybox">
+    <span class="label">诊断与治疗</span>
+    <p><b>警报：</b>年龄 &gt;40 岁，声嘶持续 &gt;4 周（部分教材 2 周），一般治疗不缓解→喉镜；活检是确诊依据；CT/MRI 评估范围。<b>癌前病变：</b>喉白斑病、喉乳头状瘤。<b>治疗：</b>早期部分切除/CO₂ 激光/放疗；中晚期以手术为主（喉部分切除/全切）+ 颈淋巴结清扫 + 术后放疗；全切后需语言康复。</p>
+  </div>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2014 七年制 案例：</b>男，55 岁，声嘶 1 个月，吸烟 20 年，喉镜见左侧声带/前联合菜花样肿物，左声带活动受限。<b>诊断：喉癌（声门型）</b>；检查：活检、CT/MRI、颈部淋巴结评估；治疗：手术 + 放疗。</p>
+    <p class="q"><b>2013 麻醉 简答：</b>喉癌分型及各型临床表现。</p>
+  </div>
+
+  <h2 id="s3-7"><span class="no">3.7</span>喉麻痹与喉返神经 <span class="freq b">B</span></h2>
+  <p><span class="tag y">名解</span><span class="tag">选择题</span><span class="tag">简答</span></p>
+  <p class="lead"><b>一句话：</b>单侧喉返神经麻痹→声嘶；<em>双侧</em>喉返神经麻痹→<b>呼吸困难/喉喘鸣</b>（双侧声带不能外展，居旁正中位）。</p>
+
+  <div class="keybox">
+    <span class="label">解剖决定症状</span>
+    <p>左喉返神经绕<em>主动脉弓</em>，右绕<em>锁骨下动脉</em>；左侧行程长，甲状腺/纵隔病变更易伤左侧。支配除环甲肌外的喉内肌；损伤后外展肌最先麻痹，故<em>双侧不全麻痹更易出现呼吸困难</em>。喉上神经外支损伤→环甲肌麻痹→不能发高音；内支损伤→声带以上感觉减退→误吸。</p>
+  </div>
+
+  <table class="t small">
+    <thead><tr><th style="width:20%">类型</th><th>表现</th><th style="width:30%">处理</th></tr></thead>
+    <tbody>
+      <tr><td><strong>单侧喉返神经麻痹</strong></td><td>声嘶、发声易疲劳、咳嗽漏气；后期健侧声带代偿，声嘶可改善。</td><td>病因治疗、神经营养；甲状腺手术损伤者早期探索修复。</td></tr>
+      <tr><td><strong>双侧喉返神经麻痹</strong></td><td><b>呼吸困难、吸气性喉喘鸣</b>；声嘶可不明显；急性者声门关闭→窒息。</td><td>保持气道：气管切开；后期可行声带外展固定/杓状软骨切除。</td></tr>
+      <tr><td><strong>喉上神经麻痹</strong></td><td>不能发高音、声音粗弱；内支损伤→误吸、呛咳。</td><td>声带内收训练、防止误吸。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s3-8"><span class="no">3.8</span>声带良性病变</h2>
+  <p><span class="tag">选择题</span><span class="tag y">名解</span></p>
+  <table class="t small">
+    <thead><tr><th style="width:18%">疾病</th><th style="width:30%">典型特点</th><th>治疗</th></tr></thead>
+    <tbody>
+      <tr><td><strong>声带小结</strong></td><td>双侧、<b>前中 1/3 交界</b>、对称性小结；用声过度/教师/歌手；声嘶、发声易疲劳。</td><td>声休 2～3 周、发声训练；儿童青春期可消退；无效/较大手术。</td></tr>
+      <tr><td><strong>声带息肉</strong></td><td>多为<b>单侧</b>、前中 1/3、半透明/淡红、表面光滑、带蒂；声嘶。</td><td>手术切除 + 声休；送病理。</td></tr>
+      <tr><td><strong>Reinke 水肿</strong></td><td>长期吸烟、用声过度；双侧声带弥漫性水肿、鱼腹状；声嘶低沉。</td><td>戒烟、声休、手术。</td></tr>
+      <tr><td><strong>喉乳头状瘤</strong></td><td>HPV 相关；儿童多发、生长快、易复发、易梗阻；成人单发、可恶变。</td><td>CO₂ 激光/支撑喉镜下切除；反复复发需多次手术。</td></tr>
+      <tr><td><strong>喉白斑病</strong></td><td>声带/室带白色斑片，属<em>癌前病变</em>；糜烂者警惕癌变。</td><td>支撑喉镜下切除 + 病理 + 随访。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s3-9"><span class="no">3.9</span>喉外伤、烫伤与喉水肿</h2>
+  <p><span class="tag">选择题</span><span class="tag g">案例</span></p>
+  <ul>
+    <li><b>闭合性喉外伤：</b>颈部皮肤完整；声嘶、咯血、呼吸困难、皮下气肿；严重者喉软骨骨折。处理：气道优先，必要时气管切开；喉软骨复位固定；激素/抗生素。</li>
+    <li><b>开放性喉外伤：</b>出血、呼吸困难、休克是三个危急；急救先气道、止血、抗休克；贯穿喉腔的伤口<em>不可加压包扎</em>。</li>
+    <li><b>喉烫伤/烧灼伤：</b>轻度限于声门以上；中度至气管隆突以上；重度至支气管以下。治疗：保持气道、激素、抗生素、中和剂（强酸强碱先清水冲洗；<b>酸灼伤禁用碳酸氢钠</b>）。</li>
+    <li><b>喉水肿：</b>感染性/非感染性；急性过敏者肾上腺素 + 激素 + 气道。遗传性血管神经性水肿数小时起病，72h 消退。</li>
+    <li><b>喉异物：</b>较大异物立即失声、剧烈咳嗽、呼吸困难、窒息；喉镜下取出，必要时先气切。</li>
+  </ul>
+
+  <h2 id="s3-10"><span class="no">3.10</span>喉科易混速查与真题</h2>
+  <table class="t small">
+    <thead><tr><th style="width:26%">易混点</th><th>区分句</th></tr></thead>
+    <tbody>
+      <tr><td><strong>急性会厌炎 vs 小儿喉炎</strong></td><td>会厌炎：高热、咽痛、含物音、很少声嘶、会厌如球；小儿喉炎：犬吠样咳、声嘶、声门下水肿。</td></tr>
+      <tr><td><strong>声门型 vs 声门上型喉癌</strong></td><td>声门型：声嘶早、转移少；声门上型：异物感、颈淋巴结转移早、吞咽困难。</td></tr>
+      <tr><td><strong>单侧 vs 双侧喉返神经麻痹</strong></td><td>单侧→声嘶；双侧→呼吸困难/喘鸣（外展不能）。</td></tr>
+      <tr><td><strong>喉阻塞 vs 支气管哮喘</strong></td><td>喉阻塞：吸气性呼吸困难、吸气性喉喘鸣、三凹征；哮喘：呼气性呼吸困难、呼气性哮鸣、肺气肿。</td></tr>
+      <tr><td><strong>环甲肌 vs 环杓后肌</strong></td><td>环甲肌＝紧张声带（喉上神经外支）；环杓后肌＝外展声门（喉返神经）。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">本章真题速览</span>
+    <p class="q"><b>2025-2026：</b>问答 小儿急性喉炎呼吸困难原因、喉阻塞 4 度；单选 犬吠样咳嗽、喉阻塞分度。</p>
+    <p class="q"><b>2022 5+3：</b>简答 气管切开适应症；案例 急性会厌炎。</p>
+    <p class="q"><b>2020 5+3：</b>简答 急性会厌炎表现与治疗。</p>
+    <p class="q"><b>2019 五年制影像：</b>名解 声门裂；问答 喉阻塞分度及处理。</p>
+  </div>
+
+  <div class="mnemonic">
+    <span class="label">喉科收口三句话</span>
+    <p class="big">会厌炎看气道，喉阻塞背四度；喉癌分三区，声门最早嘶；双侧喉返要气切。</p>
+  </div>
+  <div class="endmark">本篇完</div>
+</section>
+
+<!-- ==================== 第四篇 耳科学 ==================== -->
+<section class="chapter ch4" id="ch4">
+  <div class="chapter-head">
+    <div class="num">04</div>
+    <div class="txt">
+      <div class="kicker">PART FOUR · OTOLOGY</div>
+      <h1 style="string-set: chapter '耳科学';">耳科学</h1>
+      <p class="sub">解剖是选择题的富矿；中耳炎三兄弟 + 耳源性并发症 + 梅尼埃是主观题的主战场。</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    耳科有一条天然的逻辑链：<b>咽鼓管 → 中耳 → 乳突 → 内耳/颅内</b>。咽鼓管功能障碍→分泌性中耳炎；细菌逆行→急性化脓性中耳炎；反复/胆脂瘤→慢性化脓性中耳炎；骨质破坏→耳源性并发症。顺着这条链，知识就不会散。
+  </div>
+
+  <h2 id="s4-1"><span class="no">4.1</span>应用解剖与生理</h2>
+  <p><span class="tag">选择题高频</span><span class="tag y">简答</span></p>
+  <p class="lead"><b>一句话：</b>鼓膜三层、鼓室六壁、听骨链三块；咽鼓管成人 3.5cm、儿童短宽平；内耳骨迷路三部分，Corti 器在基底膜，高频在蜗底、低频在蜗顶。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="680" height="250" fill="#f7fbff"/>
+      <text x="28" y="26" font-family="Noto Sans CJK SC" font-size="11" fill="#6e8aa0" letter-spacing="2">声音传导 · 一条线背完</text>
+
+      <path d="M42 85 C 28 80, 26 110, 34 130 C 42 150, 60 144, 66 128 C 72 110, 66 92, 58 88" fill="none" stroke="#4f7fa6" stroke-width="2"/>
+      <rect x="82" y="96" width="70" height="30" rx="12" fill="#e7f0f8" stroke="#8fb2cc"/>
+      <text x="117" y="115" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="10" fill="#315d7e">外耳道</text>
+      <text x="117" y="148" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="8.5" fill="#8197a8">外 1/3 软骨 · 内 2/3 骨</text>
+
+      <line x1="176" y1="78" x2="176" y2="146" stroke="#c75a4d" stroke-width="3"/>
+      <text x="176" y="166" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="10.5" fill="#a54338">鼓膜</text>
+
+      <path d="M218 95 L 242 95 L 246 110 L 232 112 L 228 128" fill="none" stroke="#c28a35" stroke-width="2.2"/>
+      <circle cx="248" cy="108" r="8" fill="#fff4dd" stroke="#c28a35"/>
+      <text x="240" y="168" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="9.5" fill="#8a6222">锤骨</text>
+
+      <path d="M264 100 L 286 92 L 300 106 L 286 116 L 270 112" fill="none" stroke="#c28a35" stroke-width="2.2"/>
+      <text x="286" y="168" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="9.5" fill="#8a6222">砧骨</text>
+
+      <path d="M306 110 L 326 110 L 334 102 M 326 110 L 334 118" fill="none" stroke="#c28a35" stroke-width="2.2"/>
+      <text x="326" y="168" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="9.5" fill="#8a6222">镫骨</text>
+
+      <ellipse cx="358" cy="110" rx="8" ry="14" fill="#f2e6f5" stroke="#8f6aa3"/>
+      <text x="364" y="184" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="8.5" fill="#76558a">前庭窗</text>
+
+      <path d="M400 100 C 430 78, 452 106, 438 128 C 426 148, 400 140, 402 120 C 404 104, 420 102, 426 114" fill="none" stroke="#5b8db3" stroke-width="2.4"/>
+      <text x="424" y="168" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="10" fill="#3f6f93">耳蜗（螺旋器）</text>
+
+      <path d="M466 116 L 530 116" stroke="#6f5b91" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <circle cx="478" cy="116" r="3" fill="#6f5b91"/>
+      <circle cx="502" cy="116" r="3" fill="#6f5b91"/>
+      <text x="534" y="112" font-family="Noto Sans CJK SC" font-size="10" fill="#5d4c7b">听神经</text>
+      <text x="534" y="130" font-family="Noto Sans CJK SC" font-size="8.5" fill="#8b7ba1">→ 听觉中枢</text>
+
+      <path d="M42 42 C 110 12, 220 12, 300 44" fill="none" stroke="#9fc0d6" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <text x="172" y="22" font-family="Noto Sans CJK SC" font-size="9" fill="#7b99ad">空气传导</text>
+      <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#9fc0d6"/></marker></defs>
+      <text x="28" y="228" font-family="Noto Sans CJK SC" font-size="9.5" fill="#758c9e">声波 → 耳廓 → 外耳道 → 鼓膜 → 锤骨 → 砧骨 → 镫骨 → 前庭窗 → 外/内淋巴 → 螺旋器 → 听神经 → 听觉中枢</text>
+    </svg>
+    <div class="figcap"><b>图 4</b>　声音空气传导途径。鼓膜—听骨链—前庭窗是“增压装置”；感音神经性聋是耳蜗/蜗后病变，传导性聋是外耳/中耳病变。</div>
+  </div>
+
+  <h3><span class="dot"></span>鼓室六壁：一张表</h3>
+  <table class="t mid">
+    <thead><tr><th style="width:14%">壁</th><th>主要结构</th><th style="width:24%">临床</th></tr></thead>
+    <tbody>
+      <tr><td><strong>上壁</strong></td><td>鼓室盖，分隔颅中窝</td><td>感染可向上→颅内</td></tr>
+      <tr><td><strong>下壁</strong></td><td>颈静脉球</td><td>手术注意颈静脉球高位</td></tr>
+      <tr><td><strong>前壁</strong></td><td>颈内动脉管、咽鼓管鼓室口、鼓膜张肌半管</td><td>咽鼓管通道</td></tr>
+      <tr><td><strong>后壁</strong></td><td>鼓窦入口、面神经垂直段</td><td>乳突炎/面瘫</td></tr>
+      <tr><td><strong>内壁</strong></td><td>鼓岬、前庭窗、蜗窗、面神经水平段、外半规管凸、匙突</td><td>迷路瘘管、耳硬化</td></tr>
+      <tr><td><strong>外壁</strong></td><td>鼓膜</td><td>穿孔/置管</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>咽鼓管</h4>
+        <ul class="bullets-tight">
+          <li>成人长约 <b>3.5 cm</b>；由鼓室口向鼻咽口，外侧 1/3 骨部、内侧 2/3 软骨部。</li>
+          <li>婴幼儿：<b>短、宽、平</b>，故上感易逆行→中耳炎。</li>
+          <li>功能：平衡鼓室气压、引流、防声、防逆行感染。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>内耳与乳突</h4>
+        <ul class="bullets-tight">
+          <li>骨迷路＝前庭 + 三个半规管 + 耳蜗；膜迷路内含内淋巴，骨/膜之间为外淋巴。</li>
+          <li>Corti 器位于<em>基底膜</em>；椭圆囊斑/球囊斑感受直线加速度，壶腹嵴感受角加速度。</li>
+          <li>乳突四型：气房型、板障型、硬化型、混合型。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="warnbox">
+    <span class="label">高频数字</span>
+    <p>鼓膜三层：<b>上皮层、纤维层、黏膜层</b>；松弛部缺少纤维层。听小骨由外向内：<b>锤骨→砧骨→镫骨</b>。前庭窗＝卵圆窗（镫骨底板），蜗窗＝圆窗。鼓膜四象限，穿刺/切开选<em>前下象限</em>。</p>
+  </div>
+
+  <h2 id="s4-2"><span class="no">4.2</span>听力检查与音叉试验 <span class="freq a">A</span></h2>
+  <p><span class="tag">选择题高频</span><span class="tag y">简答</span><span class="tag">教材 P50 / P121</span></p>
+  <p class="lead"><b>一句话：</b>Rinne 比同侧气骨导；Weber 比两耳骨导；Schwabach 比正常人骨导。传导性聋：Rinne 阴性、Weber 偏患耳、Schwabach 延长。</p>
+
+  <table class="t mid">
+    <thead><tr><th style="width:22%">试验</th><th>正常</th><th>传导性聋</th><th>感音神经性聋</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Rinne（RT）</strong></td><td>气导 &gt; 骨导（＋）</td><td><b>骨导 &gt; 气导（－）</b></td><td>气导 &gt; 骨导（＋）（程度可缩短）</td></tr>
+      <tr><td><strong>Weber（WT）</strong></td><td>居中（＝）</td><td><b>偏向患耳</b></td><td><b>偏向健耳</b></td></tr>
+      <tr><td><strong>Schwabach（ST）</strong></td><td>正常</td><td><b>延长</b></td><td><b>缩短</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>纯音测听</h4>
+        <ul class="bullets-tight">
+          <li><b>传导性聋：</b>骨导正常，气导下降，有气骨导差；气导常以<em>低频</em>下降为主。</li>
+          <li><b>感音神经性聋：</b>气、骨导一致性下降，无气骨导差，高频多受累。</li>
+          <li><b>混合性聋：</b>气、骨导均下降，仍有气骨导差。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>声导抗</h4>
+        <ul class="bullets-tight">
+          <li><b>A 型</b>：正常。</li>
+          <li><b>As</b>：活动受限（耳硬化、听骨固定、鼓膜增厚）。</li>
+          <li><b>Ad</b>：活动增高（听骨链中断、鼓膜萎缩）。</li>
+          <li><b>B 型</b>：鼓室积液/粘连（分泌性中耳炎典型）。</li>
+          <li><b>C 型</b>：咽鼓管功能障碍、中耳负压。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mnemonic">
+    <span class="label">记忆锚点</span>
+    <p class="big">Rinne 阴性＝传导性；“Weber 偏患耳”也是传导性；偏健耳＝感音神经性。As 是“小/僵”，Ad 是“大/松”，B 是“水”，C 是“负压”。</p>
+  </div>
+
+  <h2 id="s4-3" style="break-before: page;"><span class="no">4.3</span>外耳疾病 <span class="freq b">B</span></h2>
+  <p><span class="tag">选择题</span><span class="tag">简答</span></p>
+  <p class="lead"><b>一句话：</b>外耳道疖＝金葡菌、耳屏压痛明显、乳突无压痛；外耳道炎＝铜绿假单胞菌常见；耳廓化脓性软骨膜炎＝软骨破坏、耳垂不受累。</p>
+  <table class="t small">
+    <thead><tr><th style="width:22%">疾病</th><th>题眼</th><th style="width:30%">处理</th></tr></thead>
+    <tbody>
+      <tr><td><strong>外耳道疖</strong></td><td>金葡菌；剧烈耳痛，咀嚼/张口加重；<b>耳屏压痛、耳廓牵拉痛</b>；乳突无压痛；脓液纯脓、无黏液。</td><td>热敷/理疗；未成熟不切开；成熟引流；严重口服抗生素。</td></tr>
+      <tr><td><strong>急性外耳道炎</strong></td><td>游泳/挖耳；耳屏压痛、耳廓牵拉痛；外耳道弥漫红肿、分泌物；<b>铜绿假单胞菌</b>常见。</td><td>清理外耳道；抗生素滴耳（抗假单胞菌）；止痛；避免进水。</td></tr>
+      <tr><td><strong>耳廓化脓性软骨膜炎</strong></td><td>耳廓红肿热痛，<b>耳垂不受累</b>；软骨坏死→菜花耳；多铜绿假单胞菌。</td><td>足量抗假单胞菌抗生素；切开引流、清除坏死软骨。</td></tr>
+      <tr><td><strong>耳廓假囊肿</strong></td><td>耳廓外侧上半部无痛性、波动感肿物；不红、不发热；穿刺淡黄色液体。</td><td>抽液 + 加压包扎/硬化剂；反复发作者手术。</td></tr>
+      <tr><td><strong>耵聍栓塞</strong></td><td>耳闷、传导性聋、耳鸣；进水后胀痛；耳镜见棕黑色团块。</td><td>耵聍钩/冲洗（3%～5% 碳酸氢钠软化）；感染时先控制。</td></tr>
+      <tr><td><strong>先天性耳前瘘管</strong></td><td>瘘口多位于<em>耳轮脚前</em>；常染色体显性遗传；感染→红肿、脓性分泌物。</td><td>感染期抗感染/引流；静止期完整切除瘘管。</td></tr>
+      <tr><td><strong>外耳道胆脂瘤</strong></td><td>外耳道骨部；慢性耳痛、耳漏、传导性聋；CT 见骨壁破坏。</td><td>手术清除 + 外耳道成形。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warnbox">
+    <span class="label">外耳道异物</span>
+    <p>豆类异物<em>切勿滴水</em>（吸水膨胀更难取）；活动昆虫先滴油/酒精麻醉后取出；<b>纽扣电池</b>属急症，尽快取出并冲洗（防碱性灼伤）。</p>
+  </div>
+
+  <h2 id="s4-4"><span class="no">4.4</span>分泌性中耳炎 <span class="freq a">A</span></h2>
+  <p><span class="tag y">名解</span><span class="tag g">问答</span><span class="tag g">案例</span><span class="tag">教材 P85</span></p>
+  <p class="lead"><b>一句话：</b>传导性聋 + 鼓室积液 + 鼓膜完整；咽鼓管功能障碍是基本病因；B 型导抗图；先保守 3 个月，无效穿刺/置管；成人单侧必须查鼻咽。</p>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>病因/病理</h4>
+        <ul class="bullets-tight">
+          <li><b>咽鼓管功能障碍</b>（基本病因）：阻塞/清洁防御下降→中耳负压→黏膜漏出。</li>
+          <li>感染（流感嗜血杆菌、肺炎链球菌）、免疫反应、胃食管反流。</li>
+          <li>积液：浆液→黏浆液→黏液；极黏稠者称<em>胶耳</em>。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>临床表现</h4>
+        <ul class="bullets-tight">
+          <li>听力下降、自听增强；头位前倾/偏向健侧可暂时改善。</li>
+          <li>耳痛（小儿夜间明显，1～2 天减轻）、耳闷、低音调耳鸣、气过水声。</li>
+          <li>鼓膜内陷、光锥消失、锤骨短突外突；积液时呈琥珀色/淡黄，可见液平。</li>
+          <li>纯音：传导性聋（低频为主）；导抗：<b>B 型</b>。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="keybox">
+    <span class="label">治疗阶梯</span>
+    <p>①病因治疗（鼻咽/鼻窦病、腺样体）；②保守：鼻用激素、鼻腔减充血剂、促排、咽鼓管吹张；<b>观察 3 个月</b>；③鼓膜穿刺抽液（前下象限）；④鼓膜切开/置管（反复/迁延）；⑤腺样体切除（儿童）；⑥成人单侧→鼻咽镜排除鼻咽癌。</p>
+  </div>
+
+  <div class="warnbox">
+    <span class="label">鉴别</span>
+    <p>鼓膜穿孔/中耳炎活动期不宜鼓膜置管；鼻咽癌、脑脊液耳漏、外淋巴瘘、胆固醇肉芽肿、粘连性中耳炎需鉴别。成人单侧 OME 的“默认动作”是查鼻咽。</p>
+  </div>
+
+  <h2 id="s4-5"><span class="no">4.5</span>急性化脓性中耳炎 <span class="freq a">A</span></h2>
+  <p><span class="tag g">问答</span><span class="tag y">名解</span><span class="tag">教材 P88</span></p>
+  <p class="lead"><b>一句话：</b>咽鼓管途径最常见；婴幼儿短宽平；耳痛剧烈→鼓膜穿孔后流脓、疼痛减轻；治疗控感染、畅引流。</p>
+
+  <table class="t small">
+    <thead><tr><th style="width:20%">项目</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>致病菌</strong></td><td>肺炎链球菌、流感嗜血杆菌、溶血性链球菌、葡萄球菌；儿童多见。</td></tr>
+      <tr><td><strong>感染途径</strong></td><td>①<em>咽鼓管途径</em>（最常见）：上感、传染病、游泳/擤鼻不当、婴幼儿哺乳位置不当；②外耳道-鼓膜途径：鼓膜穿孔/置管；③血行：少见。</td></tr>
+      <tr><td><strong>分期</strong></td><td>卡他期（充血、耳闷）→ 化脓期（剧烈搏动性耳痛、高热、鼓膜外凸）→ 穿孔期（流脓、痛减、热退）→ 恢复期。</td></tr>
+      <tr><td><strong>检查</strong></td><td>耳镜：鼓膜充血→外凸→穿孔（多紧张部）；听力：传导性聋；WBC/中性↑。</td></tr>
+      <tr><td><strong>治疗</strong></td><td>足量抗生素（青霉素/阿莫西林等）；鼻用减充血剂；<b>穿孔前</b>2% 苯酚甘油止痛（穿孔后禁用）；<b>穿孔后</b>3% 双氧水清洗 + 抗生素滴耳；鼓膜切开指征：鼓膜膨出明显、疼痛剧烈、引流不畅、疑并发症。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2019 五年制影像 简答：</b>急性化脓性中耳炎感染途径。</p>
+    <p class="q"><b>2018 5+3 问答：</b>急性化脓性中耳炎的感染途径。</p>
+    <p class="q"><b>2015 五年制 问答：</b>急性化脓性中耳炎常见感染途径。</p>
+  </div>
+
+  <h2 id="s4-6"><span class="no">4.6</span>慢性化脓性中耳炎与胆脂瘤 <span class="freq a">A</span></h2>
+  <p><span class="tag g">问答</span><span class="tag g">案例</span><span class="tag">教材 P90</span></p>
+  <p class="lead"><b>一句话：</b>反复流脓 + 鼓膜穿孔 + 听力下降；传统分三型（单纯/骨疡/胆脂瘤）；胆脂瘤＝角化鳞状上皮团，<em>不是肿瘤</em>，但会破坏骨质、引起并发症。</p>
+
+  <table class="t mid">
+    <thead><tr><th style="width:15%">分型</th><th>流脓</th><th>鼓膜/鼓室</th><th>听力/CT</th><th style="width:20%">处理</th></tr></thead>
+    <tbody>
+      <tr><td><strong>单纯型</strong></td><td>间歇性、黏液/黏脓性、无臭</td><td>紧张部中央性穿孔；鼓室黏膜光滑</td><td>轻度传导性聋；CT 无骨质破坏</td><td>保持干耳；稳定后鼓室成形</td></tr>
+      <tr><td><strong>骨疡型</strong></td><td>持续性、脓性、带血丝、臭</td><td>紧张部大穿孔/边缘性穿孔；肉芽/息肉</td><td>较重传导/混合性聋；CT 软组织影/骨质破坏</td><td>局部用药；无效/有并发症→乳突手术</td></tr>
+      <tr><td><strong>胆脂瘤型</strong></td><td>持续性、恶臭、豆渣样物</td><td>松弛部/紧张部后上边缘性穿孔；灰白色鳞片状物</td><td>可轻可重；CT 骨质破坏、边缘浓密</td><td><b>尽早乳突根治 + 鼓室成形</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="keybox">
+    <span class="label">中耳胆脂瘤：三个“不是”</span>
+    <p>不是真性肿瘤；不是“中耳炎流脓”那么简单；不是都能靠滴耳药治好。<b>病理：</b>角化复层鳞状上皮团，内含脱落上皮/角化物/胆固醇结晶，可破坏骨质。<b>分类：</b>先天性、后天原发性（袋状内陷）、后天继发性（上皮移行）。<b>治疗：</b>尽早手术，彻底清除病变 + 重建传音 + 干耳 + 预防并发症。</p>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>乳突根治术的目的</h4>
+        <ul class="bullets-tight">
+          <li>彻底清除胆脂瘤/肉芽/炎性病变；</li>
+          <li>预防颅内外并发症；</li>
+          <li>获得干耳；</li>
+          <li>尽可能保存/改善听力（鼓室成形）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>慢性中耳炎鉴别</h4>
+        <ul class="bullets-tight">
+          <li><b>慢性鼓膜炎：</b>鼓膜有肉芽但<em>无穿孔</em>，CT 正常。</li>
+          <li><b>中耳癌：</b>长期流脓→血性、耳痛、面瘫，CT 骨破坏，活检确诊。</li>
+          <li><b>结核性中耳炎：</b>脓稀、苍白肉芽、大穿孔、明显听力下降。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2022 5+3 案例：</b>慢性化脓性中耳炎——还需哪些检查、诊断、鉴别诊断、治疗原则。</p>
+    <p class="q"><b>2017 五年制 案例：</b>慢性中耳炎胆脂瘤型 + Bezold 脓肿。</p>
+  </div>
+
+  <h2 id="s4-7"><span class="no">4.7</span>耳源性并发症 <span class="freq">S · 必背</span></h2>
+  <p><span class="tag g">问答</span><span class="tag g">案例</span><span class="tag">教材 P96</span></p>
+  <p class="lead"><b>一句话：</b>三条途径（骨壁、解剖通道/骨缝、血行）；颅内五类（硬膜外/下脓肿、脑膜炎、脑脓肿、乙状窦血栓）；颅外（Bezold、迷路炎、面瘫、耳后脓肿等）；<em>胆脂瘤</em>是最常见病因。</p>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>颅内并发症</h4>
+        <ol class="bullets-tight">
+          <li>硬脑膜外脓肿</li>
+          <li>硬脑膜下脓肿</li>
+          <li>化脓性脑膜炎</li>
+          <li><b>脑脓肿</b>（颞叶最多，其次小脑）</li>
+          <li>乙状窦血栓性静脉炎</li>
+        </ol>
+        <p class="two-note">其他：耳源性脑积水、脑疝。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>颅外并发症</h4>
+        <ul class="bullets-tight">
+          <li><b>颞骨内：</b>迷路炎、岩部炎、周围性面瘫。</li>
+          <li><b>颞骨外：</b>耳后骨膜下脓肿、<b>Bezold 脓肿</b>、Mouret 脓肿、颧突根部脓肿。</li>
+          <li>面神经麻痹属于<em>颅外</em>并发症（选择题常考）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="dot"></span>四个必须会写的并发症</h3>
+  <table class="t small">
+    <thead><tr><th style="width:20%">并发症</th><th>关键点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>耳源性脑脓肿</strong></td><td>多继发于胆脂瘤；<b>四期：</b>起病期（发热、头痛、呕吐、脑膜刺激）→隐伏期（低热、头痛、纳差）→显症期（中毒 + 颅内高压 + 局灶体征：颞叶→对侧偏瘫/失语/中枢性面瘫；小脑→眼震/共济失调）→终期（脑疝）。治疗：降颅压 + 手术 + 抗生素。</td></tr>
+      <tr><td><strong>Bezold 脓肿</strong></td><td>乳突尖内侧骨壁薄；脓液穿破→<b>胸锁乳突肌深面</b>→颈侧脓肿；表现为高热、颈侧痛、颈活动受限。Mouret 脓肿：脓液沿二腹肌沟→咽旁间隙。</td></tr>
+      <tr><td><strong>局限性迷路炎</strong></td><td>胆脂瘤/骨炎破坏迷路骨壁形成瘘管（多外半规管）；<b>阵发性/激发性眩晕</b>，压迫耳屏/挖耳/擤鼻可诱发；自发性眼震快相向患侧；<b>瘘管试验阳性</b>；听力减退与中耳炎一致。</td></tr>
+      <tr><td><strong>乙状窦血栓性静脉炎</strong></td><td>脓毒血症：寒战、高热（弛张热）、头痛；颈侧压痛/条索状肿块；<b>Tobey-Ayer 试验阳性</b>；眼底视盘水肿、静脉扩张；治疗：手术清病灶 + 抗生素。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2025-2026 五年制 问答：</b>简述耳源性颅内、外并发症。</p>
+    <p class="q"><b>2022 5+3 问答/简答：</b>耳源性颅内并发症。</p>
+    <p class="q"><b>2020 5+3 简答：</b>耳源性颅内并发症。</p>
+    <p class="q"><b>2013 五年制 问答：</b>化脓性中耳炎颅内外并发症。</p>
+  </div>
+
+  <h2 id="s4-8"><span class="no">4.8</span>周围性面瘫 <span class="freq b">B</span></h2>
+  <p><span class="tag y">名解</span><span class="tag">选择题</span></p>
+  <p class="lead"><b>一句话：</b>周围性＝同侧整半脸（额纹消失、不能皱眉、眼裂大、Bell 现象）；中枢性＝额纹保留、对侧下半脸；贝尔面瘫最常见，Hunt 综合征伴耳疱疹。</p>
+
+  <table class="t small">
+    <thead><tr><th style="width:20%">定位</th><th>表现</th></tr></thead>
+    <tbody>
+      <tr><td><strong>茎乳孔以下</strong></td><td>单纯同侧周围性面瘫。</td></tr>
+      <tr><td><strong>鼓索神经受累</strong></td><td>面瘫 + 舌前 2/3 味觉障碍。</td></tr>
+      <tr><td><strong>镫骨肌神经受累</strong></td><td>面瘫 + 味觉障碍 + <b>听觉过敏</b>。</td></tr>
+      <tr><td><strong>膝状神经节受累</strong></td><td>面瘫 + 味觉障碍 + 听觉过敏 + <b>泪液分泌减少</b>（Schirmer 试验阳性）；Hunt 综合征伴耳部疱疹、眩晕、听力下降。</td></tr>
+    </tbody>
+  </table>
+
+  <p><b>治疗：</b>贝尔面瘫/ Hunt：糖皮质激素、抗病毒（Hunt）、神经营养、眼部保护；完全性瘫且 ENoG 提示不可逆（>90% 变性）可手术减压。Hunt 综合征（Ramsay Hunt）＝耳带状疱疹 + 周围性面瘫 + 感音神经性聋/眩晕，预后较贝尔面瘫差。</p>
+
+  <h2 id="s4-9"><span class="no">4.9</span>耳硬化与梅尼埃病 <span class="freq a">A</span></h2>
+  <p><span class="tag y">名解</span><span class="tag g">问答</span><span class="tag">教材 P106 / P114</span></p>
+  <p class="lead"><b>一句话：</b>耳硬化＝骨迷路密质骨灶性疏松→镫骨固定→进行性传导性聋；梅尼埃＝膜迷路积水→发作性眩晕 + 波动性低频感音神经性聋 + 耳鸣 + 耳胀。</p>
+
+  <h3><span class="dot"></span>耳硬化（otosclerosis）</h3>
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>临床表现</h4>
+        <ul class="bullets-tight">
+          <li>青年女性多见；双耳缓慢进行性听力下降、低调耳鸣。</li>
+          <li><b>Willis 误听：</b>嘈杂环境中听力反而改善。</li>
+          <li><b>Schwartz 征：</b>鼓膜后上象限透红区。</li>
+          <li>鼓膜正常；Gelle 试验阴性；导抗 <b>As</b>。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>听力学与治疗</h4>
+        <ul class="bullets-tight">
+          <li>早期传导性聋，气骨导差 &gt;30～45dB；晚期混合性/感音神经性。</li>
+          <li><b>卡哈切迹：</b>0.5～2kHz 骨导下降，<b>2kHz 最明显</b>（V 形）。</li>
+          <li>治疗：<b>镫骨手术</b>（镫骨底板切除/小窗）为首选；不能手术者助听器。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="dot"></span>梅尼埃病（Ménière disease）</h3>
+  <div class="keybox">
+    <span class="label">名解模板</span>
+    <p>梅尼埃病是一种以<em>特发性膜迷路积水</em>为病理特征的内耳病，临床表现为反复发作的旋转性眩晕、波动性感音神经性听力损失、耳鸣和（或）耳胀满感。</p>
+  </div>
+  <table class="t small">
+    <thead><tr><th style="width:20%">项目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><strong>典型四联</strong></td><td>发作性旋转性眩晕（20min～12h，神志清楚）、波动性低频感音神经性聋（早期低频、发作期加重）、耳鸣、耳胀满感；可伴恶心呕吐、面色苍白、出冷汗。</td></tr>
+      <tr><td><strong>诊断</strong></td><td>≥2 次发作性旋转性眩晕，每次 20min～12h；至少 1 次纯音测听证实感音神经性聋（早期低频）；伴耳鸣/耳胀；排除其他疾病。甘油试验可阳性。</td></tr>
+      <tr><td><strong>治疗</strong></td><td>低盐饮食、避免诱因；发作期前庭抑制剂；间歇期倍他司汀/血管扩张剂；利尿脱水剂；鼓室注射激素/庆大霉素；频繁发作/无效→内淋巴囊手术、前庭神经切断等。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2020 5+3 问答：</b>梅尼埃病的诊断依据和治疗原则。</p>
+    <p class="q"><b>2018 5+3 简答：</b>梅尼埃病的诊断依据。</p>
+    <p class="q"><b>2017 5+3 简答：</b>梅尼埃病的病理特征和典型临床表现。</p>
+  </div>
+
+  <h2 id="s4-10" style="break-before: page;"><span class="no">4.10</span>眩晕、耳聋与耳肿瘤 <span class="freq b">B</span></h2>
+  <p><span class="tag y">名解</span><span class="tag">选择题</span><span class="tag">简答</span></p>
+
+  <h3><span class="dot"></span>眩晕三病：一张表分清</h3>
+  <table class="t small">
+    <thead><tr><th style="width:18%">疾病</th><th>眩晕特点</th><th>耳蜗症状</th><th>眼震/检查</th><th style="width:19%">治疗</th></tr></thead>
+    <tbody>
+      <tr><td><strong>BPPV</strong></td><td>体位诱发，持续<em>数秒～1 分钟</em>；无耳蜗症状</td><td>无</td><td>Dix-Hallpike 阳性；疲劳性</td><td>Epley 复位；短期前庭抑制</td></tr>
+      <tr><td><strong>梅尼埃</strong></td><td>自发性旋转性，20min～12h；反复发作</td><td>波动性低频 SNHL、耳鸣、耳胀</td><td>发作期水平旋转性眼震；甘油试验</td><td>低盐、倍他司汀、鼓室注药、手术</td></tr>
+      <tr><td><strong>前庭神经炎</strong></td><td>突发持续眩晕、数天；无耳蜗症状</td><td>无</td><td>自发性眼震向健侧；前庭功能减退</td><td>激素、前庭康复</td></tr>
+      <tr><td><strong>听神经瘤</strong></td><td>逐渐不稳、突发眩晕少见</td><td><b>单侧感音神经性聋、耳鸣</b></td><td>ABR V 波异常；MRI 增强</td><td>手术/放疗</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="dot"></span>耳聋的分类与高频病因</h3>
+  <table class="t small">
+    <thead><tr><th style="width:20%">类型</th><th>特点/病因</th></tr></thead>
+    <tbody>
+      <tr><td><strong>传导性聋</strong></td><td>外耳/中耳病变：耵聍、鼓膜穿孔、中耳炎、听骨链固定/中断、耳硬化；骨导正常、气导下降。</td></tr>
+      <tr><td><strong>感音神经性聋</strong></td><td>耳蜗毛细胞/听神经/中枢：<b>药物性（氨基糖苷类）、突发性、遗传性、老年性、先天性、噪声性、创伤性、感染性、自身免疫性、全身病</b>。气骨导一致下降。</td></tr>
+      <tr><td><strong>混合性聋</strong></td><td>传音 + 感音均受损，气骨导均下降但仍有气骨导差。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>突发性聋（名解）</h4>
+        <p>72 小时内突然发生的、原因不明的感音神经性听力损失，至少在相邻 3 个频率下降 ≥30dB；多为单侧，伴耳鸣、眩晕。治疗：尽早糖皮质激素、改善微循环、高压氧。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>噪声性聋 / 老年性聋</h4>
+        <p><b>噪声性聋：</b>长期噪声，早期 <b>4000Hz V 形切迹</b>，双侧对称。<b>老年性聋：</b>高频向低频缓慢下降，双侧对称，伴高调耳鸣。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="keybox">
+    <span class="label">听神经瘤：单侧感音神经性聋的“隐藏考题”</span>
+    <p>起源于前庭神经鞘膜施万细胞；最常见的早期症状是<em>单侧感音神经性聋、耳鸣</em>；ABR 最敏感（V 波异常）；<b>MRI 增强</b>是早期诊断最敏感的方法；治疗手术/立体定向放疗。</p>
+  </div>
+
+  <p><b>中耳癌：</b>长期慢性中耳炎史；耳深部痛、血性耳漏、面瘫、张口困难；鳞癌；CT 骨质破坏；治疗手术 + 放疗。</p>
+
+  <h2 id="s4-11"><span class="no">4.11</span>耳科易混速查与真题</h2>
+  <table class="t small">
+    <thead><tr><th style="width:26%">易混点</th><th>区分句</th></tr></thead>
+    <tbody>
+      <tr><td><strong>分泌性 vs 急性化脓性中耳炎</strong></td><td>分泌性：鼓膜完整、B 型、传导性聋、无全身高热；急性化脓：耳痛剧烈、发热、鼓膜充血外凸→穿孔流脓。</td></tr>
+      <tr><td><strong>慢性中耳炎三型</strong></td><td>单纯：中央性穿孔、无骨破坏；骨疡：边缘性穿孔、肉芽、骨破坏；胆脂瘤：松弛部/后上边缘穿孔、豆渣样、恶臭、骨破坏。</td></tr>
+      <tr><td><strong>耳源性颅内 vs 颅外</strong></td><td>颅内：硬膜外/下、脑膜炎、脑脓肿、乙状窦血栓；颅外：Bezold、迷路炎、面瘫、耳后脓肿。</td></tr>
+      <tr><td><strong>BPPV vs 梅尼埃</strong></td><td>BPPV：数秒～1 分钟、体位诱发、无耳蜗症状；梅尼埃：20min～12h、自发、波动性低频聋 + 耳鸣 + 耳胀。</td></tr>
+      <tr><td><strong>传导性 vs 感音神经性</strong></td><td>传导性：Rinne 阴性、Weber 偏患耳、骨导正常；感音神经性：Rinne 阳性、Weber 偏健耳、气骨导一致下降。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">本章真题速览</span>
+    <p class="q"><b>2025-2026：</b>名解 突发性聋、BPPV；问答 耳源性颅内、外并发症。</p>
+    <p class="q"><b>2022 5+3：</b>简答 耳硬化症、声传入内耳途径。</p>
+    <p class="q"><b>2020 5+3：</b>名解 卡哈切迹；问答 梅尼埃病诊断与治疗。</p>
+    <p class="q"><b>2019 五年制：</b>单选 耳硬化骨导 V 形下降频率（2kHz）、颞骨骨折最常见类型（纵行）、鼓膜外伤处理。</p>
+  </div>
+
+  <div class="mnemonic">
+    <span class="label">耳科收口三句话</span>
+    <p class="big">咽鼓管堵了→OME；细菌进了→AOM；骨质坏了→并发症；眩晕伴聋→梅尼埃；体位诱发→BPPV。</p>
+  </div>
+  <div class="endmark">本篇完</div>
+</section>
+
+<!-- ==================== 第五篇 气管食管 ==================== -->
+<section class="chapter ch5" id="ch5">
+  <div class="chapter-head">
+    <div class="num">05</div>
+    <div class="txt">
+      <div class="kicker">PART FIVE · TRACHEOESOPHAGEAL</div>
+      <h1 style="string-set: chapter '气管食管';">气管食管科学</h1>
+      <p class="sub">两个“异物”+ 一个“腐蚀伤”；数字最多，表格最省力。</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    这一篇的考点非常集中：<b>气管支气管异物</b>（四期、拍击音、肺气肿/肺不张）和<b>食管异物/腐蚀伤</b>（四狭窄、16/23/27/40cm、并发症）。把“右主支气管粗短直”和“食管入口最窄”记牢，选择题和问答都能用。
+  </div>
+
+  <h2 id="s5-1"><span class="no">5.1</span>气管支气管异物 <span class="freq a">A</span></h2>
+  <p><span class="tag g">问答</span><span class="tag g">案例</span><span class="tag">教材 P390</span></p>
+  <p class="lead"><b>一句话：</b>异物入气道→剧烈呛咳；安静期症状可暂时缓解；进入支气管后→肺气肿/肺不张/肺炎。右主支气管粗、短、直，异物更易入右。</p>
+
+  <table class="t mid">
+    <thead><tr><th style="width:16%">分期</th><th>表现</th></tr></thead>
+    <tbody>
+      <tr><td><strong>① 异物吸入期</strong></td><td>剧烈呛咳、憋气、呼吸困难；大异物嵌顿声门可立即窒息。</td></tr>
+      <tr><td><strong>② 安静期</strong></td><td>症状暂时缓解或仅有轻微咳嗽；易被误认为“已没事”。</td></tr>
+      <tr><td><strong>③ 刺激/炎症期</strong></td><td>分泌物增多、继发感染，咳嗽、喘、发热；出现肺气肿/肺不张。</td></tr>
+      <tr><td><strong>④ 并发症期</strong></td><td>支气管肺炎、肺脓肿、脓胸、气胸、纵隔气肿；长期可支气管扩张。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>气管异物</h4>
+        <ul class="bullets-tight">
+          <li>立即剧烈呛咳、憋气、呼吸不畅、面红耳赤。</li>
+          <li>异物随气流上下移动 → 喉部/气管<em>拍击音</em>、喘鸣。</li>
+          <li>大异物可随时阻塞声门→窒息。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>支气管异物</h4>
+        <ul class="bullets-tight">
+          <li>进入支气管后咳嗽可减轻；植物性异物→明显支气管炎。</li>
+          <li><b>不完全阻塞（活瓣）</b>→阻塞性肺气肿；<b>完全阻塞</b>→肺不张。</li>
+          <li>患侧呼吸音减低/消失；可有纵隔摆动。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="keybox">
+    <span class="label">诊断与处理</span>
+    <p><b>诊断：</b>异物史 + 呛咳 + 听诊/影像；X 线间接征象（肺气肿、肺不张、纵隔摆动）；<b>支气管镜</b>是诊断和治疗的最重要手段。<b>纵隔摆动：</b>呼气时患侧肺内压高，纵隔推向<em>健侧</em>；吸气时健侧压力升高，纵隔移向<em>患侧</em>。<b>治疗：</b>尽早取出；气管异物可用“守株待兔”法（直接喉镜）；支气管异物用硬管支气管镜（小儿全麻，平卧仰头位）；细小异物可用纤维支气管镜；必要时气管切开/开胸。</p>
+  </div>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2020 5+3 问答：</b>气管异物临床分型与各型临床表现。</p>
+    <p class="q"><b>2011 五年制 简答：</b>气管异物的临床表现。</p>
+    <p class="q"><b>2019 五年制 单选：</b>支气管镜取异物正确体位——<b>平卧仰头位</b>；异物取出时呼吸心跳骤停多因<em>异物变位堵塞双侧支气管</em>。</p>
+  </div>
+
+  <h2 id="s5-2"><span class="no">5.2</span>食管异物与腐蚀伤 <span class="freq a">A</span></h2>
+  <p><span class="tag g">问答</span><span class="tag g">案例</span><span class="tag">教材 P376 / P396</span></p>
+  <p class="lead"><b>一句话：</b>食管入口（距上切牙 16cm）最窄、异物最常嵌顿；主动脉弓 23cm、左主支气管 27cm、膈 40cm；怀疑穿孔<em>禁钡餐</em>；酸灼伤<em>禁用碳酸氢钠</em>。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="680" height="390" fill="#fbf9fd"/>
+      <text x="30" y="26" font-family="Noto Sans CJK SC" font-size="11" fill="#7f6d96" letter-spacing="2">食管四狭窄 · 距离与压迫结构</text>
+
+      <rect x="310" y="24" width="76" height="32" rx="7" fill="#efe8f5" stroke="#b9a8cc"/>
+      <text x="348" y="45" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="11" fill="#5d4a78">咽</text>
+      <rect x="322" y="58" width="52" height="300" rx="22" fill="#f7f3fb" stroke="#b9a8cc" stroke-width="1.2"/>
+      <rect x="310" y="330" width="76" height="34" rx="7" fill="#efe8f5" stroke="#b9a8cc"/>
+      <text x="348" y="352" text-anchor="middle" font-family="Noto Sans CJK SC" font-size="11" fill="#5d4a78">胃</text>
+
+      <g font-family="Noto Sans CJK SC">
+        <line x1="322" y1="82" x2="210" y2="82" stroke="#c75a4d" stroke-width="1"/>
+        <circle cx="348" cy="82" r="5" fill="#c75a4d"/>
+        <text x="200" y="76" text-anchor="end" font-size="11" font-weight="700" fill="#a4473c">① 食管入口</text>
+        <text x="200" y="92" text-anchor="end" font-size="9.5" fill="#7d5a54">环咽肌 · C6 · 16cm · 最窄</text>
+        <text x="200" y="106" text-anchor="end" font-size="9" fill="#b06a5d">异物最常嵌顿</text>
+
+        <line x1="322" y1="150" x2="210" y2="150" stroke="#c28a35" stroke-width="1"/>
+        <circle cx="348" cy="150" r="5" fill="#c28a35"/>
+        <text x="200" y="146" text-anchor="end" font-size="11" font-weight="700" fill="#8b6221">② 主动脉弓</text>
+        <text x="200" y="161" text-anchor="end" font-size="9.5" fill="#7a6238">从左侧压迫 · T4 · 23cm</text>
+
+        <line x1="322" y1="198" x2="210" y2="198" stroke="#2a827b" stroke-width="1"/>
+        <circle cx="348" cy="198" r="5" fill="#2a827b"/>
+        <text x="200" y="194" text-anchor="end" font-size="11" font-weight="700" fill="#1f6b66">③ 左主支气管</text>
+        <text x="200" y="209" text-anchor="end" font-size="9.5" fill="#3d7b73">从前方压迫 · T5 · 27cm</text>
+
+        <line x1="322" y1="312" x2="210" y2="312" stroke="#4f7fa6" stroke-width="1"/>
+        <circle cx="348" cy="312" r="5" fill="#4f7fa6"/>
+        <text x="200" y="308" text-anchor="end" font-size="11" font-weight="700" fill="#315d7e">④ 膈肌</text>
+        <text x="200" y="323" text-anchor="end" font-size="9.5" fill="#536d80">穿过膈 · T10 · 40cm</text>
+
+        <rect x="456" y="58" width="190" height="80" rx="6" fill="#ffffff" stroke="#d8cbe6"/>
+        <text x="470" y="78" font-size="9.5" fill="#5d4a78">记忆：16 → 23 → 27 → 40</text>
+        <text x="470" y="96" font-size="9" fill="#7c6b92">第 2、3 狭窄相距近，</text>
+        <text x="470" y="111" font-size="9" fill="#7c6b92">临床有时合称“第 2 狭窄”；</text>
+        <text x="470" y="126" font-size="9" fill="#7c6b92">但考试问“四个”按四个答。</text>
+
+        <rect x="456" y="238" width="190" height="86" rx="6" fill="#fffaf0" stroke="#e6cfa4"/>
+        <text x="470" y="258" font-size="9.5" font-weight="700" fill="#8b6221">考试口径提醒</text>
+        <text x="470" y="275" font-size="9" fill="#7a6238">部分旧版教材写第 1 狭窄</text>
+        <text x="470" y="290" font-size="9" fill="#7a6238">距上切牙 15cm；本校题库</text>
+        <text x="470" y="305" font-size="9" fill="#7a6238">与笔记多用 16cm，按 16cm 答。</text>
+      </g>
+    </svg>
+    <div class="figcap"><b>图 5</b>　食管四狭窄（示意图）。第 1 狭窄（食管入口）最窄，异物最常嵌顿；第 4 狭窄为穿过膈肌处。第 2、3 狭窄位置邻近，临床常合称第 2 狭窄。</div>
+  </div>
+
+  <h3><span class="dot"></span>食管异物：症状、并发症、处理</h3>
+  <ul>
+    <li><b>症状：</b>吞咽困难、吞咽疼痛（颈正中/胸骨后，可放射背部）、呼吸道症状、颈部活动受限、发热；尖锐异物可有胸锁乳突肌前缘压痛。</li>
+    <li><b>并发症：</b>①食管穿孔/损伤性食管炎；②颈部皮下气肿/纵隔气肿；③食管周围炎、颈间隙感染/纵隔炎；④大血管破溃（主动脉弓最危险）；⑤气管食管瘘。</li>
+    <li><b>检查：</b>不透 X 线异物→X 线；透光异物→食管钡剂（<em>怀疑穿孔禁用</em>）；食管镜确诊/取出。</li>
+    <li><b>处理：</b>尽早食管镜下取出；<b>不要</b>吞饭团、喝醋强行推下；已穿孔/脓肿→抗生素、引流，必要时手术。</li>
+  </ul>
+
+  <h3><span class="dot"></span>食管腐蚀伤：三度、三期</h3>
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>损伤程度</h4>
+        <ul class="bullets-tight">
+          <li><b>一度（轻）：</b>限于黏膜层，愈合不留狭窄。</li>
+          <li><b>二度（中）：</b>累及黏膜 + 肌层，愈合后可瘢痕狭窄。</li>
+          <li><b>三度（重）：</b>全层/周围组织，可穿孔、纵隔炎。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>临床三期</h4>
+        <ul class="bullets-tight">
+          <li><b>急性期：</b>疼痛、吞咽困难、声嘶、呼吸困难、发热、休克。</li>
+          <li><b>缓解期：</b>症状减轻，创面愈合。</li>
+          <li><b>瘢痕狭窄期：</b>伤后 <b>3～4 周</b>出现吞咽困难进行性加重。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="warnbox">
+    <span class="label">急救禁区</span>
+    <p><b>酸性灼伤禁用碳酸氢钠</b>（产气→穿孔）；<b>食管穿孔/重度坏死禁用激素</b>；怀疑穿孔<em>禁钡餐</em>；不要催吐。中和剂仅适用于伤后 1～2 小时内。</p>
+  </div>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2020 5+3 问答：</b>食管的四个狭窄（位置、形成、距上切牙距离）。</p>
+    <p class="q"><b>2019 五年制 单选：</b>食管异物最常停留——<b>食管入口</b>；食管异物最易嵌顿——<b>食管入口</b>。</p>
+  </div>
+
+  <h2 id="s5-3"><span class="no">5.3</span>易混速查与真题</h2>
+  <table class="t small">
+    <thead><tr><th style="width:25%">易混点</th><th>区分句</th></tr></thead>
+    <tbody>
+      <tr><td><strong>气管异物 vs 支气管异物</strong></td><td>气管：拍击音、随气流上下；支气管：进入后咳嗽可减轻，出现肺气肿/肺不张。</td></tr>
+      <tr><td><strong>食管入口 vs 第 2 狭窄</strong></td><td>入口 16cm、最窄、异物最常见；第 2 狭窄在主动脉弓 23cm，尖锐异物可致大出血。</td></tr>
+      <tr><td><strong>食管异物 vs 食管腐蚀伤</strong></td><td>异物有明确吞入史、X 线/食管镜；腐蚀伤有强酸/强碱史，分三期，晚期瘢痕狭窄。</td></tr>
+      <tr><td><strong>肺气肿 vs 肺不张</strong></td><td>异物活瓣不完全阻塞→肺气肿（患侧透亮度增高、纵隔向健侧）；完全阻塞→肺不张（患侧密度增高、纵隔向患侧）。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="mnemonic">
+    <span class="label">气管食管收口三句话</span>
+    <p class="big">右主支气管粗短直，异物多进右；食管入口 16cm 最窄；怀疑穿孔不喝钡，酸灼伤不用碳酸氢钠。</p>
+  </div>
+  <div class="endmark">本篇完</div>
+</section>
+
+<!-- ==================== 第六篇 颈科学 ==================== -->
+<section class="chapter ch6" id="ch6">
+  <div class="chapter-head">
+    <div class="num">06</div>
+    <div class="txt">
+      <div class="kicker">PART SIX · NECK</div>
+      <h1 style="string-set: chapter '颈科学';">颈科学</h1>
+      <p class="sub">颈部肿块“四八三七”+ 三个先天病 + 一个颈动脉三角。</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    颈科学在历年题里占比不高，但选择题很爱考“颈部肿块的性质判断”和“甲状舌管囊肿/鳃裂囊肿/囊状水瘤”的鉴别。把“四八三七”和“三个先天病”记住，就够用。
+  </div>
+
+  <h2 id="s6-1"><span class="no">6.1</span>颈部解剖与淋巴结</h2>
+  <p><span class="tag">选择题</span><span class="tag y">名解</span></p>
+  <div class="keybox">
+    <span class="label">颈动脉三角（名解）</span>
+    <p>位于<em>胸锁乳突肌前缘</em>、<em>二腹肌后腹</em>与<em>肩胛舌骨肌上腹</em>之间。内含颈总动脉及其分叉、颈内静脉、迷走神经、舌下神经等。</p>
+  </div>
+  <ul>
+    <li><b>颈总/颈外动脉体表投影：</b>自胸锁关节至乳突与下颌角之间中点连线；甲状软骨上缘以下为颈总动脉，以上为颈外动脉。</li>
+    <li><b>颈淋巴结：</b>颏下、下颌下、颈前、颈深（上/下）、颈后三角等；鼻咽癌多转移至<em>颈深上群</em>。</li>
+    <li><b>颈清扫：</b>根治性、改良根治性、择区性、扩大颈清扫；重点保护副神经（肩综合征）、膈神经、迷走神经、舌下神经。</li>
+  </ul>
+
+  <h2 id="s6-2"><span class="no">6.2</span>颈部肿块：四八三七 <span class="freq b">B</span></h2>
+  <p><span class="tag g">简答</span><span class="tag">选择题</span></p>
+  <p class="lead"><b>一句话：</b>非甲状腺颈部肿块：80% 肿瘤、其中 80% 恶性、其中 80% 转移癌、其中 80% 来源于头颈；病程 7 天→炎症、7 周～7 月→肿瘤、7 年→先天。</p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="n">80%</div><div class="t">非甲状腺肿块为肿瘤</div></div>
+    <div class="kpi"><div class="n">80%</div><div class="t">肿瘤中为恶性</div></div>
+    <div class="kpi"><div class="n">80%</div><div class="t">恶性中为转移癌</div></div>
+    <div class="kpi"><div class="n">80%</div><div class="t">转移癌来自头颈</div></div>
+  </div>
+
+  <table class="t mid">
+    <thead><tr><th style="width:16%">病程</th><th>倾向</th><th style="width:34%">代表</th></tr></thead>
+    <tbody>
+      <tr><td><strong>7 天</strong></td><td>炎症性</td><td>急性淋巴结炎、颈深部感染、Bezold 脓肿</td></tr>
+      <tr><td><strong>7 周～7 月</strong></td><td>肿瘤性</td><td>转移癌、淋巴瘤、涎腺肿瘤、甲状腺癌</td></tr>
+      <tr><td><strong>7 年</strong></td><td>先天性</td><td>甲状舌管囊肿、鳃裂囊肿/瘘、囊状水瘤</td></tr>
+    </tbody>
+  </table>
+
+  <div class="keybox">
+    <span class="label">诊断路径</span>
+    <p>病史（年龄、病程、伴随症状）→ 触诊（部位、大小、质地、活动度、搏动、压痛）→ 鼻咽喉/口腔/甲状腺专科检查 → 超声/CT/MRI → <b>细针穿刺细胞学或组织活检（确诊）</b>。成年男性无痛性、质硬、固定的颈淋巴结，先找<em>鼻咽/喉/下咽/口腔</em>原发灶。</p>
+  </div>
+
+  <h2 id="s6-3"><span class="no">6.3</span>先天性病变与良性肿瘤</h2>
+  <p><span class="tag y">名解</span><span class="tag">选择题</span></p>
+
+  <table class="t small">
+    <thead><tr><th style="width:20%">疾病</th><th style="width:26%">题眼</th><th>处理/记忆</th></tr></thead>
+    <tbody>
+      <tr><td><strong>甲状舌管囊肿</strong></td><td><b>颈前正中</b>、舌骨附近；随吞咽/伸舌上下移动；可有瘘管。</td><td>Sistrunk 手术（囊肿 + 瘘管 + 舌骨中段）。</td></tr>
+      <tr><td><strong>鳃裂囊肿/瘘</strong></td><td>颈侧、胸锁乳突肌前缘；<b>第二鳃裂</b>最多；可反复感染、耳内流脓（第一鳃裂）。</td><td>完整切除瘘管；感染期先引流。</td></tr>
+      <tr><td><strong>囊状水瘤</strong></td><td>多为<em>淋巴管瘤</em>；儿童；颈后三角；柔软、<b>透光试验阳性</b>。</td><td>手术切除/硬化治疗。</td></tr>
+      <tr><td><strong>颈动脉体瘤</strong></td><td>颈总动脉分叉处；化学感受器肿瘤；<b>可左右移动、不能上下移动</b>；有搏动/血管杂音。</td><td>DSA/CTA 评估；手术或放疗；Shamblin 分型。</td></tr>
+      <tr><td><strong>神经鞘瘤</strong></td><td>颈侧、生长慢、孤立、活动度好；可沿神经走行；CT/MRI。</td><td>手术切除，注意神经保护。</td></tr>
+      <tr><td><strong>急性淋巴结炎</strong></td><td>儿童/青年；红肿热痛、压痛、发热；可有原发感染灶。</td><td>抗感染；形成脓肿→切开。</td></tr>
+      <tr><td><strong>颈淋巴结结核</strong></td><td>无痛、质韧、多个、串珠状；可干酪样坏死/冷脓肿；结核中毒症状。</td><td>抗结核；冷脓肿穿刺抽脓，不做切开引流。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exambox">
+    <span class="label">真题回放</span>
+    <p class="q"><b>2017 5+3 简答：</b>颈部肿块的 4 个 80% 和 3 个 7。</p>
+    <p class="q"><b>2025-2026 五年制 单选：</b>10 岁儿童颈前正中舌骨区球形肿物，随吞咽上下移动——<b>甲状舌管囊肿</b>；鳃裂瘘管最常见——<b>第二鳃裂瘘</b>。</p>
+    <p class="q"><b>2019 五年制 单选：</b>颈部肿块的确诊有赖于——<b>细胞学及组织学检查</b>。</p>
+  </div>
+
+  <div class="mnemonic">
+    <span class="label">颈科收口三句话</span>
+    <p class="big">7 天炎症、7 月肿瘤、7 年先天；正中随吞咽→甲状舌管；侧方透光→囊状水瘤；颈动脉分叉搏动→颈动脉体瘤。</p>
+  </div>
+  <div class="endmark">本篇完</div>
+</section>
+
+<!-- ==================== 第七篇 考前冲刺 ==================== -->
+<section class="chapter ch7" id="ch7">
+  <div class="chapter-head">
+    <div class="num">07</div>
+    <div class="txt">
+      <div class="kicker">LAST MILE · 考前冲刺</div>
+      <h1 style="string-set: chapter '考前冲刺';">考前冲刺</h1>
+      <p class="sub">名解 28 条、问答 16 题、案例 6 类、数字一页纸；考前只看这一章。</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    这一章不是“新知识”，而是把前面六章压缩成<strong>可默写的最小闭环</strong>。时间不够时，按顺序：<b>7.1 名解 → 7.2 问答 → 7.3 案例 → 7.4 数字 → 7.5 最后 24 小时</b>。
+  </div>
+
+  <h2 id="s7-1"><span class="no">7.1</span>必背名解 28 条</h2>
+  <table class="t small">
+    <thead><tr><th style="width:5%">#</th><th style="width:19%">名解</th><th>一句话答案（先背加粗词）</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td><strong>危险三角区</strong></td><td>鼻根至两侧口角的三角区；面部静脉<em>无瓣膜</em>，感染可逆行至<em>海绵窦</em>。</td></tr>
+      <tr><td class="c">2</td><td><strong>利特尔区（Little 区）</strong></td><td>鼻中隔前下部黏膜下血管丛，由颈内、颈外动脉分支吻合而成；<em>鼻出血最常见部位</em>。</td></tr>
+      <tr><td class="c">3</td><td><strong>中鼻甲基板</strong></td><td>中鼻甲后部附着由前后位转向外侧冠状位，<em>分隔前、后组筛窦</em>；鼻内镜手术标志。</td></tr>
+      <tr><td class="c">4</td><td><strong>窦口鼻道复合体（OMC）</strong></td><td>以<em>筛漏斗</em>为中心，包括中鼻甲、钩突、筛泡、半月裂及额窦、前组筛窦、上颌窦开口；异常→鼻窦炎，FESS 核心。</td></tr>
+      <tr><td class="c">5</td><td><strong>Ohngren 线</strong></td><td>下颌角至同侧内眦的假想平面，将上颌窦分为前下、后上两区；后上区预后差。</td></tr>
+      <tr><td class="c">6</td><td><strong>腺样体面容</strong></td><td>长期张口呼吸→上颌骨变长、腭骨高拱、牙列不齐、上切牙突出、唇厚、表情缺乏。</td></tr>
+      <tr><td class="c">7</td><td><strong>咽峡</strong></td><td>悬雍垂和软腭游离缘、舌背、两侧腭舌弓与腭咽弓共同构成的环形狭窄；口腔与口咽分界。</td></tr>
+      <tr><td class="c">8</td><td><strong>咽淋巴环</strong></td><td>内环：腺样体、咽鼓管扁桃体、腭扁桃体、舌扁桃体、咽侧索、咽后壁淋巴滤泡；外环：咽后、下颌下、颏下、颈深上淋巴结。</td></tr>
+      <tr><td class="c">9</td><td><strong>咽隐窝</strong></td><td>咽鼓管圆枕后上方的凹陷，上邻<em>破裂孔</em>；<em>鼻咽癌</em>好发部位。</td></tr>
+      <tr><td class="c">10</td><td><strong>鼻咽纤维血管瘤</strong></td><td>鼻咽部最常见良性肿瘤；10～25 岁男性；致密结缔组织 + 弹性纤维 + 丰富血管；<em>禁活检</em>。</td></tr>
+      <tr><td class="c">11</td><td><strong>OSAHS</strong></td><td>睡眠时上气道塌陷阻塞引起的呼吸暂停/低通气，伴打鼾、低氧、白天嗜睡；PSG 诊断。</td></tr>
+      <tr><td class="c">12</td><td><strong>声门裂</strong></td><td>两侧声带之间的裂隙，是喉腔最狭窄处。</td></tr>
+      <tr><td class="c">13</td><td><strong>喉阻塞</strong></td><td>喉部或其邻近病变导致喉腔狭窄/阻塞，引起<em>吸气性呼吸困难</em>为主的综合征。</td></tr>
+      <tr><td class="c">14</td><td><strong>四凹征</strong></td><td>吸气时胸骨上窝、锁骨上窝、肋间隙、剑突下/上腹部凹陷；喉阻塞体征。</td></tr>
+      <tr><td class="c">15</td><td><strong>喉返神经</strong></td><td>迷走神经分支；左绕主动脉弓、右绕锁骨下动脉；支配除环甲肌外所有喉内肌。</td></tr>
+      <tr><td class="c">16</td><td><strong>卡哈切迹</strong></td><td>耳硬化中期，纯音测听骨导在 0.5～2kHz（尤 2kHz）下降，气导正常/下降，呈 V 形。</td></tr>
+      <tr><td class="c">17</td><td><strong>耳硬化</strong></td><td>骨迷路密质骨灶性疏松→镫骨底板活动受限→进行性传导性聋；镫骨手术为主。</td></tr>
+      <tr><td class="c">18</td><td><strong>梅尼埃病</strong></td><td>特发性膜迷路积水；发作性旋转性眩晕、波动性低频感音神经性聋、耳鸣、耳胀。</td></tr>
+      <tr><td class="c">19</td><td><strong>突发性聋</strong></td><td>72 小时内突然发生的、原因不明的感音神经性听力损失，至少相邻 3 个频率下降 ≥30dB。</td></tr>
+      <tr><td class="c">20</td><td><strong>BPPV</strong></td><td>体位诱发的短暂（数秒～1 分钟）眩晕，伴眼震；无耳蜗症状；Dix-Hallpike 阳性。</td></tr>
+      <tr><td class="c">21</td><td><strong>Bezold 脓肿</strong></td><td>乳突尖内侧骨壁穿破，脓液入<em>胸锁乳突肌深面</em>形成的颈侧脓肿。</td></tr>
+      <tr><td class="c">22</td><td><strong>胶耳</strong></td><td>分泌性中耳炎中耳积液极黏稠，呈灰白/棕黄色，含大量蛋白质。</td></tr>
+      <tr><td class="c">23</td><td><strong>分泌性中耳炎</strong></td><td>以传导性聋 + 鼓室积液 + 鼓膜完整为特征的中耳非化脓性炎症；咽鼓管功能障碍为基本病因。</td></tr>
+      <tr><td class="c">24</td><td><strong>颈动脉三角</strong></td><td>胸锁乳突肌前缘、二腹肌后腹、肩胛舌骨肌上腹围成的三角；内含颈动脉分叉、颈内静脉、迷走神经。</td></tr>
+      <tr><td class="c">25</td><td><strong>咽旁间隙</strong></td><td>咽后间隙两侧的潜在间隙，茎突将其分为前、后隙；后隙含颈内动静脉、IX～XII 脑神经、交感干。</td></tr>
+      <tr><td class="c">26</td><td><strong>咽后间隙</strong></td><td>颊咽筋膜与椎前筋膜之间，上起颅底、下至上纵隔；婴幼儿淋巴结化脓→咽后脓肿。</td></tr>
+      <tr><td class="c">27</td><td><strong>海绵窦血栓性静脉炎</strong></td><td>鼻疖/鼻窦炎经无瓣膜静脉逆行入海绵窦；寒战高热、头痛、眼睑结膜水肿、眼球突出固定、视盘水肿。</td></tr>
+      <tr><td class="c">28</td><td><strong>眶尖综合征</strong></td><td>Ⅱ、Ⅲ、Ⅳ、Ⅴ₁、Ⅵ 脑神经受累：视力下降、眼肌麻痹、上睑下垂、眼球突出、疼痛。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s7-2"><span class="no">7.2</span>必背问答 16 题（只列得分点）</h2>
+  <table class="t small">
+    <thead><tr><th style="width:5%">#</th><th style="width:24%">题目</th><th>得分点（写到这些就够）</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td><strong>OMC 的组成及意义</strong></td><td>以筛漏斗为中心；中鼻甲、钩突、筛泡、半月裂；额窦、前组筛窦、上颌窦自然开口；通气引流障碍→鼻窦炎；FESS 开放此处。</td></tr>
+      <tr><td class="c">2</td><td><strong>鼻出血的病因与治疗</strong></td><td>局部（外伤、炎症、鼻中隔、肿瘤、异物）+ 全身（高血压、血液病、发热、肝肾病、营养、内分泌、遗传性毛细血管扩张）；治疗：一般/局部（指压、收敛、烧灼、前后鼻孔填塞 48～72h、内镜、结扎/栓塞）/全身。</td></tr>
+      <tr><td class="c">3</td><td><strong>鼻源性眶内、颅内并发症</strong></td><td>眶内 5 类；颅内 5 类；筛窦炎最常见；径路（骨壁、解剖通道、静脉）；眶尖综合征、海绵窦血栓。</td></tr>
+      <tr><td class="c">4</td><td><strong>鼻窦分组与窦口</strong></td><td>前组：额、前筛、上颌→中鼻道；后组：后筛→上鼻道，蝶→蝶筛隐窝；上颌窦口最高、引流最差。</td></tr>
+      <tr><td class="c">5</td><td><strong>扁桃体切除术适应证/禁忌证</strong></td><td>适应证 5 条（反复发作/扁周脓肿、肥大、病灶、良性肿瘤、白喉带菌）；禁忌 6 条（急性炎症、血液病、严重全身病、传染病流行、月经/妊娠、免疫缺陷）；术后出血 24h/5～6d。</td></tr>
+      <tr><td class="c">6</td><td><strong>鼻咽癌临床表现、诊断、治疗</strong></td><td>咽隐窝/EBV/低分化鳞癌；回吸涕血、耳闷/OME、颈淋巴结 60%、V/VI 等脑神经、远处转移；鼻咽镜+活检确诊；EBV、MRI；首选放疗。</td></tr>
+      <tr><td class="c">7</td><td><strong>喉阻塞分度与处理</strong></td><td>四度表格（安静/活动/缺氧/处理）；Ⅰ对因、Ⅱ备切、Ⅲ切、Ⅳ立即切/环甲膜。</td></tr>
+      <tr><td class="c">8</td><td><strong>气管切开适应证/并发症</strong></td><td>三/四度喉阻塞、下呼吸道分泌物潴留、预防性、长期通气、颈部外伤；3～4 环；皮下气肿、纵隔气肿、气胸、出血、拔管困难。</td></tr>
+      <tr><td class="c">9</td><td><strong>耳源性颅内外并发症</strong></td><td>三条途径；颅内 5 类（硬膜外/下、脑膜炎、脑脓肿、乙状窦血栓）；颅外（Bezold、迷路炎、面瘫、耳后脓肿）；胆脂瘤最常见。</td></tr>
+      <tr><td class="c">10</td><td><strong>急性化脓性中耳炎感染途径</strong></td><td>咽鼓管（最常见；婴幼儿短宽平）；外耳道-鼓膜；血行（少见）。</td></tr>
+      <tr><td class="c">11</td><td><strong>分泌性中耳炎表现与治疗</strong></td><td>传导性聋、自听增强、耳闷、耳鸣；鼓膜内陷/琥珀色/液平；B 型；先保守 3 个月，穿刺/切开/置管，腺样体切除，成人单侧查鼻咽。</td></tr>
+      <tr><td class="c">12</td><td><strong>梅尼埃诊断依据与治疗</strong></td><td>≥2 次旋转性眩晕 20min～12h；波动性低频 SNHL；耳鸣/耳胀；排除其他；低盐、前庭抑制、倍他司汀、鼓室注药、手术。</td></tr>
+      <tr><td class="c">13</td><td><strong>喉癌分型及表现</strong></td><td>声门型 60%（声嘶早、转移少）；声门上型 30%（异物感、颈转移早）；声门下型（晚期）；活检；手术+放疗。</td></tr>
+      <tr><td class="c">14</td><td><strong>食管四狭窄</strong></td><td>入口 16cm（环咽肌，最窄）；主动脉弓 23cm；左主支气管 27cm；膈 40cm；入口异物最常见。</td></tr>
+      <tr><td class="c">15</td><td><strong>气管异物分期与表现</strong></td><td>吸入期、安静期、炎症期、并发症期；气管拍击音；支气管→肺气肿/肺不张；右主支气管粗短直；支气管镜。</td></tr>
+      <tr><td class="c">16</td><td><strong>颈部肿块“四八三七”</strong></td><td>非甲状腺肿块 80% 肿瘤、80% 恶性、80% 转移、80% 来自头颈；7 天炎症、7 周～7 月肿瘤、7 年先天。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s7-3"><span class="no">7.3</span>案例模板 6 类</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>① 急性会厌炎 / 喉阻塞</h4>
+        <p><b>题眼：</b>高热 + 剧咽痛 + 吞咽困难 + 含物音 + 吸气性喘鸣。</p>
+        <p><b>诊断：</b>急性会厌炎（伴喉阻塞 X 度）。<b>依据：</b>起病急、高热、会厌充血水肿如球、三凹征。<b>检查：</b>喉镜（勿强行压舌）、颈部侧位片、血气。<b>治疗：</b>气道（插管/气切）+ 足量抗生素 + 激素 + 雾化；无效/Ⅳ度立即气切或环甲膜切开。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>② 鼻咽癌</h4>
+        <p><b>题眼：</b>回吸涕血 + 单侧耳闷/OME + 颈深上淋巴结 + 咽隐窝肿物。</p>
+        <p><b>诊断：</b>鼻咽癌。<b>依据：</b>典型症状 + 鼻咽镜所见。<b>检查：</b>鼻咽活检（确诊）、EBV、MRI/CT、胸腹影像。<b>治疗：</b>放疗为主；中晚期同步放化疗；残留/复发手术。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>③ 慢性化脓性中耳炎 / 胆脂瘤 + 并发症</h4>
+        <p><b>题眼：</b>长期流脓、恶臭、松弛部穿孔、豆渣样物、头痛高热、面瘫、颈侧脓肿。</p>
+        <p><b>诊断：</b>慢性化脓性中耳炎（胆脂瘤型）并耳源性并发症（如 Bezold 脓肿/脑脓肿）。<b>检查：</b>耳镜、纯音、颞骨 CT、颅脑 MRI/增强、血培养、腰穿（必要时）。<b>治疗：</b>足量抗生素 + 降颅压（脑脓肿）+ 乳突根治/病灶清除 + 脓肿引流。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>④ 喉癌</h4>
+        <p><b>题眼：</b>40 岁以上、吸烟、进行性声嘶/咽异物感、喉镜菜花样肿物、声带固定。</p>
+        <p><b>诊断：</b>喉癌（声门型/声门上型）。<b>依据：</b>病史 + 喉镜。<b>检查：</b>活检（确诊）、CT/MRI、颈部淋巴结评估。<b>治疗：</b>早期部分切除/激光/放疗；中晚期手术（部分/全切）+ 颈清扫 + 术后放疗。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="mini">
+        <h4>⑤ 小儿 OSAHS / 腺样体扁桃体肥大</h4>
+        <p><b>题眼：</b>儿童打鼾、张口呼吸、憋气、扁桃体肥大、腺样体堵塞后鼻孔、鼓膜内陷。</p>
+        <p><b>诊断：</b>小儿 OSAHS；扁桃体肥大；腺样体肥大；分泌性中耳炎。<b>检查：</b>PSG、鼻咽侧位片/鼻咽镜、纯音+导抗。<b>治疗：</b>中重度→腺样体+扁桃体切除；OME→鼓膜穿刺/置管；轻症保守 1～3 个月。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mini">
+        <h4>⑥ 鼻出血</h4>
+        <p><b>题眼：</b>高血压/外伤/血液病 + 单侧或双侧出血 + 血流不止。</p>
+        <p><b>诊断：</b>鼻出血（部位/原因待查）。<b>依据：</b>出血史、血压、鼻腔检查。<b>检查：</b>血常规、凝血、血压、鼻内镜。</p>
+        <p><b>治疗：</b>ABC、镇静、血压；前/后鼻孔填塞、内镜电凝；必要时血管结扎/栓塞；病因治疗。</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="s7-4"><span class="no">7.4</span>数字与时间清单</h2>
+  <table class="t small">
+    <thead><tr><th style="width:28%">项目</th><th>数字/时间</th></tr></thead>
+    <tbody>
+      <tr><td>鼻周期</td><td><b>2～7 小时</b></td></tr>
+      <tr><td>鼻骨骨折复位</td><td>尽早；肿胀明显者 1 周后，<b>不超过 2 周</b></td></tr>
+      <tr><td>鼻出血填塞物取出</td><td><b>48～72 小时</b></td></tr>
+      <tr><td>慢性鼻窦炎诊断病程</td><td><b>≥12 周</b></td></tr>
+      <tr><td>扁桃体周脓肿</td><td>急性扁桃体炎后 <b>3～4 天</b></td></tr>
+      <tr><td>扁桃体切除时机</td><td>急性炎症消退后 <b>2～3 周</b></td></tr>
+      <tr><td>扁桃体术后出血</td><td>原发 <b>24h 内</b>；继发 <b>5～6 天</b></td></tr>
+      <tr><td>分泌性中耳炎保守</td><td><b>3 个月</b></td></tr>
+      <tr><td>慢性化脓性中耳炎</td><td>病程 <b>&gt;8 周</b></td></tr>
+      <tr><td>脑脊液鼻漏保守</td><td><b>4 周</b>；不愈手术</td></tr>
+      <tr><td>卡哈切迹</td><td><b>0.5～2kHz</b>，2kHz 最明显</td></tr>
+      <tr><td>噪声性聋</td><td><b>4000Hz</b> V 形切迹</td></tr>
+      <tr><td>食管四狭窄</td><td><b>16 / 23 / 27 / 40 cm</b></td></tr>
+      <tr><td>食管腐蚀伤瘢痕狭窄</td><td>伤后 <b>3～4 周</b></td></tr>
+      <tr><td>OSAHS 呼吸暂停</td><td><b>≥10 秒</b>；AHI ≥5；轻 5～15、中 15～30、重 &gt;30</td></tr>
+      <tr><td>气管切开</td><td><b>第 3～4 气管环</b>；不切第 1、不低于第 5</td></tr>
+      <tr><td>梅尼埃眩晕时长</td><td><b>20min～12h</b>；≥2 次</td></tr>
+      <tr><td>BPPV 眩晕时长</td><td><b>数秒～1 分钟</b></td></tr>
+      <tr><td>小儿急性喉炎年龄</td><td><b>6 个月～3 岁</b></td></tr>
+      <tr><td>鼻咽纤维血管瘤年龄</td><td><b>10～25 岁</b>男性</td></tr>
+      <tr><td>鼻咽癌颈淋巴结首发</td><td><b>约 60%</b></td></tr>
+      <tr><td>喉癌</td><td>鳞癌 <b>约 90%+</b>；声门型 <b>60%</b>、声门上型 <b>30%</b>、声门下型 <b>约 6%</b></td></tr>
+      <tr><td>外耳道/咽鼓管</td><td>外耳道 <b>2.5～3.5cm</b>；咽鼓管 <b>3.5cm</b>（外 1/3 骨、内 2/3 软骨）</td></tr>
+      <tr><td>听神经瘤</td><td>ABR <b>V 波</b>异常；MRI 增强最敏感</td></tr>
+    </tbody>
+  </table>
+
+  <div class="closing">
+    <div class="closing-in">
+      <h2 id="s7-5"><span class="no">7.5</span>最后 24 小时：只看这一页</h2>
+      <div class="keybox">
+    <span class="label">考前默写 10 句</span>
+    <p>① OMC 以筛漏斗为中心，前组鼻窦开口于中鼻道。<br>② 鼻出血前 Little、后 Woodruff，填塞 48～72h。<br>③ 筛窦炎最易引起眶内/颅内并发症。<br>④ 扁桃体切除五适六禁，术后 24h/5～6d 出血。<br>⑤ 鼻咽癌：咽隐窝、EBV、低分化鳞癌、60% 颈淋巴结、首选放疗。<br>⑥ 喉阻塞四度：安静无/安静有/缺氧烦/极度衰；Ⅰ不切、Ⅱ备、Ⅲ切、Ⅳ急。<br>⑦ 喉癌：声门 60% 声嘶早，声门上 30% 转移早，活检确诊。<br>⑧ 分泌性中耳炎 B 型，先保守 3 个月；成人单侧查鼻咽。<br>⑨ 耳源性并发症：胆脂瘤最多，颅内五类 + 颅外 Bezold/迷路炎/面瘫。<br>⑩ 食管入口 16cm 最窄；右主支气管粗短直；酸灼伤不用碳酸氢钠。</p>
+  </div>
+  <div class="warnbox">
+    <span class="label">进考场前 3 件事</span>
+    <p>① 把“诊断依据”写成<b>病史 + 症状 + 体征 + 辅助检查</b>四行；② 每个问答至少<b>5 个编号点</b>；③ 不会的题先写<b>定义/病因/治疗原则</b>，不留空白。</p>
+  </div>
+      <div class="closing-sign">— 提纲至此 · 剩下的交给睡眠和手感 —</div>
+    </div>
+  </div>
+  <div class="endmark">本篇完</div>
+</section>
+
+<!-- ==================== 附录 ==================== -->
+<section class="chapter" id="app">
+  <div class="chapter-head" style="border-color:#7b8a93;">
+    <div class="num" style="color:#7b8a93;font-size:40pt;">A</div>
+    <div class="txt">
+      <div class="kicker">APPENDIX · SOURCES & NOTES</div>
+      <h1 style="font-size:23pt; string-set: chapter '附录：真题来源与说明';">附录：真题来源与说明</h1>
+      <p class="sub">把“依据”和“口径差异”说清楚，比多背一道题更重要。</p>
+    </div>
+  </div>
+
+  <h3><span class="dot"></span>本提纲依据的材料</h3>
+  <ul>
+    <li><b>历年真题：</b>2025-2026 五年制 A 卷；2022 5+3；2021 5+3 / 五年制 / 五年制影像；2020 5+3 / 五年制影像；2019 五年制 / 5+3 / 五年制影像；2018 五年制 / 5+3；2017 五年制 / 5+3 / 儿科；2016 五年制；2015 五年制 / 5+3；2014 七年制；2013 五年制 / 七年制 / 麻醉；2012 五年制 / 七年制；2011 五年制 / 七年制；2010 五年制 / 七年制。</li>
+    <li><b>复习提纲/笔记：</b>《耳鼻咽喉头颈外科学》第 9 版页码（据《历年考题汇编》标注）；戴春峰《耳鼻喉科学笔记》；庄言《耳鼻喉复习笔记》；《耳鼻咽喉头颈外科学复习资料》及其 Kelvin 修改版；《耳鼻咽喉头颈外科学》白皮书（扫描版，用于核对练习题与章节结构）。</li>
+    <li><b>关于图片：</b>原始材料中没有适合直接引用的高清解剖插图（白皮书为扫描页，Word 内图片为版式底纹）。本提纲中的 5 幅图均按文字重绘为示意图，已在图注标明，不冒充原书图。</li>
+  </ul>
+
+  <h3><span class="dot"></span>考频口径</h3>
+  <p>“考频”优先采用《历年考题汇编》中已标注的次数，并补充 2019—2026 年新卷的主观题；同一考点在同一套卷中多次出现只计 1 次；仅出现在选择题回忆中的考点不计入数字，只在正文标“选择题高频”。因此表中数字是<strong>量级/保守下限</strong>，用于排优先级，不是押题。2023、2024 年未见于所给材料，未强行补数。</p>
+
+  <h3><span class="dot"></span>需要知道的四处“口径差异”</h3>
+  <table class="t small">
+    <thead><tr><th style="width:26%">问题</th><th>本提纲写法</th><th style="width:31%">说明</th></tr></thead>
+    <tbody>
+      <tr><td><strong>食管第 1 狭窄距离</strong></td><td>按 <b>16cm</b> 写</td><td>部分旧版教材写 15cm；本校题库与笔记多用 16cm，考试按 16cm 答。</td></tr>
+      <tr><td><strong>喉癌“声嘶多久”</strong></td><td>持续 <b>&gt;4 周</b></td><td>部分教材/笔记写 2 周；若老师课件明确 2 周，按课件。关键是“40 岁以上 + 持续声嘶 + 喉镜”。</td></tr>
+      <tr><td><strong>2019 五年制“前后筛窦标志”</strong></td><td>理解按<b>中鼻甲基板</b></td><td>原卷答案给 E（筛前动脉），但解剖上分隔前、后筛窦的是中鼻甲基板；原卷有争议，考试如遇原题可按原卷，理解按中鼻甲基板。</td></tr>
+      <tr><td><strong>脑脊液鼻漏葡萄糖</strong></td><td><b>&gt;1.65 mmol/L</b>（约 1.7）</td><td>不同资料写 1.65 或 1.7，临床意义相同；β₂-转铁蛋白更特异。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="mnemonic">
+    <span class="label">最后提醒</span>
+    <p>这份提纲是“排序器”，不是“替代教材”。遇到学校课件与本书不一致，<b>以老师课件/所用教材为准</b>；把差异点直接在旁边批注，比反复纠结更省时间。</p>
+  </div>
+  <div class="endmark">全文完</div>
+</section>
+
+</div>
+<script id="backnavScript">
+(function(){
+  var nav=document.getElementById('backnav');
+  if(!nav) return;
+  var btn=document.getElementById('backnavBtn');
+  function closeGroups(){
+    nav.querySelectorAll('.bn-group.open').forEach(function(g){ g.classList.remove('open'); });
+    nav.querySelectorAll('.bn-caret').forEach(function(c){ c.setAttribute('aria-expanded','false'); });
+  }
+  function setOpen(o){
+    nav.classList.toggle('open', o);
+    btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    if(!o) closeGroups();
+  }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); setOpen(!nav.classList.contains('open')); });
+  document.addEventListener('click', function(e){ if(!nav.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      if(nav.contains(document.activeElement)) document.activeElement.blur();
+      setOpen(false);
+    }
+  });
+  nav.querySelectorAll('.bn-caret').forEach(function(c){
+    c.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var g=c.closest('.bn-group');
+      var o=g.classList.toggle('open');
+      c.setAttribute('aria-expanded', o ? 'true' : 'false');
+      if(!o){
+        g.querySelectorAll('.bn-group.open').forEach(function(x){ x.classList.remove('open'); });
+        g.querySelectorAll('.bn-caret').forEach(function(x){ x.setAttribute('aria-expanded','false'); });
+      }
+    });
+  });
+  var back=nav.querySelector('[data-back]');
+  if(back) back.addEventListener('click', function(e){
+    if(window.history.length>1){ e.preventDefault(); window.history.back(); }
+  });
+  var here=''; try{ here=decodeURIComponent(location.pathname); }catch(e){ here=location.pathname; }
+  nav.querySelectorAll('a[href]').forEach(function(a){
+    try{ if(decodeURIComponent(new URL(a.href).pathname)===here){ a.classList.add('is-cur'); a.setAttribute('aria-current','page'); } }catch(e){}
+  });
+})();
+</script>
+
+<script id="fitScript">
+(function(){
+  var book=document.querySelector('.book');
+  if(!book) return;
+  var mq=window.matchMedia('(max-width: 860px)');
+  function fit(){
+    if(!mq.matches){ book.style.transform=''; book.style.marginBottom=''; book.style.width=''; return; }
+    book.style.width='210mm';
+    var k=Math.min(1, (document.documentElement.clientWidth - 8) / book.offsetWidth);
+    book.style.transformOrigin='top left';
+    book.style.transform='scale('+k.toFixed(4)+')';
+    book.style.marginBottom=(-(1-k)*book.offsetHeight).toFixed(0)+'px';
+  }
+  window.addEventListener('resize', fit);
+  if(mq.addEventListener) mq.addEventListener('change', fit); else if(mq.addListener) mq.addListener(fit);
+  window.addEventListener('beforeprint', function(){ book.style.transform=''; book.style.marginBottom=''; });
+  fit();
+})();
+</script>
+</body>
+</html>
