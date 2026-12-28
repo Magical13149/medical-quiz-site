@@ -5,7 +5,7 @@
 <script>(function(){try{var t=localStorage.getItem("wk-outline-theme");if(t==="light"||t==="eye"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>umikaaaa · 提纲</title>
+<title>宁雨昔 · 我的提纲</title>
 <style>
 
   :root{--bg:#f3f5f8;--panel:#fff;--ink:#17202b;--muted:#637084;--line:#e3e8f0;--brand:#2563eb;--shadow:0 1px 2px rgba(16,32,64,.05),0 14px 36px rgba(16,32,64,.08)}
@@ -23,11 +23,20 @@
   .note{color:var(--muted);font-size:12.5px;margin-top:20px}
   .note a{color:var(--brand);text-decoration:none}
 
-  .empty{margin-top:26px;background:var(--panel);border:1px dashed var(--line);border-radius:18px;padding:52px 20px;text-align:center;box-shadow:var(--shadow)}
-  .empty-icon{font-size:36px;line-height:1;margin-bottom:12px}
-  .empty h2{font-size:19px;margin:0 0 6px}
-  .empty p{color:var(--muted);font-size:14px;margin:0 auto 20px;max-width:440px}
-  @media (max-width:480px){.toprow{margin-bottom:20px}.empty{padding:38px 16px}}
+  .sec-head{display:flex;align-items:baseline;gap:8px;margin:26px 0 12px}
+  .sec-head h2{font-size:18px;margin:0}
+  .sec-head span{color:var(--muted);font-size:12.5px}
+  .outline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .outline-card{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:17px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease}
+  .outline-card:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .outline-card:focus-visible{outline:3px solid #95b8ff;outline-offset:3px}
+  .outline-icon{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(37,99,235,.12);font-size:22px}
+  .outline-main{flex:1;min-width:0}
+  .outline-main strong{display:block;font-size:17px;line-height:1.4}
+  .outline-main small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+  .outline-arrow{color:var(--brand);font-size:18px;flex:none}
+  @media (max-width:480px){.toprow{margin-bottom:20px}.outline-card{padding:15px}}
 
   /* 配色：清爽 / 护眼 / 夜间（与精编页共用 wk-outline-theme） */
   html[data-theme="eye"]{--bg:#e6eee0;--panel:#f8fbf4;--ink:#1f2a22;--muted:#6d7c6d;--line:#d3dfca;--brand:#2f7a54;--shadow:0 1px 2px rgba(40,60,45,.05),0 8px 22px rgba(40,60,45,.06)}
@@ -47,20 +56,69 @@
 <div class="wrap">
   <div class="toprow">
     <a class="backbtn" href="../"><span aria-hidden="true">←</span> 返回提纲总目录</a>
-    <div class="top-actions"><span class="crumb">📚 提纲 / umikaaaa</span><button class="theme-btn" id="themeBtn" type="button" onclick="themeCycle()" title="切换配色（清爽 / 护眼 / 夜间）" aria-label="切换配色">护眼</button></div>
+    <div class="top-actions"><span class="crumb">📚 提纲 / 宁雨昔</span><button class="theme-btn" id="themeBtn" type="button" onclick="themeCycle()" title="切换配色（清爽 / 护眼 / 夜间）" aria-label="切换配色">护眼</button></div>
   </div>
   <header>
-    <p class="eyebrow">OUTLINE · 同学上传</p>
-    <h1>umikaaaa</h1>
-    <p class="lead">这是 umikaaaa 的提纲分区，目前还没有上传内容。</p>
+    <p class="eyebrow">OUTLINE · 宁雨昔</p>
+    <h1>宁雨昔</h1>
+    <p class="lead">宁雨昔上传的提纲。共 10 份精编笔记，点进去就能看。</p>
   </header>
-  <main class="empty" aria-label="umikaaaa 的提纲目录（暂时为空）">
-    <div class="empty-icon" aria-hidden="true">📝</div>
-    <h2>这里还没有提纲</h2>
-    <p>以后 umikaaaa 上传的提纲会放在这一区，和其他人的提纲分开。</p>
-    <a class="backbtn" href="../"><span aria-hidden="true">←</span> 返回提纲总目录</a>
-  </main>
-  <p class="note">想刷题？回 <a href="../../">题库总目录</a>。</p>
+  <section aria-label="宁雨昔的提纲">
+    <div class="sec-head"><h2>精编提纲</h2><span>10 份</span></div>
+    <div class="outline-grid">
+      <a class="outline-card" href="./儿科学-精编.html">
+        <span class="outline-icon" aria-hidden="true">👶</span>
+        <span class="outline-main"><strong>儿科学</strong><small>精编</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./耳鼻喉科学-精编.html">
+        <span class="outline-icon" aria-hidden="true">👂</span>
+        <span class="outline-main"><strong>耳鼻喉科学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./妇产科学-精编.html">
+        <span class="outline-icon" aria-hidden="true">🤰</span>
+        <span class="outline-main"><strong>妇产科学</strong><small>精编</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./核医学-精编.html">
+        <span class="outline-icon" aria-hidden="true">☢️</span>
+        <span class="outline-main"><strong>核医学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./精神病学-期末冲刺复习提纲（精简背诵版）.html">
+        <span class="outline-icon" aria-hidden="true">🧠</span>
+        <span class="outline-main"><strong>精神病学 · 期末冲刺复习提纲</strong><small>精简背诵版 · 115 考点＋考频＋大题模板</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./精神病学-精编.html">
+        <span class="outline-icon" aria-hidden="true">🧠</span>
+        <span class="outline-main"><strong>精神病学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./内科学-精编（完整版）.html">
+        <span class="outline-icon" aria-hidden="true">🩺</span>
+        <span class="outline-main"><strong>内科学</strong><small>精编笔记 · 完整版</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./皮肤性病学-精编.html">
+        <span class="outline-icon" aria-hidden="true">🧴</span>
+        <span class="outline-main"><strong>皮肤性病学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./外科学-精编.html">
+        <span class="outline-icon" aria-hidden="true">🩹</span>
+        <span class="outline-main"><strong>外科学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="outline-card" href="./眼科学-精编.html">
+        <span class="outline-icon" aria-hidden="true">👁️</span>
+        <span class="outline-main"><strong>眼科学</strong><small>精编笔记</small></span>
+        <span class="outline-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+  <p class="note">想刷题？回 <a href="../../">题库总目录</a>。其他同学上传的提纲在提纲总目录的另外分区。</p>
 </div>
 
 <script>
