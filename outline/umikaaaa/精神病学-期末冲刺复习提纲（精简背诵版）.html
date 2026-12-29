@@ -790,6 +790,141 @@ section[role="cover"]{ page: cover; }
   body.has-rail { display: block !important; }
 }
 </style>
+
+<style id="enhStyle">
+/* ============================================================
+   学习增强层：检索浮层 / 收藏 / 移动端小节条（打印隐藏）
+   ============================================================ */
+.enh-topbtn{
+  font-family: inherit; display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 11px; border: 1px solid var(--line, #d9e4e6); border-radius: 10px;
+  background: var(--panel, #fffefb); color: var(--ink, #17324a);
+  font-size: 13px; font-weight: 600; line-height: 1.3; cursor: pointer;
+  white-space: nowrap; text-decoration: none; -webkit-print-color-adjust: exact;
+}
+.enh-topbtn:hover{ border-color: var(--brand, #1f7b74); color: var(--brand, #1f7b74); }
+
+.rl-tools{ display: flex; align-items: center; gap: 8px; padding: 0 12px 8px; }
+.rl-favbtn{
+  font-family: inherit; display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid #d9e4e6; background: #fffefb; color: #3d515c;
+  border-radius: 7px; padding: 4px 9px; font-size: 11.5px; font-weight: 600;
+  line-height: 1.5; cursor: pointer; white-space: nowrap;
+}
+.rl-favbtn b{ font-weight: 800; color: #1f7b74; }
+.rl-favbtn:hover{ border-color: #1f7b74; color: #1f7b74; }
+.rl-favbtn[aria-pressed="true"]{ background: #1f7b74; border-color: #1f7b74; color: #fff; }
+.rl-favbtn[aria-pressed="true"] b{ color: #ffe08a; }
+.rl-tip{ font-size: 10.5px; line-height: 1.3; color: #8a9aa3; }
+
+.r-sec .r-star{
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 5px; font-size: 12px; line-height: 1;
+  color: #a9b7bd; opacity: .55; cursor: pointer; transition: opacity .15s, color .15s;
+}
+.r-sec:hover .r-star{ opacity: 1; }
+.r-sec .r-star:hover{ color: #d59a45; }
+.r-sec.is-fav .r-star{ color: #e0a32e; opacity: 1; }
+.rl-nav.fav-only .r-sec:not(.is-fav){ display: none; }
+.rl-nav.fav-only .r-chap:not(.has-fav){ display: none; }
+
+/* 检索浮层 */
+.enh-mask{
+  position: fixed; inset: 0; z-index: 190; background: rgba(10, 22, 30, .38);
+  opacity: 0; pointer-events: none; transition: opacity .18s;
+}
+.enh-mask.on{ opacity: 1; pointer-events: auto; }
+.enh-panel{
+  display: none; position: fixed; z-index: 200; left: 50%; transform: translateX(-50%);
+  top: calc(var(--rail-top, 50px) + 14px); width: min(760px, 92vw);
+  max-height: min(76vh, 760px); flex-direction: column;
+  background: var(--panel, #fffefb); color: var(--ink, #22333d);
+  border: 1px solid var(--line, #d9e4e6); border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(10, 22, 30, .32); overflow: hidden; text-align: left;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  -webkit-print-color-adjust: exact;
+}
+.enh-panel.on{ display: flex; }
+.enh-head{
+  display: flex; align-items: center; gap: 8px; padding: 12px 14px;
+  border-bottom: 1px solid var(--line, #e1e9eb); flex: 0 0 auto;
+}
+.enh-head input{
+  flex: 1 1 auto; min-width: 0; font-family: inherit; font-size: 15px; line-height: 1.4;
+  padding: 9px 12px; border: 1px solid var(--line, #cfdbde); border-radius: 9px;
+  background: #fff; color: #22333d; outline: none;
+}
+.enh-head input:focus{ border-color: #1f7b74; box-shadow: 0 0 0 3px rgba(31, 123, 116, .14); }
+.enh-close{
+  flex: 0 0 auto; font-family: inherit; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--line, #d9e4e6); background: var(--panel, #fffefb);
+  color: var(--muted, #5c707a); border-radius: 8px; padding: 7px 11px; cursor: pointer;
+}
+.enh-close:hover{ border-color: #1f7b74; color: #1f7b74; }
+.enh-hint{ flex: 0 0 auto; font-size: 11.5px; line-height: 1.5; color: var(--muted, #7d8f99); padding: 8px 16px 2px; }
+.enh-results{ flex: 1 1 auto; min-height: 0; overflow: auto; padding: 6px 8px 10px; overscroll-behavior: contain; }
+.enh-res{
+  display: block; width: 100%; text-align: left; border: 0; background: none;
+  border-radius: 9px; padding: 8px 10px; margin: 2px 0; cursor: pointer;
+  font-family: inherit; color: inherit; line-height: 1.6;
+}
+.enh-res:hover, .enh-res:focus-visible{ background: rgba(31, 123, 116, .12); outline: none; }
+.enh-res-t{ display: block; font-size: 11.5px; font-weight: 700; color: var(--brand, #1f7b74); letter-spacing: .02em; margin-bottom: 2px; }
+.enh-res-s{ display: block; font-size: 13px; color: var(--ink, #33474f); word-break: break-word; }
+.enh-res-s + .enh-res-s{ margin-top: 2px; }
+.enh-res mark, mark.enh-hit{ background: #ffe08a; color: #22333d; border-radius: 2px; padding: 0 1px; }
+mark.enh-hit.enh-first{ background: #ffd24d; box-shadow: 0 0 0 3px rgba(255, 210, 77, .4); }
+.enh-flash{ outline: 3px solid #f0b429; outline-offset: 4px; border-radius: 6px; transition: outline-color .2s; }
+
+/* 移动端横向小节条 */
+.enh-chips{ display: none; }
+@media screen and (max-width: 1179px) {
+  .enh-chips{
+    display: block; position: sticky; top: var(--rail-top, 50px); z-index: 88;
+    background: var(--panel, #f7fbfa); border-bottom: 1px solid var(--line, #dfe8ea);
+    -webkit-print-color-adjust: exact;
+  }
+  .enh-chips-in{
+    display: flex; gap: 6px; overflow-x: auto; padding: 7px 10px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
+  }
+  .enh-chips-in::-webkit-scrollbar{ display: none; }
+  .enh-chip{
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 999px; border: 1px solid #dbe7e8;
+    background: #fffefb; color: #2f4450; font-size: 11.5px; font-weight: 600;
+    line-height: 1.5; text-decoration: none; white-space: nowrap;
+    font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  }
+  .enh-chip i{ font-style: normal; font-size: 10px; opacity: .78; }
+  .enh-chip.ch{ background: #17324a; border-color: #17324a; color: #fff; }
+  .enh-chip.ch i{ color: #e8b06b; opacity: 1; }
+  .enh-chip.active{ background: #1f7b74; border-color: #1f7b74; color: #fff; }
+  .enh-chip.active i{ color: #d7efec; opacity: 1; }
+}
+
+@media screen and (max-width: 600px) {
+  .sb-tip{ display: none !important; }
+  .enh-panel{
+    left: 0; top: 0; transform: none; width: 100vw; height: 100vh;
+    max-height: none; border-radius: 0; border: 0;
+  }
+  .enh-head{ padding: 10px 12px; }
+  .enh-hint{ padding: 6px 14px 2px; }
+}
+
+/* 桌面耳鼻喉：正文流式加宽后字号略放大，阅读更省力 */
+@media screen and (min-width: 1180px) {
+  body.has-rail .chapter p, body.has-rail .chapter li{ font-size: 11.1pt; }
+}
+
+@media print {
+  .enh-topbtn, .rl-tools, .r-star, .enh-panel, .enh-mask, .enh-chips{ display: none !important; }
+  mark.enh-hit{ background: none !important; color: inherit !important; box-shadow: none !important;
+    padding: 0 !important; border-radius: 0 !important; }
+  .enh-flash{ outline: none !important; }
+}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
@@ -817,7 +952,7 @@ section[role="cover"]{ page: cover; }
         <a class="bn-item" href="../../">🧭 刷题总目录</a>
       </div>
     </div>
-<div class="topbar-right"><span class="crumb">📚 提纲 / umikaaaa</span><button class="theme-btn" id="themeBtn" type="button" onclick="themeCycle()" title="切换配色（清爽 / 护眼 / 夜间）" aria-label="切换配色">护眼</button></div>
+<div class="topbar-right"><button class="enh-topbtn" id="enhOpen" type="button" title="全文检索（Ctrl+F / ⌘F）">🔍 检索</button><a class="enh-topbtn" href="./精神病学-期末冲刺复习提纲（精简背诵版）.pdf" download title="下载 PDF">⬇ PDF</a><span class="crumb">📚 提纲 / umikaaaa</span><button class="theme-btn" id="themeBtn" type="button" onclick="themeCycle()" title="切换配色（清爽 / 护眼 / 夜间）" aria-label="切换配色">护眼</button></div>
 </div></div>
 <aside class="toc-rail" id="tocRail" aria-label="章节目录">
   <div class="rl-head">
@@ -829,6 +964,7 @@ section[role="cover"]{ page: cover; }
     <input id="railSearch" type="search" placeholder="搜索考点 / 章节…" autocomplete="off" aria-label="搜索考点或章节">
     <span class="rl-hit" id="railHit" aria-live="polite"></span>
   </div>
+  <div class="rl-tools"><button class="rl-favbtn" id="railFav" type="button" aria-pressed="false"><span id="railFavLab">只看收藏</span> <b id="railFavN">0</b></button><span class="rl-tip" id="railTip"></span></div>
   <nav class="rl-nav" id="railNav" aria-label="提纲目录">
     <div class="r-chap">
       <a class="r-ch" href="#toc-1" title="使用约定（1 分钟看完）"><i>00</i><span class="cn">使用约定（1 分钟看完）</span></a>
@@ -836,16 +972,16 @@ section[role="cover"]{ page: cover; }
     <div class="r-chap">
       <a class="r-ch" href="#toc-2" title="冲刺篇一、大题必背模板（官方原文＋8 个简答模板）"><i>S1</i><span class="cn">大题必背模板（官方原文＋8 个简答模板）</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-1" title="（一）官方问答模板 1：抑郁发作的临床表现（21 级问答 1，官方原文）"><span class="t">（一）官方问答模板 1：抑郁发作的临床表现（21 级问答 1，官方原文）</span></a>
-        <a class="r-sec" href="#psec-2" title="（二）官方问答模板 2：抗精神病药物常见不良反应（21 级问答 2，官方原文）"><span class="t">（二）官方问答模板 2：抗精神病药物常见不良反应（21 级问答 2，官方原文）</span></a>
-        <a class="r-sec" href="#psec-3" title="（三）简答 1 号模板：MECT（无抽搐电休克）的适应证与禁忌证"><span class="t">（三）简答 1 号模板：MECT（无抽搐电休克）的适应证与禁忌证</span></a>
-        <a class="r-sec" href="#psec-4" title="（四）简答 2 号模板：妄想的定义和特点（6 分 / 9 分高频）"><span class="t">（四）简答 2 号模板：妄想的定义和特点（6 分 / 9 分高频）</span></a>
-        <a class="r-sec" href="#psec-5" title="（五）简答 3 号模板：抗精神病药的锥体外系反应（EPS，4 分）"><span class="t">（五）简答 3 号模板：抗精神病药的锥体外系反应（EPS，4 分）</span></a>
-        <a class="r-sec" href="#psec-6" title="（六）简答 4 号模板：谵妄（急性脑病综合征）临床表现（5 分）"><span class="t">（六）简答 4 号模板：谵妄（急性脑病综合征）临床表现（5 分）</span></a>
-        <a class="r-sec" href="#psec-7" title="（七）简答 5 号模板：躯体疾病所致精神障碍的共同特点和治疗原则"><span class="t">（七）简答 5 号模板：躯体疾病所致精神障碍的共同特点和治疗原则</span></a>
-        <a class="r-sec" href="#psec-8" title="（八）简答 6 号模板：幻觉定义、按感官分类与常见幻听 4 种（习题扫描 P7 简答原题）"><span class="t">（八）简答 6 号模板：幻觉定义、按感官分类与常见幻听 4 种（习题扫描 P7 简答原题）</span></a>
-        <a class="r-sec" href="#psec-9" title="（九）简答 7 号模板：AD 与 VD 鉴别（习题扫描 P7 简答原题）"><span class="t">（九）简答 7 号模板：AD 与 VD 鉴别（习题扫描 P7 简答原题）</span></a>
-        <a class="r-sec" href="#psec-10" title="（十）简答 8 号模板：分离性抽搐与癫痫大发作鉴别＋双相临床表现（2014 问答题）"><span class="t">（十）简答 8 号模板：分离性抽搐与癫痫大发作鉴别＋双相临床表现（2014 问答题）</span></a>
+        <a class="r-sec" href="#psec-1" title="（一）官方问答模板 1：抑郁发作的临床表现（21 级问答 1，官方原文）"><span class="t">（一）官方问答模板 1：抑郁发作的临床表现（21 级问答 1，官方原文）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-2" title="（二）官方问答模板 2：抗精神病药物常见不良反应（21 级问答 2，官方原文）"><span class="t">（二）官方问答模板 2：抗精神病药物常见不良反应（21 级问答 2，官方原文）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-3" title="（三）简答 1 号模板：MECT（无抽搐电休克）的适应证与禁忌证"><span class="t">（三）简答 1 号模板：MECT（无抽搐电休克）的适应证与禁忌证</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-4" title="（四）简答 2 号模板：妄想的定义和特点（6 分 / 9 分高频）"><span class="t">（四）简答 2 号模板：妄想的定义和特点（6 分 / 9 分高频）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-5" title="（五）简答 3 号模板：抗精神病药的锥体外系反应（EPS，4 分）"><span class="t">（五）简答 3 号模板：抗精神病药的锥体外系反应（EPS，4 分）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-6" title="（六）简答 4 号模板：谵妄（急性脑病综合征）临床表现（5 分）"><span class="t">（六）简答 4 号模板：谵妄（急性脑病综合征）临床表现（5 分）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-7" title="（七）简答 5 号模板：躯体疾病所致精神障碍的共同特点和治疗原则"><span class="t">（七）简答 5 号模板：躯体疾病所致精神障碍的共同特点和治疗原则</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-8" title="（八）简答 6 号模板：幻觉定义、按感官分类与常见幻听 4 种（习题扫描 P7 简答原题）"><span class="t">（八）简答 6 号模板：幻觉定义、按感官分类与常见幻听 4 种（习题扫描 P7 简答原题）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-9" title="（九）简答 7 号模板：AD 与 VD 鉴别（习题扫描 P7 简答原题）"><span class="t">（九）简答 7 号模板：AD 与 VD 鉴别（习题扫描 P7 简答原题）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-10" title="（十）简答 8 号模板：分离性抽搐与癫痫大发作鉴别＋双相临床表现（2014 问答题）"><span class="t">（十）简答 8 号模板：分离性抽搐与癫痫大发作鉴别＋双相临床表现（2014 问答题）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
@@ -860,206 +996,206 @@ section[role="cover"]{ page: cover; }
     <div class="r-chap">
       <a class="r-ch" href="#toc-6" title="第 01 章　绪论、病因、分类与诊断检查"><i>01</i><span class="cn">绪论、病因、分类与诊断检查</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-11" title="01.01 精神病学与精神障碍概念、分支、疾病负担"><span class="rn">01.01</span><span class="t">精神病学与精神障碍概念、分支、疾病负担</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-12" title="01.02 精神障碍病因学（遗传、神经生化、神经发育）"><span class="rn">01.02</span><span class="t">精神障碍病因学（遗传、神经生化、神经发育）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-13" title="01.03 心身疾病/心理因素相关生理障碍概念"><span class="rn">01.03</span><span class="t">心身疾病/心理因素相关生理障碍概念</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-14" title="01.04 精神障碍分类系统（ICD-10/11、DSM、CCMD-3）"><span class="rn">01.04</span><span class="t">精神障碍分类系统（ICD-10/11、DSM、CCMD-3）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-15" title="01.05 诊断原则、等级诊断与诊断标准内涵"><span class="rn">01.05</span><span class="t">诊断原则、等级诊断与诊断标准内涵</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-16" title="01.06 病史采集（现病史等）与精神状况检查内容"><span class="rn">01.06</span><span class="t">病史采集（现病史等）与精神状况检查内容</span><em class="rt rt-ok">常考</em></a>
+        <a class="r-sec" href="#psec-11" title="01.01 精神病学与精神障碍概念、分支、疾病负担"><span class="rn">01.01</span><span class="t">精神病学与精神障碍概念、分支、疾病负担</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-12" title="01.02 精神障碍病因学（遗传、神经生化、神经发育）"><span class="rn">01.02</span><span class="t">精神障碍病因学（遗传、神经生化、神经发育）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-13" title="01.03 心身疾病/心理因素相关生理障碍概念"><span class="rn">01.03</span><span class="t">心身疾病/心理因素相关生理障碍概念</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-14" title="01.04 精神障碍分类系统（ICD-10/11、DSM、CCMD-3）"><span class="rn">01.04</span><span class="t">精神障碍分类系统（ICD-10/11、DSM、CCMD-3）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-15" title="01.05 诊断原则、等级诊断与诊断标准内涵"><span class="rn">01.05</span><span class="t">诊断原则、等级诊断与诊断标准内涵</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-16" title="01.06 病史采集（现病史等）与精神状况检查内容"><span class="rn">01.06</span><span class="t">病史采集（现病史等）与精神状况检查内容</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-7" title="第 02 章　精神障碍症状学"><i>02</i><span class="cn">精神障碍症状学</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-17" title="02.14 妄想总论（定义、特点、与超价观念/强迫区别、原发性/继发性）"><span class="rn">02.14</span><span class="t">妄想总论（定义、特点、与超价观念/强迫区别、原发性/继发性）</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-18" title="02.15 常见妄想类型（被害/关系/夸大/钟情/嫉妒/物理影响/非血统/自罪/虚无等）"><span class="rn">02.15</span><span class="t">常见妄想类型（被害/关系/夸大/钟情/嫉妒/物理影响/非血统/自罪/虚无等）</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-19" title="02.16 强迫思维症状学（强迫怀疑/回忆/穷思竭虑/意向/对立/强迫计数）"><span class="rn">02.16</span><span class="t">强迫思维症状学（强迫怀疑/回忆/穷思竭虑/意向/对立/强迫计数）</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-20" title="02.02 注意障碍（注意增强/减弱/涣散/狭窄/转移/缓慢）"><span class="rn">02.02</span><span class="t">注意障碍（注意增强/减弱/涣散/狭窄/转移/缓慢）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-21" title="02.03 记忆障碍（遗忘/错构/虚构/似曾相识/记忆增强）"><span class="rn">02.03</span><span class="t">记忆障碍（遗忘/错构/虚构/似曾相识/记忆增强）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-22" title="02.07 感觉、知觉、错觉与幻觉总论（错觉产生条件与实例）"><span class="rn">02.07</span><span class="t">感觉、知觉、错觉与幻觉总论（错觉产生条件与实例）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-23" title="02.08 幻觉按感官分类与特殊幻觉（幻听/幻视/幻嗅/幻味/幻触/内脏幻觉/命令性/功能性/反射性）"><span class="rn">02.08</span><span class="t">幻觉按感官分类与特殊幻觉（幻听/幻视/幻嗅/幻味/幻触/内脏幻觉/命令性/功能性/反射性）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-24" title="02.12 思维联想速度与连贯性（奔逸/迟缓/贫乏/散漫/破裂/不连贯/插入/强制性/云集/持续言语）"><span class="rn">02.12</span><span class="t">思维联想速度与连贯性（奔逸/迟缓/贫乏/散漫/破裂/不连贯/插入/强制性/云集/持续言语）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-25" title="02.17 情感障碍性质与稳定性（高涨/低落/焦虑/恐惧/易激惹/情感不稳/脆弱/淡漠/麻木/倒错）"><span class="rn">02.17</span><span class="t">情感障碍性质与稳定性（高涨/低落/焦虑/恐惧/易激惹/情感不稳/脆弱/淡漠/麻木/倒错）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-26" title="02.20 动作行为障碍（木僵分类与特点/蜡样屈曲/违拗/刻板/模仿/作态/冲动/缄默/兴奋）"><span class="rn">02.20</span><span class="t">动作行为障碍（木僵分类与特点/蜡样屈曲/违拗/刻板/模仿/作态/冲动/缄默/兴奋）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-27" title="02.01 意识障碍与定向力障碍（嗜睡/昏睡/昏迷/朦胧、定向力）"><span class="rn">02.01</span><span class="t">意识障碍与定向力障碍（嗜睡/昏睡/昏迷/朦胧、定向力）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-28" title="02.05 智能障碍、痴呆/慢性脑病综合征与假性/童样痴呆"><span class="rn">02.05</span><span class="t">智能障碍、痴呆/慢性脑病综合征与假性/童样痴呆</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-29" title="02.10 感知综合障碍（视物变形/空间感知/非真实感/躯体变形感知）"><span class="rn">02.10</span><span class="t">感知综合障碍（视物变形/空间感知/非真实感/躯体变形感知）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-30" title="02.11 特殊幻觉体验（精神性幻觉、思维鸣响/思维化声等）"><span class="rn">02.11</span><span class="t">特殊幻觉体验（精神性幻觉、思维鸣响/思维化声等）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-31" title="02.13 思维逻辑与形式障碍（逻辑倒错/病理性象征性思维/语词新作/矛盾观念/诡辩）"><span class="rn">02.13</span><span class="t">思维逻辑与形式障碍（逻辑倒错/病理性象征性思维/语词新作/矛盾观念/诡辩）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-32" title="02.18 特殊情感体验（欣快/情感幼稚/强制性哭笑/焦虑与恐怖区别）"><span class="rn">02.18</span><span class="t">特殊情感体验（欣快/情感幼稚/强制性哭笑/焦虑与恐怖区别）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-33" title="02.19 意志障碍（增强/减退/缺乏/倒错/矛盾意向/双相矛盾）"><span class="rn">02.19</span><span class="t">意志障碍（增强/减退/缺乏/倒错/矛盾意向/双相矛盾）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-34" title="02.21 自知力障碍（概念、判断标准、临床意义）"><span class="rn">02.21</span><span class="t">自知力障碍（概念、判断标准、临床意义）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-35" title="02.23 症状学综合辨析（正常思维特征/精神病性症状归属/症状辨别等）"><span class="rn">02.23</span><span class="t">症状学综合辨析（正常思维特征/精神病性症状归属/症状辨别等）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-36" title="02.04 定向力障碍"><span class="rn">02.04</span><span class="t">定向力障碍</span><em class="rt rt-info">了解</em></a>
-        <a class="r-sec" href="#psec-37" title="02.06 感觉障碍（感觉过敏/减退/内感性不适，与内脏幻觉鉴别）"><span class="rn">02.06</span><span class="t">感觉障碍（感觉过敏/减退/内感性不适，与内脏幻觉鉴别）</span><em class="rt rt-info">了解</em></a>
-        <a class="r-sec" href="#psec-38" title="02.09 真性幻觉与假性幻觉鉴别"><span class="rn">02.09</span><span class="t">真性幻觉与假性幻觉鉴别</span><em class="rt rt-info">了解</em></a>
-        <a class="r-sec" href="#psec-39" title="02.22 常见精神症状综合征（幻觉妄想/紧张/抑郁/躁狂综合征、精神自动症等）"><span class="rn">02.22</span><span class="t">常见精神症状综合征（幻觉妄想/紧张/抑郁/躁狂综合征、精神自动症等）</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-17" title="02.14 妄想总论（定义、特点、与超价观念/强迫区别、原发性/继发性）"><span class="rn">02.14</span><span class="t">妄想总论（定义、特点、与超价观念/强迫区别、原发性/继发性）</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-18" title="02.15 常见妄想类型（被害/关系/夸大/钟情/嫉妒/物理影响/非血统/自罪/虚无等）"><span class="rn">02.15</span><span class="t">常见妄想类型（被害/关系/夸大/钟情/嫉妒/物理影响/非血统/自罪/虚无等）</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-19" title="02.16 强迫思维症状学（强迫怀疑/回忆/穷思竭虑/意向/对立/强迫计数）"><span class="rn">02.16</span><span class="t">强迫思维症状学（强迫怀疑/回忆/穷思竭虑/意向/对立/强迫计数）</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-20" title="02.02 注意障碍（注意增强/减弱/涣散/狭窄/转移/缓慢）"><span class="rn">02.02</span><span class="t">注意障碍（注意增强/减弱/涣散/狭窄/转移/缓慢）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-21" title="02.03 记忆障碍（遗忘/错构/虚构/似曾相识/记忆增强）"><span class="rn">02.03</span><span class="t">记忆障碍（遗忘/错构/虚构/似曾相识/记忆增强）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-22" title="02.07 感觉、知觉、错觉与幻觉总论（错觉产生条件与实例）"><span class="rn">02.07</span><span class="t">感觉、知觉、错觉与幻觉总论（错觉产生条件与实例）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-23" title="02.08 幻觉按感官分类与特殊幻觉（幻听/幻视/幻嗅/幻味/幻触/内脏幻觉/命令性/功能性/反射性）"><span class="rn">02.08</span><span class="t">幻觉按感官分类与特殊幻觉（幻听/幻视/幻嗅/幻味/幻触/内脏幻觉/命令性/功能性/反射性）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-24" title="02.12 思维联想速度与连贯性（奔逸/迟缓/贫乏/散漫/破裂/不连贯/插入/强制性/云集/持续言语）"><span class="rn">02.12</span><span class="t">思维联想速度与连贯性（奔逸/迟缓/贫乏/散漫/破裂/不连贯/插入/强制性/云集/持续言语）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-25" title="02.17 情感障碍性质与稳定性（高涨/低落/焦虑/恐惧/易激惹/情感不稳/脆弱/淡漠/麻木/倒错）"><span class="rn">02.17</span><span class="t">情感障碍性质与稳定性（高涨/低落/焦虑/恐惧/易激惹/情感不稳/脆弱/淡漠/麻木/倒错）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-26" title="02.20 动作行为障碍（木僵分类与特点/蜡样屈曲/违拗/刻板/模仿/作态/冲动/缄默/兴奋）"><span class="rn">02.20</span><span class="t">动作行为障碍（木僵分类与特点/蜡样屈曲/违拗/刻板/模仿/作态/冲动/缄默/兴奋）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-27" title="02.01 意识障碍与定向力障碍（嗜睡/昏睡/昏迷/朦胧、定向力）"><span class="rn">02.01</span><span class="t">意识障碍与定向力障碍（嗜睡/昏睡/昏迷/朦胧、定向力）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-28" title="02.05 智能障碍、痴呆/慢性脑病综合征与假性/童样痴呆"><span class="rn">02.05</span><span class="t">智能障碍、痴呆/慢性脑病综合征与假性/童样痴呆</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-29" title="02.10 感知综合障碍（视物变形/空间感知/非真实感/躯体变形感知）"><span class="rn">02.10</span><span class="t">感知综合障碍（视物变形/空间感知/非真实感/躯体变形感知）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-30" title="02.11 特殊幻觉体验（精神性幻觉、思维鸣响/思维化声等）"><span class="rn">02.11</span><span class="t">特殊幻觉体验（精神性幻觉、思维鸣响/思维化声等）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-31" title="02.13 思维逻辑与形式障碍（逻辑倒错/病理性象征性思维/语词新作/矛盾观念/诡辩）"><span class="rn">02.13</span><span class="t">思维逻辑与形式障碍（逻辑倒错/病理性象征性思维/语词新作/矛盾观念/诡辩）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-32" title="02.18 特殊情感体验（欣快/情感幼稚/强制性哭笑/焦虑与恐怖区别）"><span class="rn">02.18</span><span class="t">特殊情感体验（欣快/情感幼稚/强制性哭笑/焦虑与恐怖区别）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-33" title="02.19 意志障碍（增强/减退/缺乏/倒错/矛盾意向/双相矛盾）"><span class="rn">02.19</span><span class="t">意志障碍（增强/减退/缺乏/倒错/矛盾意向/双相矛盾）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-34" title="02.21 自知力障碍（概念、判断标准、临床意义）"><span class="rn">02.21</span><span class="t">自知力障碍（概念、判断标准、临床意义）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-35" title="02.23 症状学综合辨析（正常思维特征/精神病性症状归属/症状辨别等）"><span class="rn">02.23</span><span class="t">症状学综合辨析（正常思维特征/精神病性症状归属/症状辨别等）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-36" title="02.04 定向力障碍"><span class="rn">02.04</span><span class="t">定向力障碍</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-37" title="02.06 感觉障碍（感觉过敏/减退/内感性不适，与内脏幻觉鉴别）"><span class="rn">02.06</span><span class="t">感觉障碍（感觉过敏/减退/内感性不适，与内脏幻觉鉴别）</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-38" title="02.09 真性幻觉与假性幻觉鉴别"><span class="rn">02.09</span><span class="t">真性幻觉与假性幻觉鉴别</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-39" title="02.22 常见精神症状综合征（幻觉妄想/紧张/抑郁/躁狂综合征、精神自动症等）"><span class="rn">02.22</span><span class="t">常见精神症状综合征（幻觉妄想/紧张/抑郁/躁狂综合征、精神自动症等）</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-8" title="第 03 章　器质性精神障碍（神经认知障碍与躯体疾病所致精神障碍）"><i>03</i><span class="cn">器质性精神障碍（神经认知障碍与躯体疾病所致精神障碍）</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-40" title="03.01 谵妄（急性脑病综合征）定义、病因、临床表现"><span class="rn">03.01</span><span class="t">谵妄（急性脑病综合征）定义、病因、临床表现</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-41" title="03.03 遗忘综合征（Korsakoff综合征）临床与治疗"><span class="rn">03.03</span><span class="t">遗忘综合征（Korsakoff综合征）临床与治疗</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-42" title="03.02 谵妄治疗原则（病因、支持、药物选择）"><span class="rn">03.02</span><span class="t">谵妄治疗原则（病因、支持、药物选择）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-43" title="03.04 阿尔茨海默病（AD）病因、病理、分期与临床表现、诊断鉴别"><span class="rn">03.04</span><span class="t">阿尔茨海默病（AD）病因、病理、分期与临床表现、诊断鉴别</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-44" title="03.06 其它脑器质性/感染/癫痫所致精神障碍与神经认知障碍"><span class="rn">03.06</span><span class="t">其它脑器质性/感染/癫痫所致精神障碍与神经认知障碍</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-45" title="03.07 躯体疾病所致精神障碍（共同特点、治疗原则、特定躯体病）"><span class="rn">03.07</span><span class="t">躯体疾病所致精神障碍（共同特点、治疗原则、特定躯体病）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-46" title="03.05 血管性神经认知障碍（血管性痴呆VaD）特点与鉴别"><span class="rn">03.05</span><span class="t">血管性神经认知障碍（血管性痴呆VaD）特点与鉴别</span><em class="rt rt-info">了解</em></a>
-        <a class="r-sec" href="#psec-47" title="03.08 脑血管病/卒中后精神症状（抑郁等）与常见并发"><span class="rn">03.08</span><span class="t">脑血管病/卒中后精神症状（抑郁等）与常见并发</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-40" title="03.01 谵妄（急性脑病综合征）定义、病因、临床表现"><span class="rn">03.01</span><span class="t">谵妄（急性脑病综合征）定义、病因、临床表现</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-41" title="03.03 遗忘综合征（Korsakoff综合征）临床与治疗"><span class="rn">03.03</span><span class="t">遗忘综合征（Korsakoff综合征）临床与治疗</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-42" title="03.02 谵妄治疗原则（病因、支持、药物选择）"><span class="rn">03.02</span><span class="t">谵妄治疗原则（病因、支持、药物选择）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-43" title="03.04 阿尔茨海默病（AD）病因、病理、分期与临床表现、诊断鉴别"><span class="rn">03.04</span><span class="t">阿尔茨海默病（AD）病因、病理、分期与临床表现、诊断鉴别</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-44" title="03.06 其它脑器质性/感染/癫痫所致精神障碍与神经认知障碍"><span class="rn">03.06</span><span class="t">其它脑器质性/感染/癫痫所致精神障碍与神经认知障碍</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-45" title="03.07 躯体疾病所致精神障碍（共同特点、治疗原则、特定躯体病）"><span class="rn">03.07</span><span class="t">躯体疾病所致精神障碍（共同特点、治疗原则、特定躯体病）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-46" title="03.05 血管性神经认知障碍（血管性痴呆VaD）特点与鉴别"><span class="rn">03.05</span><span class="t">血管性神经认知障碍（血管性痴呆VaD）特点与鉴别</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-47" title="03.08 脑血管病/卒中后精神症状（抑郁等）与常见并发"><span class="rn">03.08</span><span class="t">脑血管病/卒中后精神症状（抑郁等）与常见并发</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-9" title="第 04 章　精神活性物质所致障碍"><i>04</i><span class="cn">精神活性物质所致障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-48" title="04.01 精神活性物质基本概念（毒品/依赖/耐受/戒断/滥用/分类）"><span class="rn">04.01</span><span class="t">精神活性物质基本概念（毒品/依赖/耐受/戒断/滥用/分类）</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-49" title="04.02 阿片类物质（海洛因/吗啡等）中毒、戒断表现与治疗、纳洛酮/美沙酮/纳屈酮"><span class="rn">04.02</span><span class="t">阿片类物质（海洛因/吗啡等）中毒、戒断表现与治疗、纳洛酮/美沙酮/纳屈酮</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-50" title="04.04 酒精戒断反应（单纯戒断、震颤谵妄、酒精性幻觉症、癫痫发作）"><span class="rn">04.04</span><span class="t">酒精戒断反应（单纯戒断、震颤谵妄、酒精性幻觉症、癫痫发作）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-51" title="04.08 中枢兴奋剂（苯丙胺/冰毒/摇头丸/可卡因）与氯胺酮、其它成瘾物质"><span class="rn">04.08</span><span class="t">中枢兴奋剂（苯丙胺/冰毒/摇头丸/可卡因）与氯胺酮、其它成瘾物质</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-52" title="04.05 慢性酒精中毒所致脑病/人格改变（与Korsakoff交叉）"><span class="rn">04.05</span><span class="t">慢性酒精中毒所致脑病/人格改变（与Korsakoff交叉）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-53" title="04.06 酒依赖/酒精中毒治疗（苯二氮卓、纠正水电解质、酒增敏药双硫仑、纳曲酮、戒酒硫）"><span class="rn">04.06</span><span class="t">酒依赖/酒精中毒治疗（苯二氮卓、纠正水电解质、酒增敏药双硫仑、纳曲酮、戒酒硫）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-54" title="04.03 酒精急性中毒、酒依赖与慢性酒精中毒临床表现"><span class="rn">04.03</span><span class="t">酒精急性中毒、酒依赖与慢性酒精中毒临床表现</span><em class="rt rt-info">了解</em></a>
-        <a class="r-sec" href="#psec-55" title="04.07 镇静催眠药/巴比妥/苯二氮卓类依赖与戒断"><span class="rn">04.07</span><span class="t">镇静催眠药/巴比妥/苯二氮卓类依赖与戒断</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-48" title="04.01 精神活性物质基本概念（毒品/依赖/耐受/戒断/滥用/分类）"><span class="rn">04.01</span><span class="t">精神活性物质基本概念（毒品/依赖/耐受/戒断/滥用/分类）</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-49" title="04.02 阿片类物质（海洛因/吗啡等）中毒、戒断表现与治疗、纳洛酮/美沙酮/纳屈酮"><span class="rn">04.02</span><span class="t">阿片类物质（海洛因/吗啡等）中毒、戒断表现与治疗、纳洛酮/美沙酮/纳屈酮</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-50" title="04.04 酒精戒断反应（单纯戒断、震颤谵妄、酒精性幻觉症、癫痫发作）"><span class="rn">04.04</span><span class="t">酒精戒断反应（单纯戒断、震颤谵妄、酒精性幻觉症、癫痫发作）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-51" title="04.08 中枢兴奋剂（苯丙胺/冰毒/摇头丸/可卡因）与氯胺酮、其它成瘾物质"><span class="rn">04.08</span><span class="t">中枢兴奋剂（苯丙胺/冰毒/摇头丸/可卡因）与氯胺酮、其它成瘾物质</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-52" title="04.05 慢性酒精中毒所致脑病/人格改变（与Korsakoff交叉）"><span class="rn">04.05</span><span class="t">慢性酒精中毒所致脑病/人格改变（与Korsakoff交叉）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-53" title="04.06 酒依赖/酒精中毒治疗（苯二氮卓、纠正水电解质、酒增敏药双硫仑、纳曲酮、戒酒硫）"><span class="rn">04.06</span><span class="t">酒依赖/酒精中毒治疗（苯二氮卓、纠正水电解质、酒增敏药双硫仑、纳曲酮、戒酒硫）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-54" title="04.03 酒精急性中毒、酒依赖与慢性酒精中毒临床表现"><span class="rn">04.03</span><span class="t">酒精急性中毒、酒依赖与慢性酒精中毒临床表现</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-55" title="04.07 镇静催眠药/巴比妥/苯二氮卓类依赖与戒断"><span class="rn">04.07</span><span class="t">镇静催眠药/巴比妥/苯二氮卓类依赖与戒断</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-10" title="第 05 章　精神分裂症及其他精神病性障碍"><i>05</i><span class="cn">精神分裂症及其他精神病性障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-56" title="05.02 精神分裂症临床表现与特征性症状（Schneider症状/思维形式/阴性阳性症状/情感/意志/认知）"><span class="rn">05.02</span><span class="t">精神分裂症临床表现与特征性症状（Schneider症状/思维形式/阴性阳性症状/情感/意志/认知）</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-57" title="05.01 精神分裂症概述、流行病学与病因假说（遗传/多巴胺等）"><span class="rn">05.01</span><span class="t">精神分裂症概述、流行病学与病因假说（遗传/多巴胺等）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-58" title="05.03 精神分裂症传统亚型（偏执型/青春型/紧张型/单纯型/残留型/未分化型）及DSM-5维度变化"><span class="rn">05.03</span><span class="t">精神分裂症传统亚型（偏执型/青春型/紧张型/单纯型/残留型/未分化型）及DSM-5维度变化</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-59" title="05.05 精神分裂症药物治疗原则、疗程、选药（氯氮平难治性、利培酮/奥氮平等）与维持"><span class="rn">05.05</span><span class="t">精神分裂症药物治疗原则、疗程、选药（氯氮平难治性、利培酮/奥氮平等）与维持</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-60" title="05.07 偏执性精神障碍/妄想障碍、急性短暂性精神病性障碍"><span class="rn">05.07</span><span class="t">偏执性精神障碍/妄想障碍、急性短暂性精神病性障碍</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-61" title="05.04 精神分裂症诊断要点、病程标准（≥1月）与鉴别、预后"><span class="rn">05.04</span><span class="t">精神分裂症诊断要点、病程标准（≥1月）与鉴别、预后</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-62" title="05.06 精神分裂症心理社会康复/电休克/综合干预"><span class="rn">05.06</span><span class="t">精神分裂症心理社会康复/电休克/综合干预</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-63" title="05.08 分裂情感性障碍"><span class="rn">05.08</span><span class="t">分裂情感性障碍</span><em class="rt rt-ok">常考</em></a>
+        <a class="r-sec" href="#psec-56" title="05.02 精神分裂症临床表现与特征性症状（Schneider症状/思维形式/阴性阳性症状/情感/意志/认知）"><span class="rn">05.02</span><span class="t">精神分裂症临床表现与特征性症状（Schneider症状/思维形式/阴性阳性症状/情感/意志/认知）</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-57" title="05.01 精神分裂症概述、流行病学与病因假说（遗传/多巴胺等）"><span class="rn">05.01</span><span class="t">精神分裂症概述、流行病学与病因假说（遗传/多巴胺等）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-58" title="05.03 精神分裂症传统亚型（偏执型/青春型/紧张型/单纯型/残留型/未分化型）及DSM-5维度变化"><span class="rn">05.03</span><span class="t">精神分裂症传统亚型（偏执型/青春型/紧张型/单纯型/残留型/未分化型）及DSM-5维度变化</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-59" title="05.05 精神分裂症药物治疗原则、疗程、选药（氯氮平难治性、利培酮/奥氮平等）与维持"><span class="rn">05.05</span><span class="t">精神分裂症药物治疗原则、疗程、选药（氯氮平难治性、利培酮/奥氮平等）与维持</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-60" title="05.07 偏执性精神障碍/妄想障碍、急性短暂性精神病性障碍"><span class="rn">05.07</span><span class="t">偏执性精神障碍/妄想障碍、急性短暂性精神病性障碍</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-61" title="05.04 精神分裂症诊断要点、病程标准（≥1月）与鉴别、预后"><span class="rn">05.04</span><span class="t">精神分裂症诊断要点、病程标准（≥1月）与鉴别、预后</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-62" title="05.06 精神分裂症心理社会康复/电休克/综合干预"><span class="rn">05.06</span><span class="t">精神分裂症心理社会康复/电休克/综合干预</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-63" title="05.08 分裂情感性障碍"><span class="rn">05.08</span><span class="t">分裂情感性障碍</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-11" title="第 06 章　抑郁障碍"><i>06</i><span class="cn">抑郁障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-64" title="06.01 抑郁发作临床表现（三低/核心症状/心理症状群/躯体症状群/晨重夜轻）"><span class="rn">06.01</span><span class="t">抑郁发作临床表现（三低/核心症状/心理症状群/躯体症状群/晨重夜轻）</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-65" title="06.05 抗抑郁药临床应用选择（SSRI/SNRI/NaSSA/安非他酮/米氮平/曲唑酮等选药与联合）"><span class="rn">06.05</span><span class="t">抗抑郁药临床应用选择（SSRI/SNRI/NaSSA/安非他酮/米氮平/曲唑酮等选药与联合）</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-66" title="06.02 抑郁特殊临床类型（精神病性抑郁/非典型/不典型抑郁、激越、隐匿性抑郁、恶劣心境）"><span class="rn">06.02</span><span class="t">抑郁特殊临床类型（精神病性抑郁/非典型/不典型抑郁、激越、隐匿性抑郁、恶劣心境）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-67" title="06.03 抑郁障碍诊断要点、病程（≥2周）、鉴别与预后复发"><span class="rn">06.03</span><span class="t">抑郁障碍诊断要点、病程（≥2周）、鉴别与预后复发</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-68" title="06.04 抑郁障碍治疗原则、分期治疗（急性/巩固/维持）与目标、心理/联合治疗"><span class="rn">06.04</span><span class="t">抑郁障碍治疗原则、分期治疗（急性/巩固/维持）与目标、心理/联合治疗</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-69" title="06.06 三环类/四环类与MAOI抗抑郁药（丙咪嗪/阿米替林/氯米帕明/多塞平/马普替林）不良反应与禁忌"><span class="rn">06.06</span><span class="t">三环类/四环类与MAOI抗抑郁药（丙咪嗪/阿米替林/氯米帕明/多塞平/马普替林）不良反应与禁忌</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-64" title="06.01 抑郁发作临床表现（三低/核心症状/心理症状群/躯体症状群/晨重夜轻）"><span class="rn">06.01</span><span class="t">抑郁发作临床表现（三低/核心症状/心理症状群/躯体症状群/晨重夜轻）</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-65" title="06.05 抗抑郁药临床应用选择（SSRI/SNRI/NaSSA/安非他酮/米氮平/曲唑酮等选药与联合）"><span class="rn">06.05</span><span class="t">抗抑郁药临床应用选择（SSRI/SNRI/NaSSA/安非他酮/米氮平/曲唑酮等选药与联合）</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-66" title="06.02 抑郁特殊临床类型（精神病性抑郁/非典型/不典型抑郁、激越、隐匿性抑郁、恶劣心境）"><span class="rn">06.02</span><span class="t">抑郁特殊临床类型（精神病性抑郁/非典型/不典型抑郁、激越、隐匿性抑郁、恶劣心境）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-67" title="06.03 抑郁障碍诊断要点、病程（≥2周）、鉴别与预后复发"><span class="rn">06.03</span><span class="t">抑郁障碍诊断要点、病程（≥2周）、鉴别与预后复发</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-68" title="06.04 抑郁障碍治疗原则、分期治疗（急性/巩固/维持）与目标、心理/联合治疗"><span class="rn">06.04</span><span class="t">抑郁障碍治疗原则、分期治疗（急性/巩固/维持）与目标、心理/联合治疗</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-69" title="06.06 三环类/四环类与MAOI抗抑郁药（丙咪嗪/阿米替林/氯米帕明/多塞平/马普替林）不良反应与禁忌"><span class="rn">06.06</span><span class="t">三环类/四环类与MAOI抗抑郁药（丙咪嗪/阿米替林/氯米帕明/多塞平/马普替林）不良反应与禁忌</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-12" title="第 07 章　双相及相关障碍"><i>07</i><span class="cn">双相及相关障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-70" title="07.04 双相障碍治疗原则（心境稳定剂、锂盐、丙戊酸盐、卡马西平、拉莫三嗪，慎用抗抑郁药）"><span class="rn">07.04</span><span class="t">双相障碍治疗原则（心境稳定剂、锂盐、丙戊酸盐、卡马西平、拉莫三嗪，慎用抗抑郁药）</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-71" title="07.01 躁狂/轻躁狂发作及双相障碍临床表现（三高与破坏性）"><span class="rn">07.01</span><span class="t">躁狂/轻躁狂发作及双相障碍临床表现（三高与破坏性）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-72" title="07.02 躁狂/轻躁狂诊断病程标准（ICD-10轻躁狂≥4天）与混合发作"><span class="rn">07.02</span><span class="t">躁狂/轻躁狂诊断病程标准（ICD-10轻躁狂≥4天）与混合发作</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-73" title="07.03 双相障碍分型（双相Ⅰ/Ⅱ）、病程、快速循环与流行病学"><span class="rn">07.03</span><span class="t">双相障碍分型（双相Ⅰ/Ⅱ）、病程、快速循环与流行病学</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-74" title="07.05 环性心境障碍"><span class="rn">07.05</span><span class="t">环性心境障碍</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-70" title="07.04 双相障碍治疗原则（心境稳定剂、锂盐、丙戊酸盐、卡马西平、拉莫三嗪，慎用抗抑郁药）"><span class="rn">07.04</span><span class="t">双相障碍治疗原则（心境稳定剂、锂盐、丙戊酸盐、卡马西平、拉莫三嗪，慎用抗抑郁药）</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-71" title="07.01 躁狂/轻躁狂发作及双相障碍临床表现（三高与破坏性）"><span class="rn">07.01</span><span class="t">躁狂/轻躁狂发作及双相障碍临床表现（三高与破坏性）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-72" title="07.02 躁狂/轻躁狂诊断病程标准（ICD-10轻躁狂≥4天）与混合发作"><span class="rn">07.02</span><span class="t">躁狂/轻躁狂诊断病程标准（ICD-10轻躁狂≥4天）与混合发作</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-73" title="07.03 双相障碍分型（双相Ⅰ/Ⅱ）、病程、快速循环与流行病学"><span class="rn">07.03</span><span class="t">双相障碍分型（双相Ⅰ/Ⅱ）、病程、快速循环与流行病学</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-74" title="07.05 环性心境障碍"><span class="rn">07.05</span><span class="t">环性心境障碍</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-13" title="第 08 章　焦虑与恐惧相关障碍"><i>08</i><span class="cn">焦虑与恐惧相关障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-75" title="08.02 惊恐障碍/惊恐发作（急性焦虑）表现、预期焦虑、回避与鉴别治疗"><span class="rn">08.02</span><span class="t">惊恐障碍/惊恐发作（急性焦虑）表现、预期焦虑、回避与鉴别治疗</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-76" title="08.03 场所恐惧障碍（广场恐惧症）"><span class="rn">08.03</span><span class="t">场所恐惧障碍（广场恐惧症）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-77" title="08.06 焦虑/恐怖症状学共性与神经症总论（病程标准、范畴、鉴别）"><span class="rn">08.06</span><span class="t">焦虑/恐怖症状学共性与神经症总论（病程标准、范畴、鉴别）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-78" title="08.01 广泛性焦虑障碍（GAD）表现、诊断与治疗"><span class="rn">08.01</span><span class="t">广泛性焦虑障碍（GAD）表现、诊断与治疗</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-79" title="08.04 社交恐惧障碍（社交焦虑障碍）"><span class="rn">08.04</span><span class="t">社交恐惧障碍（社交焦虑障碍）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-80" title="08.05 特定恐惧障碍（特殊/单一恐惧）与治疗（暴露）"><span class="rn">08.05</span><span class="t">特定恐惧障碍（特殊/单一恐惧）与治疗（暴露）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-81" title="08.07 分离性焦虑障碍（成人/儿童）"><span class="rn">08.07</span><span class="t">分离性焦虑障碍（成人/儿童）</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-75" title="08.02 惊恐障碍/惊恐发作（急性焦虑）表现、预期焦虑、回避与鉴别治疗"><span class="rn">08.02</span><span class="t">惊恐障碍/惊恐发作（急性焦虑）表现、预期焦虑、回避与鉴别治疗</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-76" title="08.03 场所恐惧障碍（广场恐惧症）"><span class="rn">08.03</span><span class="t">场所恐惧障碍（广场恐惧症）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-77" title="08.06 焦虑/恐怖症状学共性与神经症总论（病程标准、范畴、鉴别）"><span class="rn">08.06</span><span class="t">焦虑/恐怖症状学共性与神经症总论（病程标准、范畴、鉴别）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-78" title="08.01 广泛性焦虑障碍（GAD）表现、诊断与治疗"><span class="rn">08.01</span><span class="t">广泛性焦虑障碍（GAD）表现、诊断与治疗</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-79" title="08.04 社交恐惧障碍（社交焦虑障碍）"><span class="rn">08.04</span><span class="t">社交恐惧障碍（社交焦虑障碍）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-80" title="08.05 特定恐惧障碍（特殊/单一恐惧）与治疗（暴露）"><span class="rn">08.05</span><span class="t">特定恐惧障碍（特殊/单一恐惧）与治疗（暴露）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-81" title="08.07 分离性焦虑障碍（成人/儿童）"><span class="rn">08.07</span><span class="t">分离性焦虑障碍（成人/儿童）</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-14" title="第 09 章　强迫及相关障碍"><i>09</i><span class="cn">强迫及相关障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-82" title="09.03 强迫症治疗（SSRI一线、氯米帕明、认知行为/暴露与反应阻止、物理治疗）"><span class="rn">09.03</span><span class="t">强迫症治疗（SSRI一线、氯米帕明、认知行为/暴露与反应阻止、物理治疗）</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-83" title="09.01 强迫症临床表现与诊断（强迫思维/行为/仪式/怀疑/洗涤/检查/计数，自知力与异己感）"><span class="rn">09.01</span><span class="t">强迫症临床表现与诊断（强迫思维/行为/仪式/怀疑/洗涤/检查/计数，自知力与异己感）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-84" title="09.02 强迫症与精分强迫症状、强迫型人格等鉴别"><span class="rn">09.02</span><span class="t">强迫症与精分强迫症状、强迫型人格等鉴别</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-85" title="09.04 躯体变形障碍、囤积障碍、拔毛癖、皮肤搔抓障碍等强迫相关障碍"><span class="rn">09.04</span><span class="t">躯体变形障碍、囤积障碍、拔毛癖、皮肤搔抓障碍等强迫相关障碍</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-82" title="09.03 强迫症治疗（SSRI一线、氯米帕明、认知行为/暴露与反应阻止、物理治疗）"><span class="rn">09.03</span><span class="t">强迫症治疗（SSRI一线、氯米帕明、认知行为/暴露与反应阻止、物理治疗）</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-83" title="09.01 强迫症临床表现与诊断（强迫思维/行为/仪式/怀疑/洗涤/检查/计数，自知力与异己感）"><span class="rn">09.01</span><span class="t">强迫症临床表现与诊断（强迫思维/行为/仪式/怀疑/洗涤/检查/计数，自知力与异己感）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-84" title="09.02 强迫症与精分强迫症状、强迫型人格等鉴别"><span class="rn">09.02</span><span class="t">强迫症与精分强迫症状、强迫型人格等鉴别</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-85" title="09.04 躯体变形障碍、囤积障碍、拔毛癖、皮肤搔抓障碍等强迫相关障碍"><span class="rn">09.04</span><span class="t">躯体变形障碍、囤积障碍、拔毛癖、皮肤搔抓障碍等强迫相关障碍</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-15" title="第 10 章　躯体形式障碍与分离（转换）障碍"><i>10</i><span class="cn">躯体形式障碍与分离（转换）障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-86" title="10.01 躯体化障碍/躯体症状障碍、躯体形式自主神经紊乱、持续性躯体形式疼痛障碍"><span class="rn">10.01</span><span class="t">躯体化障碍/躯体症状障碍、躯体形式自主神经紊乱、持续性躯体形式疼痛障碍</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-87" title="10.02 疑病障碍（疑病性神经症）"><span class="rn">10.02</span><span class="t">疑病障碍（疑病性神经症）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-88" title="10.03 神经衰弱（概念、表现、现代分类地位）"><span class="rn">10.03</span><span class="t">神经衰弱（概念、表现、现代分类地位）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-89" title="10.04 分离（转换）障碍/癔症总论、分离性遗忘/漫游/木僵/身份障碍、转换症状"><span class="rn">10.04</span><span class="t">分离（转换）障碍/癔症总论、分离性遗忘/漫游/木僵/身份障碍、转换症状</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-90" title="10.05 分离性抽搐（癔症性痉挛/假性癫痫）与癫痫大发作鉴别及治疗（暗示疗法）"><span class="rn">10.05</span><span class="t">分离性抽搐（癔症性痉挛/假性癫痫）与癫痫大发作鉴别及治疗（暗示疗法）</span><em class="rt rt-ok">常考</em></a>
+        <a class="r-sec" href="#psec-86" title="10.01 躯体化障碍/躯体症状障碍、躯体形式自主神经紊乱、持续性躯体形式疼痛障碍"><span class="rn">10.01</span><span class="t">躯体化障碍/躯体症状障碍、躯体形式自主神经紊乱、持续性躯体形式疼痛障碍</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-87" title="10.02 疑病障碍（疑病性神经症）"><span class="rn">10.02</span><span class="t">疑病障碍（疑病性神经症）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-88" title="10.03 神经衰弱（概念、表现、现代分类地位）"><span class="rn">10.03</span><span class="t">神经衰弱（概念、表现、现代分类地位）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-89" title="10.04 分离（转换）障碍/癔症总论、分离性遗忘/漫游/木僵/身份障碍、转换症状"><span class="rn">10.04</span><span class="t">分离（转换）障碍/癔症总论、分离性遗忘/漫游/木僵/身份障碍、转换症状</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-90" title="10.05 分离性抽搐（癔症性痉挛/假性癫痫）与癫痫大发作鉴别及治疗（暗示疗法）"><span class="rn">10.05</span><span class="t">分离性抽搐（癔症性痉挛/假性癫痫）与癫痫大发作鉴别及治疗（暗示疗法）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-16" title="第 11 章　应激相关障碍"><i>11</i><span class="cn">应激相关障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-91" title="11.01 急性应激障碍与应激生理心理反应（发病、病程、意识/木僵/激越）"><span class="rn">11.01</span><span class="t">急性应激障碍与应激生理心理反应（发病、病程、意识/木僵/激越）</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-92" title="11.02 创伤后应激障碍（PTSD）：三联症（再体验/回避/警觉增高）、病程≥1月、治疗"><span class="rn">11.02</span><span class="t">创伤后应激障碍（PTSD）：三联症（再体验/回避/警觉增高）、病程≥1月、治疗</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-93" title="11.03 适应障碍（生活事件后、病程、表现与鉴别）"><span class="rn">11.03</span><span class="t">适应障碍（生活事件后、病程、表现与鉴别）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-94" title="11.04 延长哀伤障碍/延长哀伤反应（≥6月、围绕逝者痛苦、回避遗物等）"><span class="rn">11.04</span><span class="t">延长哀伤障碍/延长哀伤反应（≥6月、围绕逝者痛苦、回避遗物等）</span><em class="rt rt-info">了解</em></a>
-        <a class="r-sec" href="#psec-95" title="11.05 儿童期应激相关障碍（反应性依恋障碍、去抑制型社会参与障碍、儿童忽视）"><span class="rn">11.05</span><span class="t">儿童期应激相关障碍（反应性依恋障碍、去抑制型社会参与障碍、儿童忽视）</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-91" title="11.01 急性应激障碍与应激生理心理反应（发病、病程、意识/木僵/激越）"><span class="rn">11.01</span><span class="t">急性应激障碍与应激生理心理反应（发病、病程、意识/木僵/激越）</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-92" title="11.02 创伤后应激障碍（PTSD）：三联症（再体验/回避/警觉增高）、病程≥1月、治疗"><span class="rn">11.02</span><span class="t">创伤后应激障碍（PTSD）：三联症（再体验/回避/警觉增高）、病程≥1月、治疗</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-93" title="11.03 适应障碍（生活事件后、病程、表现与鉴别）"><span class="rn">11.03</span><span class="t">适应障碍（生活事件后、病程、表现与鉴别）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-94" title="11.04 延长哀伤障碍/延长哀伤反应（≥6月、围绕逝者痛苦、回避遗物等）"><span class="rn">11.04</span><span class="t">延长哀伤障碍/延长哀伤反应（≥6月、围绕逝者痛苦、回避遗物等）</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-95" title="11.05 儿童期应激相关障碍（反应性依恋障碍、去抑制型社会参与障碍、儿童忽视）"><span class="rn">11.05</span><span class="t">儿童期应激相关障碍（反应性依恋障碍、去抑制型社会参与障碍、儿童忽视）</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-17" title="第 12 章　摄食与排泄障碍"><i>12</i><span class="cn">摄食与排泄障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-96" title="12.01 神经性厌食（主动节食、体像障碍/怕胖、BMI、闭经、治疗原则先增重/营养）"><span class="rn">12.01</span><span class="t">神经性厌食（主动节食、体像障碍/怕胖、BMI、闭经、治疗原则先增重/营养）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-97" title="12.02 神经性贪食（暴食+补偿清除行为、自我引吐、泻药、治疗）"><span class="rn">12.02</span><span class="t">神经性贪食（暴食+补偿清除行为、自我引吐、泻药、治疗）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-98" title="12.04 异食癖与排泄障碍（遗尿症、遗粪症）"><span class="rn">12.04</span><span class="t">异食癖与排泄障碍（遗尿症、遗粪症）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-99" title="12.03 暴食障碍（无规律补偿行为，与贪食鉴别）"><span class="rn">12.03</span><span class="t">暴食障碍（无规律补偿行为，与贪食鉴别）</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-96" title="12.01 神经性厌食（主动节食、体像障碍/怕胖、BMI、闭经、治疗原则先增重/营养）"><span class="rn">12.01</span><span class="t">神经性厌食（主动节食、体像障碍/怕胖、BMI、闭经、治疗原则先增重/营养）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-97" title="12.02 神经性贪食（暴食+补偿清除行为、自我引吐、泻药、治疗）"><span class="rn">12.02</span><span class="t">神经性贪食（暴食+补偿清除行为、自我引吐、泻药、治疗）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-98" title="12.04 异食癖与排泄障碍（遗尿症、遗粪症）"><span class="rn">12.04</span><span class="t">异食癖与排泄障碍（遗尿症、遗粪症）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-99" title="12.03 暴食障碍（无规律补偿行为，与贪食鉴别）"><span class="rn">12.03</span><span class="t">暴食障碍（无规律补偿行为，与贪食鉴别）</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-18" title="第 13 章　睡眠-觉醒障碍"><i>13</i><span class="cn">睡眠-觉醒障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-100" title="13.01 失眠障碍（入睡困难/早醒/易醒、觉醒期症状、病程与CBT-I/药物）"><span class="rn">13.01</span><span class="t">失眠障碍（入睡困难/早醒/易醒、觉醒期症状、病程与CBT-I/药物）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-101" title="13.04 异态睡眠（夜惊、睡行症/梦游、梦魇/RBD）：REM与非REM鉴别"><span class="rn">13.04</span><span class="t">异态睡眠（夜惊、睡行症/梦游、梦魇/RBD）：REM与非REM鉴别</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-102" title="13.02 嗜睡障碍/特发性睡眠增多/发作性睡病（概念与表现）"><span class="rn">13.02</span><span class="t">嗜睡障碍/特发性睡眠增多/发作性睡病（概念与表现）</span><em class="rt rt-info">了解</em></a>
-        <a class="r-sec" href="#psec-103" title="13.03 睡眠-觉醒节律障碍"><span class="rn">13.03</span><span class="t">睡眠-觉醒节律障碍</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-100" title="13.01 失眠障碍（入睡困难/早醒/易醒、觉醒期症状、病程与CBT-I/药物）"><span class="rn">13.01</span><span class="t">失眠障碍（入睡困难/早醒/易醒、觉醒期症状、病程与CBT-I/药物）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-101" title="13.04 异态睡眠（夜惊、睡行症/梦游、梦魇/RBD）：REM与非REM鉴别"><span class="rn">13.04</span><span class="t">异态睡眠（夜惊、睡行症/梦游、梦魇/RBD）：REM与非REM鉴别</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-102" title="13.02 嗜睡障碍/特发性睡眠增多/发作性睡病（概念与表现）"><span class="rn">13.02</span><span class="t">嗜睡障碍/特发性睡眠增多/发作性睡病（概念与表现）</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-103" title="13.03 睡眠-觉醒节律障碍"><span class="rn">13.03</span><span class="t">睡眠-觉醒节律障碍</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-19" title="第 14 章　神经发育障碍"><i>14</i><span class="cn">神经发育障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-104" title="14.02 孤独症谱系障碍/儿童孤独症（社交障碍、刻板行为、语言、康复训练首选）"><span class="rn">14.02</span><span class="t">孤独症谱系障碍/儿童孤独症（社交障碍、刻板行为、语言、康复训练首选）</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-105" title="14.04 抽动障碍（短暂性抽动、慢性运动/发声抽动、Tourette/抽动秽语综合征）与治疗用药"><span class="rn">14.04</span><span class="t">抽动障碍（短暂性抽动、慢性运动/发声抽动、Tourette/抽动秽语综合征）与治疗用药</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-106" title="14.01 智力发育障碍/精神发育迟滞（IQ分级、起病年龄、临床表现、康复训练）"><span class="rn">14.01</span><span class="t">智力发育障碍/精神发育迟滞（IQ分级、起病年龄、临床表现、康复训练）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-107" title="14.03 注意缺陷多动障碍（ADHD/儿童多动症）：核心症状、治疗（哌甲酯等）"><span class="rn">14.03</span><span class="t">注意缺陷多动障碍（ADHD/儿童多动症）：核心症状、治疗（哌甲酯等）</span><em class="rt rt-ok">常考</em></a>
+        <a class="r-sec" href="#psec-104" title="14.02 孤独症谱系障碍/儿童孤独症（社交障碍、刻板行为、语言、康复训练首选）"><span class="rn">14.02</span><span class="t">孤独症谱系障碍/儿童孤独症（社交障碍、刻板行为、语言、康复训练首选）</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-105" title="14.04 抽动障碍（短暂性抽动、慢性运动/发声抽动、Tourette/抽动秽语综合征）与治疗用药"><span class="rn">14.04</span><span class="t">抽动障碍（短暂性抽动、慢性运动/发声抽动、Tourette/抽动秽语综合征）与治疗用药</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-106" title="14.01 智力发育障碍/精神发育迟滞（IQ分级、起病年龄、临床表现、康复训练）"><span class="rn">14.01</span><span class="t">智力发育障碍/精神发育迟滞（IQ分级、起病年龄、临床表现、康复训练）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-107" title="14.03 注意缺陷多动障碍（ADHD/儿童多动症）：核心症状、治疗（哌甲酯等）"><span class="rn">14.03</span><span class="t">注意缺陷多动障碍（ADHD/儿童多动症）：核心症状、治疗（哌甲酯等）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-20" title="第 15 章　人格障碍与性心理障碍"><i>15</i><span class="cn">人格障碍与性心理障碍</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-108" title="15.02 各型人格障碍特征（偏执型/分裂样/分裂型/反社会/边缘/表演型/自恋/回避/依赖/强迫型）"><span class="rn">15.02</span><span class="t">各型人格障碍特征（偏执型/分裂样/分裂型/反社会/边缘/表演型/自恋/回避/依赖/强迫型）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-109" title="15.01 人格障碍总论（定义、起病、病程特点、分类、与精神疾病/犯罪关系）"><span class="rn">15.01</span><span class="t">人格障碍总论（定义、起病、病程特点、分类、与精神疾病/犯罪关系）</span><em class="rt rt-info">了解</em></a>
-        <a class="r-sec" href="#psec-110" title="15.03 性心理障碍（性偏好障碍：恋物/异装/露阴/摩擦/恋童/施受虐；性别焦虑/易性症；性取向辨析）"><span class="rn">15.03</span><span class="t">性心理障碍（性偏好障碍：恋物/异装/露阴/摩擦/恋童/施受虐；性别焦虑/易性症；性取向辨析）</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-108" title="15.02 各型人格障碍特征（偏执型/分裂样/分裂型/反社会/边缘/表演型/自恋/回避/依赖/强迫型）"><span class="rn">15.02</span><span class="t">各型人格障碍特征（偏执型/分裂样/分裂型/反社会/边缘/表演型/自恋/回避/依赖/强迫型）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-109" title="15.01 人格障碍总论（定义、起病、病程特点、分类、与精神疾病/犯罪关系）"><span class="rn">15.01</span><span class="t">人格障碍总论（定义、起病、病程特点、分类、与精神疾病/犯罪关系）</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-110" title="15.03 性心理障碍（性偏好障碍：恋物/异装/露阴/摩擦/恋童/施受虐；性别焦虑/易性症；性取向辨析）"><span class="rn">15.03</span><span class="t">性心理障碍（性偏好障碍：恋物/异装/露阴/摩擦/恋童/施受虐；性别焦虑/易性症；性取向辨析）</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-21" title="第 16 章　自杀与危机干预"><i>16</i><span class="cn">自杀与危机干预</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-111" title="16.01 自杀概念分类（自杀意念/未遂/成功自杀）、风险因素、预防与危机干预"><span class="rn">16.01</span><span class="t">自杀概念分类（自杀意念/未遂/成功自杀）、风险因素、预防与危机干预</span><em class="rt rt-imp">重点</em></a>
+        <a class="r-sec" href="#psec-111" title="16.01 自杀概念分类（自杀意念/未遂/成功自杀）、风险因素、预防与危机干预"><span class="rn">16.01</span><span class="t">自杀概念分类（自杀意念/未遂/成功自杀）、风险因素、预防与危机干预</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-22" title="第 17 章　躯体治疗（药物与物理治疗）"><i>17</i><span class="cn">躯体治疗（药物与物理治疗）</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-112" title="17.03 锥体外系不良反应（EPS）：类帕金森症/急性肌张力障碍/静坐不能/迟发性运动障碍（TD）表现与处理"><span class="rn">17.03</span><span class="t">锥体外系不良反应（EPS）：类帕金森症/急性肌张力障碍/静坐不能/迟发性运动障碍（TD）表现与处理</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-113" title="17.08 电痉挛治疗/无抽搐电休克（MECT/ECT）：适应证、禁忌证、疗程与不良反应"><span class="rn">17.08</span><span class="t">电痉挛治疗/无抽搐电休克（MECT/ECT）：适应证、禁忌证、疗程与不良反应</span><em class="rt rt-must">必背</em></a>
-        <a class="r-sec" href="#psec-114" title="17.01 抗精神病药概述、分类（典型/非典型、第一代/第二代）、药理机制（DA阻断/5HT-DA）"><span class="rn">17.01</span><span class="t">抗精神病药概述、分类（典型/非典型、第一代/第二代）、药理机制（DA阻断/5HT-DA）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-115" title="17.02 抗精神病药适应证与临床应用原则（联合用药、剂量、换药、疗程、禁忌）"><span class="rn">17.02</span><span class="t">抗精神病药适应证与临床应用原则（联合用药、剂量、换药、疗程、禁忌）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-116" title="17.04 恶性综合征（NMS）表现与处理"><span class="rn">17.04</span><span class="t">恶性综合征（NMS）表现与处理</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-117" title="17.05 抗精神病药其它常见不良反应（代谢体重/糖脂、泌乳素/闭经溢乳、心血管QT/低血压、抗胆碱、嗜睡、粒缺、肝肾、撤药）及氯氮平专项"><span class="rn">17.05</span><span class="t">抗精神病药其它常见不良反应（代谢体重/糖脂、泌乳素/闭经溢乳、心血管QT/低血压、抗胆碱、嗜睡、粒缺、肝肾、撤药）及氯氮平专项</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-118" title="17.06 抗抑郁药药理与常见不良反应总论（5-HT综合征、撤药反应等，具体药物选择见06章）"><span class="rn">17.06</span><span class="t">抗抑郁药药理与常见不良反应总论（5-HT综合征、撤药反应等，具体药物选择见06章）</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-119" title="17.07 苯二氮卓类/非苯二氮卓类镇静催眠抗焦虑药药理、依赖与临床使用原则"><span class="rn">17.07</span><span class="t">苯二氮卓类/非苯二氮卓类镇静催眠抗焦虑药药理、依赖与临床使用原则</span><em class="rt rt-imp">重点</em></a>
-        <a class="r-sec" href="#psec-120" title="17.09 其它物理治疗（重复经颅磁刺激rTMS、深部脑刺激、光照、精神外科等）"><span class="rn">17.09</span><span class="t">其它物理治疗（重复经颅磁刺激rTMS、深部脑刺激、光照、精神外科等）</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-112" title="17.03 锥体外系不良反应（EPS）：类帕金森症/急性肌张力障碍/静坐不能/迟发性运动障碍（TD）表现与处理"><span class="rn">17.03</span><span class="t">锥体外系不良反应（EPS）：类帕金森症/急性肌张力障碍/静坐不能/迟发性运动障碍（TD）表现与处理</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-113" title="17.08 电痉挛治疗/无抽搐电休克（MECT/ECT）：适应证、禁忌证、疗程与不良反应"><span class="rn">17.08</span><span class="t">电痉挛治疗/无抽搐电休克（MECT/ECT）：适应证、禁忌证、疗程与不良反应</span><em class="rt rt-must">必背</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-114" title="17.01 抗精神病药概述、分类（典型/非典型、第一代/第二代）、药理机制（DA阻断/5HT-DA）"><span class="rn">17.01</span><span class="t">抗精神病药概述、分类（典型/非典型、第一代/第二代）、药理机制（DA阻断/5HT-DA）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-115" title="17.02 抗精神病药适应证与临床应用原则（联合用药、剂量、换药、疗程、禁忌）"><span class="rn">17.02</span><span class="t">抗精神病药适应证与临床应用原则（联合用药、剂量、换药、疗程、禁忌）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-116" title="17.04 恶性综合征（NMS）表现与处理"><span class="rn">17.04</span><span class="t">恶性综合征（NMS）表现与处理</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-117" title="17.05 抗精神病药其它常见不良反应（代谢体重/糖脂、泌乳素/闭经溢乳、心血管QT/低血压、抗胆碱、嗜睡、粒缺、肝肾、撤药）及氯氮平专项"><span class="rn">17.05</span><span class="t">抗精神病药其它常见不良反应（代谢体重/糖脂、泌乳素/闭经溢乳、心血管QT/低血压、抗胆碱、嗜睡、粒缺、肝肾、撤药）及氯氮平专项</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-118" title="17.06 抗抑郁药药理与常见不良反应总论（5-HT综合征、撤药反应等，具体药物选择见06章）"><span class="rn">17.06</span><span class="t">抗抑郁药药理与常见不良反应总论（5-HT综合征、撤药反应等，具体药物选择见06章）</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-119" title="17.07 苯二氮卓类/非苯二氮卓类镇静催眠抗焦虑药药理、依赖与临床使用原则"><span class="rn">17.07</span><span class="t">苯二氮卓类/非苯二氮卓类镇静催眠抗焦虑药药理、依赖与临床使用原则</span><em class="rt rt-imp">重点</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-120" title="17.09 其它物理治疗（重复经颅磁刺激rTMS、深部脑刺激、光照、精神外科等）"><span class="rn">17.09</span><span class="t">其它物理治疗（重复经颅磁刺激rTMS、深部脑刺激、光照、精神外科等）</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#toc-23" title="第 18 章　心理治疗与医患关系"><i>18</i><span class="cn">心理治疗与医患关系</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#psec-121" title="18.03 行为治疗（系统脱敏、暴露疗法、冲击/满贯、厌恶疗法、强化/代币、放松训练）"><span class="rn">18.03</span><span class="t">行为治疗（系统脱敏、暴露疗法、冲击/满贯、厌恶疗法、强化/代币、放松训练）</span><em class="rt rt-ok">常考</em></a>
-        <a class="r-sec" href="#psec-122" title="18.01 精神分析/心理动力学治疗（潜意识、移情、阻抗、释梦、自由联想）"><span class="rn">18.01</span><span class="t">精神分析/心理动力学治疗（潜意识、移情、阻抗、释梦、自由联想）</span><em class="rt rt-info">了解</em></a>
-        <a class="r-sec" href="#psec-123" title="18.02 认知治疗/认知行为治疗（CBT）理论（自动思维/核心信念/认知歪曲）与操作"><span class="rn">18.02</span><span class="t">认知治疗/认知行为治疗（CBT）理论（自动思维/核心信念/认知歪曲）与操作</span><em class="rt rt-info">了解</em></a>
-        <a class="r-sec" href="#psec-124" title="18.04 支持性心理治疗、家庭治疗、团体治疗、森田疗法、催眠等其它流派"><span class="rn">18.04</span><span class="t">支持性心理治疗、家庭治疗、团体治疗、森田疗法、催眠等其它流派</span><em class="rt rt-info">了解</em></a>
-        <a class="r-sec" href="#psec-125" title="18.05 医患关系建立原则与精神科特殊沟通"><span class="rn">18.05</span><span class="t">医患关系建立原则与精神科特殊沟通</span><em class="rt rt-info">了解</em></a>
+        <a class="r-sec" href="#psec-121" title="18.03 行为治疗（系统脱敏、暴露疗法、冲击/满贯、厌恶疗法、强化/代币、放松训练）"><span class="rn">18.03</span><span class="t">行为治疗（系统脱敏、暴露疗法、冲击/满贯、厌恶疗法、强化/代币、放松训练）</span><em class="rt rt-ok">常考</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-122" title="18.01 精神分析/心理动力学治疗（潜意识、移情、阻抗、释梦、自由联想）"><span class="rn">18.01</span><span class="t">精神分析/心理动力学治疗（潜意识、移情、阻抗、释梦、自由联想）</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-123" title="18.02 认知治疗/认知行为治疗（CBT）理论（自动思维/核心信念/认知歪曲）与操作"><span class="rn">18.02</span><span class="t">认知治疗/认知行为治疗（CBT）理论（自动思维/核心信念/认知歪曲）与操作</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-124" title="18.04 支持性心理治疗、家庭治疗、团体治疗、森田疗法、催眠等其它流派"><span class="rn">18.04</span><span class="t">支持性心理治疗、家庭治疗、团体治疗、森田疗法、催眠等其它流派</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#psec-125" title="18.05 医患关系建立原则与精神科特殊沟通"><span class="rn">18.05</span><span class="t">医患关系建立原则与精神科特殊沟通</span><em class="rt rt-info">了解</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
   </nav>
@@ -2297,6 +2433,407 @@ section[role="cover"]{ page: cover; }
     window.scrollTo({top:0, behavior:'smooth'});
     if(mq.matches) close();
   });
+})();
+</script>
+
+
+<div class="enh-mask" id="enhMask"></div>
+<div class="enh-panel" id="enhPanel" role="dialog" aria-modal="true" aria-label="全文检索">
+  <div class="enh-head">
+    <input id="enhInput" type="search" placeholder="输入关键词，多个词用空格分隔…" autocomplete="off" spellcheck="false" aria-label="全文检索关键词">
+    <button class="enh-close" id="enhClose" type="button" title="关闭（Esc）">关闭</button>
+  </div>
+  <div class="enh-hint" id="enhHint">支持空格分词（需同时命中）· 回车跳转第一处 · Esc 关闭</div>
+  <div class="enh-results" id="enhResults"></div>
+</div>
+
+
+<script id="enhScript">
+(function(){
+  var root = document.querySelector('.doc-wrap, .book');
+  var rail = document.getElementById('tocRail');
+  if(!root || !rail) return;
+  var railNav = document.getElementById('railNav');
+  var panel = document.getElementById('enhPanel');
+  var mask = document.getElementById('enhMask');
+  var input = document.getElementById('enhInput');
+  var resultsBox = document.getElementById('enhResults');
+  var hint = document.getElementById('enhHint');
+  var openBtn = document.getElementById('enhOpen');
+  var closeBtn = document.getElementById('enhClose');
+
+  var FKEY = 'cram-enh-fav-v1:' + (location.pathname || 'page');
+  var favs = [];
+  try { favs = JSON.parse(localStorage.getItem(FKEY) || '[]') || []; } catch(e){ favs = []; }
+  if(!(favs instanceof Array)) favs = [];
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+  function escRe(t){ return String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function headH(){
+    var h = 0, head = document.querySelector('.sitebar, .topbar');
+    if(head && getComputedStyle(head).display !== 'none'){
+      h = head.getBoundingClientRect().height || 0;
+    }
+    return h;
+  }
+
+  /* ---------------- 检索索引 ---------------- */
+  var headings = [], seen = {};
+  Array.prototype.forEach.call(rail.querySelectorAll('a[href^="#"]'), function(a){
+    var id = a.getAttribute('href').slice(1);
+    if(!id || seen[id]) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    seen[id] = 1;
+    var title = '';
+    if(a.classList.contains('r-ch')){
+      var i = a.querySelector('i'), cn = a.querySelector('.cn');
+      title = ((i ? i.textContent.trim() : '') + ' ' + (cn ? cn.textContent.trim() : a.textContent.trim())).trim();
+    } else {
+      var rn = a.querySelector('.rn'), tt = a.querySelector('.t');
+      title = ((rn ? rn.textContent.trim() : '') + ' ' + (tt ? tt.textContent.trim() : a.textContent.trim())).trim();
+    }
+    headings.push({id: id, el: el, title: title});
+  });
+  headings.sort(function(x, y){
+    var p = x.el.compareDocumentPosition(y.el);
+    return (p & 4) ? -1 : ((p & 2) ? 1 : 0);
+  });
+
+  var ND = NodeFilter.SHOW_TEXT;
+  function acceptNode(n){
+    var p = n.parentNode;
+    if(!p) return 2;
+    var nm = p.nodeName.toUpperCase();
+    if(nm === 'SCRIPT' || nm === 'STYLE' || nm === 'NOSCRIPT' || nm === 'TEMPLATE') return 2;
+    if(p.closest && p.closest('.cover, .toc-page, .enh-panel, .enh-mask, .enh-chips, .toc-rail')) return 2;
+    if(p.closest && p.closest('h1, h2, h3')) return 2;
+    if(!n.nodeValue || !/\S/.test(n.nodeValue)) return 2;
+    return 1;
+  }
+  function indexNodes(){
+    var list = [], hi = 0, cur = null;
+    var w = document.createTreeWalker(root, ND, {acceptNode: acceptNode});
+    var n;
+    while((n = w.nextNode())){
+      while(hi < headings.length && (headings[hi].el.compareDocumentPosition(n) & 4)){
+        cur = headings[hi]; hi++;
+      }
+      var t = n.nodeValue;
+      list.push({node: n, text: t, low: t.toLowerCase(), sec: cur});
+    }
+    return list;
+  }
+  function snippet(text, terms, pos){
+    var start = Math.max(0, pos - 22), end = Math.min(text.length, pos + 52);
+    var s = text.slice(start, end).replace(/\s+/g, ' ');
+    var out = esc(s);
+    terms.forEach(function(t){
+      if(!t) return;
+      out = out.replace(new RegExp(escRe(t), 'gi'), function(m){ return '<mark>' + m + '</mark>'; });
+    });
+    return (start > 0 ? '…' : '') + out + (end < text.length ? '…' : '');
+  }
+
+  var lastTerms = [];
+  function runSearch(raw){
+    clearHits();
+    resultsBox.innerHTML = '';
+    var q = String(raw || '').trim().toLowerCase();
+    if(!q){
+      hint.textContent = '支持空格分词（需同时命中）· 回车跳转第一处 · Esc 关闭';
+      lastTerms = [];
+      return;
+    }
+    var terms = q.split(/\s+/).filter(Boolean);
+    var nodes = indexNodes();
+    var groups = {}, order = [], totalHits = 0;
+    nodes.forEach(function(item){
+      var t = item.low, hits = [], any = false;
+      for(var k = 0; k < terms.length; k++){
+        var term = terms[k], idx = t.indexOf(term);
+        if(idx >= 0){ any = true; hits.push({term: term, idx: idx}); }
+      }
+      if(!any || !item.sec) return;
+      var sid = item.sec.id;
+      var g = groups[sid];
+      if(!g){ g = {sec: item.sec, terms: {}, frags: []}; groups[sid] = g; order.push(g); }
+      for(var h = 0; h < hits.length; h++) g.terms[hits[h].term] = 1;
+      totalHits += hits.length;
+      if(!g.frags.length){
+        var pos = hits[0].idx;
+        g.frags.push(snippet(item.text, terms, pos));
+      }
+    });
+    var matched = order.filter(function(g){
+      for(var k = 0; k < terms.length; k++){ if(!g.terms[terms[k]]) return false; }
+      return true;
+    });
+    lastTerms = terms;
+    if(!matched.length){
+      hint.textContent = '没有找到「' + raw.trim() + '」';
+      return;
+    }
+    hint.textContent = matched.length + ' 个小节命中（约 ' + totalHits + ' 处）· 点击条目跳转并标黄 · Esc 关闭';
+    matched.slice(0, 80).forEach(function(g){
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'enh-res'; btn.setAttribute('data-id', g.sec.id);
+      var html = '<span class="enh-res-t">' + esc(g.sec.title) + '</span>';
+      g.frags.forEach(function(f){ html += '<span class="enh-res-s">' + f + '</span>'; });
+      btn.innerHTML = html;
+      resultsBox.appendChild(btn);
+    });
+  }
+
+  function clearHits(){
+    var marks = root.querySelectorAll('mark.enh-hit');
+    if(!marks.length) return;
+    Array.prototype.forEach.call(marks, function(m){
+      var p = m.parentNode;
+      if(!p) return;
+      p.replaceChild(document.createTextNode(m.textContent), m);
+      p.normalize();
+    });
+  }
+  function highlightAll(terms, targetId){
+    if(!terms || !terms.length) return;
+    var arr = [], n;
+    var w = document.createTreeWalker(root, ND, {acceptNode: acceptNode});
+    while((n = w.nextNode())) arr.push(n);
+    arr.forEach(function(node){
+      var txt = node.nodeValue;
+      if(!txt) return;
+      var low = txt.toLowerCase(), ranges = [];
+      terms.forEach(function(t){
+        if(!t) return;
+        var i = 0;
+        while((i = low.indexOf(t, i)) >= 0){ ranges.push([i, i + t.length]); i += t.length; }
+      });
+      if(!ranges.length) return;
+      ranges.sort(function(a, b){ return a[0] - b[0]; });
+      var merged = [];
+      ranges.forEach(function(r){
+        var last = merged[merged.length - 1];
+        if(last && r[0] <= last[1]){ if(r[1] > last[1]) last[1] = r[1]; }
+        else merged.push([r[0], r[1]]);
+      });
+      var frag = document.createDocumentFragment(), pos = 0;
+      merged.forEach(function(r){
+        if(r[0] > pos) frag.appendChild(document.createTextNode(txt.slice(pos, r[0])));
+        var m = document.createElement('mark');
+        m.className = 'enh-hit';
+        m.textContent = txt.slice(r[0], r[1]);
+        frag.appendChild(m);
+        pos = r[1];
+      });
+      if(pos < txt.length) frag.appendChild(document.createTextNode(txt.slice(pos)));
+      node.parentNode.replaceChild(frag, node);
+    });
+    var target = targetId ? document.getElementById(targetId) : null;
+    if(target){
+      var marks = root.querySelectorAll('mark.enh-hit');
+      for(var i = 0; i < marks.length; i++){
+        if(target.compareDocumentPosition(marks[i]) & 4){
+          marks[i].classList.add('enh-first');
+          break;
+        }
+      }
+    }
+  }
+  function jump(id, terms){
+    var el = document.getElementById(id);
+    if(!el) return;
+    closePanel();
+    clearHits();
+    highlightAll(terms, id);
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - headH() - 16;
+    if(window.scrollTo) window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+    else window.scrollTo(0, Math.max(0, y));
+    el.classList.add('enh-flash');
+    setTimeout(function(){ el.classList.remove('enh-flash'); }, 1500);
+  }
+
+  var isOpen = false;
+  function openSearch(){
+    panel.classList.add('on');
+    mask.classList.add('on');
+    isOpen = true;
+    setTimeout(function(){ try{ input.focus(); input.select(); }catch(e){} }, 30);
+  }
+  function closePanel(){
+    panel.classList.remove('on');
+    mask.classList.remove('on');
+    isOpen = false;
+  }
+  if(openBtn) openBtn.addEventListener('click', openSearch);
+  if(closeBtn) closeBtn.addEventListener('click', function(){ closePanel(); clearHits(); });
+  if(mask) mask.addEventListener('click', function(){ closePanel(); clearHits(); });
+
+  var timer = null;
+  if(input){
+    input.addEventListener('input', function(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){ runSearch(input.value); }, 140);
+    });
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        var first = resultsBox.querySelector('.enh-res');
+        if(first){ e.preventDefault(); jump(first.getAttribute('data-id'), lastTerms); }
+      }
+    });
+  }
+  if(resultsBox){
+    resultsBox.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.enh-res') : null;
+      if(b) jump(b.getAttribute('data-id'), lastTerms);
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'f' || e.key === 'F')){
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    if(e.key === 'Escape' || e.key === 'Esc'){
+      if(isOpen){ closePanel(); clearHits(); e.preventDefault(); }
+      else if(root.querySelector('mark.enh-hit')){ clearHits(); }
+    }
+  });
+  window.addEventListener('beforeprint', function(){
+    if(isOpen) closePanel();
+    clearHits();
+    Array.prototype.forEach.call(root.querySelectorAll('.enh-flash'), function(el){ el.classList.remove('enh-flash'); });
+  });
+
+  /* ---------------- 收藏 ---------------- */
+  function saveFavs(){ try{ localStorage.setItem(FKEY, JSON.stringify(favs)); }catch(e){} }
+  function existsInRail(id){
+    return !!railNav.querySelector('.r-sec[href="#' + id + '"]');
+  }
+  function applyFavs(){
+    var valid = favs.filter(existsInRail);
+    if(valid.length !== favs.length){ favs = valid; saveFavs(); }
+    var n = 0;
+    Array.prototype.forEach.call(railNav.querySelectorAll('.r-sec'), function(a){
+      var id = a.getAttribute('href').slice(1);
+      var on = favs.indexOf(id) >= 0;
+      a.classList.toggle('is-fav', on);
+      var st = a.querySelector('.r-star');
+      if(st){
+        st.textContent = on ? '★' : '☆';
+        st.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      if(on) n++;
+    });
+    Array.prototype.forEach.call(railNav.querySelectorAll('.r-chap'), function(ch){
+      ch.classList.toggle('has-fav', !!ch.querySelector('.r-sec.is-fav'));
+    });
+    var cnt = document.getElementById('railFavN');
+    if(cnt) cnt.textContent = String(n);
+    if(n === 0 && railNav.classList.contains('fav-only')){
+      railNav.classList.remove('fav-only');
+      var fb = document.getElementById('railFav');
+      if(fb) fb.setAttribute('aria-pressed', 'false');
+      var lab = document.getElementById('railFavLab');
+      if(lab) lab.textContent = '只看收藏';
+    }
+  }
+  rail.addEventListener('click', function(e){
+    var st = e.target && e.target.closest ? e.target.closest('.r-star') : null;
+    if(!st) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var a = st.closest('.r-sec');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var i = favs.indexOf(id);
+    if(i >= 0) favs.splice(i, 1); else favs.push(id);
+    saveFavs();
+    applyFavs();
+    var tip = document.getElementById('railTip');
+    if(tip){
+      tip.textContent = (favs.indexOf(id) >= 0 ? '已收藏 · 可点上方「只看收藏」筛选' : '已取消收藏');
+      clearTimeout(tip._t);
+      tip._t = setTimeout(function(){ tip.textContent = ''; }, 2200);
+    }
+  }, true);
+
+  var favBtn = document.getElementById('railFav');
+  if(favBtn) favBtn.addEventListener('click', function(){
+    var tip = document.getElementById('railTip');
+    if(!favs.length){
+      if(tip){
+        tip.textContent = '先点小节右侧 ☆ 收藏几节';
+        clearTimeout(tip._t);
+        tip._t = setTimeout(function(){ tip.textContent = ''; }, 2200);
+      }
+      return;
+    }
+    var on = railNav.classList.toggle('fav-only');
+    favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var lab = document.getElementById('railFavLab');
+    if(lab) lab.textContent = on ? '显示全部' : '只看收藏';
+    if(tip){
+      tip.textContent = on ? '仅显示收藏的小节' : '';
+      clearTimeout(tip._t);
+      if(on) tip._t = setTimeout(function(){ tip.textContent = ''; }, 2000);
+    }
+  });
+
+  /* ---------------- 移动端横向小节条 ---------------- */
+  var chips = document.createElement('div');
+  chips.className = 'enh-chips';
+  chips.id = 'enhChips';
+  chips.setAttribute('aria-label', '小节快捷跳转');
+  var chipsIn = document.createElement('div');
+  chipsIn.className = 'enh-chips-in';
+  chipsIn.id = 'enhChipsIn';
+  chips.appendChild(chipsIn);
+  Array.prototype.forEach.call(railNav.querySelectorAll('.r-ch, .r-sec'), function(a){
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    var chip = document.createElement('a');
+    chip.href = '#' + id;
+    chip.className = 'enh-chip' + (a.classList.contains('r-ch') ? ' ch' : '');
+    if(a.classList.contains('r-ch')){
+      var num = a.querySelector('i'), cn = a.querySelector('.cn');
+      chip.innerHTML = (num ? '<i>' + esc(num.textContent) + '</i>' : '') + esc(cn ? cn.textContent : a.textContent);
+    } else {
+      var rn = a.querySelector('.rn'), tt = a.querySelector('.t');
+      chip.innerHTML = (rn ? '<i>' + esc(rn.textContent) + '</i>' : '') + esc(tt ? tt.textContent : a.textContent);
+    }
+    chipsIn.appendChild(chip);
+  });
+  if(root.parentNode) root.parentNode.insertBefore(chips, root);
+
+  function syncChips(){
+    var act = railNav.querySelector('.r-sec.active') || railNav.querySelector('.r-ch.active');
+    var all = chipsIn.querySelectorAll('.enh-chip');
+    var c = null;
+    if(act){
+      var href = act.getAttribute('href');
+      for(var i = 0; i < all.length; i++){
+        if(all[i].getAttribute('href') === href){ c = all[i]; break; }
+      }
+    }
+    for(var j = 0; j < all.length; j++){
+      if(all[j] !== c) all[j].classList.remove('active');
+    }
+    if(!c) return;
+    c.classList.add('active');
+    var left = c.offsetLeft - chipsIn.clientWidth / 2 + c.offsetWidth / 2;
+    if(chipsIn.scrollTo) chipsIn.scrollTo({left: Math.max(0, left), behavior: 'smooth'});
+  }
+  if(window.MutationObserver){
+    new MutationObserver(syncChips).observe(railNav, {subtree: true, attributes: true, attributeFilter: ['class']});
+  }
+  window.addEventListener('load', function(){ syncChips(); });
+
+  applyFavs();
 })();
 </script>
 
