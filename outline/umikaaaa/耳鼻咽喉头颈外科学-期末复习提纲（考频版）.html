@@ -751,14 +751,212 @@ table.t tr { break-inside: avoid; }
     align-self: start; height: calc(100vh - var(--rail-top, 0px));
     overflow: hidden; z-index: 45;
   }
-  body.has-rail > .book { margin-top: 18px; margin-left: clamp(22px, 3vw, 48px); margin-right: auto; }
+  body.has-rail > .book {
+    width: auto !important; max-width: 1040px;
+    margin-top: 18px; margin-left: clamp(22px, 3vw, 48px); margin-right: auto;
+    border-radius: 18px;
+  }
   body.has-rail > .sitebar .sitebar-in { max-width: none; padding-left: 20px; padding-right: 20px; }
+}
+
+/* ===== 屏幕网页化：把 A4 书页改成流式正文（打印仍走原 @page 排版） ===== */
+@media screen {
+  body { padding: 18px 0 56px; }
+  .book {
+    width: 100% !important; max-width: 1040px;
+    margin: 16px auto 0;
+    border-radius: 18px;
+    box-shadow: 0 10px 34px rgba(21, 43, 56, .10);
+    overflow: hidden;
+  }
+  .cover {
+    width: 100%; height: auto; min-height: 0;
+    padding: 58px 54px 118px; box-sizing: border-box;
+    border-radius: 18px 18px 0 0;
+  }
+  .cover .topline { width: 100%; height: 6px; }
+  .cover .inner { position: static; width: auto; max-width: 680px; }
+  .cover h1 { font-size: 40pt; margin: 24px 0 0; }
+  .cover .subtitle { margin-top: 12px; font-size: 18pt; }
+  .cover .rule { width: 68px; height: 4px; margin: 20px 0 18px; }
+  .cover .desc { width: auto; max-width: 560px; font-size: 11pt; line-height: 1.85; }
+  .cover .chips { margin-top: 26px; }
+  .cover .chip { margin: 0 6px 8px 0; padding: 4px 12px; font-size: 11px; }
+  .cover .bottom {
+    position: absolute; left: 54px; right: 54px; bottom: 30px;
+    width: auto; padding-top: 12px; font-size: 11px;
+  }
+  .cover .art { width: 330px; height: 330px; right: -36px; bottom: 26px; }
+
+  .toc-page, .chapter { padding: 0 clamp(22px, 3.2vw, 54px); }
+  .toc-page { padding-top: 42px; padding-bottom: 46px; }
+  .chapter { padding-top: 42px; padding-bottom: 34px; }
+  .chapter:last-of-type { padding-bottom: 56px; }
+  .toc-flow { column-gap: 16mm; }
+}
+
+@media screen and (max-width: 900px) {
+  .cover { padding: 40px 28px 96px; }
+  .cover h1 { font-size: 30pt; margin-top: 18px; }
+  .cover .subtitle { font-size: 15pt; }
+  .cover .desc { font-size: 10.5pt; }
+  .cover .bottom { left: 28px; right: 28px; bottom: 22px; }
+  .cover .art { width: 240px; height: 240px; right: -48px; bottom: 18px; opacity: .55; }
+  .toc-flow { column-count: 1; }
+  .toc-page, .chapter { padding-left: 20px; padding-right: 20px; }
+  .toc-page { padding-top: 30px; }
+  .chapter { padding-top: 32px; }
+}
+
+@media screen and (max-width: 560px) {
+  body { padding: 10px 0 36px; }
+  .book { border-radius: 14px; margin-top: 10px; }
+  .cover { padding: 30px 20px 84px; border-radius: 14px 14px 0 0; }
+  .cover h1 { font-size: 25pt; }
+  .cover .bottom { left: 20px; right: 20px; font-size: 10px; }
+  .cover .art { display: none; }
+  .toc-page, .chapter { padding-left: 16px; padding-right: 16px; }
 }
 
 @media print {
   .toc-rail, .rail-fab, .rail-backdrop { display: none !important; }
   body.has-rail { display: block !important; }
   body.has-rail > .book { margin-top: 0 !important; }
+}
+</style>
+
+<style id="enhStyle">
+/* ============================================================
+   学习增强层：检索浮层 / 收藏 / 移动端小节条（打印隐藏）
+   ============================================================ */
+.enh-topbtn{
+  font-family: inherit; display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 11px; border: 1px solid var(--line, #d9e4e6); border-radius: 10px;
+  background: var(--panel, #fffefb); color: var(--ink, #17324a);
+  font-size: 13px; font-weight: 600; line-height: 1.3; cursor: pointer;
+  white-space: nowrap; text-decoration: none; -webkit-print-color-adjust: exact;
+}
+.enh-topbtn:hover{ border-color: var(--brand, #1f7b74); color: var(--brand, #1f7b74); }
+
+.rl-tools{ display: flex; align-items: center; gap: 8px; padding: 0 12px 8px; }
+.rl-favbtn{
+  font-family: inherit; display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid #d9e4e6; background: #fffefb; color: #3d515c;
+  border-radius: 7px; padding: 4px 9px; font-size: 11.5px; font-weight: 600;
+  line-height: 1.5; cursor: pointer; white-space: nowrap;
+}
+.rl-favbtn b{ font-weight: 800; color: #1f7b74; }
+.rl-favbtn:hover{ border-color: #1f7b74; color: #1f7b74; }
+.rl-favbtn[aria-pressed="true"]{ background: #1f7b74; border-color: #1f7b74; color: #fff; }
+.rl-favbtn[aria-pressed="true"] b{ color: #ffe08a; }
+.rl-tip{ font-size: 10.5px; line-height: 1.3; color: #8a9aa3; }
+
+.r-sec .r-star{
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 5px; font-size: 12px; line-height: 1;
+  color: #a9b7bd; opacity: .55; cursor: pointer; transition: opacity .15s, color .15s;
+}
+.r-sec:hover .r-star{ opacity: 1; }
+.r-sec .r-star:hover{ color: #d59a45; }
+.r-sec.is-fav .r-star{ color: #e0a32e; opacity: 1; }
+.rl-nav.fav-only .r-sec:not(.is-fav){ display: none; }
+.rl-nav.fav-only .r-chap:not(.has-fav){ display: none; }
+
+/* 检索浮层 */
+.enh-mask{
+  position: fixed; inset: 0; z-index: 190; background: rgba(10, 22, 30, .38);
+  opacity: 0; pointer-events: none; transition: opacity .18s;
+}
+.enh-mask.on{ opacity: 1; pointer-events: auto; }
+.enh-panel{
+  display: none; position: fixed; z-index: 200; left: 50%; transform: translateX(-50%);
+  top: calc(var(--rail-top, 50px) + 14px); width: min(760px, 92vw);
+  max-height: min(76vh, 760px); flex-direction: column;
+  background: var(--panel, #fffefb); color: var(--ink, #22333d);
+  border: 1px solid var(--line, #d9e4e6); border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(10, 22, 30, .32); overflow: hidden; text-align: left;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  -webkit-print-color-adjust: exact;
+}
+.enh-panel.on{ display: flex; }
+.enh-head{
+  display: flex; align-items: center; gap: 8px; padding: 12px 14px;
+  border-bottom: 1px solid var(--line, #e1e9eb); flex: 0 0 auto;
+}
+.enh-head input{
+  flex: 1 1 auto; min-width: 0; font-family: inherit; font-size: 15px; line-height: 1.4;
+  padding: 9px 12px; border: 1px solid var(--line, #cfdbde); border-radius: 9px;
+  background: #fff; color: #22333d; outline: none;
+}
+.enh-head input:focus{ border-color: #1f7b74; box-shadow: 0 0 0 3px rgba(31, 123, 116, .14); }
+.enh-close{
+  flex: 0 0 auto; font-family: inherit; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--line, #d9e4e6); background: var(--panel, #fffefb);
+  color: var(--muted, #5c707a); border-radius: 8px; padding: 7px 11px; cursor: pointer;
+}
+.enh-close:hover{ border-color: #1f7b74; color: #1f7b74; }
+.enh-hint{ flex: 0 0 auto; font-size: 11.5px; line-height: 1.5; color: var(--muted, #7d8f99); padding: 8px 16px 2px; }
+.enh-results{ flex: 1 1 auto; min-height: 0; overflow: auto; padding: 6px 8px 10px; overscroll-behavior: contain; }
+.enh-res{
+  display: block; width: 100%; text-align: left; border: 0; background: none;
+  border-radius: 9px; padding: 8px 10px; margin: 2px 0; cursor: pointer;
+  font-family: inherit; color: inherit; line-height: 1.6;
+}
+.enh-res:hover, .enh-res:focus-visible{ background: rgba(31, 123, 116, .12); outline: none; }
+.enh-res-t{ display: block; font-size: 11.5px; font-weight: 700; color: var(--brand, #1f7b74); letter-spacing: .02em; margin-bottom: 2px; }
+.enh-res-s{ display: block; font-size: 13px; color: var(--ink, #33474f); word-break: break-word; }
+.enh-res-s + .enh-res-s{ margin-top: 2px; }
+.enh-res mark, mark.enh-hit{ background: #ffe08a; color: #22333d; border-radius: 2px; padding: 0 1px; }
+mark.enh-hit.enh-first{ background: #ffd24d; box-shadow: 0 0 0 3px rgba(255, 210, 77, .4); }
+.enh-flash{ outline: 3px solid #f0b429; outline-offset: 4px; border-radius: 6px; transition: outline-color .2s; }
+
+/* 移动端横向小节条 */
+.enh-chips{ display: none; }
+@media screen and (max-width: 1179px) {
+  .enh-chips{
+    display: block; position: sticky; top: var(--rail-top, 50px); z-index: 88;
+    background: var(--panel, #f7fbfa); border-bottom: 1px solid var(--line, #dfe8ea);
+    -webkit-print-color-adjust: exact;
+  }
+  .enh-chips-in{
+    display: flex; gap: 6px; overflow-x: auto; padding: 7px 10px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
+  }
+  .enh-chips-in::-webkit-scrollbar{ display: none; }
+  .enh-chip{
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 999px; border: 1px solid #dbe7e8;
+    background: #fffefb; color: #2f4450; font-size: 11.5px; font-weight: 600;
+    line-height: 1.5; text-decoration: none; white-space: nowrap;
+    font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  }
+  .enh-chip i{ font-style: normal; font-size: 10px; opacity: .78; }
+  .enh-chip.ch{ background: #17324a; border-color: #17324a; color: #fff; }
+  .enh-chip.ch i{ color: #e8b06b; opacity: 1; }
+  .enh-chip.active{ background: #1f7b74; border-color: #1f7b74; color: #fff; }
+  .enh-chip.active i{ color: #d7efec; opacity: 1; }
+}
+
+@media screen and (max-width: 600px) {
+  .sb-tip{ display: none !important; }
+  .enh-panel{
+    left: 0; top: 0; transform: none; width: 100vw; height: 100vh;
+    max-height: none; border-radius: 0; border: 0;
+  }
+  .enh-head{ padding: 10px 12px; }
+  .enh-hint{ padding: 6px 14px 2px; }
+}
+
+/* 桌面耳鼻喉：正文流式加宽后字号略放大，阅读更省力 */
+@media screen and (min-width: 1180px) {
+  body.has-rail .chapter p, body.has-rail .chapter li{ font-size: 11.1pt; }
+}
+
+@media print {
+  .enh-topbtn, .rl-tools, .r-star, .enh-panel, .enh-mask, .enh-chips{ display: none !important; }
+  mark.enh-hit{ background: none !important; color: inherit !important; box-shadow: none !important;
+    padding: 0 !important; border-radius: 0 !important; }
+  .enh-flash{ outline: none !important; }
 }
 </style>
 </head>
@@ -792,8 +990,9 @@ table.t tr { break-inside: avoid; }
     </div>
     <span class="sb-crumb">📚 提纲 / umikaaaa</span>
     <span class="sb-spacer"></span>
-    <span class="sb-tip">A4 排版，手机上建议看 PDF</span>
-    <a class="sb-btn" href="./耳鼻咽喉头颈外科学-期末复习提纲.pdf" download>⬇ 下载 PDF</a>
+    <button class="enh-topbtn" id="enhOpen" type="button" title="全文检索（Ctrl+F / ⌘F）">🔍 检索</button>
+    <span class="sb-tip">网页版排版 · 可下载 PDF</span>
+    <a class="sb-btn" href="./耳鼻咽喉头颈外科学期末复习提纲.pdf" download>⬇ 下载 PDF</a>
   </div>
 </div>
 <aside class="toc-rail" id="tocRail" aria-label="章节目录">
@@ -806,115 +1005,116 @@ table.t tr { break-inside: avoid; }
     <input id="railSearch" type="search" placeholder="搜索章节 / 考点…" autocomplete="off" aria-label="搜索章节或考点">
     <span class="rl-hit" id="railHit" aria-live="polite"></span>
   </div>
+  <div class="rl-tools"><button class="rl-favbtn" id="railFav" type="button" aria-pressed="false"><span id="railFavLab">只看收藏</span> <b id="railFavN">0</b></button><span class="rl-tip" id="railTip"></span></div>
   <nav class="rl-nav" id="railNav" aria-label="提纲目录">
     <div class="r-chap">
       <a class="r-ch" href="#map" title="考频地图与使用说明"><i>00</i><span class="cn">考频地图与使用说明</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#esec-1" title="S 级：七个“看到题干就该有画面”的考点"><span class="t">S 级：七个“看到题干就该有画面”的考点</span></a>
-        <a class="r-sec" href="#esec-2" title="A 级：把框架补成“能写满一页”的 14 个主题"><span class="t">A 级：把框架补成“能写满一页”的 14 个主题</span></a>
+        <a class="r-sec" href="#esec-1" title="S 级：七个“看到题干就该有画面”的考点"><span class="t">S 级：七个“看到题干就该有画面”的考点</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#esec-2" title="A 级：把框架补成“能写满一页”的 14 个主题"><span class="t">A 级：把框架补成“能写满一页”的 14 个主题</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#s0" title="总论：四类题的答题模板"><i>总</i><span class="cn">总论：四类题的答题模板</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#esec-3" title="1. 名词解释（3～5 分）"><span class="t">1. 名词解释（3～5 分）</span></a>
-        <a class="r-sec" href="#esec-4" title="2. 简答 / 问答（5～10 分）"><span class="t">2. 简答 / 问答（5～10 分）</span></a>
-        <a class="r-sec" href="#esec-5" title="3. 案例 / 病例分析（10 分）"><span class="t">3. 案例 / 病例分析（10 分）</span></a>
-        <a class="r-sec" href="#esec-6" title="4. 分度 / 分型题（高频）"><span class="t">4. 分度 / 分型题（高频）</span></a>
+        <a class="r-sec" href="#esec-3" title="1. 名词解释（3～5 分）"><span class="t">1. 名词解释（3～5 分）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#esec-4" title="2. 简答 / 问答（5～10 分）"><span class="t">2. 简答 / 问答（5～10 分）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#esec-5" title="3. 案例 / 病例分析（10 分）"><span class="t">3. 案例 / 病例分析（10 分）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#esec-6" title="4. 分度 / 分型题（高频）"><span class="t">4. 分度 / 分型题（高频）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#ch1" title="鼻科学"><i>01</i><span class="cn">鼻科学</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#s1-1" title="1.1 应用解剖与生理"><span class="rn">1.1</span><span class="t">应用解剖与生理</span></a>
-        <a class="r-sec" href="#s1-2" title="1.2 鼻出血"><span class="rn">1.2</span><span class="t">鼻出血</span><em class="rt rt-s">S</em></a>
-        <a class="r-sec" href="#s1-3" title="1.3 鼻外伤与脑脊液鼻漏"><span class="rn">1.3</span><span class="t">鼻外伤与脑脊液鼻漏</span></a>
-        <a class="r-sec" href="#s1-4" title="1.4 鼻疖与鼻前庭炎"><span class="rn">1.4</span><span class="t">鼻疖与鼻前庭炎</span><em class="rt rt-b">B</em></a>
-        <a class="r-sec" href="#s1-5" title="1.5 鼻炎谱系与鼻息肉"><span class="rn">1.5</span><span class="t">鼻炎谱系与鼻息肉</span><em class="rt rt-b">B</em></a>
-        <a class="r-sec" href="#s1-6" title="1.6 鼻窦炎（含真菌性）"><span class="rn">1.6</span><span class="t">鼻窦炎（含真菌性）</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s1-7" title="1.7 鼻源性并发症"><span class="rn">1.7</span><span class="t">鼻源性并发症</span><em class="rt rt-s">S</em></a>
-        <a class="r-sec" href="#s1-8" title="1.8 鼻腔鼻窦肿瘤"><span class="rn">1.8</span><span class="t">鼻腔鼻窦肿瘤</span><em class="rt rt-b">B</em></a>
-        <a class="r-sec" href="#s1-9" title="1.9 鼻科易混速查与真题"><span class="rn">1.9</span><span class="t">鼻科易混速查与真题</span></a>
+        <a class="r-sec" href="#s1-1" title="1.1 应用解剖与生理"><span class="rn">1.1</span><span class="t">应用解剖与生理</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s1-2" title="1.2 鼻出血"><span class="rn">1.2</span><span class="t">鼻出血</span><em class="rt rt-s">S</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s1-3" title="1.3 鼻外伤与脑脊液鼻漏"><span class="rn">1.3</span><span class="t">鼻外伤与脑脊液鼻漏</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s1-4" title="1.4 鼻疖与鼻前庭炎"><span class="rn">1.4</span><span class="t">鼻疖与鼻前庭炎</span><em class="rt rt-b">B</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s1-5" title="1.5 鼻炎谱系与鼻息肉"><span class="rn">1.5</span><span class="t">鼻炎谱系与鼻息肉</span><em class="rt rt-b">B</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s1-6" title="1.6 鼻窦炎（含真菌性）"><span class="rn">1.6</span><span class="t">鼻窦炎（含真菌性）</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s1-7" title="1.7 鼻源性并发症"><span class="rn">1.7</span><span class="t">鼻源性并发症</span><em class="rt rt-s">S</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s1-8" title="1.8 鼻腔鼻窦肿瘤"><span class="rn">1.8</span><span class="t">鼻腔鼻窦肿瘤</span><em class="rt rt-b">B</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s1-9" title="1.9 鼻科易混速查与真题"><span class="rn">1.9</span><span class="t">鼻科易混速查与真题</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#ch2" title="咽科学"><i>02</i><span class="cn">咽科学</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#s2-1" title="2.1 应用解剖与生理"><span class="rn">2.1</span><span class="t">应用解剖与生理</span></a>
-        <a class="r-sec" href="#s2-2" title="2.2 咽炎"><span class="rn">2.2</span><span class="t">咽炎</span></a>
-        <a class="r-sec" href="#s2-3" title="2.3 扁桃体炎与扁桃体切除术"><span class="rn">2.3</span><span class="t">扁桃体炎与扁桃体切除术</span><em class="rt rt-s">S</em></a>
-        <a class="r-sec" href="#s2-4" title="2.4 腺样体肥大与小儿 OSAHS"><span class="rn">2.4</span><span class="t">腺样体肥大与小儿 OSAHS</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s2-5" title="2.5 咽部脓肿：三个“位置”三种“危险”"><span class="rn">2.5</span><span class="t">咽部脓肿：三个“位置”三种“危险”</span><em class="rt rt-b">B</em></a>
-        <a class="r-sec" href="#s2-6" title="2.6 鼻咽纤维血管瘤"><span class="rn">2.6</span><span class="t">鼻咽纤维血管瘤</span><em class="rt rt-b">B</em></a>
-        <a class="r-sec" href="#s2-7" title="2.7 鼻咽癌"><span class="rn">2.7</span><span class="t">鼻咽癌</span><em class="rt rt-s">S</em></a>
-        <a class="r-sec" href="#s2-8" title="2.8 成人 OSAHS"><span class="rn">2.8</span><span class="t">成人 OSAHS</span><em class="rt rt-b">B</em></a>
-        <a class="r-sec" href="#s2-9" title="2.9 下咽癌与扁桃体肿瘤（速览）"><span class="rn">2.9</span><span class="t">下咽癌与扁桃体肿瘤（速览）</span></a>
-        <a class="r-sec" href="#s2-10" title="2.10 咽科易混速查与真题"><span class="rn">2.10</span><span class="t">咽科易混速查与真题</span></a>
+        <a class="r-sec" href="#s2-1" title="2.1 应用解剖与生理"><span class="rn">2.1</span><span class="t">应用解剖与生理</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s2-2" title="2.2 咽炎"><span class="rn">2.2</span><span class="t">咽炎</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s2-3" title="2.3 扁桃体炎与扁桃体切除术"><span class="rn">2.3</span><span class="t">扁桃体炎与扁桃体切除术</span><em class="rt rt-s">S</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s2-4" title="2.4 腺样体肥大与小儿 OSAHS"><span class="rn">2.4</span><span class="t">腺样体肥大与小儿 OSAHS</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s2-5" title="2.5 咽部脓肿：三个“位置”三种“危险”"><span class="rn">2.5</span><span class="t">咽部脓肿：三个“位置”三种“危险”</span><em class="rt rt-b">B</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s2-6" title="2.6 鼻咽纤维血管瘤"><span class="rn">2.6</span><span class="t">鼻咽纤维血管瘤</span><em class="rt rt-b">B</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s2-7" title="2.7 鼻咽癌"><span class="rn">2.7</span><span class="t">鼻咽癌</span><em class="rt rt-s">S</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s2-8" title="2.8 成人 OSAHS"><span class="rn">2.8</span><span class="t">成人 OSAHS</span><em class="rt rt-b">B</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s2-9" title="2.9 下咽癌与扁桃体肿瘤（速览）"><span class="rn">2.9</span><span class="t">下咽癌与扁桃体肿瘤（速览）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s2-10" title="2.10 咽科易混速查与真题"><span class="rn">2.10</span><span class="t">咽科易混速查与真题</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#ch3" title="喉科学"><i>03</i><span class="cn">喉科学</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#s3-1" title="3.1 应用解剖与生理"><span class="rn">3.1</span><span class="t">应用解剖与生理</span></a>
-        <a class="r-sec" href="#s3-2" title="3.2 急性会厌炎"><span class="rn">3.2</span><span class="t">急性会厌炎</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s3-3" title="3.3 小儿急性喉炎"><span class="rn">3.3</span><span class="t">小儿急性喉炎</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s3-4" title="3.4 喉阻塞"><span class="rn">3.4</span><span class="t">喉阻塞</span><em class="rt rt-s">S</em></a>
-        <a class="r-sec" href="#s3-5" title="3.5 气管切开术"><span class="rn">3.5</span><span class="t">气管切开术</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s3-6" title="3.6 喉癌"><span class="rn">3.6</span><span class="t">喉癌</span><em class="rt rt-s">S</em></a>
-        <a class="r-sec" href="#s3-7" title="3.7 喉麻痹与喉返神经"><span class="rn">3.7</span><span class="t">喉麻痹与喉返神经</span><em class="rt rt-b">B</em></a>
-        <a class="r-sec" href="#s3-8" title="3.8 声带良性病变"><span class="rn">3.8</span><span class="t">声带良性病变</span></a>
-        <a class="r-sec" href="#s3-9" title="3.9 喉外伤、烫伤与喉水肿"><span class="rn">3.9</span><span class="t">喉外伤、烫伤与喉水肿</span></a>
-        <a class="r-sec" href="#s3-10" title="3.10 喉科易混速查与真题"><span class="rn">3.10</span><span class="t">喉科易混速查与真题</span></a>
+        <a class="r-sec" href="#s3-1" title="3.1 应用解剖与生理"><span class="rn">3.1</span><span class="t">应用解剖与生理</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s3-2" title="3.2 急性会厌炎"><span class="rn">3.2</span><span class="t">急性会厌炎</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s3-3" title="3.3 小儿急性喉炎"><span class="rn">3.3</span><span class="t">小儿急性喉炎</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s3-4" title="3.4 喉阻塞"><span class="rn">3.4</span><span class="t">喉阻塞</span><em class="rt rt-s">S</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s3-5" title="3.5 气管切开术"><span class="rn">3.5</span><span class="t">气管切开术</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s3-6" title="3.6 喉癌"><span class="rn">3.6</span><span class="t">喉癌</span><em class="rt rt-s">S</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s3-7" title="3.7 喉麻痹与喉返神经"><span class="rn">3.7</span><span class="t">喉麻痹与喉返神经</span><em class="rt rt-b">B</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s3-8" title="3.8 声带良性病变"><span class="rn">3.8</span><span class="t">声带良性病变</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s3-9" title="3.9 喉外伤、烫伤与喉水肿"><span class="rn">3.9</span><span class="t">喉外伤、烫伤与喉水肿</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s3-10" title="3.10 喉科易混速查与真题"><span class="rn">3.10</span><span class="t">喉科易混速查与真题</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#ch4" title="耳科学"><i>04</i><span class="cn">耳科学</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#s4-1" title="4.1 应用解剖与生理"><span class="rn">4.1</span><span class="t">应用解剖与生理</span></a>
-        <a class="r-sec" href="#s4-2" title="4.2 听力检查与音叉试验"><span class="rn">4.2</span><span class="t">听力检查与音叉试验</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s4-3" title="4.3 外耳疾病"><span class="rn">4.3</span><span class="t">外耳疾病</span><em class="rt rt-b">B</em></a>
-        <a class="r-sec" href="#s4-4" title="4.4 分泌性中耳炎"><span class="rn">4.4</span><span class="t">分泌性中耳炎</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s4-5" title="4.5 急性化脓性中耳炎"><span class="rn">4.5</span><span class="t">急性化脓性中耳炎</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s4-6" title="4.6 慢性化脓性中耳炎与胆脂瘤"><span class="rn">4.6</span><span class="t">慢性化脓性中耳炎与胆脂瘤</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s4-7" title="4.7 耳源性并发症"><span class="rn">4.7</span><span class="t">耳源性并发症</span><em class="rt rt-s">S</em></a>
-        <a class="r-sec" href="#s4-8" title="4.8 周围性面瘫"><span class="rn">4.8</span><span class="t">周围性面瘫</span><em class="rt rt-b">B</em></a>
-        <a class="r-sec" href="#s4-9" title="4.9 耳硬化与梅尼埃病"><span class="rn">4.9</span><span class="t">耳硬化与梅尼埃病</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s4-10" title="4.10 眩晕、耳聋与耳肿瘤"><span class="rn">4.10</span><span class="t">眩晕、耳聋与耳肿瘤</span><em class="rt rt-b">B</em></a>
-        <a class="r-sec" href="#s4-11" title="4.11 耳科易混速查与真题"><span class="rn">4.11</span><span class="t">耳科易混速查与真题</span></a>
+        <a class="r-sec" href="#s4-1" title="4.1 应用解剖与生理"><span class="rn">4.1</span><span class="t">应用解剖与生理</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s4-2" title="4.2 听力检查与音叉试验"><span class="rn">4.2</span><span class="t">听力检查与音叉试验</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s4-3" title="4.3 外耳疾病"><span class="rn">4.3</span><span class="t">外耳疾病</span><em class="rt rt-b">B</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s4-4" title="4.4 分泌性中耳炎"><span class="rn">4.4</span><span class="t">分泌性中耳炎</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s4-5" title="4.5 急性化脓性中耳炎"><span class="rn">4.5</span><span class="t">急性化脓性中耳炎</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s4-6" title="4.6 慢性化脓性中耳炎与胆脂瘤"><span class="rn">4.6</span><span class="t">慢性化脓性中耳炎与胆脂瘤</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s4-7" title="4.7 耳源性并发症"><span class="rn">4.7</span><span class="t">耳源性并发症</span><em class="rt rt-s">S</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s4-8" title="4.8 周围性面瘫"><span class="rn">4.8</span><span class="t">周围性面瘫</span><em class="rt rt-b">B</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s4-9" title="4.9 耳硬化与梅尼埃病"><span class="rn">4.9</span><span class="t">耳硬化与梅尼埃病</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s4-10" title="4.10 眩晕、耳聋与耳肿瘤"><span class="rn">4.10</span><span class="t">眩晕、耳聋与耳肿瘤</span><em class="rt rt-b">B</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s4-11" title="4.11 耳科易混速查与真题"><span class="rn">4.11</span><span class="t">耳科易混速查与真题</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#ch5" title="气管食管科学"><i>05</i><span class="cn">气管食管科学</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#s5-1" title="5.1 气管支气管异物"><span class="rn">5.1</span><span class="t">气管支气管异物</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s5-2" title="5.2 食管异物与腐蚀伤"><span class="rn">5.2</span><span class="t">食管异物与腐蚀伤</span><em class="rt rt-a">A</em></a>
-        <a class="r-sec" href="#s5-3" title="5.3 易混速查与真题"><span class="rn">5.3</span><span class="t">易混速查与真题</span></a>
+        <a class="r-sec" href="#s5-1" title="5.1 气管支气管异物"><span class="rn">5.1</span><span class="t">气管支气管异物</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s5-2" title="5.2 食管异物与腐蚀伤"><span class="rn">5.2</span><span class="t">食管异物与腐蚀伤</span><em class="rt rt-a">A</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s5-3" title="5.3 易混速查与真题"><span class="rn">5.3</span><span class="t">易混速查与真题</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#ch6" title="颈科学"><i>06</i><span class="cn">颈科学</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#s6-1" title="6.1 颈部解剖与淋巴结"><span class="rn">6.1</span><span class="t">颈部解剖与淋巴结</span></a>
-        <a class="r-sec" href="#s6-2" title="6.2 颈部肿块：四八三七"><span class="rn">6.2</span><span class="t">颈部肿块：四八三七</span><em class="rt rt-b">B</em></a>
-        <a class="r-sec" href="#s6-3" title="6.3 先天性病变与良性肿瘤"><span class="rn">6.3</span><span class="t">先天性病变与良性肿瘤</span></a>
+        <a class="r-sec" href="#s6-1" title="6.1 颈部解剖与淋巴结"><span class="rn">6.1</span><span class="t">颈部解剖与淋巴结</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s6-2" title="6.2 颈部肿块：四八三七"><span class="rn">6.2</span><span class="t">颈部肿块：四八三七</span><em class="rt rt-b">B</em><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s6-3" title="6.3 先天性病变与良性肿瘤"><span class="rn">6.3</span><span class="t">先天性病变与良性肿瘤</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#ch7" title="考前冲刺"><i>07</i><span class="cn">考前冲刺</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#s7-1" title="7.1 必背名解 28 条"><span class="rn">7.1</span><span class="t">必背名解 28 条</span></a>
-        <a class="r-sec" href="#s7-2" title="7.2 必背问答 16 题（只列得分点）"><span class="rn">7.2</span><span class="t">必背问答 16 题（只列得分点）</span></a>
-        <a class="r-sec" href="#s7-3" title="7.3 案例模板 6 类"><span class="rn">7.3</span><span class="t">案例模板 6 类</span></a>
-        <a class="r-sec" href="#s7-4" title="7.4 数字与时间清单"><span class="rn">7.4</span><span class="t">数字与时间清单</span></a>
-        <a class="r-sec" href="#s7-5" title="7.5 最后 24 小时：只看这一页"><span class="rn">7.5</span><span class="t">最后 24 小时：只看这一页</span></a>
+        <a class="r-sec" href="#s7-1" title="7.1 必背名解 28 条"><span class="rn">7.1</span><span class="t">必背名解 28 条</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s7-2" title="7.2 必背问答 16 题（只列得分点）"><span class="rn">7.2</span><span class="t">必背问答 16 题（只列得分点）</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s7-3" title="7.3 案例模板 6 类"><span class="rn">7.3</span><span class="t">案例模板 6 类</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s7-4" title="7.4 数字与时间清单"><span class="rn">7.4</span><span class="t">数字与时间清单</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#s7-5" title="7.5 最后 24 小时：只看这一页"><span class="rn">7.5</span><span class="t">最后 24 小时：只看这一页</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
     <div class="r-chap">
       <a class="r-ch" href="#app" title="附录：真题来源与说明"><i>A</i><span class="cn">附录：真题来源与说明</span></a>
       <div class="r-secs">
-        <a class="r-sec" href="#esec-33" title="本提纲依据的材料"><span class="t">本提纲依据的材料</span></a>
-        <a class="r-sec" href="#esec-34" title="考频口径"><span class="t">考频口径</span></a>
-        <a class="r-sec" href="#esec-35" title="需要知道的四处“口径差异”"><span class="t">需要知道的四处“口径差异”</span></a>
+        <a class="r-sec" href="#esec-33" title="本提纲依据的材料"><span class="t">本提纲依据的材料</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#esec-34" title="考频口径"><span class="t">考频口径</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
+        <a class="r-sec" href="#esec-35" title="需要知道的四处“口径差异”"><span class="t">需要知道的四处“口径差异”</span><span class="r-star" role="button" tabindex="-1" aria-label="收藏此节" aria-pressed="false" title="收藏 / 取消收藏">☆</span></a>
       </div>
     </div>
   </nav>
@@ -3318,25 +3518,7 @@ table.t tr { break-inside: avoid; }
 })();
 </script>
 
-<script id="fitScript">
-(function(){
-  var book=document.querySelector('.book');
-  if(!book) return;
-  var mq=window.matchMedia('(max-width: 860px)');
-  function fit(){
-    if(!mq.matches){ book.style.transform=''; book.style.marginBottom=''; book.style.width=''; return; }
-    book.style.width='210mm';
-    var k=Math.min(1, (document.documentElement.clientWidth - 8) / book.offsetWidth);
-    book.style.transformOrigin='top left';
-    book.style.transform='scale('+k.toFixed(4)+')';
-    book.style.marginBottom=(-(1-k)*book.offsetHeight).toFixed(0)+'px';
-  }
-  window.addEventListener('resize', fit);
-  if(mq.addEventListener) mq.addEventListener('change', fit); else if(mq.addListener) mq.addListener(fit);
-  window.addEventListener('beforeprint', function(){ book.style.transform=''; book.style.marginBottom=''; });
-  fit();
-})();
-</script>
+
 
 <script id="railScript">
 (function(){
@@ -3507,6 +3689,407 @@ table.t tr { break-inside: avoid; }
     window.scrollTo({top:0, behavior:'smooth'});
     if(mq.matches) close();
   });
+})();
+</script>
+
+
+<div class="enh-mask" id="enhMask"></div>
+<div class="enh-panel" id="enhPanel" role="dialog" aria-modal="true" aria-label="全文检索">
+  <div class="enh-head">
+    <input id="enhInput" type="search" placeholder="输入关键词，多个词用空格分隔…" autocomplete="off" spellcheck="false" aria-label="全文检索关键词">
+    <button class="enh-close" id="enhClose" type="button" title="关闭（Esc）">关闭</button>
+  </div>
+  <div class="enh-hint" id="enhHint">支持空格分词（需同时命中）· 回车跳转第一处 · Esc 关闭</div>
+  <div class="enh-results" id="enhResults"></div>
+</div>
+
+
+<script id="enhScript">
+(function(){
+  var root = document.querySelector('.doc-wrap, .book');
+  var rail = document.getElementById('tocRail');
+  if(!root || !rail) return;
+  var railNav = document.getElementById('railNav');
+  var panel = document.getElementById('enhPanel');
+  var mask = document.getElementById('enhMask');
+  var input = document.getElementById('enhInput');
+  var resultsBox = document.getElementById('enhResults');
+  var hint = document.getElementById('enhHint');
+  var openBtn = document.getElementById('enhOpen');
+  var closeBtn = document.getElementById('enhClose');
+
+  var FKEY = 'cram-enh-fav-v1:' + (location.pathname || 'page');
+  var favs = [];
+  try { favs = JSON.parse(localStorage.getItem(FKEY) || '[]') || []; } catch(e){ favs = []; }
+  if(!(favs instanceof Array)) favs = [];
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+  function escRe(t){ return String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function headH(){
+    var h = 0, head = document.querySelector('.sitebar, .topbar');
+    if(head && getComputedStyle(head).display !== 'none'){
+      h = head.getBoundingClientRect().height || 0;
+    }
+    return h;
+  }
+
+  /* ---------------- 检索索引 ---------------- */
+  var headings = [], seen = {};
+  Array.prototype.forEach.call(rail.querySelectorAll('a[href^="#"]'), function(a){
+    var id = a.getAttribute('href').slice(1);
+    if(!id || seen[id]) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    seen[id] = 1;
+    var title = '';
+    if(a.classList.contains('r-ch')){
+      var i = a.querySelector('i'), cn = a.querySelector('.cn');
+      title = ((i ? i.textContent.trim() : '') + ' ' + (cn ? cn.textContent.trim() : a.textContent.trim())).trim();
+    } else {
+      var rn = a.querySelector('.rn'), tt = a.querySelector('.t');
+      title = ((rn ? rn.textContent.trim() : '') + ' ' + (tt ? tt.textContent.trim() : a.textContent.trim())).trim();
+    }
+    headings.push({id: id, el: el, title: title});
+  });
+  headings.sort(function(x, y){
+    var p = x.el.compareDocumentPosition(y.el);
+    return (p & 4) ? -1 : ((p & 2) ? 1 : 0);
+  });
+
+  var ND = NodeFilter.SHOW_TEXT;
+  function acceptNode(n){
+    var p = n.parentNode;
+    if(!p) return 2;
+    var nm = p.nodeName.toUpperCase();
+    if(nm === 'SCRIPT' || nm === 'STYLE' || nm === 'NOSCRIPT' || nm === 'TEMPLATE') return 2;
+    if(p.closest && p.closest('.cover, .toc-page, .enh-panel, .enh-mask, .enh-chips, .toc-rail')) return 2;
+    if(p.closest && p.closest('h1, h2, h3')) return 2;
+    if(!n.nodeValue || !/\S/.test(n.nodeValue)) return 2;
+    return 1;
+  }
+  function indexNodes(){
+    var list = [], hi = 0, cur = null;
+    var w = document.createTreeWalker(root, ND, {acceptNode: acceptNode});
+    var n;
+    while((n = w.nextNode())){
+      while(hi < headings.length && (headings[hi].el.compareDocumentPosition(n) & 4)){
+        cur = headings[hi]; hi++;
+      }
+      var t = n.nodeValue;
+      list.push({node: n, text: t, low: t.toLowerCase(), sec: cur});
+    }
+    return list;
+  }
+  function snippet(text, terms, pos){
+    var start = Math.max(0, pos - 22), end = Math.min(text.length, pos + 52);
+    var s = text.slice(start, end).replace(/\s+/g, ' ');
+    var out = esc(s);
+    terms.forEach(function(t){
+      if(!t) return;
+      out = out.replace(new RegExp(escRe(t), 'gi'), function(m){ return '<mark>' + m + '</mark>'; });
+    });
+    return (start > 0 ? '…' : '') + out + (end < text.length ? '…' : '');
+  }
+
+  var lastTerms = [];
+  function runSearch(raw){
+    clearHits();
+    resultsBox.innerHTML = '';
+    var q = String(raw || '').trim().toLowerCase();
+    if(!q){
+      hint.textContent = '支持空格分词（需同时命中）· 回车跳转第一处 · Esc 关闭';
+      lastTerms = [];
+      return;
+    }
+    var terms = q.split(/\s+/).filter(Boolean);
+    var nodes = indexNodes();
+    var groups = {}, order = [], totalHits = 0;
+    nodes.forEach(function(item){
+      var t = item.low, hits = [], any = false;
+      for(var k = 0; k < terms.length; k++){
+        var term = terms[k], idx = t.indexOf(term);
+        if(idx >= 0){ any = true; hits.push({term: term, idx: idx}); }
+      }
+      if(!any || !item.sec) return;
+      var sid = item.sec.id;
+      var g = groups[sid];
+      if(!g){ g = {sec: item.sec, terms: {}, frags: []}; groups[sid] = g; order.push(g); }
+      for(var h = 0; h < hits.length; h++) g.terms[hits[h].term] = 1;
+      totalHits += hits.length;
+      if(!g.frags.length){
+        var pos = hits[0].idx;
+        g.frags.push(snippet(item.text, terms, pos));
+      }
+    });
+    var matched = order.filter(function(g){
+      for(var k = 0; k < terms.length; k++){ if(!g.terms[terms[k]]) return false; }
+      return true;
+    });
+    lastTerms = terms;
+    if(!matched.length){
+      hint.textContent = '没有找到「' + raw.trim() + '」';
+      return;
+    }
+    hint.textContent = matched.length + ' 个小节命中（约 ' + totalHits + ' 处）· 点击条目跳转并标黄 · Esc 关闭';
+    matched.slice(0, 80).forEach(function(g){
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'enh-res'; btn.setAttribute('data-id', g.sec.id);
+      var html = '<span class="enh-res-t">' + esc(g.sec.title) + '</span>';
+      g.frags.forEach(function(f){ html += '<span class="enh-res-s">' + f + '</span>'; });
+      btn.innerHTML = html;
+      resultsBox.appendChild(btn);
+    });
+  }
+
+  function clearHits(){
+    var marks = root.querySelectorAll('mark.enh-hit');
+    if(!marks.length) return;
+    Array.prototype.forEach.call(marks, function(m){
+      var p = m.parentNode;
+      if(!p) return;
+      p.replaceChild(document.createTextNode(m.textContent), m);
+      p.normalize();
+    });
+  }
+  function highlightAll(terms, targetId){
+    if(!terms || !terms.length) return;
+    var arr = [], n;
+    var w = document.createTreeWalker(root, ND, {acceptNode: acceptNode});
+    while((n = w.nextNode())) arr.push(n);
+    arr.forEach(function(node){
+      var txt = node.nodeValue;
+      if(!txt) return;
+      var low = txt.toLowerCase(), ranges = [];
+      terms.forEach(function(t){
+        if(!t) return;
+        var i = 0;
+        while((i = low.indexOf(t, i)) >= 0){ ranges.push([i, i + t.length]); i += t.length; }
+      });
+      if(!ranges.length) return;
+      ranges.sort(function(a, b){ return a[0] - b[0]; });
+      var merged = [];
+      ranges.forEach(function(r){
+        var last = merged[merged.length - 1];
+        if(last && r[0] <= last[1]){ if(r[1] > last[1]) last[1] = r[1]; }
+        else merged.push([r[0], r[1]]);
+      });
+      var frag = document.createDocumentFragment(), pos = 0;
+      merged.forEach(function(r){
+        if(r[0] > pos) frag.appendChild(document.createTextNode(txt.slice(pos, r[0])));
+        var m = document.createElement('mark');
+        m.className = 'enh-hit';
+        m.textContent = txt.slice(r[0], r[1]);
+        frag.appendChild(m);
+        pos = r[1];
+      });
+      if(pos < txt.length) frag.appendChild(document.createTextNode(txt.slice(pos)));
+      node.parentNode.replaceChild(frag, node);
+    });
+    var target = targetId ? document.getElementById(targetId) : null;
+    if(target){
+      var marks = root.querySelectorAll('mark.enh-hit');
+      for(var i = 0; i < marks.length; i++){
+        if(target.compareDocumentPosition(marks[i]) & 4){
+          marks[i].classList.add('enh-first');
+          break;
+        }
+      }
+    }
+  }
+  function jump(id, terms){
+    var el = document.getElementById(id);
+    if(!el) return;
+    closePanel();
+    clearHits();
+    highlightAll(terms, id);
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - headH() - 16;
+    if(window.scrollTo) window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+    else window.scrollTo(0, Math.max(0, y));
+    el.classList.add('enh-flash');
+    setTimeout(function(){ el.classList.remove('enh-flash'); }, 1500);
+  }
+
+  var isOpen = false;
+  function openSearch(){
+    panel.classList.add('on');
+    mask.classList.add('on');
+    isOpen = true;
+    setTimeout(function(){ try{ input.focus(); input.select(); }catch(e){} }, 30);
+  }
+  function closePanel(){
+    panel.classList.remove('on');
+    mask.classList.remove('on');
+    isOpen = false;
+  }
+  if(openBtn) openBtn.addEventListener('click', openSearch);
+  if(closeBtn) closeBtn.addEventListener('click', function(){ closePanel(); clearHits(); });
+  if(mask) mask.addEventListener('click', function(){ closePanel(); clearHits(); });
+
+  var timer = null;
+  if(input){
+    input.addEventListener('input', function(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){ runSearch(input.value); }, 140);
+    });
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        var first = resultsBox.querySelector('.enh-res');
+        if(first){ e.preventDefault(); jump(first.getAttribute('data-id'), lastTerms); }
+      }
+    });
+  }
+  if(resultsBox){
+    resultsBox.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.enh-res') : null;
+      if(b) jump(b.getAttribute('data-id'), lastTerms);
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'f' || e.key === 'F')){
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    if(e.key === 'Escape' || e.key === 'Esc'){
+      if(isOpen){ closePanel(); clearHits(); e.preventDefault(); }
+      else if(root.querySelector('mark.enh-hit')){ clearHits(); }
+    }
+  });
+  window.addEventListener('beforeprint', function(){
+    if(isOpen) closePanel();
+    clearHits();
+    Array.prototype.forEach.call(root.querySelectorAll('.enh-flash'), function(el){ el.classList.remove('enh-flash'); });
+  });
+
+  /* ---------------- 收藏 ---------------- */
+  function saveFavs(){ try{ localStorage.setItem(FKEY, JSON.stringify(favs)); }catch(e){} }
+  function existsInRail(id){
+    return !!railNav.querySelector('.r-sec[href="#' + id + '"]');
+  }
+  function applyFavs(){
+    var valid = favs.filter(existsInRail);
+    if(valid.length !== favs.length){ favs = valid; saveFavs(); }
+    var n = 0;
+    Array.prototype.forEach.call(railNav.querySelectorAll('.r-sec'), function(a){
+      var id = a.getAttribute('href').slice(1);
+      var on = favs.indexOf(id) >= 0;
+      a.classList.toggle('is-fav', on);
+      var st = a.querySelector('.r-star');
+      if(st){
+        st.textContent = on ? '★' : '☆';
+        st.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      if(on) n++;
+    });
+    Array.prototype.forEach.call(railNav.querySelectorAll('.r-chap'), function(ch){
+      ch.classList.toggle('has-fav', !!ch.querySelector('.r-sec.is-fav'));
+    });
+    var cnt = document.getElementById('railFavN');
+    if(cnt) cnt.textContent = String(n);
+    if(n === 0 && railNav.classList.contains('fav-only')){
+      railNav.classList.remove('fav-only');
+      var fb = document.getElementById('railFav');
+      if(fb) fb.setAttribute('aria-pressed', 'false');
+      var lab = document.getElementById('railFavLab');
+      if(lab) lab.textContent = '只看收藏';
+    }
+  }
+  rail.addEventListener('click', function(e){
+    var st = e.target && e.target.closest ? e.target.closest('.r-star') : null;
+    if(!st) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var a = st.closest('.r-sec');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var i = favs.indexOf(id);
+    if(i >= 0) favs.splice(i, 1); else favs.push(id);
+    saveFavs();
+    applyFavs();
+    var tip = document.getElementById('railTip');
+    if(tip){
+      tip.textContent = (favs.indexOf(id) >= 0 ? '已收藏 · 可点上方「只看收藏」筛选' : '已取消收藏');
+      clearTimeout(tip._t);
+      tip._t = setTimeout(function(){ tip.textContent = ''; }, 2200);
+    }
+  }, true);
+
+  var favBtn = document.getElementById('railFav');
+  if(favBtn) favBtn.addEventListener('click', function(){
+    var tip = document.getElementById('railTip');
+    if(!favs.length){
+      if(tip){
+        tip.textContent = '先点小节右侧 ☆ 收藏几节';
+        clearTimeout(tip._t);
+        tip._t = setTimeout(function(){ tip.textContent = ''; }, 2200);
+      }
+      return;
+    }
+    var on = railNav.classList.toggle('fav-only');
+    favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var lab = document.getElementById('railFavLab');
+    if(lab) lab.textContent = on ? '显示全部' : '只看收藏';
+    if(tip){
+      tip.textContent = on ? '仅显示收藏的小节' : '';
+      clearTimeout(tip._t);
+      if(on) tip._t = setTimeout(function(){ tip.textContent = ''; }, 2000);
+    }
+  });
+
+  /* ---------------- 移动端横向小节条 ---------------- */
+  var chips = document.createElement('div');
+  chips.className = 'enh-chips';
+  chips.id = 'enhChips';
+  chips.setAttribute('aria-label', '小节快捷跳转');
+  var chipsIn = document.createElement('div');
+  chipsIn.className = 'enh-chips-in';
+  chipsIn.id = 'enhChipsIn';
+  chips.appendChild(chipsIn);
+  Array.prototype.forEach.call(railNav.querySelectorAll('.r-ch, .r-sec'), function(a){
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    var chip = document.createElement('a');
+    chip.href = '#' + id;
+    chip.className = 'enh-chip' + (a.classList.contains('r-ch') ? ' ch' : '');
+    if(a.classList.contains('r-ch')){
+      var num = a.querySelector('i'), cn = a.querySelector('.cn');
+      chip.innerHTML = (num ? '<i>' + esc(num.textContent) + '</i>' : '') + esc(cn ? cn.textContent : a.textContent);
+    } else {
+      var rn = a.querySelector('.rn'), tt = a.querySelector('.t');
+      chip.innerHTML = (rn ? '<i>' + esc(rn.textContent) + '</i>' : '') + esc(tt ? tt.textContent : a.textContent);
+    }
+    chipsIn.appendChild(chip);
+  });
+  if(root.parentNode) root.parentNode.insertBefore(chips, root);
+
+  function syncChips(){
+    var act = railNav.querySelector('.r-sec.active') || railNav.querySelector('.r-ch.active');
+    var all = chipsIn.querySelectorAll('.enh-chip');
+    var c = null;
+    if(act){
+      var href = act.getAttribute('href');
+      for(var i = 0; i < all.length; i++){
+        if(all[i].getAttribute('href') === href){ c = all[i]; break; }
+      }
+    }
+    for(var j = 0; j < all.length; j++){
+      if(all[j] !== c) all[j].classList.remove('active');
+    }
+    if(!c) return;
+    c.classList.add('active');
+    var left = c.offsetLeft - chipsIn.clientWidth / 2 + c.offsetWidth / 2;
+    if(chipsIn.scrollTo) chipsIn.scrollTo({left: Math.max(0, left), behavior: 'smooth'});
+  }
+  if(window.MutationObserver){
+    new MutationObserver(syncChips).observe(railNav, {subtree: true, attributes: true, attributeFilter: ['class']});
+  }
+  window.addEventListener('load', function(){ syncChips(); });
+
+  applyFavs();
 })();
 </script>
 
