@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>癫痫 · 神经病学</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* Knowledge pages: left navigation, readable main column, and index page. */
+
+body {
+  max-width: 1480px;
+  padding-right: 82px;
+}
+
+.epa-knowledge-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.epa-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.epa-home-link,
+.epa-toc-nav a {
+  display: block;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.epa-home-link {
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.epa-home-link:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+.epa-sidebar-title {
+  margin: 4px 6px 8px;
+  font-weight: 700;
+}
+
+.epa-toc-nav a {
+  padding: 5px 7px;
+  color: var(--ink-light);
+  overflow-wrap: anywhere;
+}
+
+.epa-toc-nav a:hover {
+  background: var(--paper-dark);
+  text-decoration: none;
+}
+
+.epa-toc-nav .epa-toc-h3 {
+  padding-left: 20px;
+  font-size: 0.9em;
+}
+
+.epa-toc-nav .epa-toc-chapter-start {
+  color: #111;
+  font-weight: 800;
+}
+
+.epa-toc-nav .epa-toc-chapter-start:hover {
+  color: #000;
+}
+
+.epa-toc-empty {
+  display: block;
+  padding: 5px 7px;
+  color: var(--ink-light);
+  font-size: 0.9em;
+}
+
+.epa-knowledge-main {
+  min-width: 0;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  word-break: normal;
+}
+
+.epa-knowledge-main p {
+  line-height: 1.55;
+  margin: 0.52em 0;
+}
+
+.epa-knowledge-main li {
+  line-height: 1.55;
+  margin: 0.22em 0;
+}
+
+.epa-knowledge-main blockquote {
+  line-height: 1.55;
+  margin: 0.65em 0;
+}
+
+.epa-knowledge-main td,
+.epa-knowledge-main th {
+  line-height: 1.45;
+}
+
+.epa-knowledge-main .tag-must,
+.epa-knowledge-main .tag-key,
+.epa-knowledge-main .tag-freq,
+.epa-knowledge-main .tag-info {
+  white-space: nowrap;
+}
+
+.epa-knowledge-main .epa-stage-label {
+  color: var(--ink);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.28em;
+  white-space: nowrap;
+}
+
+.epa-knowledge-main h2,
+.epa-knowledge-main h3 {
+  scroll-margin-top: 20px;
+}
+
+.epa-index-main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.epa-index-lead {
+  color: var(--ink-light);
+  text-align: center;
+}
+
+.epa-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.epa-index-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--card-bg);
+}
+
+.epa-index-card h2 {
+  margin: 0 0 14px;
+  border: 0;
+  font-size: 1.05em;
+}
+
+.epa-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epa-index-link {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.epa-index-link.secondary {
+  background: #475569;
+}
+
+.epa-index-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 979px) {
+  body {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .epa-knowledge-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .epa-sidebar {
+    position: static;
+    max-height: none;
+    padding-right: 70px;
+  }
+
+  .epa-knowledge-main {
+    padding-right: 58px;
+  }
+
+  .epa-knowledge-main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .epa-knowledge-shell {
+    display: block;
+  }
+
+  .epa-sidebar {
+    display: none;
+  }
+
+  .epa-knowledge-main {
+    padding: 0;
+  }
+}
+
+.epa-knowledge-main p {line-height:1.7;margin:.7em 0;}
+
+.epa-knowledge-main figure {margin:1em 0;} .epa-knowledge-main figure img {display:block;max-width:100%;height:auto;margin:0 auto;} .epa-knowledge-main figcaption {font-size:.9em;color:var(--ink-light);margin-top:.4em;}
+
+
+#epa-note-content .epa-highlight {
+  background: rgba(187, 247, 208, 0.86);
+  border-bottom: 2px solid #86efac;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#epa-note-content.epa-highlight-mode {
+  cursor: text;
+}
+
+#epa-annotator-toolbar {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d6c8a8;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.96);
+  box-shadow: 0 8px 22px rgba(80, 65, 35, 0.14);
+  z-index: 30;
+}
+
+#epa-annotator-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+#epa-annotator-toolbar button:hover {
+  background: #f8fafc;
+}
+
+#epa-annotator-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn.is-active {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+#epa-annotator-toolbar .epa-save-btn {
+  color: #1d4ed8;
+}
+
+#epa-annotator-toolbar svg {
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  width: 22px;
+}
+
+@media screen and (min-width: 980px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    top: 160px;
+    right: max(4px, env(safe-area-inset-right));
+    width: 54px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    left: auto;
+    right: max(4px, env(safe-area-inset-right));
+    bottom: 10px;
+    transform: none;
+    width: 44px;
+    max-width: 44px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    height: 36px;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+}
+
+</style>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#eef6ff!important;color:#172f49!important;font:17px/1.78 "Microsoft Yahei",sans-serif!important;overflow-wrap:anywhere;margin:auto!important;padding:clamp(10px,2vw,28px)!important}
+h1,h2,h3,h4,.epa-sidebar-title{color:#104e91!important;line-height:1.45!important}h1{font-size:clamp(23px,3vw,32px)!important}#exampass-header,.header-divider{display:none!important}
+.home{max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.tile,.scene,.recall,.epa-knowledge-main,.q-card{background:white;border-radius:14px;border:1px solid #ccdeef;padding:18px;min-width:0}
+.tile h2{font-size:18px;margin:4px 0 10px}.tile small,.eyebrow{font-size:13px;color:#496581;letter-spacing:.08em}.pill,.journey a,.tile a,.home a,.mistake{display:inline-block;background:#e4f1ff;color:#104c87!important;border:1px solid #c4dcf3;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;text-decoration:none;font:500 14px/1.55 "Microsoft Yahei",sans-serif;cursor:pointer}
+a:hover,.mistake:hover{background:#cde6ff}.journey{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.tile a:first-of-type{background:#155a9e;color:white!important}.tile.gray a:first-of-type{background:#53697c}.gray{background:#f4f6f8}.scene{border-left:4px solid #236bb3;margin:15px 0 24px;padding:15px}.read{background:#e5f2ff;color:#123858;padding:12px;border-radius:8px;font:400 16px/1.78 SimHei,"Microsoft Yahei",sans-serif;margin-top:10px}
+#epa-note-content,#epa-note-content :is(p,li,td,th,span),.q-text,.option,.recall{font-size:17px!important;line-height:1.8!important}.exp,.kp{color:#213953!important;font-weight:400!important}.hot,#epa-note-content .hot,.scene b,.recall b{color:#b02027!important;font-weight:400!important}.recall{background:#f2f8ff;margin:20px 0}.recall h3{margin:0 0 6px}.written-result ul{padding:0;list-style:none}.written-result li{display:block;margin:6px 0}.epa-knowledge-shell,.epa-knowledge-main,#epa-note-content,main,article,form,textarea,pre,figure,img,svg{min-width:0;max-width:100%}img{height:auto}table{width:100%!important;min-width:0!important;table-layout:fixed;white-space:normal!important}td,th{white-space:normal!important;overflow-wrap:anywhere!important;padding:7px!important}.epa-sidebar{background:#f7fbff!important}.epa-knowledge-main{padding:clamp(13px,2vw,28px)!important}.chapter-nav{display:flex;flex-wrap:wrap;gap:8px}.wronglist{display:flex;flex-wrap:wrap}.mistake{color:#952121!important}.result{overflow-wrap:anywhere}.figure{float:right;width:260px;margin:0 0 10px 14px}.scene{display:flow-root}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.epa-knowledge-shell{display:block!important}.epa-sidebar{display:block!important;position:static!important;width:100%!important;max-height:145px!important;overflow:auto!important;margin-bottom:12px}.figure{float:none;margin:auto;width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tile,.scene,.q-card{padding:12px!important}#epa-note-content table{display:block;overflow:auto;table-layout:auto}#epa-note-content :is(td,th){min-width:7em!important}body{width:100%!important}nav{white-space:normal!important}.epa-knowledge-main{width:100%!important}.q-card,.q-text,textarea{min-width:0!important;width:100%!important}}
+</style><style>button.active,button.selected,button[aria-pressed=true],.journey a:hover{background:#096653!important;color:#fff!important}</style></head>
+<style id="review25">
+body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-family:KaiTi,STKaiti,"Kaiti SC",serif!important;font-size:20px!important;line-height:1.65!important;overflow-wrap:anywhere}
+body #epa-note-content :is(table,tbody,tr,td){background:#fffbe9!important}
+body #epa-note-content th{background:#fff4cd!important;color:#59441b!important}
+body #epa-note-content :is(.kp,strong){color:#ac2336!important;font-weight:normal!important}
+body #epa-note-content table{display:block;max-width:100%;overflow-x:auto}
+body #epa-note-content :is(td,th){min-width:6em}
+body .epa-knowledge-main,body #epa-note-content{min-width:0;max-width:100%}
+body #epa-note-content h3:target{outline:2px solid #3373b3;outline-offset:3px;scroll-margin-top:70px}
+#study25{background:white;border:1px solid #c5d9ed;border-radius:14px;padding:16px;margin:14px 0;color:#153c64}
+#study25 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#study25 :is(input,button,select){font:inherit;color:inherit;padding:9px 12px;border-radius:8px;background:#f3f8ff;border:1px solid #bdd2eb;max-width:100%}
+#study25 input{flex:1 1 230px;min-width:0;background:white}
+#study25 button,#study25 summary{cursor:pointer}
+#study25 summary{line-height:1.65;padding:10px 0}
+#study25 small{color:#466889}
+#study25 details{border-top:1px solid #dee9f5}
+#study25 p{font:20px/1.65 KaiTi,STKaiti,serif;background:#fffbe9;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+#study25 output{display:block;margin:8px 0;font-size:14px}
+@media(max-width:600px){body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-size:18px!important}}
+</style><body id="top">
+<header id="exampass-header">
+<div class="header-left"><span class="header-brand">神经病学</span></div>
+<div class="header-right"><span class="header-url"></span></div>
+</header>
+<hr class="header-divider"/>
+<div class="epa-knowledge-shell">
+<aside class="epa-sidebar no-print" id="epa-sidebar">
+<a class="epa-home-link" href="index.html">返回主页面</a>
+<div class="epa-sidebar-title">目录</div>
+<nav aria-label="本页目录" class="epa-toc-nav"><a class="epa-toc-h2" href="#n0">癫痫：从识别一次发作到长期管理与持续状态急救</a><a class="epa-toc-h3" href="#n1">癫痫、痫性发作与癫痫综合征：不要把事件、疾病和模式混成一件事必考</a><a class="epa-toc-h3" href="#n2">病因、异常放电机制与共同特征：症状不同，底层事件相同重点</a><a class="epa-toc-h3" href="#n3">局灶性与全面性发作：先看起始范围，再看意识和表现必考</a><a class="epa-toc-h3" href="#n4">三步诊断与鉴别：病史是主轴，脑电图与影像各有分工必考</a><a class="epa-toc-h3" href="#n5">抗癫痫药物：选对发作类型，并把有效与可长期承受同时做到必考</a><a class="epa-toc-h3" href="#n6">癫痫持续状态：先识别失控发作，再把生命支持放在第一位必考</a><a class="epa-toc-h3" href="#n7">持续状态的完整急救链：终止发作、追查病因、防治并发症必考</a></nav>
+</aside>
+<main class="epa-knowledge-main">
+<nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-10-知识清单.html">← 上一章</a><a href="预览-12-知识清单.html">下一章 →</a></nav><h1>癫痫 · 神经病学</h1><section class="scene"><div class="eyebrow">教学病例　/　11</div>青年反复发作，先有<b>上腹上升感</b>，随后凝视、咂嘴且呼之不应，数分钟后仍迷糊。<div class="read">刻板先兆、自动症和发作后意识混乱支持局灶起始并影响意识，考虑颞叶网络。典型失神常骤停骤复。</div></section>
+<div id="epa-note-content"><h2 id="n0">癫痫：从识别一次发作到长期管理与持续状态急救</h2>
+<p><span class="kp">本章的主线是先判断「发生了什么事件」，再判断「属于哪类发作或综合征」，最后追查「为什么发生」并选择相应管理。</span><span class="exp">普通发作的诊断强调病史和分型；一旦进入癫痫持续状态，顺序立即切换为生命支持、终止发作、查找病因和防治并发症。</span></p>
+<h3 id="n1">癫痫、痫性发作与癫痫综合征：不要把事件、疾病和模式混成一件事 <span class="tag-must">必考</span></h3>
+<p><span class="exp">先看一个具体场景：患者今天出现一次突然的肢体抽动，这一段过程描述的是「一次事件」；如果要判断患者是否存在癫痫这种脑部疾病，还要结合反复发作的模式、病史和辅助检查；如果年龄、发作类型、脑电图等又组成一套相对固定的组合，才进一步讨论癫痫综合征。</span></p>
+<p><span class="kp">痫性发作是一次发作过程。</span><span class="exp">它是脑神经元异常同步放电在某一时段造成的临床事件，可表现为感觉、运动、意识、行为或自主神经功能异常，并不等于只有「全身抽搐」。</span></p>
+<p><span class="kp">癫痫是多种原因导致脑神经元高度同步化异常放电的临床综合征。</span><span class="exp">神经元就是脑内接收和传递信息的神经细胞。癫痫这个名称描述的是疾病整体：患者可能只有一种痫性发作，也可能先后出现多种发作形式。因此，不能只凭一次外观像抽搐的事件就把「发作」直接等同于「癫痫」。</span></p>
+<p><span class="kp">癫痫综合征是一组具有相似临床特征的特定癫痫现象。</span><span class="exp">它不是某一次发作的另一个叫法，而是把发病年龄、发作形式、神经发育表现和脑电图特征等线索组合起来形成的模式诊断，用来解释「这位患者的癫痫整体属于哪一种模式」。</span></p>
+<table>
+<thead><tr><th>概念</th><th>回答的问题</th><th>观察尺度</th><th>典型表达</th></tr></thead>
+<tbody>
+<tr><td><span class="kp">痫性发作</span></td><td>这一次发生了什么</td><td>一次、短暂的临床事件</td><td>一次失神、一次局灶性运动发作</td></tr>
+<tr><td><span class="kp">癫痫</span></td><td>患者是否存在以反复痫性发作为特征的脑部疾病</td><td>长期疾病过程</td><td>诊断、病因、长期治疗与随访</td></tr>
+<tr><td><span class="kp">癫痫综合征</span></td><td>多条线索组合后属于哪一种稳定模式</td><td>年龄、发作、发育与脑电图的组合</td><td>West 综合征、Lennox-Gastaut 综合征</td></tr>
+</tbody>
+</table>
+<blockquote>易错：一次痫性发作不等于已经完成癫痫诊断；癫痫综合征也不等于某一种发作。考试常把「事件层」「疾病层」「模式层」三个层级互换。</blockquote>
+<h3 id="n2">病因、异常放电机制与共同特征：症状不同，底层事件相同 <span class="tag-key">重点</span></h3>
+<p><span class="exp">可以把正常神经网络想成各自按任务工作的灯组；痫性发作时，大量神经元突然以异常方式同步「闪烁」。放电发生在运动相关网络时更像抽动，发生在感觉或意识相关网络时则可能只有感觉异常或意识改变。</span></p>
+<p><span class="kp">共同机制是脑神经元高度同步化的异常放电。</span><span class="exp">异常放电出现在哪里、怎样传播，决定临床表现属于运动、感觉、意识、行为还是自主神经功能障碍。因而「临床外观不同」与「异常电活动的基础相同」可以同时成立。</span></p>
+<p><span class="kp">从病因到表现的因果链可概括为：脑部病因或病变 → 神经网络兴奋与抑制失衡 → 高度同步化异常放电 → 对应功能网络出现短暂症状。</span><span class="exp">这条链解释了为什么病因定位、脑电图定位和临床症状定位彼此相关，却不能机械地看成同一个位置。</span></p>
+<table>
+<thead><tr><th>术语</th><th>是什么</th><th>怎么用</th></tr></thead>
+<tbody>
+<tr><td><span class="kp">癫痫病灶</span></td><td>可直接或间接导致痫性放电或发作的病理基础</td><td>更偏向回答「结构或病理原因在哪里」</td></tr>
+<tr><td><span class="kp">致痫灶</span></td><td>脑电图上一个或数个最明显的痫性放电部位</td><td>更偏向回答「异常电活动从哪里最突出」</td></tr>
+</tbody>
+</table>
+<p><span class="kp">病因可按症状性、特发性和隐源性来理解。</span><span class="exp">症状性强调已有脑部病变或明确原因；特发性强调未见明确结构病变而具有内在易感倾向；隐源性表示临床怀疑存在原因，但现有检查尚不能明确。分类的价值在于提醒诊断不能停在「发作了」，还要继续追查病因层。</span></p>
+<p><span class="kp">不同发作常共享四个特征：发作性、短暂性、重复性、刻板性。</span><span class="exp">发作性是突然出现又恢复；短暂性指通常只持续有限时间；重复性指可再次出现；刻板性指同一患者每次表现往往相似。询问病史时，这四个词就是整理叙述的骨架。</span></p>
+<blockquote>易错：「短暂性」描述普通痫性发作的时间特征，不适用于把持续不止的情况也当作普通发作等待观察；癫痫持续状态正是需要另行急救处理的例外。</blockquote>
+<h3 id="n3">局灶性与全面性发作：先看起始范围，再看意识和表现 <span class="tag-must">必考</span></h3>
+<p><span class="exp">先抓住最直观的差别：若抽动从右手指开始，随后按手、前臂、肩和口角的顺序扩展，提示异常活动从局部网络起始；若起始即表现为双侧广泛受累，则归入全面性发作思路。</span></p>
+<p><span class="kp">局灶性发作是异常放电先从一侧大脑半球的局部网络起始。</span><span class="exp">传统分类中的「部分性发作」可按这一层意思理解。进一步根据意识是否受损以及是否向更广范围扩展来分型。</span></p>
+<table>
+<thead><tr><th>分类线索</th><th>局灶性发作</th><th>全面性发作</th></tr></thead>
+<tbody>
+<tr><td><span class="kp">起始范围</span></td><td>局部网络先起始</td><td>起始即双侧广泛受累</td></tr>
+<tr><td><span class="kp">意识</span></td><td>可以保留，也可以受损</td><td>常出现广泛意识或双侧运动表现</td></tr>
+<tr><td><span class="kp">常见形式</span></td><td>单纯部分性、复杂部分性、部分性发作继发全面性发作</td><td>全面强直-阵挛、强直、阵挛、失神发作</td></tr>
+<tr><td><span class="kp">定位价值</span></td><td>最初症状和传播顺序可提示起始网络</td><td>更重视整体发作形式及综合征线索</td></tr>
+</tbody>
+</table>
+<p><span class="kp">Jackson 发作是局灶性运动发作的一种形式。</span><span class="exp">抽搐从局部开始，按运动皮质代表区的顺序扩展，例如手指 → 腕 → 前臂 → 肘 → 肩 → 口角和面部。传播顺序本身就是定位线索。</span></p>
+<p><span class="kp">Todd 麻痹是严重局灶性运动发作后出现的短暂肢体瘫痪。</span><span class="exp">它发生在发作之后，可在约 0.5 至 36 小时内消退。关键不是只看到「偏瘫」，而是把它放回「先有局灶性发作，后有短暂无力」的时间顺序中理解。</span></p>
+<p><span class="kp">自动症是在发作中或发作后意识模糊时出现的、看似协调却没有清醒目的的活动，并常伴遗忘。</span><span class="exp">例如重复整理衣物或无目的走动。例如，患者在局灶性发作中可反复整理衣物，同时对呼唤缺乏有目的的应答。</span></p>
+<p><span class="kp">综合征的识别是在发作分类之上再组合年龄、发育和脑电图。</span><span class="exp">West 综合征多在出生后 1 年内起病，强调痉挛性发作、发育停滞或倒退和脑电图高度失律的组合；Lennox-Gastaut 综合征多见于 1 至 8 岁，强调多种发作并存、精神发育迟滞以及特征性脑电图表现，并容易出现癫痫持续状态。</span></p>
+<blockquote>易错：分类的第一问是「从哪里起始」，不是「抽得重不重」。局灶性发作可以继发为双侧广泛发作；失神发作虽没有明显全身抽搐，仍属于全面性发作类型。</blockquote>
+<h3 id="n4">三步诊断与鉴别：病史是主轴，脑电图与影像各有分工 <span class="tag-must">必考</span></h3>
+<p><span class="exp">癫痫发作往往在就诊前已经结束，所以诊断不是等医生现场看到抽搐，而是把患者和目击者提供的时间顺序重新拼成一段完整「录像」：发作前有什么、最先出现什么、怎样扩展、持续多久、发作后怎样恢复。</span></p>
+<p><span class="kp">癫痫诊断按三步推进：第一步，明确发作性事件是否为痫性发作；第二步，确定发作类型或癫痫综合征；第三步，明确病因。</span><span class="exp">三步不能倒置。若第一步尚未确认事件性质，就直接按某种癫痫长期用药，后面的分型和病因判断都会失去可靠基础。</span></p>
+<ol>
+<li><span class="kp">判断事件性质。</span><span class="exp">完整病史最重要，重点还原诱因、起始症状、意识、运动形式、持续时间和发作后状态，并结合目击者叙述。</span></li>
+<li><span class="kp">完成发作与综合征分型。</span><span class="exp">看起始是局灶还是全面，意识是否受损，有无自动症、传播顺序以及年龄和脑电图组合。</span></li>
+<li><span class="kp">追查病因。</span><span class="exp">结合病程、神经系统表现和结构影像，寻找能解释异常放电的脑部病变或其他原因。</span></li>
+</ol>
+<table>
+<thead><tr><th>工具</th><th>核心作用</th><th>不能替代什么</th></tr></thead>
+<tbody>
+<tr><td><span class="kp">详尽病史</span></td><td>重建发作过程，是诊断、分型和鉴别的主轴</td><td>不能被一张检查单替代</td></tr>
+<tr><td><span class="kp">脑电图（EEG）</span></td><td>把脑部电活动记录成波形，是诊断癫痫最重要的辅助检查，并帮助发现痫性放电部位</td><td>「辅助」意味着必须与临床事件对应，不能脱离病史单独下结论</td></tr>
+<tr><td><span class="kp">CT/MRI</span></td><td>CT 是计算机断层成像，MRI 是磁共振成像；两者用于寻找脑结构异常或病变，服务于病因诊断及综合征判断</td><td>结构影像主要回答「有没有病变」，不能单独证明某次事件就是痫性发作</td></tr>
+</tbody>
+</table>
+<p><span class="kp">非癫痫性发作是外观看似癫痫、但发作时没有相应痫性放电的发作性事件。</span><span class="exp">晕厥与功能性发作均可表现为非癫痫性事件。下表主要比较功能性发作；头皮脑电图未记录到放电本身不能排除癫痫。鉴别的正确用法是组合多条线索，而不是看到某一个动作就贴标签。</span></p>
+<table>
+<thead><tr><th>鉴别线索</th><th>痫性发作更常见的表现</th><th>非癫痫性发作更常见的表现</th></tr></thead>
+<tbody>
+<tr><td>场合与诱因</td><td>任何情境均可突然发生</td><td>可与精神诱因、有人在场相关</td></tr>
+<tr><td>起始与动作</td><td>突然起始，表现较刻板</td><td>可逐渐起始，动作变化大或带明显情绪表达</td></tr>
+<tr><td>眼位</td><td>可见眼球上窜或偏向一侧</td><td>可见紧闭眼或眼球乱动</td></tr>
+<tr><td>瞳孔对光反射</td><td>发作中可减弱或消失</td><td>多可保留</td></tr>
+<tr><td>被动运动</td><td>强直或阵挛时通常不易被被动改变</td><td>动作可能被被动改变</td></tr>
+<tr><td>损伤线索</td><td>可有摔伤、舌咬伤或尿失禁</td><td>通常缺乏上述线索</td></tr>
+<tr><td>持续与终止</td><td>常约 1 至 2 分钟后自行终止</td><td>可持续较久，并可能受暗示影响</td></tr>
+</tbody>
+</table>
+<blockquote>易错：EEG 是最重要的辅助检查，不是取代病史的「最终裁判」；影像正常也只说明未发现相应结构病变，不能据此跳过事件性质和发作分型。</blockquote>
+<h3 id="n5">抗癫痫药物：选对发作类型，并把有效与可长期承受同时做到 <span class="tag-must">必考</span></h3>
+<p><span class="exp">药物治疗不是简单寻找「最强的药」。更像给一把锁配钥匙：先确认锁的类型，也就是发作类型或综合征，再选最匹配的药；随后还要在控制发作与减少不良反应之间找到能长期维持的平衡。</span></p>
+<p><span class="kp">治疗目标有三层：控制发作或最大限度减少次数；长期治疗不造成明显不良反应；尽量保持或恢复原有的生理、心理和社会功能。</span><span class="exp">因此，随访中既要问「还发不发」，也要问「药物是否影响清醒度、步态、消化、血液或其他功能」。</span></p>
+<p><span class="kp">长期管理流程是：明确诊断 → 按发作类型和综合征选药 → 优先单药、从最低有效剂量思路开始 → 个体化调整并规律服药 → 定期随访疗效和不良反应 → 单药控制不佳时再考虑合理联合 → 疗程充分，撤药缓慢。</span><span class="exp">每一步都在解决一个具体问题：先避免误治，再避免选错药，随后减少不必要的药物负担，最后防止因不规律或骤停造成复发风险。</span></p>
+<table>
+<thead><tr><th>药物</th><th>本章需要掌握的用途线索</th><th>辨认不良反应或监测重点</th></tr></thead>
+<tbody>
+<tr><td><span class="kp">苯妥英钠</span></td><td>用于全面强直-阵挛发作和局灶性发作</td><td>局部刺激、齿龈增生，以及神经、血液、骨骼和过敏反应</td></tr>
+<tr><td><span class="kp">卡马西平</span></td><td>用于全面强直-阵挛发作和局灶性发作</td><td>眩晕、视物模糊、恶心呕吐、共济失调即动作协调不稳、震颤和水钠潴留即水盐排出减少等</td></tr>
+<tr><td><span class="kp">丙戊酸钠</span></td><td>广谱抗癫痫药；全面强直-阵挛合并失神发作时是重要选项</td><td>注意消化道不良反应</td></tr>
+<tr><td><span class="kp">乙琥胺</span></td><td>失神发作的重要选项</td><td>胃肠道和中枢神经系统不良反应</td></tr>
+<tr><td><span class="kp">苯巴比妥</span></td><td>具有较强抗惊厥和抗癫痫作用</td><td>思睡、注意力下降、呼吸抑制；还可诱导肝脏药物代谢酶，加快其他药物代谢，并有长期使用的依赖风险</td></tr>
+</tbody>
+</table>
+<p><span class="kp">「个体化」不是随意换药，而是让发作类型、疗效、不良反应与长期功能共同决定方案。</span><span class="exp">同一种药在不同发作类型中的价值不同；同一位患者的控制效果与耐受性也需要通过规律随访来确认。药物选择和调整属于临床处方决策，复习时应掌握原则与辨认线索，不把表格直接当作个人用药方案。</span></p>
+<blockquote>易错：首选单药不等于永远不能联合；合理顺序是先尽量用一种合适药物达到最低有效治疗，再在控制不佳时考虑联合。撤药要慢，不能把「发作暂时停止」理解为可以自行骤停。</blockquote>
+<h3 id="n6">癫痫持续状态：先识别失控发作，再把生命支持放在第一位 <span class="tag-must">必考</span></h3>
+<p><span class="exp">普通发作像一次短时电活动风暴，之后患者逐渐回到基线；如果一次发作异常延长，或一轮又一轮发作而患者在间期始终没有恢复到原来的意识状态，就不能再沿用普通发作的观察节奏。</span></p>
+<p><span class="kp">癫痫持续状态是一次发作持续时间远超过该型发作的通常时间，或反复发作且发作间期意识不能恢复到基线的状态。</span><span class="exp">传统教学表述还包括发作持续 30 分钟以上未自行停止。识别时最关键的不是死记单一数字，而是抓住「异常延长」和「间期不恢复」两个失控信号。</span></p>
+<p><span class="kp">生命支持排在第一位，因为持续发作本身以及急救药物都可能影响呼吸、循环和内环境。</span><span class="exp">如果只盯着肢体抽动而忽略气道、氧合、循环和代谢，即使短暂压住了发作，也可能没有守住真正决定结局的基础条件。</span></p>
+<table>
+<thead><tr><th>床旁优先级</th><th>立即关注什么</th><th>为什么</th></tr></thead>
+<tbody>
+<tr><td><span class="kp">生命体征与心肺支持</span></td><td>监护、保持呼吸通道通畅、评估呼吸循环，必要时用血气分析了解血中氧、二氧化碳和酸碱状态</td><td>先防止缺氧和循环不稳定继续伤害脑与全身器官</td></tr>
+<tr><td><span class="kp">建立静脉通道</span></td><td>为快速给药及纠正血糖、电解质和酸碱等内环境异常建立通路</td><td>持续状态需要迅速、可控制的处置路径</td></tr>
+<tr><td><span class="kp">持续观察意识与发作</span></td><td>记录是否真正终止、间期是否回到基线</td><td>外观动作减轻不一定等于持续状态已经结束</td></tr>
+</tbody>
+</table>
+<p><span class="exp">床旁流程示范：患者反复抽搐且两次之间意识未恢复，团队首先按持续状态识别；监护生命体征、开放气道并建立静脉通道，同时准备速效静脉止痫药，而不是先花很长时间把所有病因检查做完再处理发作。这是一条时间优先级示范，不是病例练习。</span></p>
+<blockquote>易错：持续状态的首要任务不是先完成所有检查，也不是只记录发作持续了多久；应先稳定生命体征和心肺功能，并同步准备终止发作。</blockquote>
+<h3 id="n7">持续状态的完整急救链：终止发作、追查病因、防治并发症 <span class="tag-must">必考</span></h3>
+<p><span class="exp">把持续状态处理想成同时关闭四个危险开关：第一个开关守住呼吸循环，第二个开关切断持续放电，第三个开关移除病因或诱因，第四个开关阻止全身并发症继续扩大。它们有先后优先级，但并不是互相等待的四段孤立工作。</span></p>
+<table>
+<thead><tr><th>顺序</th><th>核心行动</th><th>这一步在解决什么</th></tr></thead>
+<tbody>
+<tr><td><span class="kp">1. 生命支持</span></td><td>监护，开放气道，评估呼吸循环，建立静脉通道并处理内环境异常</td><td>先守住氧合、循环和给药通路</td></tr>
+<tr><td><span class="kp">2. 终止发作</span></td><td>优先选择起效快的静脉药物；本章以地西泮为首选，首剂应足量，控制不良时及时重复；顽固病例考虑联合，发作控制后给予维持治疗</td><td>尽快减少持续异常放电对神经元的损害</td></tr>
+<tr><td><span class="kp">3. 查找并处理病因或诱因</span></td><td>在急救同时追查能维持发作的原因，并尽可能去除</td><td>只压住表面发作而不处理原因，持续状态可能再次出现</td></tr>
+<tr><td><span class="kp">4. 防治并发症</span></td><td>评估脑水肿、发热、代谢紊乱、酸中毒、感染风险及营养需求，并按具体情况处理</td><td>减少持续发作及全身应激造成的继发损害</td></tr>
+</tbody>
+</table>
+<p><span class="kp">止痫阶段强调「快、足、连续」。</span><span class="exp">「快」是选用速效静脉药；「足」是首剂达到有效治疗要求而不是反复试探性少量给药；「连续」是控制不佳及时进入重复或联合策略，控制后仍安排足够的维持治疗，避免刚停止又复发。本章列出的联合路径包括地西泮加苯妥英钠，但不在复习材料中自拟具体剂量。</span></p>
+<p><span class="kp">地西泮可增强 GABA 介导的抑制作用，从而快速压低异常兴奋。</span><span class="exp">GABA 是中枢神经系统的重要抑制性递质，可以理解为神经网络的「刹车」。地西泮增强这套刹车系统，但静脉给药过快或与其他使脑神经活动降低的中枢抑制药合用，可加重呼吸、循环抑制，所以止痫和心肺监护必须并行。</span></p>
+<p><span class="kp">并发症处理必须针对具体问题。</span><span class="exp">脑水肿即脑组织水分异常增加，可进入减少多余水分、降低颅内压力的处理思路；高热需要降温；代谢紊乱和酸中毒需要纠正；同时评估感染风险并给予相应处理，维持营养支持。这些措施不是机械地全部套用，而是由患者当时的并发症决定。</span></p>
+<blockquote>易错：止住可见抽搐不等于急救结束。完整链条必须包括生命支持、发作控制后的维持、病因或诱因处理以及并发症防治；也不能为了等待病因结果而延误终止持续发作。</blockquote>
+</div>
+<section class="recall"><h3>怎样重建发作过程？</h3><div>① 询问最初感受</div><div>② 向目击者核实反应和动作</div><div>③ 记录恢复时间，结合脑电图和影像，发作间期脑电图正常不能排除。</div></section><nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-10-知识清单.html">← 上一章</a><a href="预览-12-知识清单.html">下一章 →</a><a href="#top">回顶部</a></nav></main>
+</div>
+<div aria-label="批注工具栏" class="no-print" id="epa-annotator-toolbar">
+<button aria-label="萤光笔" aria-pressed="false" class="epa-highlight-btn" id="epa-highlight-btn" title="萤光笔：单击高亮选中文本，再次单击恢复鼠标" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<g transform="rotate(-28 12 12)">
+<path d="M9 3h6l1.5 12h-9L9 3z" fill="#86efac" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M7.5 15h9l-2.1 4.2H9.6L7.5 15z" fill="#dcfce7" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M8.2 21h7.6" stroke="#22c55e" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M10.4 6h3.2" stroke="#166534" stroke-linecap="round" stroke-width="1.2"></path>
+</g>
+</svg>
+</button>
+<button aria-label="撤回" id="epa-undo-btn" title="撤回，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M9 7H4v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M4 12c2.4-3.1 5.2-4.6 8.3-4.3 3.9.3 6.7 3.1 7.7 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="恢复" id="epa-redo-btn" title="恢复，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M20 12c-2.4-3.1-5.2-4.6-8.3-4.3C7.8 8 5 10.8 4 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="保存" class="epa-save-btn" id="epa-save-btn" title="保存本页萤光笔标记到当前浏览器" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M5 4h12l2 2v14H5V4z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 4v6h8V4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M10 7h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+</svg>
+</button>
+</div>
+<script>
+(function () {
+  var content = document.getElementById('epa-note-content');
+  if (!content) return;
+
+  var maxHistory = 15;
+  var undoStack = [];
+  var redoStack = [];
+  var storageKey = 'epa-highlights-v1:' + location.pathname;
+  var highlightBtn = document.getElementById('epa-highlight-btn');
+  var undoBtn = document.getElementById('epa-undo-btn');
+  var redoBtn = document.getElementById('epa-redo-btn');
+  var saveBtn = document.getElementById('epa-save-btn');
+  var highlightMode = false;
+  var currentTitle = document.title || '';
+  var rawPath = location.pathname || '';
+  var decodedPath = rawPath;
+  try { decodedPath = decodeURIComponent(rawPath); } catch (err) {}
+  var fileName = decodedPath.split(/[\/]/).pop() || rawPath.split('/').pop() || currentTitle;
+  var stableKeys = [
+    storageKey,
+    'epa-highlights-v2:title:' + currentTitle,
+    'epa-highlights-v2:file:' + fileName,
+    'epa-annotations:' + rawPath + ':' + currentTitle
+  ];
+
+  function addStableKey(keys, key) {
+    if (!key) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === key) return;
+    }
+    keys.push(key);
+  }
+
+  function storageToken(value) {
+    return String(value || '')
+      .replace(/[-_\s]+/g, '')
+      .replace(/知识清单|章节测试|独立|ExamPass/gi, '')
+      .trim();
+  }
+
+  function keyLooksRelated(key) {
+    if (!key || (key.indexOf('epa-highlights') !== 0 && key.indexOf('epa-annotations') !== 0)) {
+      return false;
+    }
+    var decodedKey = key;
+    try { decodedKey = decodeURIComponent(key); } catch (err) {}
+    var haystack = storageToken(decodedKey);
+    var tokens = [
+      storageToken(currentTitle),
+      storageToken(fileName),
+      storageToken(fileName.replace(/-知识清单\.html$/i, ''))
+    ];
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].length >= 4 && haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function candidateStorageKeys() {
+    var keys = stableKeys.slice();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (keyLooksRelated(key)) addStableKey(keys, key);
+      }
+    } catch (err) {}
+    return keys;
+  }
+
+  function markupFromStored(raw) {
+    if (!raw) return '';
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.html === 'string') return parsed.html;
+      if (parsed && typeof parsed.content === 'string') return parsed.content;
+    } catch (err) {}
+    return String(raw);
+  }
+
+  function writeStoredMarkup(markup) {
+    for (var i = 0; i < stableKeys.length; i++) {
+      try {
+        if (stableKeys[i].indexOf('epa-annotations:') === 0) {
+          localStorage.setItem(stableKeys[i], JSON.stringify({
+            html: markup,
+            savedAt: new Date().toISOString()
+          }));
+        } else {
+          localStorage.setItem(stableKeys[i], markup);
+        }
+      } catch (err) {}
+    }
+  }
+
+  function snapshot() {
+    return content.innerHTML;
+  }
+
+  function restore(markup) {
+    content.innerHTML = markup;
+    updateButtons();
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    updateButtons();
+  }
+
+  function updateButtons() {
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    if (highlightBtn) {
+      highlightBtn.classList.toggle('is-active', highlightMode);
+      highlightBtn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+    }
+    content.classList.toggle('epa-highlight-mode', highlightMode);
+  }
+
+  function selectionInsideContent(range) {
+    var startNode = range.startContainer.nodeType === Node.TEXT_NODE
+      ? range.startContainer.parentNode
+      : range.startContainer;
+    var endNode = range.endContainer.nodeType === Node.TEXT_NODE
+      ? range.endContainer.parentNode
+      : range.endContainer;
+    return content.contains(startNode) && content.contains(endNode);
+  }
+
+  function insideExistingHighlight(node) {
+    var current = node.parentNode;
+    while (current && current !== content) {
+      if (current.nodeType === Node.ELEMENT_NODE && current.classList.contains('epa-highlight')) {
+        return true;
+      }
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  function selectedTextNodes(range) {
+    var nodes = [];
+    var walker = document.createTreeWalker(
+      content,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (insideExistingHighlight(node)) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function wrapTextSlice(node, startOffset, endOffset) {
+    if (endOffset <= startOffset) return false;
+    var selectedText = node.nodeValue.slice(startOffset, endOffset);
+    if (!selectedText.trim()) return false;
+
+    var selected = node;
+    if (endOffset < selected.nodeValue.length) {
+      selected.splitText(endOffset);
+    }
+    if (startOffset > 0) {
+      selected = selected.splitText(startOffset);
+    }
+
+    var mark = document.createElement('span');
+    mark.className = 'epa-highlight';
+    mark.setAttribute('data-epa-highlight', '1');
+    selected.parentNode.insertBefore(mark, selected);
+    mark.appendChild(selected);
+    return true;
+  }
+
+  function applyHighlightRange(range) {
+    var nodes = selectedTextNodes(range);
+    var slices = [];
+    var changed = false;
+
+    for (var j = 0; j < nodes.length; j++) {
+      var target = nodes[j];
+      slices.push({
+        node: target,
+        startOffset: target === range.startContainer ? range.startOffset : 0,
+        endOffset: target === range.endContainer ? range.endOffset : target.nodeValue.length
+      });
+    }
+
+    // Work backwards so splitting later text nodes cannot disturb earlier offsets.
+    for (var i = slices.length - 1; i >= 0; i--) {
+      var slice = slices[i];
+      changed = wrapTextSlice(slice.node, slice.startOffset, slice.endOffset) || changed;
+    }
+    return changed;
+  }
+
+  function highlightSelection(silent) {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return false;
+
+    var range = selection.getRangeAt(0);
+    if (range.collapsed || !selection.toString().trim()) return false;
+    if (!selectionInsideContent(range)) {
+      return false;
+    }
+
+    var before = snapshot();
+    if (!applyHighlightRange(range)) return false;
+    undoStack.push(before);
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    selection.removeAllRanges();
+    updateButtons();
+    return true;
+  }
+
+  function setHighlightMode(active) {
+    highlightMode = active;
+    updateButtons();
+  }
+
+  function toggleHighlightMode() {
+    if (highlightMode) {
+      setHighlightMode(false);
+      return;
+    }
+    highlightMode = true;
+    updateButtons();
+    highlightSelection(false);
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(snapshot());
+    if (redoStack.length > maxHistory) redoStack.shift();
+    restore(undoStack.pop());
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    restore(redoStack.pop());
+  }
+
+  function save() {
+    try {
+      writeStoredMarkup(snapshot());
+      undoStack = [];
+      redoStack = [];
+      updateButtons();
+    } catch (err) {}
+  }
+
+  function loadSaved() {
+    var keys = candidateStorageKeys();
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var markup = markupFromStored(localStorage.getItem(keys[i]));
+        if (markup && markup.indexOf('<') !== -1) {
+          restore(markup);
+          writeStoredMarkup(markup);
+          return true;
+        }
+      } catch (err) {}
+    }
+    return false;
+  }
+
+  loadSaved();
+
+  if (highlightBtn) highlightBtn.addEventListener('click', toggleHighlightMode);
+  if (undoBtn) undoBtn.addEventListener('click', undo);
+  if (redoBtn) redoBtn.addEventListener('click', redo);
+  if (saveBtn) saveBtn.addEventListener('click', save);
+  content.addEventListener('mouseup', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  content.addEventListener('touchend', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  updateButtons();
+})();
+</script>
+</body>
+</html>

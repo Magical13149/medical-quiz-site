@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>睡眠障碍与失眠障碍 · 神经病学</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* Knowledge pages: left navigation, readable main column, and index page. */
+
+body {
+  max-width: 1480px;
+  padding-right: 82px;
+}
+
+.epa-knowledge-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.epa-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.epa-home-link,
+.epa-toc-nav a {
+  display: block;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.epa-home-link {
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.epa-home-link:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+.epa-sidebar-title {
+  margin: 4px 6px 8px;
+  font-weight: 700;
+}
+
+.epa-toc-nav a {
+  padding: 5px 7px;
+  color: var(--ink-light);
+  overflow-wrap: anywhere;
+}
+
+.epa-toc-nav a:hover {
+  background: var(--paper-dark);
+  text-decoration: none;
+}
+
+.epa-toc-nav .epa-toc-h3 {
+  padding-left: 20px;
+  font-size: 0.9em;
+}
+
+.epa-toc-nav .epa-toc-chapter-start {
+  color: #111;
+  font-weight: 800;
+}
+
+.epa-toc-nav .epa-toc-chapter-start:hover {
+  color: #000;
+}
+
+.epa-toc-empty {
+  display: block;
+  padding: 5px 7px;
+  color: var(--ink-light);
+  font-size: 0.9em;
+}
+
+.epa-knowledge-main {
+  min-width: 0;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  word-break: normal;
+}
+
+.epa-knowledge-main p {
+  line-height: 1.55;
+  margin: 0.52em 0;
+}
+
+.epa-knowledge-main li {
+  line-height: 1.55;
+  margin: 0.22em 0;
+}
+
+.epa-knowledge-main blockquote {
+  line-height: 1.55;
+  margin: 0.65em 0;
+}
+
+.epa-knowledge-main td,
+.epa-knowledge-main th {
+  line-height: 1.45;
+}
+
+.epa-knowledge-main .tag-must,
+.epa-knowledge-main .tag-key,
+.epa-knowledge-main .tag-freq,
+.epa-knowledge-main .tag-info {
+  white-space: nowrap;
+}
+
+.epa-knowledge-main .epa-stage-label {
+  color: var(--ink);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.28em;
+  white-space: nowrap;
+}
+
+.epa-knowledge-main h2,
+.epa-knowledge-main h3 {
+  scroll-margin-top: 20px;
+}
+
+.epa-index-main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.epa-index-lead {
+  color: var(--ink-light);
+  text-align: center;
+}
+
+.epa-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.epa-index-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--card-bg);
+}
+
+.epa-index-card h2 {
+  margin: 0 0 14px;
+  border: 0;
+  font-size: 1.05em;
+}
+
+.epa-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epa-index-link {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.epa-index-link.secondary {
+  background: #475569;
+}
+
+.epa-index-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 979px) {
+  body {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .epa-knowledge-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .epa-sidebar {
+    position: static;
+    max-height: none;
+    padding-right: 70px;
+  }
+
+  .epa-knowledge-main {
+    padding-right: 58px;
+  }
+
+  .epa-knowledge-main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .epa-knowledge-shell {
+    display: block;
+  }
+
+  .epa-sidebar {
+    display: none;
+  }
+
+  .epa-knowledge-main {
+    padding: 0;
+  }
+}
+
+.epa-knowledge-main p {line-height:1.7;margin:.7em 0;}
+
+.epa-knowledge-main figure {margin:1em 0;} .epa-knowledge-main figure img {display:block;max-width:100%;height:auto;margin:0 auto;} .epa-knowledge-main figcaption {font-size:.9em;color:var(--ink-light);margin-top:.4em;}
+
+
+#epa-note-content .epa-highlight {
+  background: rgba(187, 247, 208, 0.86);
+  border-bottom: 2px solid #86efac;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#epa-note-content.epa-highlight-mode {
+  cursor: text;
+}
+
+#epa-annotator-toolbar {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d6c8a8;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.96);
+  box-shadow: 0 8px 22px rgba(80, 65, 35, 0.14);
+  z-index: 30;
+}
+
+#epa-annotator-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+#epa-annotator-toolbar button:hover {
+  background: #f8fafc;
+}
+
+#epa-annotator-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn.is-active {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+#epa-annotator-toolbar .epa-save-btn {
+  color: #1d4ed8;
+}
+
+#epa-annotator-toolbar svg {
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  width: 22px;
+}
+
+@media screen and (min-width: 980px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    top: 160px;
+    right: max(4px, env(safe-area-inset-right));
+    width: 54px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    left: auto;
+    right: max(4px, env(safe-area-inset-right));
+    bottom: 10px;
+    transform: none;
+    width: 44px;
+    max-width: 44px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    height: 36px;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+}
+
+</style>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#eef6ff!important;color:#172f49!important;font:17px/1.78 "Microsoft Yahei",sans-serif!important;overflow-wrap:anywhere;margin:auto!important;padding:clamp(10px,2vw,28px)!important}
+h1,h2,h3,h4,.epa-sidebar-title{color:#104e91!important;line-height:1.45!important}h1{font-size:clamp(23px,3vw,32px)!important}#exampass-header,.header-divider{display:none!important}
+.home{max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.tile,.scene,.recall,.epa-knowledge-main,.q-card{background:white;border-radius:14px;border:1px solid #ccdeef;padding:18px;min-width:0}
+.tile h2{font-size:18px;margin:4px 0 10px}.tile small,.eyebrow{font-size:13px;color:#496581;letter-spacing:.08em}.pill,.journey a,.tile a,.home a,.mistake{display:inline-block;background:#e4f1ff;color:#104c87!important;border:1px solid #c4dcf3;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;text-decoration:none;font:500 14px/1.55 "Microsoft Yahei",sans-serif;cursor:pointer}
+a:hover,.mistake:hover{background:#cde6ff}.journey{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.tile a:first-of-type{background:#155a9e;color:white!important}.tile.gray a:first-of-type{background:#53697c}.gray{background:#f4f6f8}.scene{border-left:4px solid #236bb3;margin:15px 0 24px;padding:15px}.read{background:#e5f2ff;color:#123858;padding:12px;border-radius:8px;font:400 16px/1.78 SimHei,"Microsoft Yahei",sans-serif;margin-top:10px}
+#epa-note-content,#epa-note-content :is(p,li,td,th,span),.q-text,.option,.recall{font-size:17px!important;line-height:1.8!important}.exp,.kp{color:#213953!important;font-weight:400!important}.hot,#epa-note-content .hot,.scene b,.recall b{color:#b02027!important;font-weight:400!important}.recall{background:#f2f8ff;margin:20px 0}.recall h3{margin:0 0 6px}.written-result ul{padding:0;list-style:none}.written-result li{display:block;margin:6px 0}.epa-knowledge-shell,.epa-knowledge-main,#epa-note-content,main,article,form,textarea,pre,figure,img,svg{min-width:0;max-width:100%}img{height:auto}table{width:100%!important;min-width:0!important;table-layout:fixed;white-space:normal!important}td,th{white-space:normal!important;overflow-wrap:anywhere!important;padding:7px!important}.epa-sidebar{background:#f7fbff!important}.epa-knowledge-main{padding:clamp(13px,2vw,28px)!important}.chapter-nav{display:flex;flex-wrap:wrap;gap:8px}.wronglist{display:flex;flex-wrap:wrap}.mistake{color:#952121!important}.result{overflow-wrap:anywhere}.figure{float:right;width:260px;margin:0 0 10px 14px}.scene{display:flow-root}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.epa-knowledge-shell{display:block!important}.epa-sidebar{display:block!important;position:static!important;width:100%!important;max-height:145px!important;overflow:auto!important;margin-bottom:12px}.figure{float:none;margin:auto;width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tile,.scene,.q-card{padding:12px!important}#epa-note-content table{display:block;overflow:auto;table-layout:auto}#epa-note-content :is(td,th){min-width:7em!important}body{width:100%!important}nav{white-space:normal!important}.epa-knowledge-main{width:100%!important}.q-card,.q-text,textarea{min-width:0!important;width:100%!important}}
+</style><style>button.active,button.selected,button[aria-pressed=true],.journey a:hover{background:#096653!important;color:#fff!important}</style></head>
+<style id="review25">
+body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-family:KaiTi,STKaiti,"Kaiti SC",serif!important;font-size:20px!important;line-height:1.65!important;overflow-wrap:anywhere}
+body #epa-note-content :is(table,tbody,tr,td){background:#fffbe9!important}
+body #epa-note-content th{background:#fff4cd!important;color:#59441b!important}
+body #epa-note-content :is(.kp,strong){color:#ac2336!important;font-weight:normal!important}
+body #epa-note-content table{display:block;max-width:100%;overflow-x:auto}
+body #epa-note-content :is(td,th){min-width:6em}
+body .epa-knowledge-main,body #epa-note-content{min-width:0;max-width:100%}
+body #epa-note-content h3:target{outline:2px solid #3373b3;outline-offset:3px;scroll-margin-top:70px}
+#study25{background:white;border:1px solid #c5d9ed;border-radius:14px;padding:16px;margin:14px 0;color:#153c64}
+#study25 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#study25 :is(input,button,select){font:inherit;color:inherit;padding:9px 12px;border-radius:8px;background:#f3f8ff;border:1px solid #bdd2eb;max-width:100%}
+#study25 input{flex:1 1 230px;min-width:0;background:white}
+#study25 button,#study25 summary{cursor:pointer}
+#study25 summary{line-height:1.65;padding:10px 0}
+#study25 small{color:#466889}
+#study25 details{border-top:1px solid #dee9f5}
+#study25 p{font:20px/1.65 KaiTi,STKaiti,serif;background:#fffbe9;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+#study25 output{display:block;margin:8px 0;font-size:14px}
+@media(max-width:600px){body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-size:18px!important}}
+</style><body id="top">
+<header id="exampass-header">
+<div class="header-left"><span class="header-brand">神经病学</span></div>
+<div class="header-right"><span class="header-url"></span></div>
+</header>
+<hr class="header-divider"/>
+<div class="epa-knowledge-shell">
+<aside class="epa-sidebar no-print" id="epa-sidebar">
+<a class="epa-home-link" href="index.html">返回主页面</a>
+<div class="epa-sidebar-title">目录</div>
+<nav aria-label="本页目录" class="epa-toc-nav"><a class="epa-toc-h2" href="#n0">睡眠障碍与失眠障碍：从正常睡眠到临床判断与分层干预</a><a class="epa-toc-h3" href="#n1">1. 睡眠—觉醒调控、睡眠分期与睡眠障碍分类了解</a><a class="epa-toc-h3" href="#n2">2. 失眠障碍的生物—心理—社会病因模型重点</a><a class="epa-toc-h3" href="#n3">3. 失眠障碍的夜间症状与日间功能损害必考</a><a class="epa-toc-h3" href="#n4">4. 失眠障碍的临床诊断、PSQI 与多导睡眠监测重点</a><a class="epa-toc-h3" href="#n5">5. 失眠障碍的睡眠卫生、CBT-I 与药物治疗层级必考</a></nav>
+</aside>
+<main class="epa-knowledge-main">
+<nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="知识清单-15.html">下一章 →</a><a href="index.html">返回目录</a><a href="预览-13-知识清单.html">← 上一章</a></nav><h1>睡眠障碍与失眠障碍 · 神经病学</h1><section class="scene"><div class="eyebrow">教学病例　/　14</div>患者四个月来每周四晚难以入睡，<b>有充足睡眠机会仍白天注意力差</b>，周末也如此。<div class="read">具备睡眠机会且日间功能受损，考虑慢性失眠。主动熬夜导致的睡眠不足往往在机会充足后改善。</div></section>
+<div id="epa-note-content"><h2 id="n0">睡眠障碍与失眠障碍：从正常睡眠到临床判断与分层干预</h2>
+<p><span class="exp">先抓住本章的主线：人不是按下开关就立刻睡着，而是在「觉醒驱动力、睡眠驱动力和生物钟」的共同作用下，在不同睡眠期之间循环。失眠障碍也不是简单等于「睡得少」，而是夜间睡眠困难与日间功能损害形成了持续、可解释的临床问题。</span></p>
+<p><span class="kp">判断顺序可以记为：先分清正常睡眠怎样运行 → 再找哪些因素打乱了运行 → 同时核对夜间症状与日间损害 → 排除更合适的解释 → 最后按病因、睡眠卫生、心理行为和药物的层级处理。</span></p>
+<h3 id="n1">1. 睡眠—觉醒调控、睡眠分期与睡眠障碍分类 <span class="tag-info">了解</span></h3>
+<p><span class="exp"><strong>先看一个具体场景：</strong>一个人清晨醒来后清醒度逐渐提高，白天维持觉醒；清醒时间越久，困意越积越多；夜间到达适宜时相后进入睡眠，并由浅到深、再回浅，随后出现快速眼动睡眠。这个过程说明睡眠既有「现在该不该睡」的时间安排，也有「已经欠了多少睡眠」的压力累积。</span></p>
+<p><span class="kp"><strong>是什么：</strong>睡眠—觉醒状态是觉醒发生系统与睡眠发生系统相互抑制、动态平衡的结果。</span><span class="exp">觉醒系统占优势时，大脑维持清醒；睡眠系统增强时，它会抑制觉醒系统，使大脑转入睡眠。脑干网状结构、丘脑、下丘脑—视交叉区、前脑基底部等脑区，以及乙酰胆碱、多巴胺、5-羟色胺、肾上腺素和γ-氨基丁酸等神经递质共同参与。</span></p>
+<p><span class="kp"><strong>为什么还需要双过程模型：</strong>仅用「累了就睡」解释不了时差或轮班后明明疲劳却难以入睡。</span><span class="exp">睡眠稳态过程可理解为随清醒时间累积的「睡眠压力」；生物钟则安排一天中较适合睡眠或觉醒的时相。两者配合，才能解释为什么睡眠需求很高但时相不合时仍可能睡不好。</span></p>
+<p><span class="kp"><strong>怎么用：</strong>先判断问题主要落在哪一层：睡眠压力不足、昼夜时相错位，还是睡眠—觉醒环路受到疾病、药物或心理因素干扰。</span><span class="exp">接着询问作息、轮班、咖啡因摄入、躯体不适和精神心理状态。</span></p>
+<table>
+<thead><tr><th>睡眠期</th><th>具体表现</th><th>识别抓手</th><th>为什么重要</th></tr></thead>
+<tbody>
+<tr><td>N1期</td><td>从清醒进入睡眠的过渡，心跳、呼吸和眼球运动开始减慢，肌肉放松</td><td>α波减少，以低幅θ波为主</td><td>说明「刚入睡」仍较浅，容易被唤醒</td></tr>
+<tr><td>N2期</td><td>眼球运动停止，心率更慢，肌肉进一步放松</td><td>θ波背景上出现睡眠纺锤波和K复合波</td><td>是稳定的浅睡阶段，不能把它误当成清醒</td></tr>
+<tr><td>N3期</td><td>对外界刺激反应减弱，心率、呼吸、血压和体温进一步下降</td><td>中高幅δ慢波增多，又称慢波睡眠</td><td>代表深睡，评估睡眠结构时不能只看总时长</td></tr>
+<tr><td>REM期</td><td>快速眼动明显，姿势性肌张力显著降低，自主神经活动不稳定，梦境多见</td><td>低波幅混合频率脑电、快速眼动、肌电活动下降</td><td>脑电看似接近浅睡，但肌张力降低可帮助与觉醒区分</td></tr>
+</tbody>
+</table>
+<p><span class="kp"><strong>整夜结构：</strong>正常成人先进入NREM睡眠，通常经历由浅入深再由深入浅，然后进入REM睡眠；一个NREM加一个REM构成一个睡眠周期，整夜反复交替。</span><span class="exp">因此，「总共睡了多久」只是一个维度，还要看睡眠是否被频繁打断、深睡比例是否减少、不同阶段是否按相对正常的顺序出现。</span></p>
+<p><span class="kp"><strong>分类怎么用：</strong>睡眠障碍可分为失眠障碍、睡眠相关呼吸障碍、中枢性过度嗜睡、昼夜节律睡眠—觉醒障碍、异态睡眠、睡眠相关运动障碍及其他睡眠障碍。</span><span class="exp">分类的价值在于防止把所有「睡不好」都装进失眠障碍：打鼾伴呼吸暂停、白天不可抗拒的睡眠发作、轮班后的时相错位，都提示需要换一个诊断方向。</span></p>
+<blockquote>易错：REM期脑电活动与N1期相似，不等于REM期就是「浅睡」；其快速眼动、显著肌张力抑制和自主神经不稳定是关键区别。另一个常见陷阱是把所有睡眠主诉都直接诊断为失眠障碍。</blockquote>
+<h3 id="n2">2. 失眠障碍的生物—心理—社会病因模型 <span class="tag-key">重点</span></h3>
+<p><span class="exp"><strong>先看一个具体例子：</strong>某人因疼痛连续几晚入睡困难，开始担心「今晚又睡不着」；于是上床后反复看时间、白天补觉、晚上提前很久躺床。最初的疼痛是生物因素，担忧和警觉是心理因素，不规律补觉与卧床环境形成的联想是社会行为与环境因素。即使疼痛缓解，后两类因素仍可能让失眠延续。</span></p>
+<p><span class="kp"><strong>是什么：</strong>生物—心理—社会模型认为，失眠通常不是单一病因造成，而是易感因素、诱发因素和维持因素在不同层面共同作用。</span><span class="exp">「易感」解释为什么同样的压力下有人更容易失眠；「诱发」解释问题为什么在某个时间点出现；「维持」解释最初诱因过去后，失眠为什么仍留下来。</span></p>
+<table>
+<thead><tr><th>层面</th><th>常见具体因素</th><th>它怎样破坏睡眠</th><th>临床询问怎么用</th></tr></thead>
+<tbody>
+<tr><td>生物</td><td>遗传易感、神经系统或躯体疾病、疼痛不适、睡眠相关结构或递质功能异常</td><td>提高觉醒水平，直接干扰睡眠环路或造成夜间不适</td><td>询问疾病起病、疼痛、甲状腺或神经系统表现，并完成相应查体</td></tr>
+<tr><td>心理</td><td>应激、焦虑、抑郁、内心冲突、对睡眠的过度关注</td><td>「必须睡着」的压力反而增加警觉和躯体紧张</td><td>追问失眠前后的应激事件、情绪变化及对失眠的解释</td></tr>
+<tr><td>行为与环境</td><td>强光、噪声、温度不适，作息不规律，白天睡得过多，卧床时间过长</td><td>削弱固定节律，并让床逐渐与清醒、担忧而非睡眠相联系</td><td>用睡眠日记式思路还原一天的时间线，而不是只问「睡几小时」</td></tr>
+<tr><td>物质与药物</td><td>咖啡、茶、酒精、中枢兴奋剂，某些药物不良反应或镇静药物戒断</td><td>直接兴奋中枢，改变睡眠结构，或在停药后出现反跳</td><td>核对摄入时间、剂量变化和停药经过，避免把药物效应误判成原发失眠</td></tr>
+<tr><td>节律</td><td>轮班、跨时区旅行、人为的不规律作息</td><td>睡眠机会与内在生物钟错位</td><td>比较工作日、休息日及旅行前后的睡眠时相</td></tr>
+</tbody>
+</table>
+<p><span class="kp"><strong>为什么这个模型重要：</strong>同一个「入睡困难」表面症状背后，可能是疼痛、焦虑、节律错位、药物作用或多者叠加。</span><span class="exp">如果只盯着催眠，就可能漏掉可处理的病因；如果只寻找一种病因，又可能忽视维持失眠的认知与行为循环。</span></p>
+<p><span class="kp"><strong>怎么用：</strong>沿时间线追问「之前有什么易感背景 → 当时什么事件触发 → 现在什么因素仍在维持」。</span><span class="exp">例如，焦虑可导致失眠，失眠后的疲劳和担忧又可加重焦虑，形成双向恶性循环；治疗需要同时处理环路中的多个节点。</span></p>
+<blockquote>易错：生物—心理—社会模型不是把病因随意分三栏，更不是说「都是心理作用」。它强调多层因素可以同时存在，而且诱发因素与维持因素可能不是同一个。</blockquote>
+<h3 id="n3">3. 失眠障碍的夜间症状与日间功能损害 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>先判断两个场景：</strong>甲因考试前紧张，一晚睡得很差，第二天稍困；乙在有充分睡眠机会时仍反复出现入睡困难或夜间易醒，白天注意力、情绪和学习效率持续受影响。甲有一次失眠体验，但仅凭这一晚不能诊断失眠障碍；乙才具备进一步按失眠障碍评估的理由。</span></p>
+<p><span class="kp"><strong>是什么：</strong>失眠障碍是一种主观睡眠体验异常，核心不是单纯的睡眠时长，而是在合适睡眠机会与环境下出现入睡或睡眠维持困难、早醒或睡后无恢复感，并伴随日间功能损害。</span><span class="exp">「主观」并不等于虚假，而是强调患者感受到睡眠质量与恢复不足；临床还要把这种体验与功能后果、持续性及其他解释放在一起判断。</span></p>
+<table>
+<thead><tr><th>维度</th><th>表现</th><th>为什么必须问</th></tr></thead>
+<tbody>
+<tr><td>入睡</td><td>上床后长时间不能进入睡眠</td><td>提示睡眠启动困难，但还要核对是否过早上床、节律错位或有兴奋物质影响</td></tr>
+<tr><td>维持</td><td>夜间易醒、醒后再入睡困难</td><td>要与呼吸暂停、疼痛、夜尿和异常运动等其他原因区分</td></tr>
+<tr><td>终末</td><td>比期望时间更早醒来</td><td>需结合情绪、作息和总睡眠机会解释，不能只凭「醒得早」下诊断</td></tr>
+<tr><td>质量与恢复</td><td>睡眠质量下降、醒后没有恢复感</td><td>说明时间相似不等于恢复效果相同</td></tr>
+<tr><td>日间功能</td><td>疲劳、困倦、注意或记忆下降、情绪易激惹、精力下降、社交或学习工作受损、错误与事故增加</td><td>把「夜里睡不好」连接到临床意义，是诊断链条不可缺少的一环</td></tr>
+</tbody>
+</table>
+<p><span class="kp"><strong>为什么夜间与日间必须成对理解：</strong>失眠障碍关注的是全天24小时的功能问题。</span><span class="exp">夜间困难会带来日间疲劳和效率下降；日间补觉、减少活动、反复担忧又可能降低夜间睡眠压力并提高警觉，使下一晚更难入睡。</span></p>
+<p><span class="kp"><strong>怎么用：</strong>问诊时依次核对睡眠机会与环境、夜间症状、日间后果、出现频率和持续过程，再寻找其他更合适的解释。</span><span class="exp">慢性失眠的课程要点是夜间异常及相关日间症状反复出现并持续一段时期；一次偶发的差睡眠、主动熬夜造成的睡眠不足，或环境明显不适造成的短暂睡不好，不能直接等同于失眠障碍。</span></p>
+<blockquote>易错：「睡眠时间少」既不是失眠障碍的充分条件，也不是唯一核心。有人主动缩短睡眠机会，有人虽睡眠时间不短却无恢复感并有明显日间损害；两者都必须结合情境、持续性和排除项判断。</blockquote>
+<h3 id="n4">4. 失眠障碍的临床诊断、PSQI 与多导睡眠监测 <span class="tag-key">重点</span></h3>
+<p><span class="exp"><strong>先走一遍诊断范例：</strong>面对「睡不好」的患者，第一步不是先开检查，而是还原睡眠时间线：有没有足够的睡眠机会，困难发生在入睡、维持还是早醒，白天受到了什么影响，持续多久。第二步检查是否有打鼾憋醒、异常肢体活动、药物或物质、疼痛、情绪及节律错位等更合适的解释。第三步才选择量表或客观监测来补足信息。</span></p>
+<p><span class="kp"><strong>是什么：</strong>失眠障碍首先是临床诊断，依据完整病史、夜间症状、日间损害、睡眠机会及排除性判断综合建立。</span><span class="exp">内科与神经系统查体用于发现躯体或神经系统线索；若提示上气道阻塞，还需把耳鼻咽喉或口腔相关评估纳入鉴别；情绪、注意和记忆评估可帮助认识共病与后果。</span></p>
+<ol>
+<li><span class="kp">确认主诉：</span><span class="exp">至少有一种入睡、维持、早醒或适宜时间抗拒上床等睡眠异常。</span></li>
+<li><span class="kp">确认临床意义：</span><span class="exp">存在疲劳、注意记忆下降、情绪或行为变化、日间思睡，或社交、家庭、学业和职业功能损害。</span></li>
+<li><span class="kp">确认睡眠条件：</span><span class="exp">患者有合适的睡眠时间和环境；主动熬夜或环境持续不适不能直接归为失眠障碍。</span></li>
+<li><span class="kp">进行鉴别与排除：</span><span class="exp">判断是否有其他睡眠障碍、躯体疾病、精神心理因素、药物物质或昼夜节律问题能更好解释。</span></li>
+<li><span class="kp">按需要选择工具：</span><span class="exp">量表用于结构化主观信息，监测用于客观描述生理与睡眠结构；工具结果必须回到临床问题中解释。</span></li>
+</ol>
+<table>
+<thead><tr><th>方法</th><th>它回答什么</th><th>能做什么</th><th>不能单独做什么</th></tr></thead>
+<tbody>
+<tr><td>临床访谈与查体</td><td>症状、时间线、睡眠机会、日间后果、病因与鉴别线索</td><td>形成诊断主线，决定是否及如何检查</td><td>不能因一次简短问答就忽视共病和鉴别</td></tr>
+<tr><td>PSQI</td><td>近1个月主观睡眠质量及睡眠质量、入睡时间、睡眠时间、效率、障碍、用药和日间功能等维度</td><td>结构化描述主观负担，辅助评估严重程度与随访变化</td><td>不能凭总分替代病史、鉴别诊断或直接确定病因</td></tr>
+<tr><td>多导睡眠监测（PSG）</td><td>脑电、眼动、肌电、心电、呼吸、血氧、肢体活动及睡眠行为等客观信息</td><td>分析总睡眠时间、潜伏期、效率、觉醒、睡眠结构及异常呼吸或行为，辅助鉴别睡眠相关疾病</td><td>不能把某一个数值机械等同于失眠障碍，也不能替代临床判断</td></tr>
+</tbody>
+</table>
+<p><span class="kp"><strong>PSQI怎么理解：</strong>匹兹堡睡眠质量指数（Pittsburgh Sleep Quality Index，PSQI）是主观睡眠评定量表，得分越高提示睡眠问题越明显。</span><span class="exp">它的价值在于把容易遗漏的维度系统问全，而不是生成一个具有独立诊断权的数字。</span></p>
+<p><span class="kp"><strong>PSG怎么理解：</strong>多导睡眠监测（polysomnography，PSG）可同时记录多项生理信号，是重要的客观睡眠评估工具。</span><span class="exp">在失眠患者中可见睡眠效率降低、总时间减少、潜伏期延长、觉醒增多或深睡减少，但这些表现应当结合病史解释；PSG尤其有助于存在异常呼吸、异常行为或其他睡眠障碍线索时的鉴别。</span></p>
+<blockquote>易错：量表是「把主观体验问得更系统」，PSG是「把夜间生理过程记录得更客观」；主观不等于不可信，客观也不等于自动确诊。二者都不能越过临床病史和排除性判断。</blockquote>
+<h3 id="n5">5. 失眠障碍的睡眠卫生、CBT-I 与药物治疗层级 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>先看一个分层例子：</strong>若失眠与疼痛、药物不良反应或节律错位有关，只增加催眠作用并没有处理上游原因；若患者还形成「床等于清醒和担忧」的条件反射，单靠一张睡眠卫生清单也难以拆掉这个维持环路。因此治疗需要按层级组合，而不是在非药物与药物之间二选一。</span></p>
+<p><span class="kp"><strong>总体层级：</strong>明确并处理潜在病因和共病 → 以睡眠卫生教育打基础 → 以失眠认知行为治疗纠正维持因素、重建睡眠模式 → 必要时由临床专业人员评估短程辅助药物。</span><span class="exp">层级的逻辑是先减少上游干扰，再改变让失眠持续的认知和行为，药物则承担有边界的辅助角色。</span></p>
+<table>
+<thead><tr><th>层级</th><th>是什么</th><th>为什么需要</th><th>怎么用及边界</th></tr></thead>
+<tbody>
+<tr><td>病因与共病处理</td><td>识别躯体疾病、疼痛、情绪问题、药物物质和节律错位</td><td>不处理上游原因，睡眠问题可能反复</td><td>根据病史和检查进行针对性处理，不把所有问题都归为「原发失眠」</td></tr>
+<tr><td>睡眠卫生</td><td>建立规律作息，改善光线、噪声和温度等环境，减少不利睡眠的习惯</td><td>为稳定睡眠—觉醒节律和形成正确床—睡眠联结提供基础</td><td>是基础层，但对于已形成持续认知行为环路的失眠，通常不能简单等同于完整治疗</td></tr>
+<tr><td>CBT-I</td><td>失眠认知行为治疗（cognitive behavioral therapy for insomnia，CBT-I），通过认知与行为方法纠正睡眠误解和不良联结</td><td>针对「越担心越清醒、越延长卧床越睡不着」等维持机制</td><td>可包括刺激控制、睡眠限制、认知调整和放松训练；应在规范评估和指导下实施</td></tr>
+<tr><td>药物</td><td>以催眠或调节睡眠相关通路的药物短程辅助</td><td>在适当情形下降低过度觉醒、缓解症状，为综合干预创造条件</td><td>需个体化选择并监测依赖、停药反跳、日间困倦、认知下降及跌倒等风险，不能自行套用</td></tr>
+</tbody>
+</table>
+<p><span class="kp"><strong>CBT-I各部分在解决什么：</strong>刺激控制用于重新建立「床—睡眠」联结；睡眠限制用于减少清醒卧床、提高睡眠连续性；认知调整针对灾难化解释和不切实际的睡眠期待；放松训练用于降低生理与心理觉醒。</span><span class="exp">四者共同瞄准维持失眠的环路，因此重点不是「强迫自己睡着」，而是逐步恢复更稳定的睡眠条件与反应模式。</span></p>
+<p><span class="kp"><strong>药物类别的理解框架：</strong>课程涉及苯二氮卓类及非苯二氮卓类苯二氮卓受体激动剂、褪黑素受体激动剂、具有镇静作用的抗抑郁药物和食欲素受体拮抗剂等。</span><span class="exp">不同类别作用特点、适用症状和不良反应不同；选择必须结合主要症状、年龄、共病、合并用药及风险，由临床专业人员完成。</span></p>
+<p><span class="kp"><strong>怎么用这一层级答题：</strong>若题干问「基本方法」，先想到睡眠卫生与心理行为治疗；若问药物定位，应回答「短程辅助、个体化、关注依赖和停药反跳等风险」，而不是把药物写成唯一或长期固定方案。</span><span class="exp">本节只呈现治疗原则，不构成任何个人治疗或用药建议。</span></p>
+<blockquote>易错：睡眠卫生是基础，不等于完整的CBT-I；CBT-I也不是泛泛的「心理安慰」。另一个常见陷阱是把催眠药物写成所有失眠患者的第一步或长期固定方案，忽略病因、心理行为干预和风险管理。</blockquote>
+</div>
+<section class="recall"><h3>还要排查什么？</h3><div>① 核实作息及睡眠日记</div><div>② 询问鼾声、呼吸暂停与腿部不适</div><div>③ 评估咖啡因、药物和心境。</div></section><nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="知识清单-15.html">下一章 →</a><a href="index.html">返回目录</a><a href="预览-13-知识清单.html">← 上一章</a><a href="#top">回顶部</a></nav></main>
+</div>
+<div aria-label="批注工具栏" class="no-print" id="epa-annotator-toolbar">
+<button aria-label="萤光笔" aria-pressed="false" class="epa-highlight-btn" id="epa-highlight-btn" title="萤光笔：单击高亮选中文本，再次单击恢复鼠标" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<g transform="rotate(-28 12 12)">
+<path d="M9 3h6l1.5 12h-9L9 3z" fill="#86efac" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M7.5 15h9l-2.1 4.2H9.6L7.5 15z" fill="#dcfce7" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M8.2 21h7.6" stroke="#22c55e" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M10.4 6h3.2" stroke="#166534" stroke-linecap="round" stroke-width="1.2"></path>
+</g>
+</svg>
+</button>
+<button aria-label="撤回" id="epa-undo-btn" title="撤回，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M9 7H4v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M4 12c2.4-3.1 5.2-4.6 8.3-4.3 3.9.3 6.7 3.1 7.7 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="恢复" id="epa-redo-btn" title="恢复，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M20 12c-2.4-3.1-5.2-4.6-8.3-4.3C7.8 8 5 10.8 4 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="保存" class="epa-save-btn" id="epa-save-btn" title="保存本页萤光笔标记到当前浏览器" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M5 4h12l2 2v14H5V4z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 4v6h8V4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M10 7h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+</svg>
+</button>
+</div>
+<script>
+(function () {
+  var content = document.getElementById('epa-note-content');
+  if (!content) return;
+
+  var maxHistory = 15;
+  var undoStack = [];
+  var redoStack = [];
+  var storageKey = 'epa-highlights-v1:' + location.pathname;
+  var highlightBtn = document.getElementById('epa-highlight-btn');
+  var undoBtn = document.getElementById('epa-undo-btn');
+  var redoBtn = document.getElementById('epa-redo-btn');
+  var saveBtn = document.getElementById('epa-save-btn');
+  var highlightMode = false;
+  var currentTitle = document.title || '';
+  var rawPath = location.pathname || '';
+  var decodedPath = rawPath;
+  try { decodedPath = decodeURIComponent(rawPath); } catch (err) {}
+  var fileName = decodedPath.split(/[\/]/).pop() || rawPath.split('/').pop() || currentTitle;
+  var stableKeys = [
+    storageKey,
+    'epa-highlights-v2:title:' + currentTitle,
+    'epa-highlights-v2:file:' + fileName,
+    'epa-annotations:' + rawPath + ':' + currentTitle
+  ];
+
+  function addStableKey(keys, key) {
+    if (!key) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === key) return;
+    }
+    keys.push(key);
+  }
+
+  function storageToken(value) {
+    return String(value || '')
+      .replace(/[-_\s]+/g, '')
+      .replace(/知识清单|章节测试|独立|ExamPass/gi, '')
+      .trim();
+  }
+
+  function keyLooksRelated(key) {
+    if (!key || (key.indexOf('epa-highlights') !== 0 && key.indexOf('epa-annotations') !== 0)) {
+      return false;
+    }
+    var decodedKey = key;
+    try { decodedKey = decodeURIComponent(key); } catch (err) {}
+    var haystack = storageToken(decodedKey);
+    var tokens = [
+      storageToken(currentTitle),
+      storageToken(fileName),
+      storageToken(fileName.replace(/-知识清单\.html$/i, ''))
+    ];
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].length >= 4 && haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function candidateStorageKeys() {
+    var keys = stableKeys.slice();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (keyLooksRelated(key)) addStableKey(keys, key);
+      }
+    } catch (err) {}
+    return keys;
+  }
+
+  function markupFromStored(raw) {
+    if (!raw) return '';
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.html === 'string') return parsed.html;
+      if (parsed && typeof parsed.content === 'string') return parsed.content;
+    } catch (err) {}
+    return String(raw);
+  }
+
+  function writeStoredMarkup(markup) {
+    for (var i = 0; i < stableKeys.length; i++) {
+      try {
+        if (stableKeys[i].indexOf('epa-annotations:') === 0) {
+          localStorage.setItem(stableKeys[i], JSON.stringify({
+            html: markup,
+            savedAt: new Date().toISOString()
+          }));
+        } else {
+          localStorage.setItem(stableKeys[i], markup);
+        }
+      } catch (err) {}
+    }
+  }
+
+  function snapshot() {
+    return content.innerHTML;
+  }
+
+  function restore(markup) {
+    content.innerHTML = markup;
+    updateButtons();
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    updateButtons();
+  }
+
+  function updateButtons() {
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    if (highlightBtn) {
+      highlightBtn.classList.toggle('is-active', highlightMode);
+      highlightBtn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+    }
+    content.classList.toggle('epa-highlight-mode', highlightMode);
+  }
+
+  function selectionInsideContent(range) {
+    var startNode = range.startContainer.nodeType === Node.TEXT_NODE
+      ? range.startContainer.parentNode
+      : range.startContainer;
+    var endNode = range.endContainer.nodeType === Node.TEXT_NODE
+      ? range.endContainer.parentNode
+      : range.endContainer;
+    return content.contains(startNode) && content.contains(endNode);
+  }
+
+  function insideExistingHighlight(node) {
+    var current = node.parentNode;
+    while (current && current !== content) {
+      if (current.nodeType === Node.ELEMENT_NODE && current.classList.contains('epa-highlight')) {
+        return true;
+      }
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  function selectedTextNodes(range) {
+    var nodes = [];
+    var walker = document.createTreeWalker(
+      content,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (insideExistingHighlight(node)) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function wrapTextSlice(node, startOffset, endOffset) {
+    if (endOffset <= startOffset) return false;
+    var selectedText = node.nodeValue.slice(startOffset, endOffset);
+    if (!selectedText.trim()) return false;
+
+    var selected = node;
+    if (endOffset < selected.nodeValue.length) {
+      selected.splitText(endOffset);
+    }
+    if (startOffset > 0) {
+      selected = selected.splitText(startOffset);
+    }
+
+    var mark = document.createElement('span');
+    mark.className = 'epa-highlight';
+    mark.setAttribute('data-epa-highlight', '1');
+    selected.parentNode.insertBefore(mark, selected);
+    mark.appendChild(selected);
+    return true;
+  }
+
+  function applyHighlightRange(range) {
+    var nodes = selectedTextNodes(range);
+    var slices = [];
+    var changed = false;
+
+    for (var j = 0; j < nodes.length; j++) {
+      var target = nodes[j];
+      slices.push({
+        node: target,
+        startOffset: target === range.startContainer ? range.startOffset : 0,
+        endOffset: target === range.endContainer ? range.endOffset : target.nodeValue.length
+      });
+    }
+
+    // Work backwards so splitting later text nodes cannot disturb earlier offsets.
+    for (var i = slices.length - 1; i >= 0; i--) {
+      var slice = slices[i];
+      changed = wrapTextSlice(slice.node, slice.startOffset, slice.endOffset) || changed;
+    }
+    return changed;
+  }
+
+  function highlightSelection(silent) {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return false;
+
+    var range = selection.getRangeAt(0);
+    if (range.collapsed || !selection.toString().trim()) return false;
+    if (!selectionInsideContent(range)) {
+      return false;
+    }
+
+    var before = snapshot();
+    if (!applyHighlightRange(range)) return false;
+    undoStack.push(before);
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    selection.removeAllRanges();
+    updateButtons();
+    return true;
+  }
+
+  function setHighlightMode(active) {
+    highlightMode = active;
+    updateButtons();
+  }
+
+  function toggleHighlightMode() {
+    if (highlightMode) {
+      setHighlightMode(false);
+      return;
+    }
+    highlightMode = true;
+    updateButtons();
+    highlightSelection(false);
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(snapshot());
+    if (redoStack.length > maxHistory) redoStack.shift();
+    restore(undoStack.pop());
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    restore(redoStack.pop());
+  }
+
+  function save() {
+    try {
+      writeStoredMarkup(snapshot());
+      undoStack = [];
+      redoStack = [];
+      updateButtons();
+    } catch (err) {}
+  }
+
+  function loadSaved() {
+    var keys = candidateStorageKeys();
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var markup = markupFromStored(localStorage.getItem(keys[i]));
+        if (markup && markup.indexOf('<') !== -1) {
+          restore(markup);
+          writeStoredMarkup(markup);
+          return true;
+        }
+      } catch (err) {}
+    }
+    return false;
+  }
+
+  loadSaved();
+
+  if (highlightBtn) highlightBtn.addEventListener('click', toggleHighlightMode);
+  if (undoBtn) undoBtn.addEventListener('click', undo);
+  if (redoBtn) redoBtn.addEventListener('click', redo);
+  if (saveBtn) saveBtn.addEventListener('click', save);
+  content.addEventListener('mouseup', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  content.addEventListener('touchend', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  updateButtons();
+})();
+</script>
+</body>
+</html>

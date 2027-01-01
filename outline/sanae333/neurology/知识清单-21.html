@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>脑血管病介入诊疗 · 神经病学</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* Knowledge pages: left navigation, readable main column, and index page. */
+
+body {
+  max-width: 1480px;
+  padding-right: 82px;
+}
+
+.epa-knowledge-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.epa-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.epa-home-link,
+.epa-toc-nav a {
+  display: block;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.epa-home-link {
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.epa-home-link:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+.epa-sidebar-title {
+  margin: 4px 6px 8px;
+  font-weight: 700;
+}
+
+.epa-toc-nav a {
+  padding: 5px 7px;
+  color: var(--ink-light);
+  overflow-wrap: anywhere;
+}
+
+.epa-toc-nav a:hover {
+  background: var(--paper-dark);
+  text-decoration: none;
+}
+
+.epa-toc-nav .epa-toc-h3 {
+  padding-left: 20px;
+  font-size: 0.9em;
+}
+
+.epa-toc-nav .epa-toc-chapter-start {
+  color: #111;
+  font-weight: 800;
+}
+
+.epa-toc-nav .epa-toc-chapter-start:hover {
+  color: #000;
+}
+
+.epa-toc-empty {
+  display: block;
+  padding: 5px 7px;
+  color: var(--ink-light);
+  font-size: 0.9em;
+}
+
+.epa-knowledge-main {
+  min-width: 0;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  word-break: normal;
+}
+
+.epa-knowledge-main p {
+  line-height: 1.55;
+  margin: 0.52em 0;
+}
+
+.epa-knowledge-main li {
+  line-height: 1.55;
+  margin: 0.22em 0;
+}
+
+.epa-knowledge-main blockquote {
+  line-height: 1.55;
+  margin: 0.65em 0;
+}
+
+.epa-knowledge-main td,
+.epa-knowledge-main th {
+  line-height: 1.45;
+}
+
+.epa-knowledge-main .tag-must,
+.epa-knowledge-main .tag-key,
+.epa-knowledge-main .tag-freq,
+.epa-knowledge-main .tag-info {
+  white-space: nowrap;
+}
+
+.epa-knowledge-main .epa-stage-label {
+  color: var(--ink);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.28em;
+  white-space: nowrap;
+}
+
+.epa-knowledge-main h2,
+.epa-knowledge-main h3 {
+  scroll-margin-top: 20px;
+}
+
+.epa-index-main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.epa-index-lead {
+  color: var(--ink-light);
+  text-align: center;
+}
+
+.epa-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.epa-index-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--card-bg);
+}
+
+.epa-index-card h2 {
+  margin: 0 0 14px;
+  border: 0;
+  font-size: 1.05em;
+}
+
+.epa-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epa-index-link {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.epa-index-link.secondary {
+  background: #475569;
+}
+
+.epa-index-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 979px) {
+  body {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .epa-knowledge-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .epa-sidebar {
+    position: static;
+    max-height: none;
+    padding-right: 70px;
+  }
+
+  .epa-knowledge-main {
+    padding-right: 58px;
+  }
+
+  .epa-knowledge-main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .epa-knowledge-shell {
+    display: block;
+  }
+
+  .epa-sidebar {
+    display: none;
+  }
+
+  .epa-knowledge-main {
+    padding: 0;
+  }
+}
+
+.epa-knowledge-main p {line-height:1.7;margin:.7em 0;}
+
+.epa-knowledge-main figure {margin:1em 0;} .epa-knowledge-main figure img {display:block;max-width:100%;height:auto;margin:0 auto;} .epa-knowledge-main figcaption {font-size:.9em;color:var(--ink-light);margin-top:.4em;}
+
+
+#epa-note-content .epa-highlight {
+  background: rgba(187, 247, 208, 0.86);
+  border-bottom: 2px solid #86efac;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#epa-note-content.epa-highlight-mode {
+  cursor: text;
+}
+
+#epa-annotator-toolbar {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d6c8a8;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.96);
+  box-shadow: 0 8px 22px rgba(80, 65, 35, 0.14);
+  z-index: 30;
+}
+
+#epa-annotator-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+#epa-annotator-toolbar button:hover {
+  background: #f8fafc;
+}
+
+#epa-annotator-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn.is-active {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+#epa-annotator-toolbar .epa-save-btn {
+  color: #1d4ed8;
+}
+
+#epa-annotator-toolbar svg {
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  width: 22px;
+}
+
+@media screen and (min-width: 980px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    top: 160px;
+    right: max(4px, env(safe-area-inset-right));
+    width: 54px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    left: auto;
+    right: max(4px, env(safe-area-inset-right));
+    bottom: 10px;
+    transform: none;
+    width: 44px;
+    max-width: 44px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    height: 36px;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+}
+
+</style>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#eef6ff!important;color:#172f49!important;font:17px/1.78 "Microsoft Yahei",sans-serif!important;overflow-wrap:anywhere;margin:auto!important;padding:clamp(10px,2vw,28px)!important}
+h1,h2,h3,h4,.epa-sidebar-title{color:#104e91!important;line-height:1.45!important}h1{font-size:clamp(23px,3vw,32px)!important}#exampass-header,.header-divider{display:none!important}
+.home{max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.tile,.scene,.recall,.epa-knowledge-main,.q-card{background:white;border-radius:14px;border:1px solid #ccdeef;padding:18px;min-width:0}
+.tile h2{font-size:18px;margin:4px 0 10px}.tile small,.eyebrow{font-size:13px;color:#496581;letter-spacing:.08em}.pill,.journey a,.tile a,.home a,.mistake{display:inline-block;background:#e4f1ff;color:#104c87!important;border:1px solid #c4dcf3;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;text-decoration:none;font:500 14px/1.55 "Microsoft Yahei",sans-serif;cursor:pointer}
+a:hover,.mistake:hover{background:#cde6ff}.journey{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.tile a:first-of-type{background:#155a9e;color:white!important}.tile.gray a:first-of-type{background:#53697c}.gray{background:#f4f6f8}.scene{border-left:4px solid #236bb3;margin:15px 0 24px;padding:15px}.read{background:#e5f2ff;color:#123858;padding:12px;border-radius:8px;font:400 16px/1.78 SimHei,"Microsoft Yahei",sans-serif;margin-top:10px}
+#epa-note-content,#epa-note-content :is(p,li,td,th,span),.q-text,.option,.recall{font-size:17px!important;line-height:1.8!important}.exp,.kp{color:#213953!important;font-weight:400!important}.hot,#epa-note-content .hot,.scene b,.recall b{color:#b02027!important;font-weight:400!important}.recall{background:#f2f8ff;margin:20px 0}.recall h3{margin:0 0 6px}.written-result ul{padding:0;list-style:none}.written-result li{display:block;margin:6px 0}.epa-knowledge-shell,.epa-knowledge-main,#epa-note-content,main,article,form,textarea,pre,figure,img,svg{min-width:0;max-width:100%}img{height:auto}table{width:100%!important;min-width:0!important;table-layout:fixed;white-space:normal!important}td,th{white-space:normal!important;overflow-wrap:anywhere!important;padding:7px!important}.epa-sidebar{background:#f7fbff!important}.epa-knowledge-main{padding:clamp(13px,2vw,28px)!important}.chapter-nav{display:flex;flex-wrap:wrap;gap:8px}.wronglist{display:flex;flex-wrap:wrap}.mistake{color:#952121!important}.result{overflow-wrap:anywhere}.figure{float:right;width:260px;margin:0 0 10px 14px}.scene{display:flow-root}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.epa-knowledge-shell{display:block!important}.epa-sidebar{display:block!important;position:static!important;width:100%!important;max-height:145px!important;overflow:auto!important;margin-bottom:12px}.figure{float:none;margin:auto;width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tile,.scene,.q-card{padding:12px!important}#epa-note-content table{display:block;overflow:auto;table-layout:auto}#epa-note-content :is(td,th){min-width:7em!important}body{width:100%!important}nav{white-space:normal!important}.epa-knowledge-main{width:100%!important}.q-card,.q-text,textarea{min-width:0!important;width:100%!important}}
+</style><style>button.active,button.selected,button[aria-pressed=true],.journey a:hover{background:#096653!important;color:#fff!important}</style></head>
+<style id="review25">
+body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-family:KaiTi,STKaiti,"Kaiti SC",serif!important;font-size:20px!important;line-height:1.65!important;overflow-wrap:anywhere}
+body #epa-note-content :is(table,tbody,tr,td){background:#fffbe9!important}
+body #epa-note-content th{background:#fff4cd!important;color:#59441b!important}
+body #epa-note-content :is(.kp,strong){color:#ac2336!important;font-weight:normal!important}
+body #epa-note-content table{display:block;max-width:100%;overflow-x:auto}
+body #epa-note-content :is(td,th){min-width:6em}
+body .epa-knowledge-main,body #epa-note-content{min-width:0;max-width:100%}
+body #epa-note-content h3:target{outline:2px solid #3373b3;outline-offset:3px;scroll-margin-top:70px}
+#study25{background:white;border:1px solid #c5d9ed;border-radius:14px;padding:16px;margin:14px 0;color:#153c64}
+#study25 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#study25 :is(input,button,select){font:inherit;color:inherit;padding:9px 12px;border-radius:8px;background:#f3f8ff;border:1px solid #bdd2eb;max-width:100%}
+#study25 input{flex:1 1 230px;min-width:0;background:white}
+#study25 button,#study25 summary{cursor:pointer}
+#study25 summary{line-height:1.65;padding:10px 0}
+#study25 small{color:#466889}
+#study25 details{border-top:1px solid #dee9f5}
+#study25 p{font:20px/1.65 KaiTi,STKaiti,serif;background:#fffbe9;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+#study25 output{display:block;margin:8px 0;font-size:14px}
+@media(max-width:600px){body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-size:18px!important}}
+</style><body id="top">
+<header id="exampass-header">
+<div class="header-left"><span class="header-brand">神经病学</span></div>
+<div class="header-right"><span class="header-url"></span></div>
+</header>
+<hr class="header-divider"/>
+<div class="epa-knowledge-shell">
+<aside class="epa-sidebar no-print" id="epa-sidebar">
+<a class="epa-home-link" href="index.html">返回主页面</a>
+<div class="epa-sidebar-title">目录</div>
+<nav aria-label="本页目录" class="epa-toc-nav"><a class="epa-toc-h3" href="#n0">影像回答不同问题</a><a class="epa-toc-h3" href="#n1">按病变选择目的</a><a class="epa-toc-h3" href="#n2">并发症从时间和部位找</a></nav>
+</aside>
+<main class="epa-knowledge-main"><nav class="journey"><a href="index.html#g">返回目录</a><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="知识清单-20.html">← 上一章</a><a href="知识清单-22.html">下一章 →</a></nav><h1>脑血管病介入诊疗</h1><p>教材第 10 章 · PDF 第 223–243 页</p><div id="epa-note-content"><h3 id="n0">影像回答不同问题</h3><p>平扫 CT 看出血，CTA 或 MRA 看闭塞部位，灌注影像帮助估计缺血核心与可挽救组织。DSA 动态显示血管、侧支和病变结构，也可在介入时引导操作。</p><h3 id="n1">按病变选择目的</h3><p>急性大血管闭塞评估能否再通，动脉瘤关注隔绝瘤腔并保留载瘤动脉，动静脉畸形关注异常分流。静脉窦病变要看静脉回流，不能照搬动脉闭塞思路。</p><h3 id="n2">并发症从时间和部位找</h3><p>术后新发缺损需考虑栓塞、出血、血管损伤及再灌注相关问题。穿刺处异常关注血肿，围手术期同时评估出血风险、肾功能和对比剂反应史。</p></div><nav class="journey"><a href="index.html#g">返回目录</a><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="知识清单-20.html">← 上一章</a><a href="知识清单-22.html">下一章 →</a></nav></main>
+</div>
+<div aria-label="批注工具栏" class="no-print" id="epa-annotator-toolbar">
+<button aria-label="萤光笔" aria-pressed="false" class="epa-highlight-btn" id="epa-highlight-btn" title="萤光笔：单击高亮选中文本，再次单击恢复鼠标" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<g transform="rotate(-28 12 12)">
+<path d="M9 3h6l1.5 12h-9L9 3z" fill="#86efac" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M7.5 15h9l-2.1 4.2H9.6L7.5 15z" fill="#dcfce7" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M8.2 21h7.6" stroke="#22c55e" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M10.4 6h3.2" stroke="#166534" stroke-linecap="round" stroke-width="1.2"></path>
+</g>
+</svg>
+</button>
+<button aria-label="撤回" id="epa-undo-btn" title="撤回，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M9 7H4v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M4 12c2.4-3.1 5.2-4.6 8.3-4.3 3.9.3 6.7 3.1 7.7 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="恢复" id="epa-redo-btn" title="恢复，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M20 12c-2.4-3.1-5.2-4.6-8.3-4.3C7.8 8 5 10.8 4 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="保存" class="epa-save-btn" id="epa-save-btn" title="保存本页萤光笔标记到当前浏览器" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M5 4h12l2 2v14H5V4z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 4v6h8V4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M10 7h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+</svg>
+</button>
+</div>
+<script>
+(function () {
+  var content = document.getElementById('epa-note-content');
+  if (!content) return;
+
+  var maxHistory = 15;
+  var undoStack = [];
+  var redoStack = [];
+  var storageKey = 'epa-highlights-v1:' + location.pathname;
+  var highlightBtn = document.getElementById('epa-highlight-btn');
+  var undoBtn = document.getElementById('epa-undo-btn');
+  var redoBtn = document.getElementById('epa-redo-btn');
+  var saveBtn = document.getElementById('epa-save-btn');
+  var highlightMode = false;
+  var currentTitle = document.title || '';
+  var rawPath = location.pathname || '';
+  var decodedPath = rawPath;
+  try { decodedPath = decodeURIComponent(rawPath); } catch (err) {}
+  var fileName = decodedPath.split(/[\/]/).pop() || rawPath.split('/').pop() || currentTitle;
+  var stableKeys = [
+    storageKey,
+    'epa-highlights-v2:title:' + currentTitle,
+    'epa-highlights-v2:file:' + fileName,
+    'epa-annotations:' + rawPath + ':' + currentTitle
+  ];
+
+  function addStableKey(keys, key) {
+    if (!key) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === key) return;
+    }
+    keys.push(key);
+  }
+
+  function storageToken(value) {
+    return String(value || '')
+      .replace(/[-_\s]+/g, '')
+      .replace(/知识清单|章节测试|独立|ExamPass/gi, '')
+      .trim();
+  }
+
+  function keyLooksRelated(key) {
+    if (!key || (key.indexOf('epa-highlights') !== 0 && key.indexOf('epa-annotations') !== 0)) {
+      return false;
+    }
+    var decodedKey = key;
+    try { decodedKey = decodeURIComponent(key); } catch (err) {}
+    var haystack = storageToken(decodedKey);
+    var tokens = [
+      storageToken(currentTitle),
+      storageToken(fileName),
+      storageToken(fileName.replace(/-知识清单\.html$/i, ''))
+    ];
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].length >= 4 && haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function candidateStorageKeys() {
+    var keys = stableKeys.slice();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (keyLooksRelated(key)) addStableKey(keys, key);
+      }
+    } catch (err) {}
+    return keys;
+  }
+
+  function markupFromStored(raw) {
+    if (!raw) return '';
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.html === 'string') return parsed.html;
+      if (parsed && typeof parsed.content === 'string') return parsed.content;
+    } catch (err) {}
+    return String(raw);
+  }
+
+  function writeStoredMarkup(markup) {
+    for (var i = 0; i < stableKeys.length; i++) {
+      try {
+        if (stableKeys[i].indexOf('epa-annotations:') === 0) {
+          localStorage.setItem(stableKeys[i], JSON.stringify({
+            html: markup,
+            savedAt: new Date().toISOString()
+          }));
+        } else {
+          localStorage.setItem(stableKeys[i], markup);
+        }
+      } catch (err) {}
+    }
+  }
+
+  function snapshot() {
+    return content.innerHTML;
+  }
+
+  function restore(markup) {
+    content.innerHTML = markup;
+    updateButtons();
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    updateButtons();
+  }
+
+  function updateButtons() {
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    if (highlightBtn) {
+      highlightBtn.classList.toggle('is-active', highlightMode);
+      highlightBtn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+    }
+    content.classList.toggle('epa-highlight-mode', highlightMode);
+  }
+
+  function selectionInsideContent(range) {
+    var startNode = range.startContainer.nodeType === Node.TEXT_NODE
+      ? range.startContainer.parentNode
+      : range.startContainer;
+    var endNode = range.endContainer.nodeType === Node.TEXT_NODE
+      ? range.endContainer.parentNode
+      : range.endContainer;
+    return content.contains(startNode) && content.contains(endNode);
+  }
+
+  function insideExistingHighlight(node) {
+    var current = node.parentNode;
+    while (current && current !== content) {
+      if (current.nodeType === Node.ELEMENT_NODE && current.classList.contains('epa-highlight')) {
+        return true;
+      }
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  function selectedTextNodes(range) {
+    var nodes = [];
+    var walker = document.createTreeWalker(
+      content,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (insideExistingHighlight(node)) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function wrapTextSlice(node, startOffset, endOffset) {
+    if (endOffset <= startOffset) return false;
+    var selectedText = node.nodeValue.slice(startOffset, endOffset);
+    if (!selectedText.trim()) return false;
+
+    var selected = node;
+    if (endOffset < selected.nodeValue.length) {
+      selected.splitText(endOffset);
+    }
+    if (startOffset > 0) {
+      selected = selected.splitText(startOffset);
+    }
+
+    var mark = document.createElement('span');
+    mark.className = 'epa-highlight';
+    mark.setAttribute('data-epa-highlight', '1');
+    selected.parentNode.insertBefore(mark, selected);
+    mark.appendChild(selected);
+    return true;
+  }
+
+  function applyHighlightRange(range) {
+    var nodes = selectedTextNodes(range);
+    var slices = [];
+    var changed = false;
+
+    for (var j = 0; j < nodes.length; j++) {
+      var target = nodes[j];
+      slices.push({
+        node: target,
+        startOffset: target === range.startContainer ? range.startOffset : 0,
+        endOffset: target === range.endContainer ? range.endOffset : target.nodeValue.length
+      });
+    }
+
+    // Work backwards so splitting later text nodes cannot disturb earlier offsets.
+    for (var i = slices.length - 1; i >= 0; i--) {
+      var slice = slices[i];
+      changed = wrapTextSlice(slice.node, slice.startOffset, slice.endOffset) || changed;
+    }
+    return changed;
+  }
+
+  function highlightSelection(silent) {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return false;
+
+    var range = selection.getRangeAt(0);
+    if (range.collapsed || !selection.toString().trim()) return false;
+    if (!selectionInsideContent(range)) {
+      return false;
+    }
+
+    var before = snapshot();
+    if (!applyHighlightRange(range)) return false;
+    undoStack.push(before);
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    selection.removeAllRanges();
+    updateButtons();
+    return true;
+  }
+
+  function setHighlightMode(active) {
+    highlightMode = active;
+    updateButtons();
+  }
+
+  function toggleHighlightMode() {
+    if (highlightMode) {
+      setHighlightMode(false);
+      return;
+    }
+    highlightMode = true;
+    updateButtons();
+    highlightSelection(false);
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(snapshot());
+    if (redoStack.length > maxHistory) redoStack.shift();
+    restore(undoStack.pop());
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    restore(redoStack.pop());
+  }
+
+  function save() {
+    try {
+      writeStoredMarkup(snapshot());
+      undoStack = [];
+      redoStack = [];
+      updateButtons();
+    } catch (err) {}
+  }
+
+  function loadSaved() {
+    var keys = candidateStorageKeys();
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var markup = markupFromStored(localStorage.getItem(keys[i]));
+        if (markup && markup.indexOf('<') !== -1) {
+          restore(markup);
+          writeStoredMarkup(markup);
+          return true;
+        }
+      } catch (err) {}
+    }
+    return false;
+  }
+
+  loadSaved();
+
+  if (highlightBtn) highlightBtn.addEventListener('click', toggleHighlightMode);
+  if (undoBtn) undoBtn.addEventListener('click', undo);
+  if (redoBtn) redoBtn.addEventListener('click', redo);
+  if (saveBtn) saveBtn.addEventListener('click', save);
+  content.addEventListener('mouseup', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  content.addEventListener('touchend', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  updateButtons();
+})();
+</script>
+</body>
+</html>

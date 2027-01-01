@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>脑血管疾病 · 神经病学</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* Knowledge pages: left navigation, readable main column, and index page. */
+
+body {
+  max-width: 1480px;
+  padding-right: 82px;
+}
+
+.epa-knowledge-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.epa-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.epa-home-link,
+.epa-toc-nav a {
+  display: block;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.epa-home-link {
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.epa-home-link:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+.epa-sidebar-title {
+  margin: 4px 6px 8px;
+  font-weight: 700;
+}
+
+.epa-toc-nav a {
+  padding: 5px 7px;
+  color: var(--ink-light);
+  overflow-wrap: anywhere;
+}
+
+.epa-toc-nav a:hover {
+  background: var(--paper-dark);
+  text-decoration: none;
+}
+
+.epa-toc-nav .epa-toc-h3 {
+  padding-left: 20px;
+  font-size: 0.9em;
+}
+
+.epa-toc-nav .epa-toc-chapter-start {
+  color: #111;
+  font-weight: 800;
+}
+
+.epa-toc-nav .epa-toc-chapter-start:hover {
+  color: #000;
+}
+
+.epa-toc-empty {
+  display: block;
+  padding: 5px 7px;
+  color: var(--ink-light);
+  font-size: 0.9em;
+}
+
+.epa-knowledge-main {
+  min-width: 0;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  word-break: normal;
+}
+
+.epa-knowledge-main p {
+  line-height: 1.55;
+  margin: 0.52em 0;
+}
+
+.epa-knowledge-main li {
+  line-height: 1.55;
+  margin: 0.22em 0;
+}
+
+.epa-knowledge-main blockquote {
+  line-height: 1.55;
+  margin: 0.65em 0;
+}
+
+.epa-knowledge-main td,
+.epa-knowledge-main th {
+  line-height: 1.45;
+}
+
+.epa-knowledge-main .tag-must,
+.epa-knowledge-main .tag-key,
+.epa-knowledge-main .tag-freq,
+.epa-knowledge-main .tag-info {
+  white-space: nowrap;
+}
+
+.epa-knowledge-main .epa-stage-label {
+  color: var(--ink);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.28em;
+  white-space: nowrap;
+}
+
+.epa-knowledge-main h2,
+.epa-knowledge-main h3 {
+  scroll-margin-top: 20px;
+}
+
+.epa-index-main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.epa-index-lead {
+  color: var(--ink-light);
+  text-align: center;
+}
+
+.epa-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.epa-index-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--card-bg);
+}
+
+.epa-index-card h2 {
+  margin: 0 0 14px;
+  border: 0;
+  font-size: 1.05em;
+}
+
+.epa-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epa-index-link {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.epa-index-link.secondary {
+  background: #475569;
+}
+
+.epa-index-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 979px) {
+  body {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .epa-knowledge-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .epa-sidebar {
+    position: static;
+    max-height: none;
+    padding-right: 70px;
+  }
+
+  .epa-knowledge-main {
+    padding-right: 58px;
+  }
+
+  .epa-knowledge-main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .epa-knowledge-shell {
+    display: block;
+  }
+
+  .epa-sidebar {
+    display: none;
+  }
+
+  .epa-knowledge-main {
+    padding: 0;
+  }
+}
+
+.epa-knowledge-main p {line-height:1.7;margin:.7em 0;}
+
+.epa-knowledge-main figure {margin:1em 0;} .epa-knowledge-main figure img {display:block;max-width:100%;height:auto;margin:0 auto;} .epa-knowledge-main figcaption {font-size:.9em;color:var(--ink-light);margin-top:.4em;}
+
+
+#epa-note-content .epa-highlight {
+  background: rgba(187, 247, 208, 0.86);
+  border-bottom: 2px solid #86efac;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#epa-note-content.epa-highlight-mode {
+  cursor: text;
+}
+
+#epa-annotator-toolbar {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d6c8a8;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.96);
+  box-shadow: 0 8px 22px rgba(80, 65, 35, 0.14);
+  z-index: 30;
+}
+
+#epa-annotator-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+#epa-annotator-toolbar button:hover {
+  background: #f8fafc;
+}
+
+#epa-annotator-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn.is-active {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+#epa-annotator-toolbar .epa-save-btn {
+  color: #1d4ed8;
+}
+
+#epa-annotator-toolbar svg {
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  width: 22px;
+}
+
+@media screen and (min-width: 980px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    top: 160px;
+    right: max(4px, env(safe-area-inset-right));
+    width: 54px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    left: auto;
+    right: max(4px, env(safe-area-inset-right));
+    bottom: 10px;
+    transform: none;
+    width: 44px;
+    max-width: 44px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    height: 36px;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+}
+
+</style>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#eef6ff!important;color:#172f49!important;font:17px/1.78 "Microsoft Yahei",sans-serif!important;overflow-wrap:anywhere;margin:auto!important;padding:clamp(10px,2vw,28px)!important}
+h1,h2,h3,h4,.epa-sidebar-title{color:#104e91!important;line-height:1.45!important}h1{font-size:clamp(23px,3vw,32px)!important}#exampass-header,.header-divider{display:none!important}
+.home{max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.tile,.scene,.recall,.epa-knowledge-main,.q-card{background:white;border-radius:14px;border:1px solid #ccdeef;padding:18px;min-width:0}
+.tile h2{font-size:18px;margin:4px 0 10px}.tile small,.eyebrow{font-size:13px;color:#496581;letter-spacing:.08em}.pill,.journey a,.tile a,.home a,.mistake{display:inline-block;background:#e4f1ff;color:#104c87!important;border:1px solid #c4dcf3;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;text-decoration:none;font:500 14px/1.55 "Microsoft Yahei",sans-serif;cursor:pointer}
+a:hover,.mistake:hover{background:#cde6ff}.journey{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.tile a:first-of-type{background:#155a9e;color:white!important}.tile.gray a:first-of-type{background:#53697c}.gray{background:#f4f6f8}.scene{border-left:4px solid #236bb3;margin:15px 0 24px;padding:15px}.read{background:#e5f2ff;color:#123858;padding:12px;border-radius:8px;font:400 16px/1.78 SimHei,"Microsoft Yahei",sans-serif;margin-top:10px}
+#epa-note-content,#epa-note-content :is(p,li,td,th,span),.q-text,.option,.recall{font-size:17px!important;line-height:1.8!important}.exp,.kp{color:#213953!important;font-weight:400!important}.hot,#epa-note-content .hot,.scene b,.recall b{color:#b02027!important;font-weight:400!important}.recall{background:#f2f8ff;margin:20px 0}.recall h3{margin:0 0 6px}.written-result ul{padding:0;list-style:none}.written-result li{display:block;margin:6px 0}.epa-knowledge-shell,.epa-knowledge-main,#epa-note-content,main,article,form,textarea,pre,figure,img,svg{min-width:0;max-width:100%}img{height:auto}table{width:100%!important;min-width:0!important;table-layout:fixed;white-space:normal!important}td,th{white-space:normal!important;overflow-wrap:anywhere!important;padding:7px!important}.epa-sidebar{background:#f7fbff!important}.epa-knowledge-main{padding:clamp(13px,2vw,28px)!important}.chapter-nav{display:flex;flex-wrap:wrap;gap:8px}.wronglist{display:flex;flex-wrap:wrap}.mistake{color:#952121!important}.result{overflow-wrap:anywhere}.figure{float:right;width:260px;margin:0 0 10px 14px}.scene{display:flow-root}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.epa-knowledge-shell{display:block!important}.epa-sidebar{display:block!important;position:static!important;width:100%!important;max-height:145px!important;overflow:auto!important;margin-bottom:12px}.figure{float:none;margin:auto;width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tile,.scene,.q-card{padding:12px!important}#epa-note-content table{display:block;overflow:auto;table-layout:auto}#epa-note-content :is(td,th){min-width:7em!important}body{width:100%!important}nav{white-space:normal!important}.epa-knowledge-main{width:100%!important}.q-card,.q-text,textarea{min-width:0!important;width:100%!important}}
+</style><style>button.active,button.selected,button[aria-pressed=true],.journey a:hover{background:#096653!important;color:#fff!important}</style></head>
+<style id="review25">
+body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-family:KaiTi,STKaiti,"Kaiti SC",serif!important;font-size:20px!important;line-height:1.65!important;overflow-wrap:anywhere}
+body #epa-note-content :is(table,tbody,tr,td){background:#fffbe9!important}
+body #epa-note-content th{background:#fff4cd!important;color:#59441b!important}
+body #epa-note-content :is(.kp,strong){color:#ac2336!important;font-weight:normal!important}
+body #epa-note-content table{display:block;max-width:100%;overflow-x:auto}
+body #epa-note-content :is(td,th){min-width:6em}
+body .epa-knowledge-main,body #epa-note-content{min-width:0;max-width:100%}
+body #epa-note-content h3:target{outline:2px solid #3373b3;outline-offset:3px;scroll-margin-top:70px}
+#study25{background:white;border:1px solid #c5d9ed;border-radius:14px;padding:16px;margin:14px 0;color:#153c64}
+#study25 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#study25 :is(input,button,select){font:inherit;color:inherit;padding:9px 12px;border-radius:8px;background:#f3f8ff;border:1px solid #bdd2eb;max-width:100%}
+#study25 input{flex:1 1 230px;min-width:0;background:white}
+#study25 button,#study25 summary{cursor:pointer}
+#study25 summary{line-height:1.65;padding:10px 0}
+#study25 small{color:#466889}
+#study25 details{border-top:1px solid #dee9f5}
+#study25 p{font:20px/1.65 KaiTi,STKaiti,serif;background:#fffbe9;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+#study25 output{display:block;margin:8px 0;font-size:14px}
+@media(max-width:600px){body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-size:18px!important}}
+</style><body id="top">
+<header id="exampass-header">
+<div class="header-left"><span class="header-brand">神经病学</span></div>
+<div class="header-right"><span class="header-url"></span></div>
+</header>
+<hr class="header-divider"/>
+<div class="epa-knowledge-shell">
+<aside class="epa-sidebar no-print" id="epa-sidebar">
+<a class="epa-home-link" href="index.html">返回主页面</a>
+<div class="epa-sidebar-title">目录</div>
+<nav aria-label="本页目录" class="epa-toc-nav"><a class="epa-toc-h2" href="#n0">第7章 脑血管疾病：从血管地图到急诊决策</a><a class="epa-toc-h3" href="#n1">1. 脑血管病分类、危险因素与一级二级预防必考</a><a class="epa-toc-h3" href="#n2">2. 颈内动脉系、椎-基底动脉系与 Willis 环供血必考</a><a class="epa-toc-h3" href="#n3">3. 主要脑动脉闭塞的临床定位必考</a><a class="epa-toc-h3" href="#n4">4. TIA 的微栓塞/低灌注机制、临床识别与处理必考</a><a class="epa-toc-h3" href="#n5">5. 脑梗死的病因分型、缺血级联与半暗带必考</a><a class="epa-toc-h3" href="#n6">6. 脑血栓形成、脑栓塞与腔隙性梗死的临床区别必考</a><a class="epa-toc-h3" href="#n7">7. 急性脑梗死的诊断、鉴别与再灌注治疗主线必考</a><a class="epa-toc-h3" href="#n8">8. 脑出血的高血压性机制、部位表现与影像诊断必考</a><a class="epa-toc-h3" href="#n9">9. 脑出血的内科处理、手术评估与并发症防治必考</a><a class="epa-toc-h3" href="#n10">10. 蛛网膜下腔出血的识别、诊断、并发症与治疗必考</a></nav>
+</aside>
+<main class="epa-knowledge-main">
+<nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-06-知识清单.html">← 上一章</a><a href="预览-08-知识清单.html">下一章 →</a></nav><h1>脑血管疾病 · 神经病学</h1><section class="scene"><div class="eyebrow">教学病例　/　07</div>患者半小时前突然<b>左侧忽略、左面臂无力</b>，头颅平扫CT未见出血。<div class="read">忽略提示右侧注意网络受损，面臂重于腿支持右大脑中动脉供血区。单纯内囊病灶较难解释忽略；早期平扫正常仍可有缺血。</div></section>
+<div id="epa-note-content"><h2 id="n0">第7章 脑血管疾病：从血管地图到急诊决策</h2>
+<p><span class="kp">本章只抓一条临床主线：先判断是不是急性脑血管事件，再用神经体征定位供血区，随后用影像区分缺血与出血，最后依据病因和可挽救组织选择处理。</span><span class="exp">可以把大脑想成一座由前循环、后循环两套管网供水的城市。管道短暂堵住是短暂性脑缺血发作，持续堵住并造成组织坏死是脑梗死；血管破裂后，血留在脑实质内称脑出血，流入蛛网膜下腔称蛛网膜下腔出血。以下内容用于课程学习，不替代对具体患者的急诊评估。</span></p>
+<h3 id="n1">1. 脑血管病分类、危险因素与一级二级预防 <span class="tag-must">必考</span></h3>
+<p><span class="exp">先看一个场景：甲从未发生过卒中，但有长期高血压；乙已经发生过短暂性脑缺血发作。两人都需要预防，但目标不同。甲要阻止「第一次事件」，乙要阻止「下一次事件」。</span></p>
+<p><span class="kp">脑血管病是各种血管源性病变引起的脑功能障碍；脑卒中是其中以急性局灶性神经功能障碍为主要表现的一组临床事件。</span><span class="exp">「局灶性」是指症状能指向某个神经功能区，例如一侧肢体无力、失语或单眼黑蒙；它与单纯全身乏力、困倦不同。</span></p>
+<table>
+<thead><tr><th>分类轴</th><th>主要类型</th><th>病理核心</th><th>第一步需要回答的问题</th></tr></thead>
+<tbody>
+<tr><td>缺血性</td><td>TIA、脑血栓形成、脑栓塞、腔隙性梗死</td><td>血流不足或血管闭塞</td><td>症状是否仍在？是否存在可挽救的缺血组织？</td></tr>
+<tr><td>出血性</td><td>脑出血、蛛网膜下腔出血</td><td>血管破裂，血液进入脑实质或蛛网膜下腔</td><td>血在哪里？是否造成占位、颅内压升高或再出血风险？</td></tr>
+</tbody>
+</table>
+<p><span class="kp">需要重点识别的可干预危险线索包括高血压、动脉粥样硬化以及可形成心源性栓子的心脏病。</span><span class="exp">它们分别对应三种常见路径：高血压长期损伤细小动脉；动脉粥样硬化造成狭窄、斑块和原位血栓；心脏内形成的栓子随血流进入脑动脉。临床预防不能只说「少生病」，而要追到具体机制，再针对性管理危险因素。</span></p>
+<p><span class="kp">一级预防是尚无卒中病史者预防首次发病；二级预防是已有脑血管事件者预防复发，TIA通常按二级预防对待。</span><span class="exp">为什么TIA症状消失后仍算高危？因为「恢复」只说明这次局灶功能缺损逆转，并不说明产生微栓子、低灌注或血管狭窄的源头已经消失。</span></p>
+<blockquote>易错：一级预防旨在预防首次脑血管事件，二级预防旨在预防复发。发生过短暂性脑缺血发作（TIA）的患者属于二级预防对象。</blockquote>
+<h3 id="n2">2. 颈内动脉系、椎-基底动脉系与 Willis 环供血 <span class="tag-must">必考</span></h3>
+<p><span class="exp">把脑供血先简化成两条进水路线：颈内动脉从前面供应大脑半球的大部分区域；两侧椎动脉在颅内汇成基底动脉，从后面供应脑干、小脑和后部大脑。定位时先判断症状更像「半球问题」还是「脑干/小脑问题」，就能先把范围缩小一半。</span></p>
+<p><span class="kp">颈内动脉系统又称前循环，主要供应额叶、顶叶、颞叶、基底节等大脑半球前约3/5；椎-基底动脉系统又称后循环，主要供应大脑半球后约2/5、脑干、小脑及部分间脑。</span></p>
+<table>
+<thead><tr><th>供血系统</th><th>主要分支/去向</th><th>常见功能线索</th><th>定位提示</th></tr></thead>
+<tbody>
+<tr><td>前循环</td><td>颈内动脉→大脑前动脉、大脑中动脉、眼动脉等</td><td>运动、感觉、语言、高级皮质功能、单眼视力</td><td>偏瘫（一侧肢体无力或瘫痪）、偏身感觉障碍、失语（语言理解或表达障碍）或单眼黑蒙更支持前循环</td></tr>
+<tr><td>后循环</td><td>椎动脉→基底动脉→脑桥支、小脑动脉、大脑后动脉等</td><td>脑神经、小脑协调、意识维持、枕叶视觉</td><td>眩晕伴共济失调（动作协调障碍）、交叉体征、复视（把一个物体看成两个影像）或偏盲更支持后循环</td></tr>
+</tbody>
+</table>
+<p><span class="kp">Willis 环，又称大脑动脉环，是前后循环和左右循环之间的交通网络。</span><span class="exp">它由双侧颈内动脉末端、大脑前动脉近端、前交通动脉、大脑后动脉近端和后交通动脉连接而成。平时各路血流相对分工；当某一路流量下降时，交通支有机会提供侧支循环。侧支循环就是从邻近血管绕路补充血流。</span></p>
+<p><span class="exp">为什么有的人大血管狭窄症状轻，有的人却迅速恶化？闭塞位置只是决定因素的一部分，另一部分是侧支循环是否完整、是否来得及开放。Willis 环解释的是「为什么同样一条血管闭塞，临床严重程度可以不同」，而不是保证所有闭塞都能被代偿。</span></p>
+<blockquote>易错：大脑中动脉虽然是颈内动脉的重要终支，却不属于 Willis 环的标准组成部分；Willis 环能提供潜在交通，不等于一定能完全代偿。</blockquote>
+<h3 id="n3">3. 主要脑动脉闭塞的临床定位 <span class="tag-must">必考</span></h3>
+<p><span class="exp">小病例：一名患者突然右侧面部和上肢无力，讲话含糊且不能正确命名物品。先不要急着背血管名。第一步确认是左侧大脑半球功能受损：锥体束是大脑控制随意运动的主要下行通路，它交叉后主要控制对侧肢体，所以左侧病变可造成右侧无力；语言障碍又提示优势半球皮质。第二步再问哪条血管同时供应面、上肢运动区和语言区，定位便指向左侧大脑中动脉。</span></p>
+<p><span class="kp">临床定位的顺序是：症状侧别与功能→解剖部位→供血动脉，而不是看到一个症状就直接猜血管。</span><span class="exp">「闭塞定位」是把神经查体翻译成血管地图：先判断皮质、内囊、脑干、小脑或视路，再结合相应供血区。</span></p>
+<table>
+<thead><tr><th>血管</th><th>典型受累区</th><th>高价值表现</th><th>为什么这样表现</th></tr></thead>
+<tbody>
+<tr><td>颈内动脉</td><td>眼动脉及同侧前循环大片区域</td><td>患侧单眼黑蒙/失明加对侧偏瘫、偏身感觉障碍</td><td>眼动脉在闭塞同侧受累，而大脑半球控制对侧肢体，形成「眼-肢交叉」</td></tr>
+<tr><td>大脑中动脉</td><td>大脑半球外侧面、深部穿支区</td><td>对侧面和上肢重于下肢的无力/感觉障碍，可伴同向偏盲；优势半球可失语</td><td>外侧皮质代表区偏重面、上肢，并覆盖语言相关皮质</td></tr>
+<tr><td>大脑前动脉</td><td>额顶叶内侧面</td><td>对侧下肢重于上肢的无力/感觉障碍，可见排尿和行为改变</td><td>内侧运动感觉皮质主要代表下肢，内侧额叶还参与行为和排尿控制</td></tr>
+<tr><td>大脑后动脉</td><td>枕叶及相关深部结构</td><td>对侧同向性偏盲，即双眼视野的同一侧缺失；部分患者中央视野相对保留</td><td>枕叶视觉皮质受损；代表中央精细视力的区域可能接受邻近血管侧支</td></tr>
+<tr><td>基底动脉</td><td>脑桥及后循环关键结构</td><td>脑神经体征、四肢锥体束征、意识障碍、共济失调，可迅速危重</td><td>脑桥空间狭小却集中经过脑神经核、长传导束和网状结构</td></tr>
+<tr><td>椎动脉或小脑后下动脉</td><td>延髓背外侧和小脑下部</td><td>眩晕、呕吐、眼震（眼球不自主的节律性摆动）、共济失调，并出现交叉性感觉障碍</td><td>同侧脑神经/小脑通路与对侧躯体感觉通路在延髓相邻受累</td></tr>
+</tbody>
+</table>
+<p><span class="kp">三偏综合征指对侧偏瘫、偏身感觉障碍和对侧同向性偏盲同时出现。</span><span class="exp">它提示运动、感觉和视放射通路在半球深部或大片供血区一起受累，但仍需结合皮质体征和影像确定具体血管。</span></p>
+<p><span class="kp">交叉体征指同侧脑神经功能障碍与对侧肢体运动或感觉障碍同时出现。</span><span class="exp">这是脑干定位的重要路标：脑神经在病灶同侧出入，长传导束则支配或携带对侧身体信息。</span></p>
+<blockquote>易错：单纯眩晕不能自动等同于后循环卒中；真正提高定位价值的是眩晕与眼震、共济失调、复视、构音/吞咽障碍或交叉体征成组出现。</blockquote>
+<h3 id="n4">4. TIA 的微栓塞/低灌注机制、临床识别与处理 <span class="tag-must">必考</span></h3>
+<p><span class="exp">小病例继续：患者右手和语言障碍在就诊前已完全恢复。症状消失不能让推理停止，因为刚才发生的是一个明确的局灶性神经功能缺损。临床要继续追问发作时的侧别、持续过程、是否反复刻板出现，以及是否伴单眼黑蒙。</span></p>
+<p><span class="kp">短暂性脑缺血发作（TIA）是局部脑或视网膜短暂缺血造成的可逆性神经功能缺损。</span><span class="exp">它强调的是「局灶缺血」和「功能恢复」。功能恢复可能因为堵塞的小栓子破碎或溶解，也可能因为灌注恢复、侧支循环补上，而不是神经系统从未受威胁。</span></p>
+<table>
+<thead><tr><th>机制</th><th>发生过程</th><th>线索</th><th>需要寻找的源头</th></tr></thead>
+<tbody>
+<tr><td>微栓塞</td><td>狭窄处附壁血栓、粥样斑块或心源性栓子脱落→短暂阻塞小动脉→栓子碎裂/溶解→症状恢复</td><td>突发、局灶、可重复，表现与某一动脉供血区一致</td><td>大动脉粥样硬化、颈动脉病变、心源性栓子</td></tr>
+<tr><td>低灌注</td><td>上游重度狭窄→全身或局部灌注下降→远端供血不足→灌注恢复后症状缓解</td><td>可能与体位、血压或供血需求变化有关，常累及分水岭，即两条主要动脉供血区交界处</td><td>上游狭窄、侧支循环不足及影响灌注的因素</td></tr>
+</tbody>
+</table>
+<p><span class="kp">前循环TIA常表现为对侧肢体无力/感觉异常、失语或患侧单眼一过性黑蒙；后循环TIA更常见眩晕、复视、构音或吞咽障碍、共济失调等成组症状。</span><span class="exp">单眼黑蒙为什么很有定位价值？因为视网膜由眼动脉供血，眼动脉来自同侧颈内动脉；它可以成为同侧颈动脉系统缺血的预警。</span></p>
+<p><span class="kp">处理主线是按急症完成定位、排除出血和其他模拟疾病，并尽快寻找血管源或心源。</span><span class="exp">症状消失后仍应获取准确起病经过，完成神经查体、脑和血管影像，并结合心脏与危险因素评估决定二级预防。具体药物和介入策略需依当时指南与适应证评估。</span></p>
+<blockquote>易错：TIA不是「头晕了一下」的同义词。诊断必须有与脑或视网膜局灶缺血相符的表现；症状恢复也不等于风险归零。</blockquote>
+<h3 id="n5">5. 脑梗死的病因分型、缺血级联与半暗带 <span class="tag-must">必考</span></h3>
+<p><span class="exp">把堵塞后的组织想成停电的城市：最中心区域完全断电，很快发生不可逆损伤；外围仍能从侧路得到少量电力，功能已经停止但结构暂未彻底破坏。治疗最想抢救的就是这圈外围区域。</span></p>
+<p><span class="kp">脑梗死又称缺血性卒中，是脑部血液供应障碍导致局部脑组织缺血、缺氧并发生梗死。</span><span class="exp">「梗死」意味着组织损伤已经形成；它与TIA的关键边界不只是症状持续多久，而是是否出现组织损伤证据。</span></p>
+<table>
+<thead><tr><th>机制类型</th><th>血管怎样被堵住</th><th>常见背景</th><th>临床推理价值</th></tr></thead>
+<tbody>
+<tr><td>脑血栓形成</td><td>病变血管局部形成血栓并逐渐闭塞</td><td>动脉粥样硬化，常见于较大动脉及分叉处</td><td>提示需要评估责任动脉及其粥样硬化病变</td></tr>
+<tr><td>脑栓塞</td><td>远处形成的栓子随血流进入颅内并突然堵塞</td><td>心源性栓子或上游动脉来源栓子</td><td>提示不能只看脑，还要追查心脏和近端血管</td></tr>
+<tr><td>腔隙性梗死</td><td>深部小穿支动脉闭塞，形成小而深的梗死灶</td><td>长期高血压相关的小动脉壁变性和增厚</td><td>常形成相对「纯」的运动或感觉综合征，皮质体征少</td></tr>
+</tbody>
+</table>
+<p><span class="kp">缺血级联是血流下降后，一连串由能量衰竭推进到细胞损伤的过程。</span><span class="exp">顺序可以这样理解：供血下降→氧和葡萄糖不足→能量生成失败→细胞膜离子平衡失控→细胞内钙负荷和有害介质增加→细胞水肿、膜和细胞器损伤→不可逆坏死。每向后一步，组织越难挽救。</span></p>
+<p><span class="kp">缺血核心是血流严重不足、已经发生不可逆损伤的中心区；缺血半暗带是核心周围功能受损但仍可能存活的组织。</span><span class="exp">半暗带为什么存在？外围能从侧支循环得到少量血流，足以短时间维持结构，却不足以维持正常神经功能。于是病人已经出现偏瘫，但其中一部分组织仍可能通过及时恢复灌注而获救。</span></p>
+<p><span class="kp">再灌注治疗的生物学目标是尽快恢复血流，阻止半暗带继续转化为梗死核心。</span><span class="exp">这就是「时间就是大脑」的因果链：闭塞时间越长→能量衰竭越重→核心向外扩展→可挽救组织越少。但不同患者的侧支循环不同，所以临床不仅看钟表，也要结合影像和适应证判断组织是否仍可挽救。</span></p>
+<blockquote>易错：半暗带不是已经坏死的组织，也不是永远安全的组织。它是「有功能障碍、尚可能挽救、会随时间丢失」的动态区域。</blockquote>
+<h3 id="n6">6. 脑血栓形成、脑栓塞与腔隙性梗死的临床区别 <span class="tag-must">必考</span></h3>
+<p><span class="exp">三个患者都出现左侧肢体无力：甲在安静或睡眠中起病，症状逐渐变明显；乙活动中突然发病，数秒到数分钟达到高峰，同时有可形成心源性栓子的心脏病；丙只有相对单纯的运动性偏瘫，没有失语和偏盲。三者的体征都能定位右侧运动通路，但定性分别更偏向原位血栓、栓塞和深部小血管闭塞。</span></p>
+<table>
+<thead><tr><th>维度</th><th>脑血栓形成</th><th>脑栓塞</th><th>腔隙性梗死</th></tr></thead>
+<tbody>
+<tr><td>堵塞来源</td><td>责任血管局部粥样硬化基础上形成血栓</td><td>远处栓子随血流到达脑动脉</td><td>深部小穿支动脉病变闭塞</td></tr>
+<tr><td>起病方式</td><td>可在安静或睡眠中起病，症状可逐步进展</td><td>通常最突然，常在很短时间达到高峰</td><td>可急性或逐步出现，取决于小穿支闭塞过程</td></tr>
+<tr><td>背景线索</td><td>高血压、动脉粥样硬化及责任血管狭窄</td><td>心房颤动、瓣膜病等栓子来源，或近端动脉栓源</td><td>长期高血压导致小动脉脂质透明样变，即小动脉壁慢性变性和增厚</td></tr>
+<tr><td>常见症状组合</td><td>取决于受累动脉，可有皮质或深部体征</td><td>症状常重，可形成大片供血区综合征</td><td>纯运动、纯感觉、感觉运动、共济失调性轻偏瘫、构音障碍-手笨拙等</td></tr>
+<tr><td>皮质体征</td><td>累及皮质时可有失语、忽略、偏盲</td><td>大血管栓塞时常见</td><td>典型腔隙综合征通常缺少失语、忽略等皮质体征</td></tr>
+</tbody>
+</table>
+<p><span class="kp">定性不能只靠起病快慢，必须把起病方式、供血区综合征、危险背景和影像放在一起。</span><span class="exp">为什么？血栓形成也能突然完全闭塞，栓塞也可能部分再通；「突然」提高栓塞可能性，但不能单独完成诊断。</span></p>
+<p><span class="kp">腔隙综合征的「纯」是定位线索。</span><span class="exp">小而深的穿支梗死常只切断一束密集通路，因此可以只表现为运动或感觉异常；若同时出现明确失语、忽略（不能注意病灶对侧空间）、失用（有力量却不能完成已学会的目的动作）等高级皮质功能障碍，就要重新考虑较大皮质供血区病变。</span></p>
+<blockquote>易错：腔隙性梗死的病灶小不等于症状一定轻，也不等于可以忽略二级预防；关键部位的小病灶仍可造成明显功能缺损。</blockquote>
+<h3 id="n7">7. 急性脑梗死的诊断、鉴别与再灌注治疗主线 <span class="tag-must">必考</span></h3>
+<p><span class="exp">急诊小病例：患者突然口角歪斜、右臂不能抬起、说话不清。此时第一件事不是先讨论病因分型，而是记录最后正常时间并启动卒中评估。因为再灌注获益与可挽救组织有关，诊断流程中的每一次等待都可能让半暗带减少。</span></p>
+<p><span class="kp">急性脑梗死的实用流程是：识别卒中→明确起病时间和严重程度→影像排除出血→定位责任血管及可挽救组织→评估再灌注适应证→进入病因分型与二级预防。</span></p>
+<ol>
+<li><span class="kp">识别：</span><span class="exp">用突发面瘫、上肢无力、言语异常等线索快速识别，同时完成生命支持和神经查体。</span></li>
+<li><span class="kp">定时：</span><span class="exp">记录「最后一次正常」而不仅是发现症状的时间；睡眠中发病者尤其要区分两者。</span></li>
+<li><span class="kp">定性：</span><span class="exp">头颅计算机断层扫描（CT）等影像首先解决「出血还是缺血」。急性早期影像尚未显示明确梗死灶，并不能仅凭这一点排除缺血性卒中。</span></li>
+<li><span class="kp">定血管：</span><span class="exp">结合体征和血管影像判断是否为大血管闭塞，并评估侧支循环与组织状态。</span></li>
+<li><span class="kp">再灌注评估：</span><span class="exp">静脉溶栓旨在药物溶解血栓，血管内治疗旨在通过导管等介入手段恢复大血管通畅。两者均须依当时指南、影像、时间信息、禁忌证和个体获益风险评估，不能把单一时间数值当作脱离适应证的绝对界线。</span></li>
+<li><span class="kp">后续管理：</span><span class="exp">进入卒中单元，也就是由多专业团队按标准流程集中照护卒中患者的医疗单元；随后处理脑水肿等并发问题，安排康复，并根据血栓、栓塞或小血管病机制制定预防复发策略。</span></li>
+</ol>
+<table>
+<thead><tr><th>需要鉴别</th><th>支持线索</th><th>为什么会混淆</th><th>关键分界手段</th></tr></thead>
+<tbody>
+<tr><td>脑出血</td><td>活动中突发、头痛呕吐、血压升高、意识障碍可更突出</td><td>同样可出现偏瘫和失语</td><td>急诊头颅CT等影像确认出血</td></tr>
+<tr><td>TIA</td><td>局灶症状已经恢复</td><td>起始表现可与脑梗死完全相同</td><td>结合症状过程和组织损伤证据；即使恢复也继续急诊评估</td></tr>
+<tr><td>其他卒中模拟情况</td><td>症状不符合血管解剖分布，或有其他系统线索</td><td>也可突然出现神经功能异常</td><td>病史、查体、血糖等基础评估及针对性检查共同排除</td></tr>
+</tbody>
+</table>
+<p><span class="kp">再灌注与抗栓管理必须按路径衔接。</span><span class="exp">接受溶栓后，何时启动抗血小板或抗凝不能凭经验随意决定，应在复查排除出血并依当时指南与适应证评估后进行。抗凝也不是所有脑梗死的通用治疗，而要服从具体病因和出血风险。</span></p>
+<blockquote>易错：不要等到CT上出现清楚低密度灶才承认脑梗死。急性期影像首先用于排除出血和评估再灌注条件；「早期未见明确梗死」不等于「没有卒中」。</blockquote>
+<h3 id="n8">8. 脑出血的高血压性机制、部位表现与影像诊断 <span class="tag-must">必考</span></h3>
+<p><span class="exp">小病例：长期高血压患者在情绪激动时突然头痛、呕吐和左侧偏瘫，很快出现意识下降。定位上像右侧半球深部病变，定性上却不能直接叫脑梗死，因为头痛、呕吐、意识障碍和活动中起病使出血可能性上升；此时头颅CT承担快速定性的关键任务。</span></p>
+<p><span class="kp">脑出血是非外伤性脑实质内出血。高血压相关脑出血的核心机制是长期高压使脑内细小动脉发生玻璃样变、纤维素样坏死和微动脉瘤，血压波动时薄弱血管破裂。</span><span class="exp">为什么脑内小动脉容易受损？其血管壁支持结构相对薄弱，长期承受高压后逐渐变脆。破裂后的损伤既来自血液直接破坏脑组织，也来自血肿占位、周围水肿和颅内压升高；颅内压就是颅骨这一封闭空间内部的压力。</span></p>
+<table>
+<thead><tr><th>常见部位</th><th>主要结构</th><th>典型表现</th><th>定位解释</th></tr></thead>
+<tbody>
+<tr><td>壳核/内囊区</td><td>豆纹动脉供血区及密集运动、感觉、视放射通路</td><td>对侧偏瘫、偏身感觉障碍、同向性偏盲，可伴凝视异常</td><td>深部多条传导束被血肿同时压迫或破坏</td></tr>
+<tr><td>脑桥</td><td>脑神经核、锥体束、网状结构</td><td>大量出血可迅速昏迷、双侧针尖样瞳孔、四肢瘫及呼吸异常；少量出血可呈交叉体征</td><td>狭小脑桥内生命相关结构高度集中</td></tr>
+<tr><td>小脑</td><td>小脑半球及第四脑室邻近结构</td><td>眩晕、呕吐、共济失调；进展时可压迫脑干或阻塞脑脊液循环</td><td>后颅窝空间有限，小血肿也可能迅速造成占位危险</td></tr>
+</tbody>
+</table>
+<p><span class="kp">头颅CT可迅速显示急性出血及其部位、范围、占位效应和是否破入脑室，是急性定性的关键检查。</span><span class="exp">临床表现负责告诉我们「病灶可能在哪里」，CT负责回答「是不是血、血在哪里、压迫有多重」。MRI可在特定情境补充，但不能让等待延误急诊处理。</span></p>
+<p><span class="kp">诊断链条是：急性局灶体征或意识障碍→结合高血压、头痛呕吐等背景提高怀疑→影像证实脑实质内出血→再按部位和病因分层。</span><span class="exp">年轻患者、皮质下非典型部位或缺少高血压背景时，更应保持病因开放性，不能把所有脑出血都归因于高血压。</span></p>
+<blockquote>易错：头痛、呕吐和血压升高支持脑出血，但都不是单独确诊依据；缺血性卒中也可伴血压升高，最终必须依靠急诊影像区分。</blockquote>
+<h3 id="n9">9. 脑出血的内科处理、手术评估与并发症防治 <span class="tag-must">必考</span></h3>
+<p><span class="exp">处理脑出血像同时控制三股力量：继续出血会让血肿扩大，脑水肿和占位会升高颅内压，意识和吞咽障碍又会带来误吸、感染等全身并发症。只盯住其中一项，患者仍可能恶化。</span></p>
+<p><span class="kp">脑出血治疗原则是安静监护、维持生命功能、控制脑水肿和颅内压、审慎调整血压、防止继续出血、加强护理与并发症防治，并评估手术可能。</span></p>
+<ol>
+<li><span class="kp">先稳定：</span><span class="exp">评估气道、呼吸、循环和意识；昏迷或保护性反射差者尤其要防误吸，即口咽或胃内容物进入气道，并防止缺氧。</span></li>
+<li><span class="kp">再观察血肿与颅压：</span><span class="exp">结合重复神经查体和影像判断是否血肿扩大、脑水肿加重或脑室受压。脱水降颅压用于有相应指征者，并要兼顾心肾功能和有效循环。</span></li>
+<li><span class="kp">调整血压：</span><span class="exp">目标是减少继续出血风险，同时避免降得过快造成脑灌注不足；具体阈值和方案应依当时指南、颅内压状态及个体情况评估。</span></li>
+<li><span class="kp">寻找并处理出血原因：</span><span class="exp">高血压是常见原因，但还需结合病史和影像判断是否存在其他血管或凝血相关因素。</span></li>
+<li><span class="kp">防并发症：</span><span class="exp">持续关注肺部感染、应激性溃疡、低钠血症、癫痫发作、中枢性高热、深静脉血栓和压疮等。低钠纠正过快本身也会造成严重神经损害。</span></li>
+</ol>
+<table>
+<thead><tr><th>决策方向</th><th>更支持内科严密管理</th><th>需要紧急神经外科评估的线索</th></tr></thead>
+<tbody>
+<tr><td>临床状态</td><td>病情相对稳定，无进行性脑疝征象</td><td>意识快速恶化、进行性神经功能下降，或出现因颅内高压使脑组织移位并压迫脑干的脑疝征象</td></tr>
+<tr><td>影像</td><td>血肿较稳定，占位效应有限</td><td>明显占位、中线移位、后颅窝压迫、脑室受阻或血肿扩大</td></tr>
+<tr><td>决策原则</td><td>围绕监护、颅压、血压和并发症防治</td><td>结合部位、体积、意识状态和全身条件评估清除血肿或减压等策略</td></tr>
+</tbody>
+</table>
+<p><span class="kp">手术不是「有血肿就清除」，内科治疗也不是「只能等待」。</span><span class="exp">手术能否改善结局取决于血肿部位、占位效应、临床进展和可操作性；内科治疗则需要主动监护、纠正生理紊乱和预防二次损伤。具体手术指征依当时指南与适应证评估。</span></p>
+<blockquote>易错：降低血压不是越低越好、越快越好。脑出血既怕继续出血，也怕脑灌注不足，必须把血压控制放在颅内压、神经状态和整体循环背景中判断。</blockquote>
+<h3 id="n10">10. 蛛网膜下腔出血的识别、诊断、并发症与治疗 <span class="tag-must">必考</span></h3>
+<p><span class="exp">最后一个小病例：患者活动中突发「从未有过的剧烈全头痛」，立即呕吐并短暂意识不清，查体颈部僵硬，却没有明显偏瘫。这里的定位不再像某一块脑实质，而更像血液进入脑表面的蛛网膜下腔，刺激脑膜并沿脑脊液通路弥散。</span></p>
+<p><span class="kp">蛛网膜下腔出血（SAH）是血液进入蛛网膜下腔的出血性脑血管事件，最常见的病因线索是颅内动脉瘤破裂。</span><span class="exp">蛛网膜下腔位于脑表面、与脑脊液循环相通。血液进入后会广泛刺激脑膜，因此剧烈头痛、恶心呕吐和脑膜刺激征突出，而局灶性体征可不像脑实质内血肿那样显著。</span></p>
+<p><span class="kp">识别三联线索是突发持续性剧烈头痛、恶心呕吐、脑膜刺激征，可伴或不伴意识障碍。</span><span class="exp">脑膜刺激征是脑膜受刺激后出现的颈抵抗等体征。它可能在发病后才逐渐明显，所以早期没有颈强直不能单独排除SAH。</span></p>
+<p><span class="kp">诊断主线是急诊头颅CT→若仍高度怀疑而影像未确诊，则在评估腰椎穿刺禁忌证后考虑脑脊液检查→进一步寻找动脉瘤或其他出血源。</span><span class="exp">CT用于寻找蛛网膜下腔或脑室内的高密度血液；腰椎穿刺的意义是寻找血性脑脊液等证据，但必须先排除明显颅内压升高或占位等禁忌风险；血管评估则回答「哪一处血管破了」，为防止再出血的病因治疗做准备。</span></p>
+<table>
+<thead><tr><th>并发症</th><th>机制</th><th>临床警报</th><th>处理目标</th></tr></thead>
+<tbody>
+<tr><td>再出血</td><td>破裂点未被可靠处理，再次破裂</td><td>头痛突然再加重、意识恶化或新的神经体征</td><td>尽快寻找并处理出血源，减少再次破裂风险</td></tr>
+<tr><td>脑血管痉挛/迟发性缺血</td><td>蛛网膜下腔血液及其产物影响周围血管</td><td>病情一度稳定后出现新的局灶缺损或意识变化</td><td>监测、维持适当灌注，并按适应证使用防治血管痉挛策略</td></tr>
+<tr><td>脑积水</td><td>血液阻碍脑脊液循环或吸收</td><td>头痛、呕吐、意识恶化及脑室扩大</td><td>识别脑脊液循环障碍，必要时评估引流</td></tr>
+<tr><td>其他</td><td>急性脑损伤和全身应激</td><td>癫痫、低钠血症等</td><td>监测并针对性处理，避免二次损伤</td></tr>
+</tbody>
+</table>
+<p><span class="kp">治疗主线是防再出血、控制颅内压、防治血管痉挛和其他并发症、寻找并处理原发出血源。</span><span class="exp">外科或血管内介入的核心目的，是把易再次破裂的动脉瘤等病灶排除在循环之外；钙离子拮抗剂等策略用于血管痉挛相关防治，脱水治疗则针对有颅内压升高指征者。具体方案与时机依当时指南和适应证评估。</span></p>
+<table>
+<thead><tr><th>特征</th><th>脑出血</th><th>蛛网膜下腔出血</th></tr></thead>
+<tbody>
+<tr><td>血液主要位置</td><td>脑实质内</td><td>脑表面的蛛网膜下腔</td></tr>
+<tr><td>突出表现</td><td>局灶性神经缺损、意识障碍，可伴头痛呕吐</td><td>突发剧烈全头痛、呕吐、脑膜刺激征，局灶体征可较少</td></tr>
+<tr><td>常见病因线索</td><td>长期高血压相关细小动脉病变</td><td>颅内动脉瘤破裂</td></tr>
+<tr><td>关键影像任务</td><td>看血肿部位、体积、占位及破入脑室</td><td>看蛛网膜下腔/脑室积血并寻找出血源</td></tr>
+<tr><td>后续核心风险</td><td>血肿扩大、脑水肿、脑疝及全身并发症</td><td>再出血、血管痉挛/迟发性缺血、脑积水</td></tr>
+</tbody>
+</table>
+<blockquote>易错：突发剧烈头痛而CT未见明确出血，不等于SAH已经排除。若临床仍高度怀疑，应按安全流程继续评估；反过来，腰椎穿刺也不是不看禁忌证就直接进行。</blockquote>
+</div>
+<section class="recall"><h3>影像分别回答什么？</h3><div>① 平扫先查出血</div><div>② 血管成像查闭塞位置</div><div>③ 结合时间、影像及禁忌证评估再灌注机会。</div></section><nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-06-知识清单.html">← 上一章</a><a href="预览-08-知识清单.html">下一章 →</a><a href="#top">回顶部</a></nav></main>
+</div>
+<div aria-label="批注工具栏" class="no-print" id="epa-annotator-toolbar">
+<button aria-label="萤光笔" aria-pressed="false" class="epa-highlight-btn" id="epa-highlight-btn" title="萤光笔：单击高亮选中文本，再次单击恢复鼠标" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<g transform="rotate(-28 12 12)">
+<path d="M9 3h6l1.5 12h-9L9 3z" fill="#86efac" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M7.5 15h9l-2.1 4.2H9.6L7.5 15z" fill="#dcfce7" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M8.2 21h7.6" stroke="#22c55e" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M10.4 6h3.2" stroke="#166534" stroke-linecap="round" stroke-width="1.2"></path>
+</g>
+</svg>
+</button>
+<button aria-label="撤回" id="epa-undo-btn" title="撤回，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M9 7H4v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M4 12c2.4-3.1 5.2-4.6 8.3-4.3 3.9.3 6.7 3.1 7.7 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="恢复" id="epa-redo-btn" title="恢复，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M20 12c-2.4-3.1-5.2-4.6-8.3-4.3C7.8 8 5 10.8 4 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="保存" class="epa-save-btn" id="epa-save-btn" title="保存本页萤光笔标记到当前浏览器" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M5 4h12l2 2v14H5V4z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 4v6h8V4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M10 7h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+</svg>
+</button>
+</div>
+<script>
+(function () {
+  var content = document.getElementById('epa-note-content');
+  if (!content) return;
+
+  var maxHistory = 15;
+  var undoStack = [];
+  var redoStack = [];
+  var storageKey = 'epa-highlights-v1:' + location.pathname;
+  var highlightBtn = document.getElementById('epa-highlight-btn');
+  var undoBtn = document.getElementById('epa-undo-btn');
+  var redoBtn = document.getElementById('epa-redo-btn');
+  var saveBtn = document.getElementById('epa-save-btn');
+  var highlightMode = false;
+  var currentTitle = document.title || '';
+  var rawPath = location.pathname || '';
+  var decodedPath = rawPath;
+  try { decodedPath = decodeURIComponent(rawPath); } catch (err) {}
+  var fileName = decodedPath.split(/[\/]/).pop() || rawPath.split('/').pop() || currentTitle;
+  var stableKeys = [
+    storageKey,
+    'epa-highlights-v2:title:' + currentTitle,
+    'epa-highlights-v2:file:' + fileName,
+    'epa-annotations:' + rawPath + ':' + currentTitle
+  ];
+
+  function addStableKey(keys, key) {
+    if (!key) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === key) return;
+    }
+    keys.push(key);
+  }
+
+  function storageToken(value) {
+    return String(value || '')
+      .replace(/[-_\s]+/g, '')
+      .replace(/知识清单|章节测试|独立|ExamPass/gi, '')
+      .trim();
+  }
+
+  function keyLooksRelated(key) {
+    if (!key || (key.indexOf('epa-highlights') !== 0 && key.indexOf('epa-annotations') !== 0)) {
+      return false;
+    }
+    var decodedKey = key;
+    try { decodedKey = decodeURIComponent(key); } catch (err) {}
+    var haystack = storageToken(decodedKey);
+    var tokens = [
+      storageToken(currentTitle),
+      storageToken(fileName),
+      storageToken(fileName.replace(/-知识清单\.html$/i, ''))
+    ];
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].length >= 4 && haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function candidateStorageKeys() {
+    var keys = stableKeys.slice();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (keyLooksRelated(key)) addStableKey(keys, key);
+      }
+    } catch (err) {}
+    return keys;
+  }
+
+  function markupFromStored(raw) {
+    if (!raw) return '';
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.html === 'string') return parsed.html;
+      if (parsed && typeof parsed.content === 'string') return parsed.content;
+    } catch (err) {}
+    return String(raw);
+  }
+
+  function writeStoredMarkup(markup) {
+    for (var i = 0; i < stableKeys.length; i++) {
+      try {
+        if (stableKeys[i].indexOf('epa-annotations:') === 0) {
+          localStorage.setItem(stableKeys[i], JSON.stringify({
+            html: markup,
+            savedAt: new Date().toISOString()
+          }));
+        } else {
+          localStorage.setItem(stableKeys[i], markup);
+        }
+      } catch (err) {}
+    }
+  }
+
+  function snapshot() {
+    return content.innerHTML;
+  }
+
+  function restore(markup) {
+    content.innerHTML = markup;
+    updateButtons();
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    updateButtons();
+  }
+
+  function updateButtons() {
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    if (highlightBtn) {
+      highlightBtn.classList.toggle('is-active', highlightMode);
+      highlightBtn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+    }
+    content.classList.toggle('epa-highlight-mode', highlightMode);
+  }
+
+  function selectionInsideContent(range) {
+    var startNode = range.startContainer.nodeType === Node.TEXT_NODE
+      ? range.startContainer.parentNode
+      : range.startContainer;
+    var endNode = range.endContainer.nodeType === Node.TEXT_NODE
+      ? range.endContainer.parentNode
+      : range.endContainer;
+    return content.contains(startNode) && content.contains(endNode);
+  }
+
+  function insideExistingHighlight(node) {
+    var current = node.parentNode;
+    while (current && current !== content) {
+      if (current.nodeType === Node.ELEMENT_NODE && current.classList.contains('epa-highlight')) {
+        return true;
+      }
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  function selectedTextNodes(range) {
+    var nodes = [];
+    var walker = document.createTreeWalker(
+      content,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (insideExistingHighlight(node)) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function wrapTextSlice(node, startOffset, endOffset) {
+    if (endOffset <= startOffset) return false;
+    var selectedText = node.nodeValue.slice(startOffset, endOffset);
+    if (!selectedText.trim()) return false;
+
+    var selected = node;
+    if (endOffset < selected.nodeValue.length) {
+      selected.splitText(endOffset);
+    }
+    if (startOffset > 0) {
+      selected = selected.splitText(startOffset);
+    }
+
+    var mark = document.createElement('span');
+    mark.className = 'epa-highlight';
+    mark.setAttribute('data-epa-highlight', '1');
+    selected.parentNode.insertBefore(mark, selected);
+    mark.appendChild(selected);
+    return true;
+  }
+
+  function applyHighlightRange(range) {
+    var nodes = selectedTextNodes(range);
+    var slices = [];
+    var changed = false;
+
+    for (var j = 0; j < nodes.length; j++) {
+      var target = nodes[j];
+      slices.push({
+        node: target,
+        startOffset: target === range.startContainer ? range.startOffset : 0,
+        endOffset: target === range.endContainer ? range.endOffset : target.nodeValue.length
+      });
+    }
+
+    // Work backwards so splitting later text nodes cannot disturb earlier offsets.
+    for (var i = slices.length - 1; i >= 0; i--) {
+      var slice = slices[i];
+      changed = wrapTextSlice(slice.node, slice.startOffset, slice.endOffset) || changed;
+    }
+    return changed;
+  }
+
+  function highlightSelection(silent) {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return false;
+
+    var range = selection.getRangeAt(0);
+    if (range.collapsed || !selection.toString().trim()) return false;
+    if (!selectionInsideContent(range)) {
+      return false;
+    }
+
+    var before = snapshot();
+    if (!applyHighlightRange(range)) return false;
+    undoStack.push(before);
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    selection.removeAllRanges();
+    updateButtons();
+    return true;
+  }
+
+  function setHighlightMode(active) {
+    highlightMode = active;
+    updateButtons();
+  }
+
+  function toggleHighlightMode() {
+    if (highlightMode) {
+      setHighlightMode(false);
+      return;
+    }
+    highlightMode = true;
+    updateButtons();
+    highlightSelection(false);
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(snapshot());
+    if (redoStack.length > maxHistory) redoStack.shift();
+    restore(undoStack.pop());
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    restore(redoStack.pop());
+  }
+
+  function save() {
+    try {
+      writeStoredMarkup(snapshot());
+      undoStack = [];
+      redoStack = [];
+      updateButtons();
+    } catch (err) {}
+  }
+
+  function loadSaved() {
+    var keys = candidateStorageKeys();
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var markup = markupFromStored(localStorage.getItem(keys[i]));
+        if (markup && markup.indexOf('<') !== -1) {
+          restore(markup);
+          writeStoredMarkup(markup);
+          return true;
+        }
+      } catch (err) {}
+    }
+    return false;
+  }
+
+  loadSaved();
+
+  if (highlightBtn) highlightBtn.addEventListener('click', toggleHighlightMode);
+  if (undoBtn) undoBtn.addEventListener('click', undo);
+  if (redoBtn) redoBtn.addEventListener('click', redo);
+  if (saveBtn) saveBtn.addEventListener('click', save);
+  content.addEventListener('mouseup', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  content.addEventListener('touchend', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  updateButtons();
+})();
+</script>
+</body>
+</html>

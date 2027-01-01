@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>头痛与偏头痛 · 神经病学</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* Knowledge pages: left navigation, readable main column, and index page. */
+
+body {
+  max-width: 1480px;
+  padding-right: 82px;
+}
+
+.epa-knowledge-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.epa-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.epa-home-link,
+.epa-toc-nav a {
+  display: block;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.epa-home-link {
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.epa-home-link:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+.epa-sidebar-title {
+  margin: 4px 6px 8px;
+  font-weight: 700;
+}
+
+.epa-toc-nav a {
+  padding: 5px 7px;
+  color: var(--ink-light);
+  overflow-wrap: anywhere;
+}
+
+.epa-toc-nav a:hover {
+  background: var(--paper-dark);
+  text-decoration: none;
+}
+
+.epa-toc-nav .epa-toc-h3 {
+  padding-left: 20px;
+  font-size: 0.9em;
+}
+
+.epa-toc-nav .epa-toc-chapter-start {
+  color: #111;
+  font-weight: 800;
+}
+
+.epa-toc-nav .epa-toc-chapter-start:hover {
+  color: #000;
+}
+
+.epa-toc-empty {
+  display: block;
+  padding: 5px 7px;
+  color: var(--ink-light);
+  font-size: 0.9em;
+}
+
+.epa-knowledge-main {
+  min-width: 0;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  word-break: normal;
+}
+
+.epa-knowledge-main p {
+  line-height: 1.55;
+  margin: 0.52em 0;
+}
+
+.epa-knowledge-main li {
+  line-height: 1.55;
+  margin: 0.22em 0;
+}
+
+.epa-knowledge-main blockquote {
+  line-height: 1.55;
+  margin: 0.65em 0;
+}
+
+.epa-knowledge-main td,
+.epa-knowledge-main th {
+  line-height: 1.45;
+}
+
+.epa-knowledge-main .tag-must,
+.epa-knowledge-main .tag-key,
+.epa-knowledge-main .tag-freq,
+.epa-knowledge-main .tag-info {
+  white-space: nowrap;
+}
+
+.epa-knowledge-main .epa-stage-label {
+  color: var(--ink);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.28em;
+  white-space: nowrap;
+}
+
+.epa-knowledge-main h2,
+.epa-knowledge-main h3 {
+  scroll-margin-top: 20px;
+}
+
+.epa-index-main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.epa-index-lead {
+  color: var(--ink-light);
+  text-align: center;
+}
+
+.epa-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.epa-index-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--card-bg);
+}
+
+.epa-index-card h2 {
+  margin: 0 0 14px;
+  border: 0;
+  font-size: 1.05em;
+}
+
+.epa-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epa-index-link {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.epa-index-link.secondary {
+  background: #475569;
+}
+
+.epa-index-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 979px) {
+  body {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .epa-knowledge-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .epa-sidebar {
+    position: static;
+    max-height: none;
+    padding-right: 70px;
+  }
+
+  .epa-knowledge-main {
+    padding-right: 58px;
+  }
+
+  .epa-knowledge-main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .epa-knowledge-shell {
+    display: block;
+  }
+
+  .epa-sidebar {
+    display: none;
+  }
+
+  .epa-knowledge-main {
+    padding: 0;
+  }
+}
+
+.epa-knowledge-main p {line-height:1.7;margin:.7em 0;}
+
+.epa-knowledge-main figure {margin:1em 0;} .epa-knowledge-main figure img {display:block;max-width:100%;height:auto;margin:0 auto;} .epa-knowledge-main figcaption {font-size:.9em;color:var(--ink-light);margin-top:.4em;}
+
+
+#epa-note-content .epa-highlight {
+  background: rgba(187, 247, 208, 0.86);
+  border-bottom: 2px solid #86efac;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#epa-note-content.epa-highlight-mode {
+  cursor: text;
+}
+
+#epa-annotator-toolbar {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d6c8a8;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.96);
+  box-shadow: 0 8px 22px rgba(80, 65, 35, 0.14);
+  z-index: 30;
+}
+
+#epa-annotator-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+#epa-annotator-toolbar button:hover {
+  background: #f8fafc;
+}
+
+#epa-annotator-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn.is-active {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+#epa-annotator-toolbar .epa-save-btn {
+  color: #1d4ed8;
+}
+
+#epa-annotator-toolbar svg {
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  width: 22px;
+}
+
+@media screen and (min-width: 980px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    top: 160px;
+    right: max(4px, env(safe-area-inset-right));
+    width: 54px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    left: auto;
+    right: max(4px, env(safe-area-inset-right));
+    bottom: 10px;
+    transform: none;
+    width: 44px;
+    max-width: 44px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    height: 36px;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+}
+
+</style>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#eef6ff!important;color:#172f49!important;font:17px/1.78 "Microsoft Yahei",sans-serif!important;overflow-wrap:anywhere;margin:auto!important;padding:clamp(10px,2vw,28px)!important}
+h1,h2,h3,h4,.epa-sidebar-title{color:#104e91!important;line-height:1.45!important}h1{font-size:clamp(23px,3vw,32px)!important}#exampass-header,.header-divider{display:none!important}
+.home{max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.tile,.scene,.recall,.epa-knowledge-main,.q-card{background:white;border-radius:14px;border:1px solid #ccdeef;padding:18px;min-width:0}
+.tile h2{font-size:18px;margin:4px 0 10px}.tile small,.eyebrow{font-size:13px;color:#496581;letter-spacing:.08em}.pill,.journey a,.tile a,.home a,.mistake{display:inline-block;background:#e4f1ff;color:#104c87!important;border:1px solid #c4dcf3;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;text-decoration:none;font:500 14px/1.55 "Microsoft Yahei",sans-serif;cursor:pointer}
+a:hover,.mistake:hover{background:#cde6ff}.journey{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.tile a:first-of-type{background:#155a9e;color:white!important}.tile.gray a:first-of-type{background:#53697c}.gray{background:#f4f6f8}.scene{border-left:4px solid #236bb3;margin:15px 0 24px;padding:15px}.read{background:#e5f2ff;color:#123858;padding:12px;border-radius:8px;font:400 16px/1.78 SimHei,"Microsoft Yahei",sans-serif;margin-top:10px}
+#epa-note-content,#epa-note-content :is(p,li,td,th,span),.q-text,.option,.recall{font-size:17px!important;line-height:1.8!important}.exp,.kp{color:#213953!important;font-weight:400!important}.hot,#epa-note-content .hot,.scene b,.recall b{color:#b02027!important;font-weight:400!important}.recall{background:#f2f8ff;margin:20px 0}.recall h3{margin:0 0 6px}.written-result ul{padding:0;list-style:none}.written-result li{display:block;margin:6px 0}.epa-knowledge-shell,.epa-knowledge-main,#epa-note-content,main,article,form,textarea,pre,figure,img,svg{min-width:0;max-width:100%}img{height:auto}table{width:100%!important;min-width:0!important;table-layout:fixed;white-space:normal!important}td,th{white-space:normal!important;overflow-wrap:anywhere!important;padding:7px!important}.epa-sidebar{background:#f7fbff!important}.epa-knowledge-main{padding:clamp(13px,2vw,28px)!important}.chapter-nav{display:flex;flex-wrap:wrap;gap:8px}.wronglist{display:flex;flex-wrap:wrap}.mistake{color:#952121!important}.result{overflow-wrap:anywhere}.figure{float:right;width:260px;margin:0 0 10px 14px}.scene{display:flow-root}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.epa-knowledge-shell{display:block!important}.epa-sidebar{display:block!important;position:static!important;width:100%!important;max-height:145px!important;overflow:auto!important;margin-bottom:12px}.figure{float:none;margin:auto;width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tile,.scene,.q-card{padding:12px!important}#epa-note-content table{display:block;overflow:auto;table-layout:auto}#epa-note-content :is(td,th){min-width:7em!important}body{width:100%!important}nav{white-space:normal!important}.epa-knowledge-main{width:100%!important}.q-card,.q-text,textarea{min-width:0!important;width:100%!important}}
+</style><style>button.active,button.selected,button[aria-pressed=true],.journey a:hover{background:#096653!important;color:#fff!important}</style></head>
+<style id="review25">
+body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-family:KaiTi,STKaiti,"Kaiti SC",serif!important;font-size:20px!important;line-height:1.65!important;overflow-wrap:anywhere}
+body #epa-note-content :is(table,tbody,tr,td){background:#fffbe9!important}
+body #epa-note-content th{background:#fff4cd!important;color:#59441b!important}
+body #epa-note-content :is(.kp,strong){color:#ac2336!important;font-weight:normal!important}
+body #epa-note-content table{display:block;max-width:100%;overflow-x:auto}
+body #epa-note-content :is(td,th){min-width:6em}
+body .epa-knowledge-main,body #epa-note-content{min-width:0;max-width:100%}
+body #epa-note-content h3:target{outline:2px solid #3373b3;outline-offset:3px;scroll-margin-top:70px}
+#study25{background:white;border:1px solid #c5d9ed;border-radius:14px;padding:16px;margin:14px 0;color:#153c64}
+#study25 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#study25 :is(input,button,select){font:inherit;color:inherit;padding:9px 12px;border-radius:8px;background:#f3f8ff;border:1px solid #bdd2eb;max-width:100%}
+#study25 input{flex:1 1 230px;min-width:0;background:white}
+#study25 button,#study25 summary{cursor:pointer}
+#study25 summary{line-height:1.65;padding:10px 0}
+#study25 small{color:#466889}
+#study25 details{border-top:1px solid #dee9f5}
+#study25 p{font:20px/1.65 KaiTi,STKaiti,serif;background:#fffbe9;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+#study25 output{display:block;margin:8px 0;font-size:14px}
+@media(max-width:600px){body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-size:18px!important}}
+</style><body id="top">
+<header id="exampass-header">
+<div class="header-left"><span class="header-brand">神经病学</span></div>
+<div class="header-right"><span class="header-url"></span></div>
+</header>
+<hr class="header-divider"/>
+<div class="epa-knowledge-shell">
+<aside class="epa-sidebar no-print" id="epa-sidebar">
+<a class="epa-home-link" href="index.html">返回主页面</a>
+<div class="epa-sidebar-title">目录</div>
+<nav aria-label="本页目录" class="epa-toc-nav"><a class="epa-toc-h2" href="#n0">头痛与偏头痛：先排继发红旗，再识别偏头痛表型</a><a class="epa-toc-h3" href="#n1">1. 头痛的临床描述维度与原发、继发分类重点</a><a class="epa-toc-h3" href="#n2">2. 偏头痛的遗传易感与三叉神经血管机制重点</a><a class="epa-toc-h3" href="#n3">3. 无先兆与有先兆偏头痛的临床表现和分型必考</a><a class="epa-toc-h3" href="#n4">4. 偏头痛的诊断标准、红旗征与发作性疾病鉴别必考</a><a class="epa-toc-h3" href="#n5">5. 偏头痛急性期治疗与预防性治疗原则必考</a></nav>
+</aside>
+<main class="epa-knowledge-main">
+<nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-11-知识清单.html">← 上一章</a><a href="预览-13-知识清单.html">下一章 →</a></nav><h1>头痛与偏头痛 · 神经病学</h1><section class="scene"><div class="eyebrow">教学病例　/　12</div>青年反复单侧搏动痛，每次约半天，<b>爬楼加重，伴恶心和畏光</b>，间歇期检查正常。<div class="read">活动加重和恶心支持偏头痛。紧张型头痛多为压迫感，通常不因日常活动加重。</div></section>
+<div id="epa-note-content"><h2 id="n0">头痛与偏头痛：先排继发红旗，再识别偏头痛表型</h2>
+<p><span class="kp">本章的临床主线不是一见头痛就给它命名，而是先判断有没有必须优先处理的继发性原因，再用发作方式、疼痛特征和伴随症状识别偏头痛。</span><span class="exp">可以把思路压缩成两道门：第一道门问「这次头痛安全吗」；第二道门才问「它像哪一种原发性头痛」。这样既避免漏掉危险病因，也避免把单侧、搏动等单个特征机械地等同于偏头痛。</span></p>
+<h3 id="n1">1. 头痛的临床描述维度与原发、继发分类 <span class="tag-key">重点</span></h3>
+<p><strong>先看一个具体场景。</strong><span class="exp">两个人都说「头很痛」：一个人多年来反复出现相似的搏动性头痛，休息后缓解；另一个人首次突然出现剧烈头痛，同时发热、颈部发僵。疼痛强度可能都很高，但第二个人的起病方式与伴随表现提示先查继发性病因。可见，「痛不痛」只是一个维度，不能独立完成诊断。</span></p>
+<p><strong>是什么。</strong><span class="kp">头痛通常指外眦、外耳道和枕外隆突连线以上部位的疼痛；头痛可分为原发性和继发性两大类。</span><span class="exp">原发性头痛本身就是疾病，常见类型有偏头痛、紧张型头痛和三叉自主神经性头痛；继发性头痛则是其他疾病造成的症状，例如脑血管病、颅内感染、颅脑外伤、内环境紊乱或某些物质及其戒断等。</span></p>
+<p><strong>为什么先分类。</strong><span class="kp">原发性头痛的诊断，必须建立在合理排除继发性头痛的基础上。</span><span class="exp">原因很直接：两类头痛可以共享「单侧」「搏动」「很痛」等外观，但处理目标完全不同。原发性头痛主要控制发作与复发；继发性头痛首先处理病因，再配合对症治疗。因此，诊断顺序决定了是否会漏掉需要紧急处理的疾病。</span></p>
+<p><strong>怎么描述：把一句「头痛」展开成一组可比较的信息。</strong></p>
+<table>
+<thead><tr><th>描述维度</th><th>要记录的内容</th><th>为什么有用</th></tr></thead>
+<tbody>
+<tr><td>起病与演变</td><td>突然还是逐渐；首次还是反复；是否短期改变</td><td>迅速达峰或模式突变更需警惕继发病因</td></tr>
+<tr><td>时间结构</td><td>每次持续多久、多久一次、在何时发生</td><td>把一次发作放进长期病程，识别稳定模式</td></tr>
+<tr><td>部位与范围</td><td>单侧或双侧；额颞、眶后或全头；固定或游走</td><td>帮助建立表型，但不能单独定性</td></tr>
+<tr><td>性质与程度</td><td>搏动、压迫、紧箍或尖锐；轻、中、重度</td><td>与偏头痛、紧张型头痛、丛集性头痛等比较</td></tr>
+<tr><td>诱因与影响因素</td><td>活动、体位、咳嗽、睡眠、应激、月经、食物与药物</td><td>既寻找诱发因素，也寻找高颅压等线索</td></tr>
+<tr><td>先兆与伴随症状</td><td>视觉、感觉、语言症状；恶心、呕吐、畏光、畏声、发热或神经功能缺损</td><td>连接偏头痛分型，并筛查危险信号</td></tr>
+<tr><td>背景资料</td><td>家族史、外伤史、其他疾病史、心境、睡眠和用药</td><td>解释易感性、继发风险及药物过度使用风险</td></tr>
+</tbody>
+</table>
+<p><strong>怎么用。</strong><span class="exp">病史采集时先把上述维度填完整，再观察它们是否组成一个稳定、可重复的模式。比如「反复、每次相似、持续数小时、搏动、活动加重、伴恶心和畏光」是一组彼此支持的偏头痛特征；若只抓住「单侧」一项，信息远远不够。</span></p>
+<blockquote>易错：原发性不等于「疼痛较轻」，继发性也不一定「从来没有搏动或偏侧」。分类依据是头痛是否由另一种疾病导致；临床顺序永远是先找继发线索，再谈原发性表型。</blockquote>
+<h3 id="n2">2. 偏头痛的遗传易感与三叉神经血管机制 <span class="tag-key">重点</span></h3>
+<p><strong>先建立一个具体模型。</strong><span class="exp">把大脑想成一个「反应阈值会波动的系统」：有些人天生更容易跨过阈值，睡眠、应激、光线、劳累、情绪、内分泌变化以及某些食物或药物又能推动系统接近阈值；一旦越过，前驱期、先兆期和头痛期可由不同神经环节参与。这个模型解释了为什么同一诱因并非每次都触发，也解释了为什么偏头痛不是单纯的血管扩张。</span></p>
+<p><strong>是什么。</strong><span class="kp">偏头痛是一种具有遗传易感性的、反复发作的脑功能障碍性疾病，其机制尚未完全明确。</span><span class="exp">「遗传易感」指遗传背景可提高患病倾向。内分泌和代谢因素也可能调节这种易感状态；饮食、药物、光线、劳累、应激、睡眠和情绪则可能成为诱发因素。</span></p>
+<p><strong>为什么会出现不同阶段的症状。</strong><span class="kp">前驱期可能与皮质、皮质下结构以及参与疼痛调节的下丘脑和脑干核团相互作用有关；先兆期可能与皮质扩散性抑制有关；头痛期可能由三叉神经血管系统激活所致。</span></p>
+<p><span class="exp">皮质扩散性抑制，简称 CSD，是神经元与胶质细胞去极化、随后超极化缓慢向邻近皮质扩散的现象。直觉上，它像一阵沿皮质推进的功能变化，因此可以形成逐步出现、又能够恢复的视觉、感觉或语言症状。三叉神经血管系统则是三叉神经感觉通路与颅内外痛觉敏感血管、脑膜结构共同参与的疼痛网络；该系统被激活后，降钙素基因相关肽，简称 CGRP，以及 P 物质、5-羟色胺等信号参与疼痛过程，最后表现为头痛及相关伴随症状。</span></p>
+<p><strong>因果链怎么记。</strong><span class="kp">易感背景 + 诱发因素 → 神经网络状态改变 → CSD 可解释先兆 → 三叉神经血管系统激活可解释头痛期。</span><span class="exp">这是一条帮助理解的机制链，而不是说每位患者都有明确诱因、先兆或完全相同的环节。无先兆偏头痛仍可发生典型头痛；有先兆也并非一定在之后出现头痛。</span></p>
+<table>
+<thead><tr><th>层次</th><th>核心含义</th><th>临床上怎么用</th></tr></thead>
+<tbody>
+<tr><td>易感背景</td><td>遗传、内分泌与代谢因素改变发作倾向</td><td>家族史有支持作用，但不是诊断的必要条件</td></tr>
+<tr><td>诱发因素</td><td>光线、劳累、应激、睡眠、情绪以及某些食物或药物等可推动发作</td><td>帮助理解个体发作模式，不把某一诱因当成确诊依据</td></tr>
+<tr><td>先兆机制</td><td>CSD 与可逆的局灶性神经系统症状相关</td><td>解释视觉、感觉或语言症状为何可逐步演变</td></tr>
+<tr><td>头痛机制</td><td>三叉神经血管系统激活参与疼痛期</td><td>连接头痛表型与部分急性期、预防性治疗靶点</td></tr>
+</tbody>
+</table>
+<blockquote>易错：偏头痛不能简化成「血管一扩张就头痛」。目前更合理的理解是遗传易感基础上的脑网络功能障碍，CSD 主要帮助解释先兆，三叉神经血管系统激活主要帮助解释头痛期；机制尚未完全明确。</blockquote>
+<h3 id="n3">3. 无先兆与有先兆偏头痛的临床表现和分型 <span class="tag-must">必考</span></h3>
+<p><strong>先把两种发作放在眼前。</strong><span class="exp">无先兆偏头痛常是「头痛直接开始」：额颞部搏动性疼痛，活动后更难受，并有恶心或畏光、畏声。有先兆偏头痛则可能先出现双眼闪光、水波纹或暗点，症状可以逐渐演变并完全恢复，随后才出现相似的头痛。两者共享偏头痛性头痛表型，关键差别是发作中有没有符合特点的可逆局灶性神经系统症状。</span></p>
+<p><strong>无先兆偏头痛是什么。</strong><span class="kp">它是最常见的偏头痛类型，表现为反复发作的单侧或双侧额颞部疼痛，常呈搏动性、中到重度，行走或上楼等日常活动可加重。</span><span class="exp">恶心、呕吐、畏光、畏声是重要的伴随特征；也可出现出汗、全身不适或头皮触痛。这里的「无先兆」只表示没有符合定义的先兆，不表示没有任何伴随症状。</span></p>
+<p><strong>有先兆偏头痛是什么。</strong><span class="kp">先兆是头痛前后出现的、可完全恢复的局灶性神经系统症状，可涉及视觉、感觉、言语或语言、运动、脑干或视网膜。</span><span class="exp">视觉先兆最常见，可表现为双眼闪光、暗点、水波纹或视物变形；不同先兆可以依次出现。典型发作中，先兆常持续 5～60 分钟，头痛可与先兆同时出现，也可在先兆结束后 60 分钟内出现。</span></p>
+<table>
+<thead><tr><th>比较点</th><th>无先兆偏头痛</th><th>有先兆偏头痛</th></tr></thead>
+<tbody>
+<tr><td>发作入口</td><td>头痛直接进入主要阶段</td><td>出现可逆局灶性神经症状，可伴随或随后出现头痛</td></tr>
+<tr><td>共同头痛表型</td><td colspan="2">常见单侧、搏动、中重度、活动加重，并伴恶心和/或呕吐、畏光和畏声；头痛常持续 4～72 小时</td></tr>
+<tr><td>分类关键</td><td>没有符合定义的先兆</td><td>先兆症状的类型、可逆性、演变过程与时间关系</td></tr>
+<tr><td>容易误判处</td><td>双侧头痛仍可能是偏头痛</td><td>典型先兆可不伴头痛；并非所有视觉不适都是先兆</td></tr>
+</tbody>
+</table>
+<p><strong>有先兆类型怎么划边界。</strong></p>
+<ul>
+<li><span class="kp">典型先兆：</span><span class="exp">完全可逆的视觉、感觉和/或言语症状，不包括运动、脑干或视网膜症状；既可伴头痛，也可不伴头痛。</span></li>
+<li><span class="kp">脑干先兆：</span><span class="exp">可有构音障碍、眩晕、耳鸣、听力减退、复视、共济失调或意识障碍，但不伴肢体无力。</span></li>
+<li><span class="kp">偏瘫型偏头痛：</span><span class="exp">先兆包含完全可逆的肢体无力，可分家族性和散发性。</span></li>
+<li><span class="kp">视网膜性偏头痛：</span><span class="exp">反复、完全可逆的单眼视觉障碍，发作间期眼科检查正常，并伴偏头痛特征性头痛。</span></li>
+</ul>
+<p><strong>怎么用。</strong><span class="exp">看到视觉、感觉或语言异常时，不先贴「先兆」标签，而是依次描述：是单眼还是双眼，是阳性现象还是功能缺失，如何开始与扩展，持续多久，能否完全恢复，与头痛的时间关系是什么。阳性现象是原来没有、后来多出来的感觉，例如闪光；功能缺失则是原有功能减少，例如视野缺损。完整的时间过程比一个孤立症状名称更有鉴别价值。</span></p>
+<blockquote>易错：「典型偏头痛」是旧称，通常对应有先兆偏头痛；「普通偏头痛」是旧称，通常对应无先兆偏头痛。更不能把「有先兆」理解成一定有头痛，典型先兆不伴头痛也是一种表现。</blockquote>
+<h3 id="n4">4. 偏头痛的诊断标准、红旗征与发作性疾病鉴别 <span class="tag-must">必考</span></h3>
+<p><strong>先走一遍诊断流程。</strong><span class="exp">面对反复头痛，第一步不是数偏头痛标准，而是先看有无突然达峰、发热、视神经乳头水肿或新发局灶体征等红旗。没有明显红旗，再核对偏头痛表型和发作次数；若出现先兆样症状，还要确认它是否可逆、如何演变，并与癫痫等发作性疾病区分。最后再问：有没有另一种诊断能更好解释全部表现。</span></p>
+<p><strong>第一步：先排继发红旗。</strong><span class="kp">以下情况不能仅按偏头痛解释：50 岁以后新发头痛；有血液高凝风险、肿瘤史或艾滋病史者新发头痛；突然发生并迅速达到高峰的剧烈头痛；与体位改变相关；伴发热；伴视神经乳头水肿、认知障碍，或典型视觉、感觉先兆以外的局灶神经症状与体征；头痛性质短期内发生变化。</span><span class="exp">红旗的作用是提高对继发性头痛的警觉，并提示需要结合神经系统检查以及适当的血液、影像学或其他辅助检查寻找病因；它本身不是某一种疾病的确诊标准。</span></p>
+<p><strong>第二步：核对无先兆偏头痛标准。</strong></p>
+<ol>
+<li><span class="kp">至少 5 次符合以下特征的头痛发作。</span></li>
+<li><span class="kp">未经治疗或治疗效果不佳时，持续 4～72 小时。</span></li>
+<li><span class="kp">四项中至少两项：</span><span class="exp">单侧、搏动性、中重度、日常体力活动可加重或患者因此避免活动。</span></li>
+<li><span class="kp">两组伴随表现中至少一组：</span><span class="exp">恶心和/或呕吐；畏光和畏声。</span></li>
+<li><span class="kp">不能由其他诊断更好解释。</span></li>
+</ol>
+<p><span class="exp">这套标准的逻辑是「反复性 + 时间窗 + 疼痛表型 + 伴随症状 + 排除其他解释」。不能因为患者有一侧搏动痛，就跳过其余层次。</span></p>
+<p><strong>第三步：核对有先兆偏头痛标准。</strong></p>
+<ol>
+<li><span class="kp">至少 2 次符合以下特征的发作。</span></li>
+<li><span class="kp">至少 1 种可完全恢复的先兆症状：</span><span class="exp">视觉、感觉、言语和/或语言、运动、脑干或视网膜症状。</span></li>
+<li><span class="kp">六项中至少三项：</span><span class="exp">至少一种先兆持续超过 5 分钟；两种或更多症状连续发生；每个独立先兆持续 5～60 分钟；至少一种先兆为单侧；至少一种是阳性症状；头痛与先兆伴发或在先兆出现后 60 分钟内发生。</span></li>
+<li><span class="kp">不能由其他诊断更好解释。</span></li>
+</ol>
+<p><strong>第四步：把相似发作放到同一张表里。</strong></p>
+<table>
+<thead><tr><th>情况</th><th>更支持的表现</th><th>鉴别抓手</th></tr></thead>
+<tbody>
+<tr><td>偏头痛</td><td>反复、搏动、中重度、活动加重，伴恶心或畏光畏声；可有可逆先兆</td><td>看完整发作模式，不依赖单一症状</td></tr>
+<tr><td>紧张型头痛</td><td>多为双侧、压迫或紧箍样、轻中度，日常活动不加重</td><td>疼痛性质、活动影响及伴随症状不同</td></tr>
+<tr><td>丛集性头痛</td><td>一侧眼眶或球后、额颞部尖锐剧痛，常伴结膜充血、流涕等自主神经症状</td><td>有丛集期，单次常为 15～180 分钟，发作频率可很高</td></tr>
+<tr><td>继发性头痛</td><td>新发、突然达峰、模式改变，或伴发热、乳头水肿、局灶体征、认知异常等</td><td>优先寻找病因，必要时用辅助检查提供证据</td></tr>
+<tr><td>癫痫发作</td><td>可有视觉、感觉等发作性症状，也可能有意识丧失、抽搐、舌咬伤或发作后昏睡</td><td>细问起始部位、扩展方式、意识、运动表现及发作后状态；不要因「眼前闪光」就直接归为偏头痛先兆</td></tr>
+</tbody>
+</table>
+<p><strong>辅助检查怎么理解。</strong><span class="kp">偏头痛主要依靠详细问诊、家族史与神经系统检查作出临床诊断；辅助检查的主要价值，是在有疑点时寻找或排除器质性病因。</span><span class="exp">因此，「检查正常」不能代替阳性的偏头痛病史，「表型很像偏头痛」也不能让红旗失效。</span></p>
+<blockquote>易错：偏头痛诊断标准不是红旗筛查表。正确顺序是红旗与继发病因评估 → 偏头痛表型核对 → 与其他原发性头痛及发作性疾病鉴别 → 确认没有更好的解释。</blockquote>
+<h3 id="n5">5. 偏头痛急性期治疗与预防性治疗原则 <span class="tag-must">必考</span></h3>
+<p><strong>先区分两个完全不同的任务。</strong><span class="exp">一次发作已经开始，患者此刻疼痛、恶心、畏光，这时要做的是尽快终止或减轻当前发作；如果发作反复、明显影响生活，或者急性期治疗效果差、不能耐受，就需要把目标移到未来，降低发作频率和总体负担。前者是急性期治疗，后者是预防性治疗。</span></p>
+<table>
+<thead><tr><th>比较点</th><th>急性期治疗</th><th>预防性治疗</th></tr></thead>
+<tbody>
+<tr><td>时间指向</td><td>已经发生的这一轮发作</td><td>今后一段时间的反复发作</td></tr>
+<tr><td>主要目的</td><td>减轻或终止头痛，并缓解恶心、呕吐、畏光、畏声等伴随症状</td><td>减少发作频率、严重程度与生活负担，降低药物过度使用风险</td></tr>
+<tr><td>选择依据</td><td>当前头痛程度、伴随症状、既往用药反应</td><td>发作频率、急性期疗效或耐受、生活影响、先兆负担、特殊类型及患者需求</td></tr>
+<tr><td>常见误区</td><td>反复依赖止痛药，把每次暂时缓解当作长期控制</td><td>没有预防目标，只在发作时临时服用</td></tr>
+</tbody>
+</table>
+<p><strong>急性期怎么用。</strong><span class="kp">通常在症状起始时尽早治疗；可用非特异性止痛药，也可根据严重程度与既往反应使用偏头痛特异性药物，并针对恶心、呕吐给予对症处理。</span><span class="exp">非特异性止痛药包括对乙酰氨基酚与非甾体抗炎药，简称 NSAID；后者包括阿司匹林、布洛芬、双氯芬酸与萘普生等。偏头痛特异性药物包括曲普坦类、CGRP 受体拮抗剂及选择性 5-羟色胺受体激动剂。一般可先用对乙酰氨基酚或 NSAID，无效再考虑特异性药物；严重发作可直接考虑特异性治疗，而以往对 NSAID 反应良好者仍可据既往反应选择。</span></p>
+<p><span class="kp">急性期疗效看的是「当前发作是否真正被控制」：</span><span class="exp">包括 2 小时无痛或疼痛明显缓解、最困扰的伴随症状消失，以及治疗成功后 24 小时内不再头痛或不再需要镇痛药。急性发作期应避免含阿片类、巴比妥类、安乃近或非那西丁等成分的复方止痛药。</span></p>
+<p><strong>什么时候把目标转向预防。</strong><span class="kp">切片所列适用情形包括：每月发作 2 次以上；急性期治疗无效或不能耐受；存在药物过度使用风险；严重影响生活、工作或学习；先兆频繁、持续较长或令人极度不适；存在偏头痛性脑梗死、偏瘫型偏头痛、脑干先兆偏头痛、偏头痛持续状态等特殊类型；以及患者自身的预防需求。</span><span class="exp">这些条件共同指向一件事：仅处理每次发作已经不能充分降低疾病负担。</span></p>
+<p><strong>预防性治疗有哪些类别。</strong><span class="kp">发作性偏头痛的预防药物可包括 β-肾上腺素受体拮抗剂、抗癫痫药、部分抗抑郁药、部分作用于肾素-血管紧张素系统的降压药、CGRP 类药物及钙通道阻滞剂；慢性偏头痛可考虑 A 型肉毒毒素、托吡酯和 CGRP 单克隆抗体等。</span><span class="exp">这里的分类用于建立知识框架，不等于每位患者都适合同一种药。还可根据情况考虑针灸、心理治疗、物理治疗或神经调控等替代或补充方式。无论急性期还是预防期，都需要结合个体情况作临床决策。</span></p>
+<p><strong>非药物措施放在哪里。</strong><span class="kp">健康生活方式、识别并尽量避免个人诱因，以及建立正确的防治目标，贯穿急性期和预防管理。</span><span class="exp">它们不是把所有日常因素都列为禁忌，而是通过记录发作与暴露的关系，寻找相对稳定、可重复的个体模式。</span></p>
+<blockquote>易错：急性期治疗的目标是「救当前这一场」，预防性治疗的目标是「减少未来反复及总体负担」。不能用是否止住一次头痛评价预防治疗，也不能靠频繁加用急性止痛药代替长期管理；具体治疗应由临床专业人员结合个体情况决定。</blockquote>
+</div>
+<section class="recall"><h3>先排哪些继发线索？</h3><div>① 雷击样起病</div><div>② 发热、意识改变或局灶体征</div><div>③ 既往模式明显改变时重新评估病因。</div></section><nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-11-知识清单.html">← 上一章</a><a href="预览-13-知识清单.html">下一章 →</a><a href="#top">回顶部</a></nav></main>
+</div>
+<div aria-label="批注工具栏" class="no-print" id="epa-annotator-toolbar">
+<button aria-label="萤光笔" aria-pressed="false" class="epa-highlight-btn" id="epa-highlight-btn" title="萤光笔：单击高亮选中文本，再次单击恢复鼠标" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<g transform="rotate(-28 12 12)">
+<path d="M9 3h6l1.5 12h-9L9 3z" fill="#86efac" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M7.5 15h9l-2.1 4.2H9.6L7.5 15z" fill="#dcfce7" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M8.2 21h7.6" stroke="#22c55e" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M10.4 6h3.2" stroke="#166534" stroke-linecap="round" stroke-width="1.2"></path>
+</g>
+</svg>
+</button>
+<button aria-label="撤回" id="epa-undo-btn" title="撤回，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M9 7H4v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M4 12c2.4-3.1 5.2-4.6 8.3-4.3 3.9.3 6.7 3.1 7.7 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="恢复" id="epa-redo-btn" title="恢复，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M20 12c-2.4-3.1-5.2-4.6-8.3-4.3C7.8 8 5 10.8 4 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="保存" class="epa-save-btn" id="epa-save-btn" title="保存本页萤光笔标记到当前浏览器" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M5 4h12l2 2v14H5V4z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 4v6h8V4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M10 7h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+</svg>
+</button>
+</div>
+<script>
+(function () {
+  var content = document.getElementById('epa-note-content');
+  if (!content) return;
+
+  var maxHistory = 15;
+  var undoStack = [];
+  var redoStack = [];
+  var storageKey = 'epa-highlights-v1:' + location.pathname;
+  var highlightBtn = document.getElementById('epa-highlight-btn');
+  var undoBtn = document.getElementById('epa-undo-btn');
+  var redoBtn = document.getElementById('epa-redo-btn');
+  var saveBtn = document.getElementById('epa-save-btn');
+  var highlightMode = false;
+  var currentTitle = document.title || '';
+  var rawPath = location.pathname || '';
+  var decodedPath = rawPath;
+  try { decodedPath = decodeURIComponent(rawPath); } catch (err) {}
+  var fileName = decodedPath.split(/[\/]/).pop() || rawPath.split('/').pop() || currentTitle;
+  var stableKeys = [
+    storageKey,
+    'epa-highlights-v2:title:' + currentTitle,
+    'epa-highlights-v2:file:' + fileName,
+    'epa-annotations:' + rawPath + ':' + currentTitle
+  ];
+
+  function addStableKey(keys, key) {
+    if (!key) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === key) return;
+    }
+    keys.push(key);
+  }
+
+  function storageToken(value) {
+    return String(value || '')
+      .replace(/[-_\s]+/g, '')
+      .replace(/知识清单|章节测试|独立|ExamPass/gi, '')
+      .trim();
+  }
+
+  function keyLooksRelated(key) {
+    if (!key || (key.indexOf('epa-highlights') !== 0 && key.indexOf('epa-annotations') !== 0)) {
+      return false;
+    }
+    var decodedKey = key;
+    try { decodedKey = decodeURIComponent(key); } catch (err) {}
+    var haystack = storageToken(decodedKey);
+    var tokens = [
+      storageToken(currentTitle),
+      storageToken(fileName),
+      storageToken(fileName.replace(/-知识清单\.html$/i, ''))
+    ];
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].length >= 4 && haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function candidateStorageKeys() {
+    var keys = stableKeys.slice();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (keyLooksRelated(key)) addStableKey(keys, key);
+      }
+    } catch (err) {}
+    return keys;
+  }
+
+  function markupFromStored(raw) {
+    if (!raw) return '';
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.html === 'string') return parsed.html;
+      if (parsed && typeof parsed.content === 'string') return parsed.content;
+    } catch (err) {}
+    return String(raw);
+  }
+
+  function writeStoredMarkup(markup) {
+    for (var i = 0; i < stableKeys.length; i++) {
+      try {
+        if (stableKeys[i].indexOf('epa-annotations:') === 0) {
+          localStorage.setItem(stableKeys[i], JSON.stringify({
+            html: markup,
+            savedAt: new Date().toISOString()
+          }));
+        } else {
+          localStorage.setItem(stableKeys[i], markup);
+        }
+      } catch (err) {}
+    }
+  }
+
+  function snapshot() {
+    return content.innerHTML;
+  }
+
+  function restore(markup) {
+    content.innerHTML = markup;
+    updateButtons();
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    updateButtons();
+  }
+
+  function updateButtons() {
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    if (highlightBtn) {
+      highlightBtn.classList.toggle('is-active', highlightMode);
+      highlightBtn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+    }
+    content.classList.toggle('epa-highlight-mode', highlightMode);
+  }
+
+  function selectionInsideContent(range) {
+    var startNode = range.startContainer.nodeType === Node.TEXT_NODE
+      ? range.startContainer.parentNode
+      : range.startContainer;
+    var endNode = range.endContainer.nodeType === Node.TEXT_NODE
+      ? range.endContainer.parentNode
+      : range.endContainer;
+    return content.contains(startNode) && content.contains(endNode);
+  }
+
+  function insideExistingHighlight(node) {
+    var current = node.parentNode;
+    while (current && current !== content) {
+      if (current.nodeType === Node.ELEMENT_NODE && current.classList.contains('epa-highlight')) {
+        return true;
+      }
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  function selectedTextNodes(range) {
+    var nodes = [];
+    var walker = document.createTreeWalker(
+      content,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (insideExistingHighlight(node)) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function wrapTextSlice(node, startOffset, endOffset) {
+    if (endOffset <= startOffset) return false;
+    var selectedText = node.nodeValue.slice(startOffset, endOffset);
+    if (!selectedText.trim()) return false;
+
+    var selected = node;
+    if (endOffset < selected.nodeValue.length) {
+      selected.splitText(endOffset);
+    }
+    if (startOffset > 0) {
+      selected = selected.splitText(startOffset);
+    }
+
+    var mark = document.createElement('span');
+    mark.className = 'epa-highlight';
+    mark.setAttribute('data-epa-highlight', '1');
+    selected.parentNode.insertBefore(mark, selected);
+    mark.appendChild(selected);
+    return true;
+  }
+
+  function applyHighlightRange(range) {
+    var nodes = selectedTextNodes(range);
+    var slices = [];
+    var changed = false;
+
+    for (var j = 0; j < nodes.length; j++) {
+      var target = nodes[j];
+      slices.push({
+        node: target,
+        startOffset: target === range.startContainer ? range.startOffset : 0,
+        endOffset: target === range.endContainer ? range.endOffset : target.nodeValue.length
+      });
+    }
+
+    // Work backwards so splitting later text nodes cannot disturb earlier offsets.
+    for (var i = slices.length - 1; i >= 0; i--) {
+      var slice = slices[i];
+      changed = wrapTextSlice(slice.node, slice.startOffset, slice.endOffset) || changed;
+    }
+    return changed;
+  }
+
+  function highlightSelection(silent) {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return false;
+
+    var range = selection.getRangeAt(0);
+    if (range.collapsed || !selection.toString().trim()) return false;
+    if (!selectionInsideContent(range)) {
+      return false;
+    }
+
+    var before = snapshot();
+    if (!applyHighlightRange(range)) return false;
+    undoStack.push(before);
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    selection.removeAllRanges();
+    updateButtons();
+    return true;
+  }
+
+  function setHighlightMode(active) {
+    highlightMode = active;
+    updateButtons();
+  }
+
+  function toggleHighlightMode() {
+    if (highlightMode) {
+      setHighlightMode(false);
+      return;
+    }
+    highlightMode = true;
+    updateButtons();
+    highlightSelection(false);
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(snapshot());
+    if (redoStack.length > maxHistory) redoStack.shift();
+    restore(undoStack.pop());
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    restore(redoStack.pop());
+  }
+
+  function save() {
+    try {
+      writeStoredMarkup(snapshot());
+      undoStack = [];
+      redoStack = [];
+      updateButtons();
+    } catch (err) {}
+  }
+
+  function loadSaved() {
+    var keys = candidateStorageKeys();
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var markup = markupFromStored(localStorage.getItem(keys[i]));
+        if (markup && markup.indexOf('<') !== -1) {
+          restore(markup);
+          writeStoredMarkup(markup);
+          return true;
+        }
+      } catch (err) {}
+    }
+    return false;
+  }
+
+  loadSaved();
+
+  if (highlightBtn) highlightBtn.addEventListener('click', toggleHighlightMode);
+  if (undoBtn) undoBtn.addEventListener('click', undo);
+  if (redoBtn) redoBtn.addEventListener('click', redo);
+  if (saveBtn) saveBtn.addEventListener('click', save);
+  content.addEventListener('mouseup', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  content.addEventListener('touchend', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  updateButtons();
+})();
+</script>
+</body>
+</html>

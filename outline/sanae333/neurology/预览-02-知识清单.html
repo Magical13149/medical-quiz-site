@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>常见症状、传导通路与定位体征 · 神经病学</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* Knowledge pages: left navigation, readable main column, and index page. */
+
+body {
+  max-width: 1480px;
+  padding-right: 82px;
+}
+
+.epa-knowledge-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.epa-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.epa-home-link,
+.epa-toc-nav a {
+  display: block;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.epa-home-link {
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.epa-home-link:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+.epa-sidebar-title {
+  margin: 4px 6px 8px;
+  font-weight: 700;
+}
+
+.epa-toc-nav a {
+  padding: 5px 7px;
+  color: var(--ink-light);
+  overflow-wrap: anywhere;
+}
+
+.epa-toc-nav a:hover {
+  background: var(--paper-dark);
+  text-decoration: none;
+}
+
+.epa-toc-nav .epa-toc-h3 {
+  padding-left: 20px;
+  font-size: 0.9em;
+}
+
+.epa-toc-nav .epa-toc-chapter-start {
+  color: #111;
+  font-weight: 800;
+}
+
+.epa-toc-nav .epa-toc-chapter-start:hover {
+  color: #000;
+}
+
+.epa-toc-empty {
+  display: block;
+  padding: 5px 7px;
+  color: var(--ink-light);
+  font-size: 0.9em;
+}
+
+.epa-knowledge-main {
+  min-width: 0;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  word-break: normal;
+}
+
+.epa-knowledge-main p {
+  line-height: 1.55;
+  margin: 0.52em 0;
+}
+
+.epa-knowledge-main li {
+  line-height: 1.55;
+  margin: 0.22em 0;
+}
+
+.epa-knowledge-main blockquote {
+  line-height: 1.55;
+  margin: 0.65em 0;
+}
+
+.epa-knowledge-main td,
+.epa-knowledge-main th {
+  line-height: 1.45;
+}
+
+.epa-knowledge-main .tag-must,
+.epa-knowledge-main .tag-key,
+.epa-knowledge-main .tag-freq,
+.epa-knowledge-main .tag-info {
+  white-space: nowrap;
+}
+
+.epa-knowledge-main .epa-stage-label {
+  color: var(--ink);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.28em;
+  white-space: nowrap;
+}
+
+.epa-knowledge-main h2,
+.epa-knowledge-main h3 {
+  scroll-margin-top: 20px;
+}
+
+.epa-index-main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.epa-index-lead {
+  color: var(--ink-light);
+  text-align: center;
+}
+
+.epa-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.epa-index-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--card-bg);
+}
+
+.epa-index-card h2 {
+  margin: 0 0 14px;
+  border: 0;
+  font-size: 1.05em;
+}
+
+.epa-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epa-index-link {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.epa-index-link.secondary {
+  background: #475569;
+}
+
+.epa-index-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 979px) {
+  body {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .epa-knowledge-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .epa-sidebar {
+    position: static;
+    max-height: none;
+    padding-right: 70px;
+  }
+
+  .epa-knowledge-main {
+    padding-right: 58px;
+  }
+
+  .epa-knowledge-main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .epa-knowledge-shell {
+    display: block;
+  }
+
+  .epa-sidebar {
+    display: none;
+  }
+
+  .epa-knowledge-main {
+    padding: 0;
+  }
+}
+
+.epa-knowledge-main p {line-height:1.7;margin:.7em 0;}
+
+.epa-knowledge-main figure {margin:1em 0;} .epa-knowledge-main figure img {display:block;max-width:100%;height:auto;margin:0 auto;} .epa-knowledge-main figcaption {font-size:.9em;color:var(--ink-light);margin-top:.4em;}
+
+
+#epa-note-content .epa-highlight {
+  background: rgba(187, 247, 208, 0.86);
+  border-bottom: 2px solid #86efac;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#epa-note-content.epa-highlight-mode {
+  cursor: text;
+}
+
+#epa-annotator-toolbar {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d6c8a8;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.96);
+  box-shadow: 0 8px 22px rgba(80, 65, 35, 0.14);
+  z-index: 30;
+}
+
+#epa-annotator-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+#epa-annotator-toolbar button:hover {
+  background: #f8fafc;
+}
+
+#epa-annotator-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn.is-active {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+#epa-annotator-toolbar .epa-save-btn {
+  color: #1d4ed8;
+}
+
+#epa-annotator-toolbar svg {
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  width: 22px;
+}
+
+@media screen and (min-width: 980px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    top: 160px;
+    right: max(4px, env(safe-area-inset-right));
+    width: 54px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    left: auto;
+    right: max(4px, env(safe-area-inset-right));
+    bottom: 10px;
+    transform: none;
+    width: 44px;
+    max-width: 44px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    height: 36px;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+}
+
+</style>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#eef6ff!important;color:#172f49!important;font:17px/1.78 "Microsoft Yahei",sans-serif!important;overflow-wrap:anywhere;margin:auto!important;padding:clamp(10px,2vw,28px)!important}
+h1,h2,h3,h4,.epa-sidebar-title{color:#104e91!important;line-height:1.45!important}h1{font-size:clamp(23px,3vw,32px)!important}#exampass-header,.header-divider{display:none!important}
+.home{max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.tile,.scene,.recall,.epa-knowledge-main,.q-card{background:white;border-radius:14px;border:1px solid #ccdeef;padding:18px;min-width:0}
+.tile h2{font-size:18px;margin:4px 0 10px}.tile small,.eyebrow{font-size:13px;color:#496581;letter-spacing:.08em}.pill,.journey a,.tile a,.home a,.mistake{display:inline-block;background:#e4f1ff;color:#104c87!important;border:1px solid #c4dcf3;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;text-decoration:none;font:500 14px/1.55 "Microsoft Yahei",sans-serif;cursor:pointer}
+a:hover,.mistake:hover{background:#cde6ff}.journey{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.tile a:first-of-type{background:#155a9e;color:white!important}.tile.gray a:first-of-type{background:#53697c}.gray{background:#f4f6f8}.scene{border-left:4px solid #236bb3;margin:15px 0 24px;padding:15px}.read{background:#e5f2ff;color:#123858;padding:12px;border-radius:8px;font:400 16px/1.78 SimHei,"Microsoft Yahei",sans-serif;margin-top:10px}
+#epa-note-content,#epa-note-content :is(p,li,td,th,span),.q-text,.option,.recall{font-size:17px!important;line-height:1.8!important}.exp,.kp{color:#213953!important;font-weight:400!important}.hot,#epa-note-content .hot,.scene b,.recall b{color:#b02027!important;font-weight:400!important}.recall{background:#f2f8ff;margin:20px 0}.recall h3{margin:0 0 6px}.written-result ul{padding:0;list-style:none}.written-result li{display:block;margin:6px 0}.epa-knowledge-shell,.epa-knowledge-main,#epa-note-content,main,article,form,textarea,pre,figure,img,svg{min-width:0;max-width:100%}img{height:auto}table{width:100%!important;min-width:0!important;table-layout:fixed;white-space:normal!important}td,th{white-space:normal!important;overflow-wrap:anywhere!important;padding:7px!important}.epa-sidebar{background:#f7fbff!important}.epa-knowledge-main{padding:clamp(13px,2vw,28px)!important}.chapter-nav{display:flex;flex-wrap:wrap;gap:8px}.wronglist{display:flex;flex-wrap:wrap}.mistake{color:#952121!important}.result{overflow-wrap:anywhere}.figure{float:right;width:260px;margin:0 0 10px 14px}.scene{display:flow-root}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.epa-knowledge-shell{display:block!important}.epa-sidebar{display:block!important;position:static!important;width:100%!important;max-height:145px!important;overflow:auto!important;margin-bottom:12px}.figure{float:none;margin:auto;width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tile,.scene,.q-card{padding:12px!important}#epa-note-content table{display:block;overflow:auto;table-layout:auto}#epa-note-content :is(td,th){min-width:7em!important}body{width:100%!important}nav{white-space:normal!important}.epa-knowledge-main{width:100%!important}.q-card,.q-text,textarea{min-width:0!important;width:100%!important}}
+</style><style>button.active,button.selected,button[aria-pressed=true],.journey a:hover{background:#096653!important;color:#fff!important}</style></head>
+<style id="review25">
+body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-family:KaiTi,STKaiti,"Kaiti SC",serif!important;font-size:20px!important;line-height:1.65!important;overflow-wrap:anywhere}
+body #epa-note-content :is(table,tbody,tr,td){background:#fffbe9!important}
+body #epa-note-content th{background:#fff4cd!important;color:#59441b!important}
+body #epa-note-content :is(.kp,strong){color:#ac2336!important;font-weight:normal!important}
+body #epa-note-content table{display:block;max-width:100%;overflow-x:auto}
+body #epa-note-content :is(td,th){min-width:6em}
+body .epa-knowledge-main,body #epa-note-content{min-width:0;max-width:100%}
+body #epa-note-content h3:target{outline:2px solid #3373b3;outline-offset:3px;scroll-margin-top:70px}
+#study25{background:white;border:1px solid #c5d9ed;border-radius:14px;padding:16px;margin:14px 0;color:#153c64}
+#study25 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#study25 :is(input,button,select){font:inherit;color:inherit;padding:9px 12px;border-radius:8px;background:#f3f8ff;border:1px solid #bdd2eb;max-width:100%}
+#study25 input{flex:1 1 230px;min-width:0;background:white}
+#study25 button,#study25 summary{cursor:pointer}
+#study25 summary{line-height:1.65;padding:10px 0}
+#study25 small{color:#466889}
+#study25 details{border-top:1px solid #dee9f5}
+#study25 p{font:20px/1.65 KaiTi,STKaiti,serif;background:#fffbe9;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+#study25 output{display:block;margin:8px 0;font-size:14px}
+@media(max-width:600px){body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-size:18px!important}}
+</style><body id="top">
+<header id="exampass-header">
+<div class="header-left"><span class="header-brand">神经病学</span></div>
+<div class="header-right"><span class="header-url"></span></div>
+</header>
+<hr class="header-divider"/>
+<div class="epa-knowledge-shell">
+<aside class="epa-sidebar no-print" id="epa-sidebar">
+<a class="epa-home-link" href="index.html">返回主页面</a>
+<div class="epa-sidebar-title">目录</div>
+<nav aria-label="本页目录" class="epa-toc-nav"><a class="epa-toc-h2" href="#n0">常见症状、传导通路与定位体征</a><a class="epa-toc-h3" href="#n1">意识维持结构与意识障碍分级必考</a><a class="epa-toc-h3" href="#n2">意识内容障碍与特殊意识状态的鉴别重点</a><a class="epa-toc-h3" href="#n3">失语、失用与失认的定义及皮质定位必考</a><a class="epa-toc-h3" href="#n4">视觉传导通路与视野缺损定位必考</a><a class="epa-toc-h3" href="#n5">周围性、核性、核间性与核上性眼肌麻痹必考</a><a class="epa-toc-h3" href="#n6">中枢性面瘫与周围性面瘫的定位鉴别必考</a><a class="epa-toc-h3" href="#n7">真性球麻痹与假性球麻痹的定位鉴别必考</a><a class="epa-toc-h3" href="#n8">浅感觉、深感觉与触觉传导通路必考</a><a class="epa-toc-h3" href="#n9">周围神经、脊髓、脑干、丘脑、内囊与皮质感觉障碍模式必考</a><a class="epa-toc-h3" href="#n10">锥体束与下运动神经元通路必考</a><a class="epa-toc-h3" href="#n11">上、下运动神经元瘫痪的体征与病变层级定位必考</a><a class="epa-toc-h3" href="#n12">不自主运动的类型与基底节定位线索重点</a><a class="epa-toc-h3" href="#n13">小脑性、感觉性与前庭性共济失调的识别重点</a><a class="epa-toc-h3" href="#n14">眩晕的分类及周围性—中枢性鉴别重点</a><a class="epa-toc-h3" href="#n15">痫性发作与晕厥的临床鉴别重点</a></nav>
+</aside>
+<main class="epa-knowledge-main">
+<nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-01-知识清单.html">← 上一章</a><a href="预览-03-知识清单.html">下一章 →</a></nav><h1>常见症状、传导通路与定位体征 · 神经病学</h1><section class="scene"><div class="eyebrow">教学病例　/　02</div>患者骤发复视，<b>左眼不能外展、右肢痉挛性无力</b>，右跖反射伸性。<div class="read">左展神经束和锥体交叉以上的左皮质脊髓束可在脑桥同时受损。孤立展神经麻痹无法造成对侧锥体束征。</div></section>
+<div id="epa-note-content"><h2 id="n0">常见症状、传导通路与定位体征</h2>
+<p><span class="exp">这一章只做一件事：把床旁看到的异常，沿神经通路倒推到病变部位。先分清患者是「醒不过来」「不会说」「看不见」「眼睛或面部动不了」，还是感觉、力量、协调或短暂意识出了问题；再抓住交叉位置、同侧或对侧、局灶或对称这几条线索。定位不是背病名，而是把症状放回一张从感受器或皮质出发、经过交叉、最终到达效应器或皮质的线路图。</span></p>
+<h3 id="n1">意识维持结构与意识障碍分级 <span class="tag-must">必考</span></h3>
+<p><span class="exp">先看一个床旁场景：患者闭眼卧床，呼唤时能睁眼并回答姓名，停止呼唤又立即睡去。呼唤能短暂唤醒患者，说明维持清醒需要外界刺激。</span></p>
+<p><strong>是什么：</strong><span class="kp">完整意识由「醒觉」和「意识内容」共同组成。</span><span class="exp">醒觉是能否睁眼并保持清醒；意识内容是能否注意、理解、定向并作出有目的反应。维持醒觉依赖脑干上部的上行网状激活系统，也就是把广泛觉醒信号送向丘脑和大脑皮质的网络；丘脑承担中继和广泛投射，双侧大脑皮质形成具体的认知内容。三者需要相互作用。</span></p>
+<p><strong>为什么：</strong><span class="exp">这套结构解释了一个定位原则：单侧大脑半球的小病灶通常不会造成昏迷；持续昏迷更提示双侧大脑半球广泛受损，或脑干上行网状激活系统受损。原因是单侧半球尚可由另一侧维持总体醒觉，而脑干觉醒网络像总电源，损伤后两侧皮质都难被唤醒。</span></p>
+<p><strong>怎么用：</strong><span class="exp">分级时不要只写「叫不醒」，要依次记录对言语、普通触碰、强疼痛刺激的反应，生理反射以及呼吸、血压等生命体征。刺激越强才有反应，且反应越缺乏目的性，意识障碍越深。</span></p>
+<table>
+<thead><tr><th>层级</th><th>具体表现</th><th>床旁抓手</th><th>生理反射与生命体征</th></tr></thead>
+<tbody>
+<tr><td>嗜睡</td><td>睡眠增多，但可被言语唤醒，能勉强配合并回答简单问题</td><td>停止刺激后很快再睡</td><td>通常保存且稳定</td></tr>
+<tr><td>昏睡</td><td>一般呼唤不能充分唤醒，强烈或反复刺激才有短暂反应</td><td>回答含糊，简单指令完成差</td><td>多仍保存，生命体征多稳定</td></tr>
+<tr><td>浅昏迷</td><td>不能唤醒，对疼痛可有较明确的躲避或防御动作</td><td>无有意义言语交流</td><td>脑干反射多保存，生命体征可无明显变化</td></tr>
+<tr><td>中度昏迷</td><td>强疼痛仅引起较少或非目的性反应</td><td>防御反应明显减弱</td><td>反射迟钝，生命体征可轻度改变</td></tr>
+<tr><td>重度昏迷</td><td>对强刺激也无反应</td><td>不能唤醒、无目的动作</td><td>脑干反射可消失，生命体征常明显异常</td></tr>
+</tbody>
+</table>
+<blockquote>易错：睁眼不等于意识清楚，闭眼也不等于昏迷。必须同时判断觉醒、理解和有目的反应；镇静药、气管插管、失语或严重运动障碍都会干扰表面观察。</blockquote>
+<h3 id="n2">意识内容障碍与特殊意识状态的鉴别 <span class="tag-key">重点</span></h3>
+<p><span class="exp">还是从场景出发：一名感染患者白天尚能交谈，夜间却把输液架看成人，注意力忽好忽坏；另一名患者睁着眼，却始终不能按指令交流。两者都可能被家属描述为「意识不清」，但前者主要是内容紊乱，后者要进一步判断觉醒与运动输出是否脱节。</span></p>
+<p><strong>是什么：</strong><span class="kp">意识模糊是意识范围缩小和清晰度下降；谵妄是急性、波动性的注意和认知障碍，常伴错觉、幻觉及精神运动改变。</span><span class="exp">错觉是把真实刺激误认，幻觉是在没有相应外界刺激时产生感知。谵妄常数小时至数天内波动，夜间加重；这类时间波动本身就是识别线索。</span></p>
+<p><strong>为什么：</strong><span class="exp">意识内容依赖双侧大脑皮质网络协调工作。感染、中毒、代谢紊乱等使网络整体效率下降时，患者仍可能睁眼并对刺激有反应，却不能稳定维持注意和正确解释环境。</span></p>
+<p><strong>特殊状态的学习口径：</strong><span class="exp">去皮质状态与植物状态都可出现睡眠-觉醒周期、无目的睁眼、缺乏可靠自我或环境意识，并且脑干反射或基本生命功能相对保存。本章对去皮质状态额外强调双侧皮质广泛损害、上肢屈曲和下肢伸直及双侧锥体束征；对植物状态额外强调大脑半球严重受损、原始反射和无意义哭笑等表现。这两套描述有明显重叠，并不是界限清楚的并列状态，本章不要求仅凭一个体征作绝对二分。</span></p>
+<table>
+<thead><tr><th>状态</th><th>觉醒与交流</th><th>关键体征</th><th>主要定位线索</th></tr></thead>
+<tbody>
+<tr><td>意识模糊</td><td>可交流但注意差、反应低于正常</td><td>淡漠、定向障碍、语言欠连贯，可有错觉</td><td>双侧或弥漫性皮质功能受损</td></tr>
+<tr><td>谵妄</td><td>注意难维持，症状明显波动</td><td>错觉或幻觉、恐惧兴奋或活动减少，常夜间重</td><td>急性弥漫性脑功能障碍</td></tr>
+<tr><td>去皮质状态</td><td>有睡眠-觉醒周期，可无意识睁眼，但无有目的反应</td><td>脑干反射保存，常见上肢屈曲、下肢伸直及双侧锥体束征；锥体束征是病理反射阳性、反射亢进等下行运动通路受损体征</td><td>双侧大脑皮质广泛损害，皮质下和脑干功能相对保存</td></tr>
+<tr><td>植物状态</td><td>有自发或反射性睁眼及睡眠-觉醒周期，但无可靠自我或环境意识</td><td>可见无意义哭笑、原始反射、大小便失禁</td><td>大脑半球严重损害，脑干功能相对保存</td></tr>
+<tr><td>无动性缄默</td><td>貌似清醒，可注视，但几乎无自发活动和言语</td><td>强刺激也难诱发持续行动，通常无典型锥体束征</td><td>上部脑干、丘脑的觉醒-动机网络等受损</td></tr>
+<tr><td>闭锁综合征</td><td>意识清楚、理解保存，却不能说话和活动</td><td>常以垂直眼动或眨眼建立交流</td><td>双侧脑桥腹侧运动传出通路受损，觉醒系统相对保存</td></tr>
+</tbody>
+</table>
+<p><strong>怎么用：</strong><span class="exp">遇到「睁眼但不说不动」，先尝试建立可重复的眼动或眨眼指令。若能按约定眨眼两次并正确回答连续问题，就说明意识内容可能保存，要高度警惕闭锁综合征；若只有无目的睁眼，才考虑去皮质或植物状态。再结合锥体束征、肌张力和影像定位。</span></p>
+<blockquote>易错：闭锁综合征不是昏迷，患者可能完整地听懂周围谈话。去皮质状态与植物状态共享多项表现，本章不把二者作绝对二分；不能仅凭一次睁眼或追视仓促下结论，应看反应是否可重复且有目的。</blockquote>
+<h3 id="n3">失语、失用与失认的定义及皮质定位 <span class="tag-must">必考</span></h3>
+<p><span class="exp">让患者拿起梳子梳头：他可能听懂并能活动，却不知道怎样完成整套动作；也可能动作正常，却说不出「梳子」；还可能看得见梳子，却认不出是什么。这三个失败分别把定位指向不同的高级皮质网络。</span></p>
+<p><strong>是什么：</strong><span class="kp">失语是在意识清楚、发音和构音器官能够工作的前提下，语言符号的理解或表达受损。</span><span class="exp">语言符号包括口语、文字和手语。构音障碍则是发音肌肉运动或协调异常，患者知道想说什么，语言内容也正确，只是说得含糊；不愿说话、耳聋或既往不会某种语言也不属于失语。</span></p>
+<table>
+<thead><tr><th>失语类型</th><th>具体语言表现</th><th>典型皮质定位</th><th>床旁印象</th></tr></thead>
+<tbody>
+<tr><td>Broca失语</td><td>口语非流利、语量少，理解相对较好，复述受损</td><td>优势半球额下回后部</td><td>「能听懂，难说出」</td></tr>
+<tr><td>Wernicke失语</td><td>口语流利甚至增多，但听理解明显受损，内容空泛或答非所问，复述受损</td><td>优势半球颞上回后部</td><td>「说得多，却听不懂、说不对」</td></tr>
+<tr><td>完全性失语</td><td>自发言语、理解、复述、命名等广泛重度受损</td><td>优势半球外侧裂周围语言区广泛受累</td><td>「表达和理解都严重受损」</td></tr>
+<tr><td>命名性失语</td><td>理解和流利度相对保存，突出表现为叫不出熟悉物品名称，常用描述绕开</td><td>优势侧颞中回后部或颞枕交界区</td><td>看到笔会说「写字用的」，却说不出「笔」</td></tr>
+</tbody>
+</table>
+<p><span class="kp">失用是力量、基本协调和理解足以完成动作，却丧失已学会的有目的复杂动作程序。</span><span class="exp">例如患者能抬手，也听懂「做出刷牙动作」，却无法正确排列动作；常见于左顶叶后部、双侧额叶前运动区、胼胝体或广泛皮质损害。</span></p>
+<p><span class="kp">失认是基础视觉、听觉或躯体感觉存在，意识也清楚，却不能把感知与既往意义匹配。</span><span class="exp">例如视力足够、能描述钥匙的形状，却认不出它是钥匙；提示顶、枕、颞叶联络皮质受损。联络皮质是把不同感觉信息与记忆意义整合起来的皮质区域。</span></p>
+<table>
+<thead><tr><th>现象</th><th>缺失的核心</th><th>检查前必须确认</th></tr></thead>
+<tbody>
+<tr><td>失语</td><td>语言符号处理</td><td>意识清楚；并非单纯构音、听力或合作问题</td></tr>
+<tr><td>失用</td><td>已学动作的计划和程序</td><td>肌力、基本协调、理解足以完成任务</td></tr>
+<tr><td>失认</td><td>对熟悉刺激的意义识别</td><td>相应初级感觉通道完整</td></tr>
+</tbody>
+</table>
+<p><strong>怎么用：</strong><span class="exp">床旁按「自发言语→听理解→复述→命名→阅读书写」逐项检查语言，再用真实物品检查动作和识别。这样能避免把一个听理解差的患者误判为失用，也能避免把视力差误判为视觉失认。</span></p>
+<blockquote>易错：Broca失语不等于「完全不能说」，Wernicke失语也不等于耳聋。前者主要是语言输出不流利，后者主要是语言理解和内容监控失灵。</blockquote>
+<h3 id="n4">视觉传导通路与视野缺损定位 <span class="tag-must">必考</span></h3>
+<p><span class="exp">先固定一个具体场景：患者右侧视束受损。右侧视束并不只属于右眼，它装着两只眼看到的左半视野，所以患者会出现双眼左侧同向性偏盲。</span></p>
+<p><strong>是什么：</strong><span class="kp">视觉定位的关键是「视野投到对侧视网膜，鼻侧视网膜纤维在视交叉交叉，颞侧视网膜纤维不交叉」。</span><span class="exp">视野是患者向前凝视时所能看到的空间；鼻侧视网膜位于靠鼻一半，颞侧视网膜位于靠太阳穴一半。左半视野投到左眼鼻侧视网膜和右眼颞侧视网膜，二者在视交叉之后汇入右侧视束。</span></p>
+<p><strong>通路因果链：</strong><span class="kp">起点：视网膜神经节细胞→交叉：两眼鼻侧视网膜纤维在视交叉交叉，颞侧纤维不交叉→行径：视束→外侧膝状体→视辐射→终点：枕叶距状沟周围视觉皮质→损害定位：交叉前多为单眼，交叉处多为双颞侧，交叉后多为对侧同向性缺损。</span><span class="exp">外侧膝状体是丘脑内的视觉中继核；视辐射是它向枕叶视觉皮质展开的一束白质纤维。</span></p>
+<p><strong>视野图式：</strong><span class="exp">把每只眼的视野写成「左半｜右半」，X 代表看不见。右侧视束或右侧枕叶病变时：左眼「X｜可见」，右眼「X｜可见」，因此称双眼左侧同向性偏盲。这里的「左侧」按患者看到的空间命名，不按视网膜位置命名。</span></p>
+<table>
+<thead><tr><th>病变部位</th><th>典型视野缺损</th><th>为什么形成</th><th>图式或病例</th></tr></thead>
+<tbody>
+<tr><td>一侧视神经</td><td>同侧单眼全盲</td><td>该眼全部纤维尚未与另一眼汇合</td><td>右视神经病变：右眼「X｜X」，左眼正常</td></tr>
+<tr><td>视交叉中央</td><td>双颞侧偏盲</td><td>两眼鼻侧视网膜交叉纤维受损，而鼻侧视网膜接收颞侧视野</td><td>双眼外侧视野像被门帘遮住</td></tr>
+<tr><td>一侧视束或整个视辐射</td><td>病灶对侧同向性偏盲</td><td>此处已把两眼同一侧视野信息合并</td><td>右侧病变：两眼左半视野缺损</td></tr>
+<tr><td>颞叶视辐射下部</td><td>对侧同向上象限盲</td><td>颞叶内向前绕行的 Meyer 环主要携带对侧上方视野信息</td><td>右颞叶病变：双眼左上象限缺损</td></tr>
+<tr><td>顶叶视辐射上部</td><td>对侧同向下象限盲</td><td>顶叶纤维主要携带对侧下方视野信息</td><td>右顶叶病变：双眼左下象限缺损</td></tr>
+<tr><td>一侧枕叶视觉皮质</td><td>对侧同向性偏盲，可出现黄斑回避，也就是中央注视区视野相对保留</td><td>最终皮质表征受损；代表中央视野的枕极可能因血供重叠而相对保留</td><td>右枕叶病变：两眼左半视野缺损，中央视力可能保留</td></tr>
+</tbody>
+</table>
+<p><strong>怎么用：</strong><span class="exp">先问是单眼还是双眼，再问双眼缺损是否同侧；最后看是整半视野还是象限。单眼先找视交叉前，同向缺损找视交叉后，双颞侧优先找视交叉。这个三步法比死背每张图可靠。</span></p>
+<blockquote>易错：右侧视束病变造成的不是右眼失明，而是双眼左侧同向性偏盲。另一个常见反转是把颞叶病变记成下象限盲；颞叶 Meyer 环受损对应对侧上象限盲。</blockquote>
+<h3 id="n5">周围性、核性、核间性与核上性眼肌麻痹 <span class="tag-must">必考</span></h3>
+<p><span class="exp">让患者追随检查者手指向右看。正常时右眼外展、左眼内收，两眼必须像一对联动的车轮。如果右眼不能外展，问题可能在右展神经；如果左眼不能内收而右眼外展时出现眼震，也就是眼球不自主的节律性摆动，更像左侧内侧纵束受损。内侧纵束是连接一侧脑桥水平注视中枢与对侧动眼神经内直肌亚核的纤维束。</span></p>
+<p><strong>是什么与为什么：</strong><span class="kp">眼肌麻痹按损害层级分为周围性、核性、核间性和核上性。</span><span class="exp">分层的意义在于：周围神经像单根输出电缆，损害表现为该神经支配肌瘫痪；脑神经核运行在拥挤的脑干中，病变容易双侧、部分核团或连带邻近结构；核间联络负责双眼协同；核上中枢发出共同注视命令，因此常同时影响两眼。</span></p>
+<table>
+<thead><tr><th>层级</th><th>核心表现</th><th>伴随线索</th><th>定位思路</th></tr></thead>
+<tbody>
+<tr><td>周围性</td><td>单条动眼、滑车或展神经支配的眼肌组合受累，常有复视，也就是一个物体被看成两个</td><td>动眼神经完全损害可见上睑下垂、眼球外下斜、瞳孔散大；展神经损害见内斜视和外展不能</td><td>沿脑神经束、蛛网膜下腔、海绵窦、眶内寻找</td></tr>
+<tr><td>核性</td><td>可双侧、可只累及某些眼肌而呈分离性</td><td>可伴面瘫、三叉感觉障碍或锥体束征等脑干邻近体征</td><td>定位脑干相应脑神经核及邻区</td></tr>
+<tr><td>核间性</td><td>单眼肌力看似存在，但共同水平注视时双眼配对失败</td><td>典型为病灶侧眼内收不能、对侧外展眼震</td><td>优先定位病灶侧内侧纵束</td></tr>
+<tr><td>核上性</td><td>共同注视麻痹，双眼同时受累</td><td>常无复视，反射性共同眼动可保存</td><td>定位皮质侧视中枢及其到脑桥侧视中枢的通路</td></tr>
+</tbody>
+</table>
+<p><strong>周围性具体辨认：</strong><span class="exp">动眼神经支配上睑提肌、多数眼外肌、瞳孔括约肌和调节，因此完全损害呈「睑垂、眼外下、瞳孔大、光反射和调节反射消失」；滑车神经支配上斜肌，损害时向内下看最困难，下楼或阅读时垂直复视突出；展神经支配外直肌，损害时患眼不能外展并向内偏。</span></p>
+<p><strong>核间性完整范例：</strong><span class="exp">左内侧纵束病变时，让患者向右看：右侧脑桥发出共同右视命令，右外直肌仍能外展，但信号不能经左内侧纵束到达左内直肌亚核，于是左眼不能内收，右眼出现外展性眼震。若同侧脑桥侧视中枢或展神经核与同侧内侧纵束同时受损，就形成「一个半综合征」：病灶侧眼水平内收、外展均不能；对侧眼不能内收，只剩外展且常伴眼震。</span></p>
+<p><strong>核上性范例：</strong><span class="exp">一侧额叶侧视中枢的破坏性病变会削弱向对侧凝视的命令，两眼常共同偏向病灶侧。头眼反射是指在适宜且安全的情境下转动头部时，双眼会向头部转动的相反方向代偿，以维持原来的注视方向；若患者不能按指令共同侧视，而这种反射性共同运动仍在，就支持核上通路受损，因为脑干眼动执行结构仍能工作。</span></p>
+<blockquote>易错：核间性不是「两条眼肌神经都坏了」，而是双眼协同联络中断。共同注视麻痹也不能只凭一只眼的活动下结论，必须观察两眼在左右注视和反射性运动中的组合。</blockquote>
+<h3 id="n6">中枢性面瘫与周围性面瘫的定位鉴别 <span class="tag-must">必考</span></h3>
+<p><span class="exp">患者右侧口角下垂，但能对称皱额、用力闭眼。这个「额纹保留」把病变推到面神经核以上的左侧皮质延髓束，也就是从大脑运动皮质下行到脑神经运动核的纤维，而不是右面神经本身。</span></p>
+<p><strong>为什么会这样：</strong><span class="kp">面神经核运动部分可粗分为上部和下部：支配上面部的核上部接受双侧皮质支配，支配下面部的核下部主要接受对侧皮质支配。</span><span class="exp">因此，一侧皮质或皮质延髓束受损后，上面部仍能收到另一侧皮质的命令，额肌和眼轮匝肌多保留；对侧下面部失去主要输入，口角下垂。若面神经核或核后面神经受损，最终共同通路中断，病灶同侧上、下面部都瘫。</span></p>
+<table>
+<thead><tr><th>项目</th><th>中枢性面瘫</th><th>周围性面瘫</th></tr></thead>
+<tbody>
+<tr><td>病变层级</td><td>面神经核以上：一侧中央前回下部或皮质延髓束</td><td>面神经核或核后面神经</td></tr>
+<tr><td>面瘫侧与病灶侧</td><td>对侧</td><td>同侧</td></tr>
+<tr><td>受累范围</td><td>以对侧下面部为主</td><td>同侧上、下面部全面受累</td></tr>
+<tr><td>皱额、闭眼</td><td>多保留</td><td>受损，额纹变浅或消失、闭眼不全</td></tr>
+<tr><td>伴随体征</td><td>常伴同侧于面瘫一侧的肢体偏瘫，即病灶对侧面、肢无力</td><td>可按损害节段伴味觉、听觉过敏或腺体分泌异常</td></tr>
+</tbody>
+</table>
+<p><strong>怎么用：</strong><span class="exp">按「抬眉→皱额→用力闭眼→示齿」顺序查体。病例若为左侧脑卒中，右鼻唇沟浅、右口角下垂且右肢无力，但额纹和闭眼对称，定位为左侧核上通路。若右侧额纹消失、闭眼不全、右口角下垂而肢体正常，则优先考虑右侧周围性面神经损害。</span></p>
+<blockquote>易错：不能用「脸歪向哪边」直接定病灶，因为健侧肌肉牵拉会使口角外观偏移。应记录哪一侧皱额、闭眼和示齿无力，再判断上面部是否保留。</blockquote>
+<h3 id="n7">真性球麻痹与假性球麻痹的定位鉴别 <span class="tag-must">必考</span></h3>
+<p><span class="exp">两名患者都饮水呛咳、吞咽困难、声音嘶哑。第一名咽反射消失并有舌肌萎缩；第二名下颌反射活跃、情绪一触即哭笑而舌肌不萎缩。表面症状相同，病变层级却相反。</span></p>
+<p><strong>是什么：</strong><span class="kp">球麻痹是延髓支配吞咽、发声和构音的运动系统受损所形成的综合征。</span><span class="exp">「球」来自延髓的旧称。真性球麻痹属于下运动神经元损害，主要累及舌咽、迷走及相关延髓运动核或周围神经；假性球麻痹属于双侧皮质延髓束损害，延髓运动核本身仍在，却失去双侧上级调控。</span></p>
+<table>
+<thead><tr><th>鉴别点</th><th>真性球麻痹</th><th>假性球麻痹</th></tr></thead>
+<tbody>
+<tr><td>病变层级</td><td>延髓运动核或脑神经的下运动神经元</td><td>双侧皮质延髓束的上运动神经元</td></tr>
+<tr><td>共同表现</td><td colspan="2">吞咽困难、饮水呛咳、构音不清、声音异常</td></tr>
+<tr><td>咽反射</td><td>减弱或消失</td><td>保存或亢进</td></tr>
+<tr><td>下颌反射</td><td>一般不亢进</td><td>常亢进</td></tr>
+<tr><td>舌肌</td><td>若舌下运动单位受累，可见萎缩和肌束颤动</td><td>通常无明显萎缩和肌束颤动</td></tr>
+<tr><td>强哭强笑</td><td>少见</td><td>可见，即情绪表达与真实感受不相称且难控制</td></tr>
+<tr><td>其他锥体束征</td><td>取决于病因，不是核心</td><td>常伴双侧锥体束征</td></tr>
+</tbody>
+</table>
+<p><strong>为什么需要鉴别：</strong><span class="exp">两者都可能发生误吸，但定位决定病因搜索方向。真性球麻痹要沿延髓核团和脑神经寻找；假性球麻痹则提示两侧半球或两侧皮质延髓束均受累，单侧核上病变通常不足以造成典型综合征，因为多数球部运动核接受双侧皮质支配。</span></p>
+<p><strong>怎么用：</strong><span class="exp">先听声音和构音，再观察软腭抬举、咳嗽力量和舌肌，检查咽反射与下颌反射；下颌反射是轻叩微张下颌时咀嚼肌收缩、下颌上提的反应。随后寻找强哭强笑和双侧病理反射。把「反射方向」和「肌萎缩」放在一起判断，比只看呛咳可靠。</span></p>
+<blockquote>易错：饮水呛咳不能单独区分真性与假性球麻痹。咽反射受个体差异和检查方法影响，也不能孤立使用，必须与舌肌萎缩、下颌反射、情绪释放及其他锥体束征合并解释。</blockquote>
+<h3 id="n8">浅感觉、深感觉与触觉传导通路 <span class="tag-must">必考</span></h3>
+<p><span class="exp">闭眼后，检查者轻轻上下搬动患者左脚大趾：患者若不知道脚趾朝哪，却仍能感觉针刺，说明「位置觉线路」受损而「痛觉线路」相对保存。两种感觉从同一只脚出发，却在脊髓内选择了不同道路和不同交叉高度。</span></p>
+<p><strong>是什么：</strong><span class="kp">浅感觉主要包括痛觉、温度觉和粗触觉；深感觉包括关节位置觉、运动觉和振动觉；精细触觉包括两点辨别、精细触摸等。</span><span class="exp">本体感觉是来自肌肉、肌腱和关节、用来告诉大脑肢体位置和运动状态的感觉，属于深感觉。中央后回是大脑的初级躯体感觉皮质；丘脑腹后外侧核是躯干和四肢感觉到达皮质前的主要中继站。</span></p>
+<table>
+<thead><tr><th>通路</th><th>起点</th><th>交叉</th><th>行径</th><th>终点</th><th>损害定位要点</th></tr></thead>
+<tbody>
+<tr><td>痛温觉</td><td>皮肤感受器→脊神经节第一级神经元→后根入髓→后角第二级神经元</td><td>第二级纤维在脊髓前白连合附近交叉，通常在进入后的邻近节段完成</td><td>对侧脊髓丘脑侧束→脑干→丘脑腹后外侧核</td><td>第三级纤维经内囊后肢到中央后回</td><td>脊髓一侧束受损，病灶对侧、病变平面以下痛温觉减退，感觉平面可低于实际病灶若干节段</td></tr>
+<tr><td>深感觉与精细触觉</td><td>肌肉、肌腱、关节或皮肤感受器→脊神经节第一级神经元→后根</td><td>先不在脊髓交叉；到延髓薄束核、楔束核换第二级后，以内弓状纤维交叉</td><td>同侧后索上行；交叉后组成内侧丘系→丘脑腹后外侧核</td><td>第三级纤维经内囊后肢到中央后回</td><td>脊髓后索一侧受损，病灶同侧、平面以下振动觉和位置觉减退</td></tr>
+<tr><td>粗触觉</td><td>皮肤感受器→脊神经节→后角</td><td>部分纤维在脊髓交叉</td><td>以前脊髓丘脑束等上行，且常有较多双侧投射</td><td>丘脑→中央后回</td><td>单一路径损害时粗触觉可能因替代通路而相对保留</td></tr>
+</tbody>
+</table>
+<p><strong>为什么交叉高度重要：</strong><span class="exp">在脊髓内，后索尚未交叉，所以左侧后索携带左侧身体的深感觉；左侧脊髓丘脑束里的纤维已交叉，所以携带右侧身体的痛温觉。到了延髓以上，两条通路都已经交叉，单侧脑干以上病变通常造成对侧身体相应感觉障碍。</span></p>
+<p><strong>完整病例：</strong><span class="exp">患者左侧胸髓 T10 附近半侧受损。第一步，左后索在脊髓内尚未交叉，所以左侧 T10 以下振动觉、位置觉下降；第二步，左侧锥体束已在延髓交叉，故左侧 T10 以下出现上运动神经元无力；第三步，来自右侧的痛温觉纤维进入脊髓后再跨到左侧上行，所以右侧病变平面以下痛温觉下降，且上界常比病灶低一到数个节段。这组组合就是半侧脊髓定位的逻辑来源。</span></p>
+<blockquote>易错：不能笼统背「感觉都在对侧」。痛温觉在脊髓交叉，深感觉在延髓交叉；因此脊髓半侧损害会出现同侧深感觉障碍与对侧痛温觉障碍。</blockquote>
+<h3 id="n9">周围神经、脊髓、脑干、丘脑、内囊与皮质感觉障碍模式 <span class="tag-must">必考</span></h3>
+<p><span class="exp">感觉定位最像看地图：一小条桡神经区麻木、一个皮节带状麻木、双手双脚末端对称麻木、半边身体麻木，形状本身就在提示病变层级。先画分布，再问哪些感觉种类受损，最后寻找伴随体征。</span></p>
+<p><strong>是什么与怎么用：</strong><span class="kp">感觉障碍模式由「受损线路在该层级如何聚集」决定。</span><span class="exp">越靠近周围，纤维按神经或神经根分区；越靠近内囊，面部与身体多种感觉纤维高度集中；皮质范围大且功能分工精细，因此更容易出现复合觉受损或单肢局限表现。</span></p>
+<table>
+<thead><tr><th>病变层级</th><th>典型分布</th><th>感觉种类与伴随线索</th><th>定位原因</th></tr></thead>
+<tbody>
+<tr><td>单一神经干</td><td>该周围神经支配区</td><td>多种感觉共同减退，可合并该神经支配肌无力</td><td>各种感觉纤维已混合在同一根神经内</td></tr>
+<tr><td>多发周围神经</td><td>对称、远端重于近端的手套-袜套样</td><td>痛温、触觉和深感觉均可受累，可伴自主神经症状</td><td>最长轴突通常最先受累</td></tr>
+<tr><td>后根</td><td>单侧皮节样、带状</td><td>常伴放射性根痛</td><td>每条神经根收集特定皮节信息</td></tr>
+<tr><td>后角</td><td>病灶侧相应节段</td><td>痛温觉差，触觉和深感觉相对保留，称分离性感觉障碍</td><td>后角处理浅感觉，后索纤维未被破坏</td></tr>
+<tr><td>后索</td><td>病灶同侧、平面以下</td><td>位置觉、振动觉和精细触觉差，闭目站立更不稳</td><td>后索纤维要到延髓才交叉</td></tr>
+<tr><td>脊髓半侧</td><td>同侧深感觉障碍，对侧痛温觉障碍，均在病变平面以下</td><td>同侧还可有上运动神经元瘫痪</td><td>后索与锥体束在脊髓同侧走，痛温束已交叉</td></tr>
+<tr><td>延髓外侧或脑桥下部一侧</td><td>病灶同侧面部加对侧躯干肢体的交叉性感觉障碍</td><td>常伴同侧脑神经体征</td><td>病灶同时累及同侧三叉神经脊束或脊束核，以及已经交叉、代表对侧身体的脊髓丘脑束</td></tr>
+<tr><td>丘脑</td><td>对侧偏身，包括面部</td><td>深感觉和触觉可较重，远端较重；可有自发性丘脑痛</td><td>面部和身体感觉在丘脑中继核汇聚</td></tr>
+<tr><td>内囊</td><td>对侧面部和身体偏身感觉障碍</td><td>常合并对侧偏瘫及同向性偏盲，形成三偏综合征</td><td>感觉、运动和视觉投射纤维在狭小区域高度集中</td></tr>
+<tr><td>感觉皮质</td><td>对侧局限肢体或偏身，以精细定位功能异常突出</td><td>实体觉、图形觉、两点辨别觉、定位觉等复合觉受损，痛温觉可较轻；刺激性病灶可有局限性感觉性发作</td><td>中央后回具有身体部位分区并承担高级整合</td></tr>
+</tbody>
+</table>
+<p><strong>完整病例：</strong><span class="exp">患者突发左面、左上肢和左下肢麻木，针刺、振动均下降，同时左侧无力并有左同向性偏盲。面部和身体同侧受累提示相关感觉通路已在交叉后于同一侧聚集，但不能只凭这一点把病变绝对判定为「脑干以上」；还要结合脑神经体征和其他长束征，进一步区分上部脑干、丘脑、内囊或皮质。本例同时累及感觉、运动和视觉三条密集通过的通路，最符合右侧内囊。若只有左手不能凭触摸认出钥匙，而针刺和振动基本正常，则更像右侧感觉皮质的复合觉障碍。</span></p>
+<blockquote>易错：脑干病变的经典线索是「交叉」而不是普通对侧偏身；内囊和丘脑都可造成对侧偏身感觉障碍，但内囊更容易同时出现偏瘫和偏盲，丘脑病变可出现突出自发痛。</blockquote>
+<h3 id="n10">锥体束与下运动神经元通路 <span class="tag-must">必考</span></h3>
+<p><span class="exp">想象右手主动握拳。命令从左侧中央前回出发，在延髓下端跨到右侧，再沿右侧脊髓下降，最后接通支配右手肌肉的下运动神经元。线路中断的位置，决定无力出现在对侧还是同侧。</span></p>
+<p><strong>是什么：</strong><span class="kp">上运动神经元是从大脑运动皮质下行到脑干运动核或脊髓前角的控制系统；下运动神经元从脑神经运动核或脊髓前角出发，经过神经根和周围神经，直接支配骨骼肌。</span><span class="exp">锥体束包括皮质脊髓束和皮质脑干束。前者控制躯干、四肢随意运动，后者控制面、舌、咽喉等由脑神经支配的随意运动。</span></p>
+<p><strong>皮质脊髓束因果链：</strong><span class="kp">起点：中央前回锥体细胞→交叉前行径：放射冠→内囊→大脑脚→脑桥基底部→延髓锥体→交叉：多数纤维在延髓下端锥体交叉→交叉后行径：对侧脊髓侧索中的皮质脊髓侧束→终点：各节段前角细胞→下运动神经元经前根、周围神经到肌肉。</span><span class="exp">放射冠、内囊和大脑脚是这束下行纤维依次通过的白质走廊，其中内囊最狭窄、纤维最密集。</span></p>
+<p><strong>为什么这样定位：</strong><span class="exp">延髓交叉以上，左侧通路尚在控制右侧肢体，所以左内囊病变导致右侧无力；交叉以下，纤维已经来到它最终控制的同侧，故左侧脊髓皮质脊髓束病变导致左侧病变平面以下无力。</span></p>
+<p><strong>皮质脑干束的例子：</strong><span class="exp">多数脑神经运动核接受双侧皮质输入，因此一侧核上病变不一定造成严重球部瘫痪；面神经核下部主要接受对侧输入，所以一侧核上病变会突出表现为对侧下面部无力。这正是上一节中枢性面瘫的通路基础。</span></p>
+<p><strong>怎么用：</strong><span class="exp">病例若为左内囊出血，右侧面、上肢、下肢可同时无力；若为左侧颈髓病变，则左侧病变平面以下呈上运动神经元无力，而病变节段的前角或前根若同时受损，可在该节段出现下运动神经元体征。先判断交叉上下，再判断是否已到最终共同通路。</span></p>
+<blockquote>易错：上运动神经元并不直接连到肌肉；前角细胞、脑神经运动核及其轴突属于下运动神经元，是肌肉收缩的最终共同通路。另需注意急性严重中枢病变早期可短暂表现为肌张力低和反射低，随后才出现典型痉挛体征。</blockquote>
+<h3 id="n11">上、下运动神经元瘫痪的体征与病变层级定位 <span class="tag-must">必考</span></h3>
+<p><span class="exp">同样是左腿无力：若肌张力高、膝反射亢进、Babinski征阳性，更像上级控制线路断了；若肌张力低、膝反射消失并迅速萎缩，更像支配该肌群的最终运动单位断了。</span></p>
+<p><strong>为什么体征相反：</strong><span class="kp">上运动神经元对脊髓反射环有选择性调控；损害后脊髓反射环仍在，却失去上级抑制，形成痉挛、反射亢进和病理反射。下运动神经元损害直接切断反射弧的传出端及肌肉神经支配，因此出现弛缓、反射减弱、失神经性萎缩和肌束颤动。</span><span class="exp">反射弧是感觉输入、脊髓内联系和运动输出组成的局部回路；Babinski征是刺激足底外侧后拇趾背伸、其余趾可扇形展开的病理跖反射；阵挛是突然牵伸后出现的节律性反复收缩。</span></p>
+<table>
+<thead><tr><th>体征</th><th>上运动神经元瘫痪</th><th>下运动神经元瘫痪</th></tr></thead>
+<tbody>
+<tr><td>无力分布</td><td>常按整个肢体或锥体束模式分布</td><td>按节段、神经根、神经或肌群分布</td></tr>
+<tr><td>肌张力</td><td>典型慢性期增高，呈痉挛性</td><td>降低，呈弛缓性</td></tr>
+<tr><td>腱反射</td><td>亢进，可有阵挛</td><td>减弱或消失</td></tr>
+<tr><td>病理反射</td><td>Babinski征等可阳性</td><td>阴性</td></tr>
+<tr><td>肌萎缩</td><td>无或轻度废用性萎缩</td><td>较早且明显的神经源性萎缩</td></tr>
+<tr><td>肌束颤动</td><td>无</td><td>可有，即肉眼可见的一束肌纤维自发收缩</td></tr>
+<tr><td>电生理</td><td>周围神经传导通常正常，无典型失神经电位</td><td>可见失神经电位，也就是肌纤维失去神经输入后的异常自发电活动；神经受累时传导可异常</td></tr>
+</tbody>
+</table>
+<p><strong>病变层级怎么定：</strong></p>
+<table>
+<thead><tr><th>层级</th><th>典型瘫痪图形</th><th>帮助定位的邻近体征</th></tr></thead>
+<tbody>
+<tr><td>运动皮质</td><td>对侧单瘫或身体某一区域突出</td><td>失语、失用、局灶性发作等皮质征</td></tr>
+<tr><td>内囊</td><td>对侧面、上肢、下肢较均等的偏瘫</td><td>可合并偏身感觉障碍和偏盲</td></tr>
+<tr><td>脑干</td><td>病灶对侧肢体上运动神经元瘫</td><td>病灶同侧脑神经麻痹，形成交叉瘫</td></tr>
+<tr><td>脊髓</td><td>病变平面以下同侧或双侧上运动神经元瘫，可呈截瘫</td><td>感觉平面、括约肌障碍；病变节段可有下运动神经元征</td></tr>
+<tr><td>前角</td><td>节段性、弛缓性瘫痪</td><td>通常无感觉障碍</td></tr>
+<tr><td>前根</td><td>相应肌节弛缓性瘫痪；肌节是一根脊神经根主要支配的一组肌肉</td><td>若邻近后根同时受累，可有根性痛和感觉障碍</td></tr>
+<tr><td>神经丛</td><td>一个肢体中跨多条周围神经的肌群受累</td><td>感觉、自主神经异常和疼痛可同时存在</td></tr>
+<tr><td>周围神经</td><td>按单神经或多发神经分布的弛缓性瘫痪</td><td>相应感觉和自主神经异常；多发时远端对称</td></tr>
+</tbody>
+</table>
+<p><strong>完整病例：</strong><span class="exp">患者右侧中枢性面瘫、右上肢和右下肢无力，肌张力高、腱反射亢进、Babinski征阳性，最简洁的定位是左内囊：面、上肢、下肢运动纤维在这里集中。另一患者仅右手尺侧小肌群无力萎缩、肌束颤动，反射下降并伴尺侧感觉减退，则应定位右尺神经，而不是大脑皮质。</span></p>
+<blockquote>易错：肌张力低和反射低并非永远等于下运动神经元病变，急性脑或脊髓严重损伤可有休克期。应结合病程、病理反射、感觉平面和后续演变判断。</blockquote>
+<h3 id="n12">不自主运动的类型与基底节定位线索 <span class="tag-key">重点</span></h3>
+<p><span class="exp">观察动作而不是先猜疾病：手放在腿上时有节律性抖动，拿杯子时反而减轻，叫静止性震颤；手越接近鼻尖抖得越厉害，叫意向性震颤。两者都叫「抖」，却把定位引向不同系统。</span></p>
+<p><strong>是什么：</strong><span class="kp">不自主运动是患者并非出于意愿、难以随意控制的异常动作。</span><span class="exp">基底节是调节动作选择、幅度和抑制多余动作的深部核团网络；纹状体是基底节接受大脑皮质信息的主要入口之一，丘脑底核是抑制多余动作的重要节点。环路失衡可表现为动作过少、过多或姿势异常。但动作外形只是线索，不能单独等同于某一个核团或病因。</span></p>
+<table>
+<thead><tr><th>类型</th><th>具体看起来怎样</th><th>时间或诱发特征</th><th>常见定位线索</th></tr></thead>
+<tbody>
+<tr><td>静止性震颤</td><td>较有节律的抖动</td><td>静止时明显，主动运动时减轻</td><td>基底节环路功能异常，如帕金森综合征</td></tr>
+<tr><td>姿势性震颤</td><td>维持伸手等姿势时抖动</td><td>保持姿势时出现</td><td>常见于特发性震颤，也需结合药物和代谢因素</td></tr>
+<tr><td>意向性震颤</td><td>接近目标时振幅增大</td><td>动作终末最明显</td><td>小脑通路，而非典型基底节表现</td></tr>
+<tr><td>舞蹈样运动</td><td>快速、不规则、无节律、无目的，动作在不同部位游走</td><td>清醒时出现，常被患者夹入随意动作中掩饰</td><td>基底节，尤其纹状体相关环路</td></tr>
+<tr><td>手足徐动</td><td>手指或足趾缓慢、持续、扭曲样伸屈</td><td>速度慢，姿势不断变化</td><td>基底节相关环路</td></tr>
+<tr><td>肌张力障碍或扭转痉挛</td><td>持续或间歇肌收缩造成重复扭转和异常姿势</td><td>动作可诱发，姿势具有方向性</td><td>基底节网络</td></tr>
+<tr><td>偏身投掷运动</td><td>一侧近端肢体猛烈、粗大的投掷样动作</td><td>突然且幅度大</td><td>多提示病灶对侧丘脑底核及相关环路</td></tr>
+<tr><td>抽动</td><td>快速、刻板、反复的单个或多个肌群动作，也可有发声</td><td>可短暂抑制，抑制前常有内在冲动感</td><td>皮质-纹状体-丘脑-皮质网络</td></tr>
+</tbody>
+</table>
+<p><strong>怎么用：</strong><span class="exp">描述时按「节律→速度→幅度→静止或动作时出现→能否短暂抑制→身体分布」记录。例如「右上肢近端突发无节律大幅投掷样动作」比只写「不自主运动」更能提示左侧丘脑底核附近病变。</span></p>
+<blockquote>易错：意向性震颤虽然列在不自主运动中，但定位更支持小脑；偏身投掷运动提示对侧基底节环路，而不是动作同侧。动作类型给出的是定位线索，不是病因诊断。</blockquote>
+<h3 id="n13">小脑性、感觉性与前庭性共济失调的识别 <span class="tag-key">重点</span></h3>
+<p><span class="exp">让患者双足并拢站立。若睁眼尚稳，闭眼马上明显摇晃，说明他一直在用视觉补偿丢失的位置觉；若睁眼已经站不稳，闭眼只是更糟，则更支持小脑或前庭系统本身出问题。</span></p>
+<p><strong>是什么：</strong><span class="kp">共济运动是前庭、本体感觉、小脑及相关运动系统共同完成的协调和平衡；共济失调是肌力足以完成动作，却出现方向、幅度、节律或平衡失准。</span><span class="exp">前庭系统负责感知头部运动和相对重力方向。Romberg征是双足并拢站立、先睁眼后闭眼时观察摇摆或跌倒；它主要检验去掉视觉补偿后，本体感觉和前庭信息是否足够维持姿势。</span></p>
+<table>
+<thead><tr><th>类型</th><th>具体表现</th><th>睁眼与闭眼</th><th>其他定位线索</th></tr></thead>
+<tbody>
+<tr><td>小脑性</td><td>宽基底蹒跚步态、动作越过或达不到目标的辨距不良、快速交替动作笨拙、意向性震颤；说话可出现音节被异常分开或音量忽强忽弱</td><td>睁眼已不稳，闭眼可更明显，但视觉不能根本纠正</td><td>蚓部病变以躯干和步态为主；小脑半球病变以病灶同侧肢体协调障碍为主，可伴眼震和肌张力低</td></tr>
+<tr><td>感觉性</td><td>脚落地重，黑暗中行走明显变差；位置觉、振动觉下降</td><td>睁眼可用视觉代偿，闭眼明显不稳，Romberg征典型阳性</td><td>后索或大纤维周围神经病变</td></tr>
+<tr><td>前庭性</td><td>站立和行走偏斜或倾倒，常伴眩晕、恶心和眼震</td><td>睁眼、闭眼均可不稳，闭眼加重；倾倒常有方向性</td><td>周围或中枢前庭系统；平卧时单肢指鼻、跟膝胫可相对较好</td></tr>
+</tbody>
+</table>
+<p><strong>为什么要组合检查：</strong><span class="exp">闭眼同时去掉了视觉输入，所以感觉性共济失调会突然失去最后的代偿通道；小脑性共济失调的问题在运动误差校正器本身，睁眼也无法修好；前庭性问题让身体对头位和重力方向的估计偏斜，常同时产生运动错觉和眼震。</span></p>
+<p><strong>完整病例：</strong><span class="exp">患者走路宽基底，右手指鼻时越接近鼻尖越抖、容易越过目标，快速轮替动作右侧笨拙，睁眼也站不稳，定位右小脑半球。若四肢力量正常、双足振动觉差，睁眼站立尚稳而闭眼立即后倒，则优先定位后索或大纤维感觉通路。</span></p>
+<blockquote>易错：Romberg征阳性不能简单等同于小脑病变。经典的「睁眼稳、闭眼明显不稳」更支持感觉性共济失调；小脑病变通常睁眼时已经不稳。</blockquote>
+<h3 id="n14">眩晕的分类及周围性—中枢性鉴别 <span class="tag-key">重点</span></h3>
+<p><span class="exp">患者说「头晕」时，先让他描述感觉：房间旋转、自己倾倒或上下起伏属于空间运动错觉；只是头重脚轻、眼前发黑或漂浮感，并没有旋转和位置错觉，就不是狭义的真性眩晕。</span></p>
+<p><strong>是什么：</strong><span class="kp">眩晕是自身或环境运动、位置发生改变的错觉。</span><span class="exp">真性或系统性眩晕来自前庭系统，可再分周围性和中枢性；非系统性眩晕缺乏明确空间运动错觉，可来自心血管、眼部、内分泌或其他全身因素。分类的目的不是咬文嚼字，而是先把前庭问题与非前庭性不适分开。</span></p>
+<table>
+<thead><tr><th>线索</th><th>周围性眩晕</th><th>中枢性眩晕</th></tr></thead>
+<tbody>
+<tr><td>病变位置</td><td>内耳前庭感受器或前庭神经</td><td>脑干、小脑及中枢前庭通路</td></tr>
+<tr><td>主观眩晕和自主反应</td><td>常较剧烈，恶心、呕吐、出汗明显</td><td>可轻可重，自主反应与眩晕程度未必一致</td></tr>
+<tr><td>听觉症状</td><td>耳鸣、听力下降较常见</td><td>通常不突出，但并非绝对没有</td></tr>
+<tr><td>眼震</td><td>多为水平-旋转性、方向固定，注视可抑制，可能有疲劳性</td><td>可为垂直性、纯旋转性或随注视方向改变，注视抑制差</td></tr>
+<tr><td>步态与共济</td><td>可向一侧倾倒，但一般没有明显肢体性小脑征</td><td>可严重站立或行走困难，并伴辨距不良、轮替障碍等</td></tr>
+<tr><td>其他神经体征</td><td>通常无长束征和脑神经交叉体征</td><td>可有复视、构音障碍、吞咽困难、偏身感觉或力量异常</td></tr>
+</tbody>
+</table>
+<p><strong>眼震术语怎么观察：</strong><span class="exp">眼震由较慢的漂移和较快的回跳组成，方向按较快回跳的快相命名。「方向固定」是指患者看向不同方向时，眼震快相仍朝同一方向；「随注视方向改变」是指改变注视方向后，快相方向也随之改变。「注视抑制」是让患者盯住一个目标后眼震减弱；「疲劳性」是重复诱发后，眼震反应逐渐减弱。</span></p>
+<p><strong>为什么能这样分：</strong><span class="exp">周围前庭损害使两侧前庭张力突然不平衡，旋转感和自主神经反应往往突出；中枢病变发生在整合眼动、姿势和感觉的脑干或小脑，因而更容易带出眼震方向异常、严重步态障碍或其他神经定位体征。</span></p>
+<p><strong>病例与查体：</strong><span class="exp">一名患者突发持续眩晕，伴垂直眼震、说话含糊、右手指鼻不准，尽管没有耳鸣，也不能只按「内耳眩晕」处理；小脑和脑干体征把定位推向中枢。另一名患者转头时短暂旋转感，伴恶心和方向固定的水平-旋转性眼震，无肢体、构音或感觉异常，更支持周围前庭来源。</span></p>
+<blockquote>易错：症状越剧烈不一定越中枢，周围性眩晕反而可非常剧烈；没有耳鸣也不能排除周围性，出现耳鸣也不能绝对排除中枢性。应把眼震、步态和其他神经体征合并判断。</blockquote>
+<h3 id="n15">痫性发作与晕厥的临床鉴别 <span class="tag-key">重点</span></h3>
+<p><span class="exp">两个人都可能突然倒地甚至抽动。若患者久站后先眼前发黑、出汗恶心，面色苍白，倒地数十秒后迅速清醒，更像晕厥；若无明显体位诱因，发作时青紫、咬伤舌侧，醒后长时间迷糊和头痛，更支持痫性发作。</span></p>
+<p><strong>是什么：</strong><span class="kp">痫性发作是大脑皮质神经元异常同步放电导致的短暂脑功能异常；晕厥是短暂全脑低灌注造成的快速发生、短暂且能自行恢复的意识丧失，并伴姿势张力丧失。</span><span class="exp">「全脑低灌注」是整个脑暂时得到的血流不足，因此站立、失血、心律失常等都可能成为线索；痫性发作则不要求站立，可在白天、夜间或睡眠中发生。</span></p>
+<table>
+<thead><tr><th>临床线索</th><th>痫性发作</th><th>晕厥</th></tr></thead>
+<tbody>
+<tr><td>先兆或前驱</td><td>可无，或仅数秒的感觉、精神、自主或局灶运动症状</td><td>常有较长的头晕、眼前发黑、出汗、恶心等低灌注前驱</td></tr>
+<tr><td>体位与诱因</td><td>与站立无固定关系，睡眠中也可发生</td><td>常见于站立、疼痛、情绪刺激、脱水或心血管诱因</td></tr>
+<tr><td>皮肤颜色</td><td>可正常或青紫</td><td>常苍白</td></tr>
+<tr><td>肢体动作</td><td>强直-阵挛或其他刻板动作较常见、持续相对完整</td><td>可无抽动，也可因严重低灌注出现短暂少量肌阵挛</td></tr>
+<tr><td>舌咬伤、尿失禁</td><td>较支持，舌侧咬伤尤其有提示性</td><td>少见但并非绝对不会发生</td></tr>
+<tr><td>恢复期</td><td>发作后意识模糊、嗜睡、头痛或局灶无力较常见</td><td>平卧后通常较快、较完全恢复</td></tr>
+<tr><td>定位体征</td><td>可有发作后短暂或持续的神经定位体征</td><td>单纯晕厥通常无持续定位体征</td></tr>
+<tr><td>辅助线索</td><td>发作间期脑电图可异常，但正常不能排除</td><td>心电图、血压或心脏评估可能发现原因，脑电图多无痫样放电</td></tr>
+</tbody>
+</table>
+<p><strong>为什么抽动不能一票决定：</strong><span class="exp">全脑灌注骤降也可能短暂解除运动网络抑制，产生几下肌阵挛，也就是短促、闪电样的肌肉抽动，所以「倒地后抽了几下」并不自动等于痫性发作。更有区分力的是事件前的体位和前驱、动作是否刻板持续、面色、舌侧咬伤以及清醒速度。</span></p>
+<p><strong>怎么用：</strong><span class="exp">先向目击者还原时间轴：发作前在做什么→是否有前驱→先失去张力还是先出现刻板动作→肤色如何→持续多久→醒后多久恢复。再检查舌部外伤、心血管状态和神经系统定位体征。这个时间轴比事后只问患者「有没有抽搐」更可靠。</span></p>
+<blockquote>易错：尿失禁、短暂抽动都不是痫性发作的专属证据；一次正常发作间期脑电图也不能排除痫性发作。任何短暂意识丧失都应同时考虑可能危及生命的心源性晕厥线索。</blockquote>
+</div>
+<section class="recall"><h3>为什么定位左脑桥？</h3><div>① 左眼外展障碍指向同侧展神经通路</div><div>② 右肢上运动神经元征提示左侧下行束</div><div>③ 交叉体征支持脑干，突发先查血管性病变。</div></section><nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-01-知识清单.html">← 上一章</a><a href="预览-03-知识清单.html">下一章 →</a><a href="#top">回顶部</a></nav></main>
+</div>
+<div aria-label="批注工具栏" class="no-print" id="epa-annotator-toolbar">
+<button aria-label="萤光笔" aria-pressed="false" class="epa-highlight-btn" id="epa-highlight-btn" title="萤光笔：单击高亮选中文本，再次单击恢复鼠标" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<g transform="rotate(-28 12 12)">
+<path d="M9 3h6l1.5 12h-9L9 3z" fill="#86efac" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M7.5 15h9l-2.1 4.2H9.6L7.5 15z" fill="#dcfce7" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M8.2 21h7.6" stroke="#22c55e" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M10.4 6h3.2" stroke="#166534" stroke-linecap="round" stroke-width="1.2"></path>
+</g>
+</svg>
+</button>
+<button aria-label="撤回" id="epa-undo-btn" title="撤回，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M9 7H4v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M4 12c2.4-3.1 5.2-4.6 8.3-4.3 3.9.3 6.7 3.1 7.7 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="恢复" id="epa-redo-btn" title="恢复，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M20 12c-2.4-3.1-5.2-4.6-8.3-4.3C7.8 8 5 10.8 4 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="保存" class="epa-save-btn" id="epa-save-btn" title="保存本页萤光笔标记到当前浏览器" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M5 4h12l2 2v14H5V4z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 4v6h8V4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M10 7h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+</svg>
+</button>
+</div>
+<script>
+(function () {
+  var content = document.getElementById('epa-note-content');
+  if (!content) return;
+
+  var maxHistory = 15;
+  var undoStack = [];
+  var redoStack = [];
+  var storageKey = 'epa-highlights-v1:' + location.pathname;
+  var highlightBtn = document.getElementById('epa-highlight-btn');
+  var undoBtn = document.getElementById('epa-undo-btn');
+  var redoBtn = document.getElementById('epa-redo-btn');
+  var saveBtn = document.getElementById('epa-save-btn');
+  var highlightMode = false;
+  var currentTitle = document.title || '';
+  var rawPath = location.pathname || '';
+  var decodedPath = rawPath;
+  try { decodedPath = decodeURIComponent(rawPath); } catch (err) {}
+  var fileName = decodedPath.split(/[\/]/).pop() || rawPath.split('/').pop() || currentTitle;
+  var stableKeys = [
+    storageKey,
+    'epa-highlights-v2:title:' + currentTitle,
+    'epa-highlights-v2:file:' + fileName,
+    'epa-annotations:' + rawPath + ':' + currentTitle
+  ];
+
+  function addStableKey(keys, key) {
+    if (!key) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === key) return;
+    }
+    keys.push(key);
+  }
+
+  function storageToken(value) {
+    return String(value || '')
+      .replace(/[-_\s]+/g, '')
+      .replace(/知识清单|章节测试|独立|ExamPass/gi, '')
+      .trim();
+  }
+
+  function keyLooksRelated(key) {
+    if (!key || (key.indexOf('epa-highlights') !== 0 && key.indexOf('epa-annotations') !== 0)) {
+      return false;
+    }
+    var decodedKey = key;
+    try { decodedKey = decodeURIComponent(key); } catch (err) {}
+    var haystack = storageToken(decodedKey);
+    var tokens = [
+      storageToken(currentTitle),
+      storageToken(fileName),
+      storageToken(fileName.replace(/-知识清单\.html$/i, ''))
+    ];
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].length >= 4 && haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function candidateStorageKeys() {
+    var keys = stableKeys.slice();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (keyLooksRelated(key)) addStableKey(keys, key);
+      }
+    } catch (err) {}
+    return keys;
+  }
+
+  function markupFromStored(raw) {
+    if (!raw) return '';
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.html === 'string') return parsed.html;
+      if (parsed && typeof parsed.content === 'string') return parsed.content;
+    } catch (err) {}
+    return String(raw);
+  }
+
+  function writeStoredMarkup(markup) {
+    for (var i = 0; i < stableKeys.length; i++) {
+      try {
+        if (stableKeys[i].indexOf('epa-annotations:') === 0) {
+          localStorage.setItem(stableKeys[i], JSON.stringify({
+            html: markup,
+            savedAt: new Date().toISOString()
+          }));
+        } else {
+          localStorage.setItem(stableKeys[i], markup);
+        }
+      } catch (err) {}
+    }
+  }
+
+  function snapshot() {
+    return content.innerHTML;
+  }
+
+  function restore(markup) {
+    content.innerHTML = markup;
+    updateButtons();
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    updateButtons();
+  }
+
+  function updateButtons() {
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    if (highlightBtn) {
+      highlightBtn.classList.toggle('is-active', highlightMode);
+      highlightBtn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+    }
+    content.classList.toggle('epa-highlight-mode', highlightMode);
+  }
+
+  function selectionInsideContent(range) {
+    var startNode = range.startContainer.nodeType === Node.TEXT_NODE
+      ? range.startContainer.parentNode
+      : range.startContainer;
+    var endNode = range.endContainer.nodeType === Node.TEXT_NODE
+      ? range.endContainer.parentNode
+      : range.endContainer;
+    return content.contains(startNode) && content.contains(endNode);
+  }
+
+  function insideExistingHighlight(node) {
+    var current = node.parentNode;
+    while (current && current !== content) {
+      if (current.nodeType === Node.ELEMENT_NODE && current.classList.contains('epa-highlight')) {
+        return true;
+      }
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  function selectedTextNodes(range) {
+    var nodes = [];
+    var walker = document.createTreeWalker(
+      content,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (insideExistingHighlight(node)) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function wrapTextSlice(node, startOffset, endOffset) {
+    if (endOffset <= startOffset) return false;
+    var selectedText = node.nodeValue.slice(startOffset, endOffset);
+    if (!selectedText.trim()) return false;
+
+    var selected = node;
+    if (endOffset < selected.nodeValue.length) {
+      selected.splitText(endOffset);
+    }
+    if (startOffset > 0) {
+      selected = selected.splitText(startOffset);
+    }
+
+    var mark = document.createElement('span');
+    mark.className = 'epa-highlight';
+    mark.setAttribute('data-epa-highlight', '1');
+    selected.parentNode.insertBefore(mark, selected);
+    mark.appendChild(selected);
+    return true;
+  }
+
+  function applyHighlightRange(range) {
+    var nodes = selectedTextNodes(range);
+    var slices = [];
+    var changed = false;
+
+    for (var j = 0; j < nodes.length; j++) {
+      var target = nodes[j];
+      slices.push({
+        node: target,
+        startOffset: target === range.startContainer ? range.startOffset : 0,
+        endOffset: target === range.endContainer ? range.endOffset : target.nodeValue.length
+      });
+    }
+
+    // Work backwards so splitting later text nodes cannot disturb earlier offsets.
+    for (var i = slices.length - 1; i >= 0; i--) {
+      var slice = slices[i];
+      changed = wrapTextSlice(slice.node, slice.startOffset, slice.endOffset) || changed;
+    }
+    return changed;
+  }
+
+  function highlightSelection(silent) {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return false;
+
+    var range = selection.getRangeAt(0);
+    if (range.collapsed || !selection.toString().trim()) return false;
+    if (!selectionInsideContent(range)) {
+      return false;
+    }
+
+    var before = snapshot();
+    if (!applyHighlightRange(range)) return false;
+    undoStack.push(before);
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    selection.removeAllRanges();
+    updateButtons();
+    return true;
+  }
+
+  function setHighlightMode(active) {
+    highlightMode = active;
+    updateButtons();
+  }
+
+  function toggleHighlightMode() {
+    if (highlightMode) {
+      setHighlightMode(false);
+      return;
+    }
+    highlightMode = true;
+    updateButtons();
+    highlightSelection(false);
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(snapshot());
+    if (redoStack.length > maxHistory) redoStack.shift();
+    restore(undoStack.pop());
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    restore(redoStack.pop());
+  }
+
+  function save() {
+    try {
+      writeStoredMarkup(snapshot());
+      undoStack = [];
+      redoStack = [];
+      updateButtons();
+    } catch (err) {}
+  }
+
+  function loadSaved() {
+    var keys = candidateStorageKeys();
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var markup = markupFromStored(localStorage.getItem(keys[i]));
+        if (markup && markup.indexOf('<') !== -1) {
+          restore(markup);
+          writeStoredMarkup(markup);
+          return true;
+        }
+      } catch (err) {}
+    }
+    return false;
+  }
+
+  loadSaved();
+
+  if (highlightBtn) highlightBtn.addEventListener('click', toggleHighlightMode);
+  if (undoBtn) undoBtn.addEventListener('click', undo);
+  if (redoBtn) redoBtn.addEventListener('click', redo);
+  if (saveBtn) saveBtn.addEventListener('click', save);
+  content.addEventListener('mouseup', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  content.addEventListener('touchend', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  updateButtons();
+})();
+</script>
+</body>
+</html>

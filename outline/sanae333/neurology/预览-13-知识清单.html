@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>神经肌肉接头疾病：重症肌无力 · 神经病学</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* Knowledge pages: left navigation, readable main column, and index page. */
+
+body {
+  max-width: 1480px;
+  padding-right: 82px;
+}
+
+.epa-knowledge-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.epa-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.epa-home-link,
+.epa-toc-nav a {
+  display: block;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.epa-home-link {
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.epa-home-link:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+.epa-sidebar-title {
+  margin: 4px 6px 8px;
+  font-weight: 700;
+}
+
+.epa-toc-nav a {
+  padding: 5px 7px;
+  color: var(--ink-light);
+  overflow-wrap: anywhere;
+}
+
+.epa-toc-nav a:hover {
+  background: var(--paper-dark);
+  text-decoration: none;
+}
+
+.epa-toc-nav .epa-toc-h3 {
+  padding-left: 20px;
+  font-size: 0.9em;
+}
+
+.epa-toc-nav .epa-toc-chapter-start {
+  color: #111;
+  font-weight: 800;
+}
+
+.epa-toc-nav .epa-toc-chapter-start:hover {
+  color: #000;
+}
+
+.epa-toc-empty {
+  display: block;
+  padding: 5px 7px;
+  color: var(--ink-light);
+  font-size: 0.9em;
+}
+
+.epa-knowledge-main {
+  min-width: 0;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  word-break: normal;
+}
+
+.epa-knowledge-main p {
+  line-height: 1.55;
+  margin: 0.52em 0;
+}
+
+.epa-knowledge-main li {
+  line-height: 1.55;
+  margin: 0.22em 0;
+}
+
+.epa-knowledge-main blockquote {
+  line-height: 1.55;
+  margin: 0.65em 0;
+}
+
+.epa-knowledge-main td,
+.epa-knowledge-main th {
+  line-height: 1.45;
+}
+
+.epa-knowledge-main .tag-must,
+.epa-knowledge-main .tag-key,
+.epa-knowledge-main .tag-freq,
+.epa-knowledge-main .tag-info {
+  white-space: nowrap;
+}
+
+.epa-knowledge-main .epa-stage-label {
+  color: var(--ink);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.28em;
+  white-space: nowrap;
+}
+
+.epa-knowledge-main h2,
+.epa-knowledge-main h3 {
+  scroll-margin-top: 20px;
+}
+
+.epa-index-main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.epa-index-lead {
+  color: var(--ink-light);
+  text-align: center;
+}
+
+.epa-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.epa-index-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--card-bg);
+}
+
+.epa-index-card h2 {
+  margin: 0 0 14px;
+  border: 0;
+  font-size: 1.05em;
+}
+
+.epa-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epa-index-link {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.epa-index-link.secondary {
+  background: #475569;
+}
+
+.epa-index-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 979px) {
+  body {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .epa-knowledge-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .epa-sidebar {
+    position: static;
+    max-height: none;
+    padding-right: 70px;
+  }
+
+  .epa-knowledge-main {
+    padding-right: 58px;
+  }
+
+  .epa-knowledge-main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .epa-knowledge-shell {
+    display: block;
+  }
+
+  .epa-sidebar {
+    display: none;
+  }
+
+  .epa-knowledge-main {
+    padding: 0;
+  }
+}
+
+.epa-knowledge-main p {line-height:1.7;margin:.7em 0;}
+
+.epa-knowledge-main figure {margin:1em 0;} .epa-knowledge-main figure img {display:block;max-width:100%;height:auto;margin:0 auto;} .epa-knowledge-main figcaption {font-size:.9em;color:var(--ink-light);margin-top:.4em;}
+
+
+#epa-note-content .epa-highlight {
+  background: rgba(187, 247, 208, 0.86);
+  border-bottom: 2px solid #86efac;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#epa-note-content.epa-highlight-mode {
+  cursor: text;
+}
+
+#epa-annotator-toolbar {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d6c8a8;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.96);
+  box-shadow: 0 8px 22px rgba(80, 65, 35, 0.14);
+  z-index: 30;
+}
+
+#epa-annotator-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+#epa-annotator-toolbar button:hover {
+  background: #f8fafc;
+}
+
+#epa-annotator-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn.is-active {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+#epa-annotator-toolbar .epa-save-btn {
+  color: #1d4ed8;
+}
+
+#epa-annotator-toolbar svg {
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  width: 22px;
+}
+
+@media screen and (min-width: 980px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    top: 160px;
+    right: max(4px, env(safe-area-inset-right));
+    width: 54px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    left: auto;
+    right: max(4px, env(safe-area-inset-right));
+    bottom: 10px;
+    transform: none;
+    width: 44px;
+    max-width: 44px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    height: 36px;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+}
+
+</style>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#eef6ff!important;color:#172f49!important;font:17px/1.78 "Microsoft Yahei",sans-serif!important;overflow-wrap:anywhere;margin:auto!important;padding:clamp(10px,2vw,28px)!important}
+h1,h2,h3,h4,.epa-sidebar-title{color:#104e91!important;line-height:1.45!important}h1{font-size:clamp(23px,3vw,32px)!important}#exampass-header,.header-divider{display:none!important}
+.home{max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.tile,.scene,.recall,.epa-knowledge-main,.q-card{background:white;border-radius:14px;border:1px solid #ccdeef;padding:18px;min-width:0}
+.tile h2{font-size:18px;margin:4px 0 10px}.tile small,.eyebrow{font-size:13px;color:#496581;letter-spacing:.08em}.pill,.journey a,.tile a,.home a,.mistake{display:inline-block;background:#e4f1ff;color:#104c87!important;border:1px solid #c4dcf3;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;text-decoration:none;font:500 14px/1.55 "Microsoft Yahei",sans-serif;cursor:pointer}
+a:hover,.mistake:hover{background:#cde6ff}.journey{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.tile a:first-of-type{background:#155a9e;color:white!important}.tile.gray a:first-of-type{background:#53697c}.gray{background:#f4f6f8}.scene{border-left:4px solid #236bb3;margin:15px 0 24px;padding:15px}.read{background:#e5f2ff;color:#123858;padding:12px;border-radius:8px;font:400 16px/1.78 SimHei,"Microsoft Yahei",sans-serif;margin-top:10px}
+#epa-note-content,#epa-note-content :is(p,li,td,th,span),.q-text,.option,.recall{font-size:17px!important;line-height:1.8!important}.exp,.kp{color:#213953!important;font-weight:400!important}.hot,#epa-note-content .hot,.scene b,.recall b{color:#b02027!important;font-weight:400!important}.recall{background:#f2f8ff;margin:20px 0}.recall h3{margin:0 0 6px}.written-result ul{padding:0;list-style:none}.written-result li{display:block;margin:6px 0}.epa-knowledge-shell,.epa-knowledge-main,#epa-note-content,main,article,form,textarea,pre,figure,img,svg{min-width:0;max-width:100%}img{height:auto}table{width:100%!important;min-width:0!important;table-layout:fixed;white-space:normal!important}td,th{white-space:normal!important;overflow-wrap:anywhere!important;padding:7px!important}.epa-sidebar{background:#f7fbff!important}.epa-knowledge-main{padding:clamp(13px,2vw,28px)!important}.chapter-nav{display:flex;flex-wrap:wrap;gap:8px}.wronglist{display:flex;flex-wrap:wrap}.mistake{color:#952121!important}.result{overflow-wrap:anywhere}.figure{float:right;width:260px;margin:0 0 10px 14px}.scene{display:flow-root}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.epa-knowledge-shell{display:block!important}.epa-sidebar{display:block!important;position:static!important;width:100%!important;max-height:145px!important;overflow:auto!important;margin-bottom:12px}.figure{float:none;margin:auto;width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tile,.scene,.q-card{padding:12px!important}#epa-note-content table{display:block;overflow:auto;table-layout:auto}#epa-note-content :is(td,th){min-width:7em!important}body{width:100%!important}nav{white-space:normal!important}.epa-knowledge-main{width:100%!important}.q-card,.q-text,textarea{min-width:0!important;width:100%!important}}
+</style><style>button.active,button.selected,button[aria-pressed=true],.journey a:hover{background:#096653!important;color:#fff!important}</style></head>
+<style id="review25">
+body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-family:KaiTi,STKaiti,"Kaiti SC",serif!important;font-size:20px!important;line-height:1.65!important;overflow-wrap:anywhere}
+body #epa-note-content :is(table,tbody,tr,td){background:#fffbe9!important}
+body #epa-note-content th{background:#fff4cd!important;color:#59441b!important}
+body #epa-note-content :is(.kp,strong){color:#ac2336!important;font-weight:normal!important}
+body #epa-note-content table{display:block;max-width:100%;overflow-x:auto}
+body #epa-note-content :is(td,th){min-width:6em}
+body .epa-knowledge-main,body #epa-note-content{min-width:0;max-width:100%}
+body #epa-note-content h3:target{outline:2px solid #3373b3;outline-offset:3px;scroll-margin-top:70px}
+#study25{background:white;border:1px solid #c5d9ed;border-radius:14px;padding:16px;margin:14px 0;color:#153c64}
+#study25 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#study25 :is(input,button,select){font:inherit;color:inherit;padding:9px 12px;border-radius:8px;background:#f3f8ff;border:1px solid #bdd2eb;max-width:100%}
+#study25 input{flex:1 1 230px;min-width:0;background:white}
+#study25 button,#study25 summary{cursor:pointer}
+#study25 summary{line-height:1.65;padding:10px 0}
+#study25 small{color:#466889}
+#study25 details{border-top:1px solid #dee9f5}
+#study25 p{font:20px/1.65 KaiTi,STKaiti,serif;background:#fffbe9;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+#study25 output{display:block;margin:8px 0;font-size:14px}
+@media(max-width:600px){body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-size:18px!important}}
+</style><body id="top">
+<header id="exampass-header">
+<div class="header-left"><span class="header-brand">神经病学</span></div>
+<div class="header-right"><span class="header-url"></span></div>
+</header>
+<hr class="header-divider"/>
+<div class="epa-knowledge-shell">
+<aside class="epa-sidebar no-print" id="epa-sidebar">
+<a class="epa-home-link" href="index.html">返回主页面</a>
+<div class="epa-sidebar-title">目录</div>
+<nav aria-label="本页目录" class="epa-toc-nav"><a class="epa-toc-h2" href="#n0">重症肌无力：从神经肌接头失灵到危象识别</a><a class="epa-toc-h3" href="#n1">神经肌接头传递与 AChR 自身免疫机制必考</a><a class="epa-toc-h3" href="#n2">易疲劳性、波动性与肌群分布必考</a><a class="epa-toc-h3" href="#n3">疲劳试验、药物试验、电生理与抗体检查必考</a><a class="epa-toc-h3" href="#n4">与 GBS、LEMS 及低钾性周期性麻痹的鉴别必考</a><a class="epa-toc-h3" href="#n5">药物、胸腺与免疫治疗原则必考</a><a class="epa-toc-h3" href="#n6">肌无力危象的识别、分型与呼吸支持必考</a></nav>
+</aside>
+<main class="epa-knowledge-main">
+<nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-12-知识清单.html">← 上一章</a><a href="预览-14-知识清单.html">下一章 →</a></nav><h1>神经肌肉接头疾病：重症肌无力 · 神经病学</h1><section class="scene"><div class="eyebrow">教学病例　/　13</div>女性傍晚复视，<b>持续上视后眼睑下垂，休息改善</b>，瞳孔正常，感觉正常。<div class="read">波动性易疲劳指向神经肌肉接头。固定动眼神经麻痹常有相应眼位和运动模式，单凭瞳孔正常不能排除。</div></section>
+<div id="epa-note-content"><h2 id="n0">重症肌无力：从神经肌接头失灵到危象识别</h2>
+<p><span class="exp">这一章只抓一条主线：神经发出的指令没有问题，问题出在指令跨过神经肌接头、交给骨骼肌的最后一步。因此，临床上看到的不是固定不变的瘫痪，而是使用越多越无力、休息后又能部分恢复；一旦这种传递障碍累及呼吸肌，就从定位诊断立刻升级为呼吸道急症。</span></p>
+<h3 id="n1">神经肌接头传递与 AChR 自身免疫机制 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>先看一个具体场景：</strong>当你抬起眼皮时，运动神经末梢先释放乙酰胆碱，好比把一串「收缩指令」送到肌肉门口。乙酰胆碱穿过很窄的突触间隙，结合肌细胞膜上的乙酰胆碱受体，肌肉才真正收缩。完成传递后，乙酰胆碱酯酶会把乙酰胆碱分解，避免信号持续不退。</span></p>
+<p><span class="kp">乙酰胆碱受体（acetylcholine receptor，AChR）</span><span class="exp">位于神经肌接头的突触后膜，也就是肌肉这一侧的「接收器」。</span><span class="kp">乙酰胆碱酯酶（acetylcholinesterase，AChE）</span><span class="exp">则是负责清除乙酰胆碱的酶。</span></p>
+<p><span class="kp">正常传递链：</span><span class="exp">运动神经兴奋 → 释放乙酰胆碱 → 乙酰胆碱结合 AChR → 终板产生足够的电变化 → 骨骼肌收缩 → AChE 清除乙酰胆碱。</span></p>
+<p><span class="kp">重症肌无力（myasthenia gravis，MG）是主要由突触后膜 AChR 受损所致的获得性自身免疫性疾病。</span><span class="exp">「自身免疫」是指免疫系统把自身结构误认成攻击目标；这里的主要靶点是肌肉侧的 AChR。受体数量或功能下降后，同样一份神经信号更难推动肌肉达到收缩阈值，这叫神经肌接头的传递安全余量下降。</span></p>
+<p><span class="exp"><strong>为什么会「越用越没力」？</strong>刚开始活动时，残存的受体还能接住足够信号；连续活动后，每次传递都更容易掉到收缩阈值以下，于是后续收缩逐渐变弱。休息给接头一个恢复机会，所以力量可部分回升。胆碱酯酶抑制剂延缓乙酰胆碱被分解，相当于让有限的信号在接头处停留更久，因而能改善传递，但没有直接消除自身免疫原因。</span></p>
+<table>
+<thead><tr><th>比较点</th><th>正常神经肌接头</th><th>重症肌无力</th></tr></thead>
+<tbody>
+<tr><td>神经发出指令</td><td>能够正常到达运动神经末梢</td><td>神经指令本身通常不是主要问题</td></tr>
+<tr><td>主要病变位置</td><td>突触前、间隙、突触后配合完成传递</td><td>突触后膜 AChR 受损</td></tr>
+<tr><td>连续活动</td><td>安全余量足，收缩可维持</td><td>安全余量低，后续收缩容易失败</td></tr>
+<tr><td>临床结果</td><td>力量相对稳定</td><td>易疲劳、波动，活动后加重</td></tr>
+</tbody>
+</table>
+<blockquote>易错：MG 的核心不是「肌肉没有乙酰胆碱」，也不是运动神经完全不能放电，而是突触后膜接收乙酰胆碱的能力下降。胆碱酯酶抑制剂通过延缓乙酰胆碱分解改善神经肌接头传递。</blockquote>
+<h3 id="n2">易疲劳性、波动性与肌群分布 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>把一天的表现想成一段小录像：</strong>早晨起床时上睑抬得较好；持续向上看后，上睑逐渐下垂；闭眼休息一会儿又好转；到傍晚，重复使用过的肌群更无力。这段变化比某一时刻测得的「肌力几级」更能提示神经肌接头病变。</span></p>
+<p><span class="kp">易疲劳性</span><span class="exp">指同一肌群持续或重复活动后力量下降，休息后可改善。</span><span class="kp">波动性</span><span class="exp">指症状在一天内或更长病程中轻重变化，可出现缓解和复发；典型节律是「晨轻暮重」，但它描述的是常见模式，不是每位患者每一天都必须如此。</span></p>
+<p><span class="kp">肌群分布具有斑片性，可累及部分或全部骨骼肌，脑神经支配的肌群常较早受累。</span><span class="exp">最常见的首发表现之一是一侧或双侧眼外肌无力，表现为上睑下垂、斜视、复视或眼球运动受限。随后可见咀嚼肌和口咽肌无力，出现咀嚼易累、说话或吞咽费力；也可累及颈部、四肢和呼吸肌。</span></p>
+<p><span class="kp">瞳孔括约肌通常不受累，平滑肌通常不受累；意识和感觉一般不受影响，腱反射多保持正常。</span><span class="exp">这组「不受累」同样重要：它帮助把病变定位在骨骼肌神经肌接头，而不是感觉通路、中枢神经系统或广泛自主神经系统。晚期患者即使休息，症状也可能不能完全恢复，所以「休息后必须完全正常」并不是诊断条件。</span></p>
+<table>
+<thead><tr><th>观察维度</th><th>典型线索</th><th>怎么用</th></tr></thead>
+<tbody>
+<tr><td>时间</td><td>波动，常见晨轻暮重</td><td>问清一天内变化，不只看一次查体</td></tr>
+<tr><td>活动</td><td>重复活动后加重，休息后改善</td><td>寻找可重复的疲劳现象</td></tr>
+<tr><td>眼肌</td><td>上睑下垂、复视、眼球活动受限</td><td>常提供早期定位线索；瞳孔通常不受累</td></tr>
+<tr><td>球部肌群</td><td>咀嚼、构音、吞咽相关无力</td><td>提示误吸和呼吸风险需要进一步评估</td></tr>
+<tr><td>四肢</td><td>可呈斑片状，而非固定的周围神经分布</td><td>结合感觉、腱反射判断病变层级</td></tr>
+<tr><td>呼吸肌</td><td>咳嗽无力、呼吸困难</td><td>一旦出现，按危象和呼吸急症思考</td></tr>
+</tbody>
+</table>
+<blockquote>易错：「晨轻暮重」是波动性的常见表现，不是唯一表现；「活动后加重」也不是单纯主观疲倦，而是受累骨骼肌能够被重复活动诱发出客观无力。瞳孔异常、明显感觉障碍或意识障碍应促使重新审视诊断。</blockquote>
+<h3 id="n3">疲劳试验、药物试验、电生理与抗体检查 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>诊断不是找一个「万能阳性」：</strong>先用病史和查体提出「神经肌接头传递失败」的假设，再用不同检查分别回答四个问题：能否诱发易疲劳？改善接头传递后是否好转？电生理能否记录传递不稳定？能否找到自身免疫证据？</span></p>
+<p><span class="kp">第一步，疲劳试验（Jolly 试验）把日常的易疲劳现象在床旁重现。</span><span class="exp">例如让患者持续向上注视，若上睑下垂逐渐出现或加重；或让双臂持续平举，若上臂逐渐下垂，休息后又恢复，则支持试验阳性。它回答的是「活动能否稳定诱发无力」，而不是直接测抗体。</span></p>
+<p><span class="kp">第二步，抗胆碱酯酶药物试验观察短时间内肌无力是否明显改善。</span><span class="exp">新斯的明试验以给药后约 20 分钟症状明显减轻为阳性。药物也会增强毒蕈碱样作用，可能出现瞳孔缩小和腺体分泌增多，因此需在医疗监护下进行，由医生按监护方案使用阿托品对抗毒蕈碱样反应；阿托品不能纠正神经肌肉接头处的肌无力；这不是患者自行尝试药物的检查。</span></p>
+<p><span class="kp">第三步，重复神经刺激记录复合肌肉动作电位的递减。</span><span class="exp">复合肌肉动作电位可理解为多条肌纤维电活动的总和。连续刺激时，如果越来越多的神经肌接头传递失败，总波幅就会逐次下降。低频 3-5 Hz 刺激时，第 5 波较第 1 波递减 10% 以上；高频 10 Hz 以上刺激时递减 30% 以上，均为支持性表现。单纤维肌电图则观察单个运动单位内肌纤维放电间隔是否不稳定或延长，从更精细的层面反映接头传递不稳定。</span></p>
+<p><span class="kp">第四步，AChR 抗体阳性为自身免疫性突触后膜损害提供病因学支持。</span><span class="exp">抗体结果要与临床和电生理合并解释，不能把任何单项结果替代完整诊断链。胸部 X 线、胸腺 CT 或 MRI 用于寻找胸腺增生、肥大或胸腺瘤；必要时关注甲状腺功能，是在确认相关背景和共病，而不是直接演示易疲劳。</span></p>
+<table>
+<thead><tr><th>检查</th><th>它在问什么</th><th>支持性结果</th><th>不能单独证明什么</th></tr></thead>
+<tbody>
+<tr><td>疲劳试验</td><td>能否用持续活动诱发无力</td><td>上睑或上臂逐渐下垂，休息后改善</td><td>不能直接说明免疫靶点</td></tr>
+<tr><td>药物试验</td><td>增强接头处乙酰胆碱作用后能否改善</td><td>短时间内肌无力明显减轻</td><td>不能替代用药安全监护</td></tr>
+<tr><td>重复神经刺激</td><td>连续传递是否逐次失败</td><td>复合肌肉动作电位波幅递减</td><td>不能仅凭递减解释全部临床表现</td></tr>
+<tr><td>单纤维肌电图</td><td>单个运动单位内传递是否不稳定</td><td>肌纤维放电间隔延长或不稳定</td><td>不能单独完成病因分型</td></tr>
+<tr><td>AChR 抗体</td><td>是否有针对受体的自身免疫证据</td><td>抗体阳性或滴度升高</td><td>不能代替病史、查体和电生理</td></tr>
+<tr><td>胸腺影像</td><td>是否存在相关胸腺异常</td><td>胸腺增生、肥大或胸腺瘤</td><td>不是神经肌接头功能试验</td></tr>
+</tbody>
+</table>
+<blockquote>易错：重复神经刺激的「递减」不是神经冲动完全消失，而是连续刺激时能成功响应的肌纤维越来越少。诊断 MG 应把临床易疲劳、药理反应、电生理和抗体证据拼成一条链，不能见到某一项阴性或阳性就停止推理。</blockquote>
+<h3 id="n4">与 GBS、LEMS 及低钾性周期性麻痹的鉴别 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>先不要背病名，先做层级定位：</strong>同样是「抬不动腿」，若伴感觉异常和腱反射消失，先想周围神经；若感觉正常、腱反射多正常且反复活动后更差，先想突触后神经肌接头；若近端无力伴自主神经症状、短暂活动后反而改善，考虑突触前接头；若发作时血钾降低，则要回到代谢性肌无力。</span></p>
+<p><span class="kp">吉兰-巴雷综合征（Guillain-Barre syndrome，GBS）</span><span class="exp">是累及神经根和周围神经的自身免疫性疾病。它常急性起病，肢体对称性弛缓性无力，多从双下肢开始；腱反射减弱或消失，可伴轻度感觉异常和自主神经功能障碍。脑脊液蛋白-细胞分离以及神经传导异常支持这一层级。</span></p>
+<p><span class="kp">Lambert-Eaton 肌无力综合征（Lambert-Eaton myasthenic syndrome，LEMS）</span><span class="exp">是突触前膜释放乙酰胆碱不足所致的神经肌接头病。它常以近端下肢无力为主，可伴口干等自主神经症状，腱反射降低；短暂用力后力量或反射可暂时改善，这种「先活动反而好一点」与 MG 的持续活动后加重方向相反。</span></p>
+<p><span class="kp">低钾性周期性麻痹</span><span class="exp">属于与钾代谢异常相关的发作性肌无力。常为突发、对称、下肢和近端较重；发作时血钾降低并可有心电图低钾改变，补钾后肌力可迅速改善。它没有 MG 那种典型眼外肌首发和神经肌接头递减证据。</span></p>
+<table>
+<thead><tr><th>鉴别点</th><th>MG</th><th>GBS</th><th>LEMS</th><th>低钾性周期性麻痹</th></tr></thead>
+<tbody>
+<tr><td>主要层级</td><td>突触后神经肌接头</td><td>神经根和周围神经</td><td>突触前神经肌接头</td><td>钾代谢相关的肌无力</td></tr>
+<tr><td>起病与病程</td><td>常隐匿，波动，晨轻暮重</td><td>急性进展，多为单相病程</td><td>近端无力，短暂活动后可改善</td><td>发作性，数小时至一日可达高峰</td></tr>
+<tr><td>常见首发或突出肌群</td><td>眼外肌常先受累，分布可斑片</td><td>双下肢先出现对称性无力</td><td>近端下肢较突出</td><td>双下肢、近端较重</td></tr>
+<tr><td>感觉</td><td>通常正常</td><td>可有轻度感觉异常</td><td>通常无明显感觉障碍</td><td>通常正常</td></tr>
+<tr><td>腱反射</td><td>多正常</td><td>减弱或消失</td><td>常降低，活动后可暂时增强</td><td>可减弱或消失</td></tr>
+<tr><td>自主神经线索</td><td>通常不突出</td><td>可有</td><td>可有口干等表现</td><td>严重时可伴心律和尿便异常</td></tr>
+<tr><td>关键检查</td><td>疲劳试验、波幅递减、AChR 抗体、胸腺影像</td><td>脑脊液蛋白-细胞分离、周围神经电生理</td><td>结合突触前型电生理和临床易化现象</td><td>发作期血钾和心电图</td></tr>
+</tbody>
+</table>
+<p><span class="exp"><strong>怎么用这张表：</strong>先看感觉和腱反射决定是否像周围神经病；再看「活动后更差还是短暂活动后改善」区分突触后与突触前；最后用抗体、电生理、脑脊液或血钾确认。呼吸肌无力并非 MG 独有，GBS 和严重低钾也可危及呼吸，因此「有呼吸困难」不能单独完成病名判断。</span></p>
+<blockquote>易错：把所有无感觉障碍的弛缓性无力都诊断为 MG。真正有区分力的是组合：MG 常见眼肌首发、波动和易疲劳，腱反射多正常；GBS 常急性进展并伴腱反射减弱；LEMS 常近端下肢突出、反射低并有活动后短暂易化；低钾性周期性麻痹要抓发作期低血钾。</blockquote>
+<h3 id="n5">药物、胸腺与免疫治疗原则 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>先把治疗看成四个不同目标：</strong>眼前需要把神经信号送过去；长期需要压低错误免疫反应；存在胸腺异常时需要评估胸腺治疗；病情迅速恶化时还需要快速免疫干预。把这四层混在一起，就会误以为一种药既能立刻改善力量，又能永久消除病因。</span></p>
+<p><span class="kp">胆碱酯酶抑制剂用于改善症状。</span><span class="exp">这类药可逆地抑制 AChE，使乙酰胆碱在接头处作用更久，从而提高残存 AChR 被利用的机会。吡斯的明起效较慢、作用时间较长；新斯的明对骨骼肌接头作用较强。它们改善的是传递效率，不等于完成免疫治疗。</span></p>
+<p><span class="kp">糖皮质激素和其他免疫抑制治疗针对自身免疫过程。</span><span class="exp">为什么需要它们？若只延长乙酰胆碱作用，受体仍在被错误免疫反应损害；免疫治疗的目标是降低这种持续攻击。具体选择和调整必须根据病情、共病及不良反应个体化，不能照搬固定方案。</span></p>
+<p><span class="kp">胸腺治疗包括对适合患者评估胸腺切除或胸腺放射治疗。</span><span class="exp">MG 与胸腺增生、胸腺瘤相关，所以胸腺影像不仅用于诊断背景，也影响治疗路径。胸腺切除后相当一部分患者可缓解或治愈，但手术并不是对所有肌无力表现的即时对症处理，必须先完成影像和个体评估。</span></p>
+<p><span class="kp">血浆置换和静脉注射免疫球蛋白用于需要快速免疫干预的重症情形。</span><span class="exp">血浆置换通过移除循环中的致病免疫成分来较快降低负担；静脉免疫球蛋白通过调节免疫反应起效。它们可用于严重恶化或危象的抢救路径，但首要的气道和呼吸支持不能等待免疫治疗起效。</span></p>
+<table>
+<thead><tr><th>治疗层级</th><th>主要目标</th><th>代表措施</th><th>关键边界</th></tr></thead>
+<tbody>
+<tr><td>症状改善</td><td>提高接头传递效率</td><td>胆碱酯酶抑制剂</td><td>不直接清除自身免疫病因；过量可引起胆碱能问题</td></tr>
+<tr><td>长期免疫控制</td><td>减少错误免疫攻击</td><td>糖皮质激素、免疫抑制剂</td><td>需个体化权衡效果和不良反应</td></tr>
+<tr><td>胸腺治疗</td><td>处理相关胸腺异常并改善病程</td><td>胸腺切除、胸腺放射治疗</td><td>先做胸腺影像和适应性评估</td></tr>
+<tr><td>快速免疫干预</td><td>在重症时尽快降低免疫损害</td><td>血浆置换、静脉免疫球蛋白</td><td>不能替代危象中的气道和通气支持</td></tr>
+<tr><td>诱因与用药管理</td><td>避免进一步阻断神经肌接头</td><td>审查禁用或慎用药，处理感染</td><td>抗感染药需兼顾是否影响神经肌接头</td></tr>
+</tbody>
+</table>
+<blockquote>易错：一见无力加重就自行增加胆碱酯酶抑制剂。药量不足可以使肌无力加重，药物过量也可能造成胆碱能危象；两者处理方向不同。治疗方案和剂量必须由临床团队结合危象类型、呼吸状态和不良反应调整。</blockquote>
+<h3 id="n6">肌无力危象的识别、分型与呼吸支持 <span class="tag-must">必考</span></h3>
+<p><span class="kp"><strong>最先记住：肌无力危象是呼吸道急症。</strong></span><span class="exp">它不是「四肢更没力」这么简单，而是 MG 严重到呼吸肌和膈肌受累，出现咳嗽无力、呼吸困难，不能维持有效通气或清除气道分泌物，需要紧急抢救和呼吸支持。</span></p>
+<p><span class="exp"><strong>识别逻辑从功能出发：</strong>呼吸肌无力使吸气和呼气力量下降 → 咳嗽变弱，分泌物难以排出 → 气道不畅和肺部感染风险上升 → 通气进一步恶化。因此，MG 患者一旦出现进行性咳嗽无力或呼吸困难，就应把「能否维持气道和通气」放在分型之前，不能等四肢完全瘫痪才判断危象。</span></p>
+<p><span class="kp">第一优先级是保持呼吸道通畅并及时给予呼吸支持。</span><span class="exp">若一般处理后仍无改善，应及时建立人工气道，可采用气管插管或气管切开并进行辅助通气。这个顺序体现一个核心原则：分清危象原因很重要，但任何药物试验、抗体检查或免疫治疗都不能延误挽救通气。</span></p>
+<p><span class="kp">第二优先级是在呼吸支持的前提下处理诱因和免疫恶化。</span><span class="exp">处理原则包括暂时停用胆碱酯酶抑制剂以减少气道分泌物，选择对神经肌接头没有阻滞作用的抗感染药控制肺部感染，并根据病情采用糖皮质激素、静脉免疫球蛋白或血浆置换。具体方案需要重症和神经专科团队监护。</span></p>
+<p><span class="kp">第三步才是辨别危象类型，决定后续药物方向。</span><span class="exp">三类危象都可出现严重呼吸困难，不能只凭「更无力」区分。短效抗胆碱酯酶药物反应可用于辅助鉴别，但必须在严密监护下进行；呼吸支持始终先行。</span></p>
+<table>
+<thead><tr><th>危象类型</th><th>核心原因</th><th>辅助鉴别线索</th><th>处理原则</th></tr></thead>
+<tbody>
+<tr><td>肌无力危象</td><td>疾病进展或抗胆碱酯酶作用不足，接头传递不够</td><td>短效抗胆碱酯酶药后无力减轻</td><td>先气道和通气支持，再处理诱因并进行免疫干预</td></tr>
+<tr><td>胆碱能危象</td><td>抗胆碱酯酶药过量，肌无力反而加重</td><td>药后症状加重，并可见瞳孔缩小、分泌物增多等毒蕈碱样表现</td><td>在呼吸支持下停用相关药，待药物排除后重新评估</td></tr>
+<tr><td>反拗危象</td><td>对抗胆碱酯酶药不敏感，终板传递严重失代偿</td><td>短效药物试验无明显反应</td><td>停药、辅助通气，在监护下进行免疫治疗，待终板功能恢复后再调整</td></tr>
+</tbody>
+</table>
+<p><span class="exp"><strong>从头走一遍：</strong>若 MG 患者从眼睑下垂和吞咽费力进展为咳嗽无力、呼吸困难，第一句判断不是「今天是不是晨轻暮重」，而是「呼吸肌已受累，可能进入危象」；第一项行动目标不是追求某个检查阳性，而是保持气道、评估并支持通气；在生命支持已启动后，再结合用药史、分泌物和瞳孔表现、短效药物反应以及感染等诱因区分危象类型，安排针对性治疗。</span></p>
+<blockquote>易错：把危象分型当成呼吸支持的前提。正确顺序是「识别呼吸肌受累 → 立即保障气道和通气 → 同步寻找诱因 → 再用监护下的证据区分肌无力、胆碱能或反拗危象」。任何分型不确定都不能成为延迟人工呼吸支持的理由。</blockquote>
+</div>
+<section class="recall"><h3>怎样支持重症肌无力？</h3><div>① 记录疲劳与恢复</div><div>② 查相关抗体及重复神经刺激</div><div>③ 吞咽或呼吸无力提示紧急风险。</div></section><nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-12-知识清单.html">← 上一章</a><a href="预览-14-知识清单.html">下一章 →</a><a href="#top">回顶部</a></nav></main>
+</div>
+<div aria-label="批注工具栏" class="no-print" id="epa-annotator-toolbar">
+<button aria-label="萤光笔" aria-pressed="false" class="epa-highlight-btn" id="epa-highlight-btn" title="萤光笔：单击高亮选中文本，再次单击恢复鼠标" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<g transform="rotate(-28 12 12)">
+<path d="M9 3h6l1.5 12h-9L9 3z" fill="#86efac" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M7.5 15h9l-2.1 4.2H9.6L7.5 15z" fill="#dcfce7" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M8.2 21h7.6" stroke="#22c55e" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M10.4 6h3.2" stroke="#166534" stroke-linecap="round" stroke-width="1.2"></path>
+</g>
+</svg>
+</button>
+<button aria-label="撤回" id="epa-undo-btn" title="撤回，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M9 7H4v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M4 12c2.4-3.1 5.2-4.6 8.3-4.3 3.9.3 6.7 3.1 7.7 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="恢复" id="epa-redo-btn" title="恢复，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M20 12c-2.4-3.1-5.2-4.6-8.3-4.3C7.8 8 5 10.8 4 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="保存" class="epa-save-btn" id="epa-save-btn" title="保存本页萤光笔标记到当前浏览器" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M5 4h12l2 2v14H5V4z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 4v6h8V4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M10 7h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+</svg>
+</button>
+</div>
+<script>
+(function () {
+  var content = document.getElementById('epa-note-content');
+  if (!content) return;
+
+  var maxHistory = 15;
+  var undoStack = [];
+  var redoStack = [];
+  var storageKey = 'epa-highlights-v1:' + location.pathname;
+  var highlightBtn = document.getElementById('epa-highlight-btn');
+  var undoBtn = document.getElementById('epa-undo-btn');
+  var redoBtn = document.getElementById('epa-redo-btn');
+  var saveBtn = document.getElementById('epa-save-btn');
+  var highlightMode = false;
+  var currentTitle = document.title || '';
+  var rawPath = location.pathname || '';
+  var decodedPath = rawPath;
+  try { decodedPath = decodeURIComponent(rawPath); } catch (err) {}
+  var fileName = decodedPath.split(/[\/]/).pop() || rawPath.split('/').pop() || currentTitle;
+  var stableKeys = [
+    storageKey,
+    'epa-highlights-v2:title:' + currentTitle,
+    'epa-highlights-v2:file:' + fileName,
+    'epa-annotations:' + rawPath + ':' + currentTitle
+  ];
+
+  function addStableKey(keys, key) {
+    if (!key) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === key) return;
+    }
+    keys.push(key);
+  }
+
+  function storageToken(value) {
+    return String(value || '')
+      .replace(/[-_\s]+/g, '')
+      .replace(/知识清单|章节测试|独立|ExamPass/gi, '')
+      .trim();
+  }
+
+  function keyLooksRelated(key) {
+    if (!key || (key.indexOf('epa-highlights') !== 0 && key.indexOf('epa-annotations') !== 0)) {
+      return false;
+    }
+    var decodedKey = key;
+    try { decodedKey = decodeURIComponent(key); } catch (err) {}
+    var haystack = storageToken(decodedKey);
+    var tokens = [
+      storageToken(currentTitle),
+      storageToken(fileName),
+      storageToken(fileName.replace(/-知识清单\.html$/i, ''))
+    ];
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].length >= 4 && haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function candidateStorageKeys() {
+    var keys = stableKeys.slice();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (keyLooksRelated(key)) addStableKey(keys, key);
+      }
+    } catch (err) {}
+    return keys;
+  }
+
+  function markupFromStored(raw) {
+    if (!raw) return '';
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.html === 'string') return parsed.html;
+      if (parsed && typeof parsed.content === 'string') return parsed.content;
+    } catch (err) {}
+    return String(raw);
+  }
+
+  function writeStoredMarkup(markup) {
+    for (var i = 0; i < stableKeys.length; i++) {
+      try {
+        if (stableKeys[i].indexOf('epa-annotations:') === 0) {
+          localStorage.setItem(stableKeys[i], JSON.stringify({
+            html: markup,
+            savedAt: new Date().toISOString()
+          }));
+        } else {
+          localStorage.setItem(stableKeys[i], markup);
+        }
+      } catch (err) {}
+    }
+  }
+
+  function snapshot() {
+    return content.innerHTML;
+  }
+
+  function restore(markup) {
+    content.innerHTML = markup;
+    updateButtons();
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    updateButtons();
+  }
+
+  function updateButtons() {
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    if (highlightBtn) {
+      highlightBtn.classList.toggle('is-active', highlightMode);
+      highlightBtn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+    }
+    content.classList.toggle('epa-highlight-mode', highlightMode);
+  }
+
+  function selectionInsideContent(range) {
+    var startNode = range.startContainer.nodeType === Node.TEXT_NODE
+      ? range.startContainer.parentNode
+      : range.startContainer;
+    var endNode = range.endContainer.nodeType === Node.TEXT_NODE
+      ? range.endContainer.parentNode
+      : range.endContainer;
+    return content.contains(startNode) && content.contains(endNode);
+  }
+
+  function insideExistingHighlight(node) {
+    var current = node.parentNode;
+    while (current && current !== content) {
+      if (current.nodeType === Node.ELEMENT_NODE && current.classList.contains('epa-highlight')) {
+        return true;
+      }
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  function selectedTextNodes(range) {
+    var nodes = [];
+    var walker = document.createTreeWalker(
+      content,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (insideExistingHighlight(node)) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function wrapTextSlice(node, startOffset, endOffset) {
+    if (endOffset <= startOffset) return false;
+    var selectedText = node.nodeValue.slice(startOffset, endOffset);
+    if (!selectedText.trim()) return false;
+
+    var selected = node;
+    if (endOffset < selected.nodeValue.length) {
+      selected.splitText(endOffset);
+    }
+    if (startOffset > 0) {
+      selected = selected.splitText(startOffset);
+    }
+
+    var mark = document.createElement('span');
+    mark.className = 'epa-highlight';
+    mark.setAttribute('data-epa-highlight', '1');
+    selected.parentNode.insertBefore(mark, selected);
+    mark.appendChild(selected);
+    return true;
+  }
+
+  function applyHighlightRange(range) {
+    var nodes = selectedTextNodes(range);
+    var slices = [];
+    var changed = false;
+
+    for (var j = 0; j < nodes.length; j++) {
+      var target = nodes[j];
+      slices.push({
+        node: target,
+        startOffset: target === range.startContainer ? range.startOffset : 0,
+        endOffset: target === range.endContainer ? range.endOffset : target.nodeValue.length
+      });
+    }
+
+    // Work backwards so splitting later text nodes cannot disturb earlier offsets.
+    for (var i = slices.length - 1; i >= 0; i--) {
+      var slice = slices[i];
+      changed = wrapTextSlice(slice.node, slice.startOffset, slice.endOffset) || changed;
+    }
+    return changed;
+  }
+
+  function highlightSelection(silent) {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return false;
+
+    var range = selection.getRangeAt(0);
+    if (range.collapsed || !selection.toString().trim()) return false;
+    if (!selectionInsideContent(range)) {
+      return false;
+    }
+
+    var before = snapshot();
+    if (!applyHighlightRange(range)) return false;
+    undoStack.push(before);
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    selection.removeAllRanges();
+    updateButtons();
+    return true;
+  }
+
+  function setHighlightMode(active) {
+    highlightMode = active;
+    updateButtons();
+  }
+
+  function toggleHighlightMode() {
+    if (highlightMode) {
+      setHighlightMode(false);
+      return;
+    }
+    highlightMode = true;
+    updateButtons();
+    highlightSelection(false);
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(snapshot());
+    if (redoStack.length > maxHistory) redoStack.shift();
+    restore(undoStack.pop());
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    restore(redoStack.pop());
+  }
+
+  function save() {
+    try {
+      writeStoredMarkup(snapshot());
+      undoStack = [];
+      redoStack = [];
+      updateButtons();
+    } catch (err) {}
+  }
+
+  function loadSaved() {
+    var keys = candidateStorageKeys();
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var markup = markupFromStored(localStorage.getItem(keys[i]));
+        if (markup && markup.indexOf('<') !== -1) {
+          restore(markup);
+          writeStoredMarkup(markup);
+          return true;
+        }
+      } catch (err) {}
+    }
+    return false;
+  }
+
+  loadSaved();
+
+  if (highlightBtn) highlightBtn.addEventListener('click', toggleHighlightMode);
+  if (undoBtn) undoBtn.addEventListener('click', undo);
+  if (redoBtn) redoBtn.addEventListener('click', redo);
+  if (saveBtn) saveBtn.addEventListener('click', save);
+  content.addEventListener('mouseup', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  content.addEventListener('touchend', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  updateButtons();
+})();
+</script>
+</body>
+</html>

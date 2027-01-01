@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>脊髓疾病与脊髓压迫症 · 神经病学</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* Knowledge pages: left navigation, readable main column, and index page. */
+
+body {
+  max-width: 1480px;
+  padding-right: 82px;
+}
+
+.epa-knowledge-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.epa-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.epa-home-link,
+.epa-toc-nav a {
+  display: block;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.epa-home-link {
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.epa-home-link:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+.epa-sidebar-title {
+  margin: 4px 6px 8px;
+  font-weight: 700;
+}
+
+.epa-toc-nav a {
+  padding: 5px 7px;
+  color: var(--ink-light);
+  overflow-wrap: anywhere;
+}
+
+.epa-toc-nav a:hover {
+  background: var(--paper-dark);
+  text-decoration: none;
+}
+
+.epa-toc-nav .epa-toc-h3 {
+  padding-left: 20px;
+  font-size: 0.9em;
+}
+
+.epa-toc-nav .epa-toc-chapter-start {
+  color: #111;
+  font-weight: 800;
+}
+
+.epa-toc-nav .epa-toc-chapter-start:hover {
+  color: #000;
+}
+
+.epa-toc-empty {
+  display: block;
+  padding: 5px 7px;
+  color: var(--ink-light);
+  font-size: 0.9em;
+}
+
+.epa-knowledge-main {
+  min-width: 0;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  word-break: normal;
+}
+
+.epa-knowledge-main p {
+  line-height: 1.55;
+  margin: 0.52em 0;
+}
+
+.epa-knowledge-main li {
+  line-height: 1.55;
+  margin: 0.22em 0;
+}
+
+.epa-knowledge-main blockquote {
+  line-height: 1.55;
+  margin: 0.65em 0;
+}
+
+.epa-knowledge-main td,
+.epa-knowledge-main th {
+  line-height: 1.45;
+}
+
+.epa-knowledge-main .tag-must,
+.epa-knowledge-main .tag-key,
+.epa-knowledge-main .tag-freq,
+.epa-knowledge-main .tag-info {
+  white-space: nowrap;
+}
+
+.epa-knowledge-main .epa-stage-label {
+  color: var(--ink);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.28em;
+  white-space: nowrap;
+}
+
+.epa-knowledge-main h2,
+.epa-knowledge-main h3 {
+  scroll-margin-top: 20px;
+}
+
+.epa-index-main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.epa-index-lead {
+  color: var(--ink-light);
+  text-align: center;
+}
+
+.epa-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.epa-index-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--card-bg);
+}
+
+.epa-index-card h2 {
+  margin: 0 0 14px;
+  border: 0;
+  font-size: 1.05em;
+}
+
+.epa-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epa-index-link {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.epa-index-link.secondary {
+  background: #475569;
+}
+
+.epa-index-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 979px) {
+  body {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .epa-knowledge-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .epa-sidebar {
+    position: static;
+    max-height: none;
+    padding-right: 70px;
+  }
+
+  .epa-knowledge-main {
+    padding-right: 58px;
+  }
+
+  .epa-knowledge-main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .epa-knowledge-shell {
+    display: block;
+  }
+
+  .epa-sidebar {
+    display: none;
+  }
+
+  .epa-knowledge-main {
+    padding: 0;
+  }
+}
+
+.epa-knowledge-main p {line-height:1.7;margin:.7em 0;}
+
+.epa-knowledge-main figure {margin:1em 0;} .epa-knowledge-main figure img {display:block;max-width:100%;height:auto;margin:0 auto;} .epa-knowledge-main figcaption {font-size:.9em;color:var(--ink-light);margin-top:.4em;}
+
+
+#epa-note-content .epa-highlight {
+  background: rgba(187, 247, 208, 0.86);
+  border-bottom: 2px solid #86efac;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#epa-note-content.epa-highlight-mode {
+  cursor: text;
+}
+
+#epa-annotator-toolbar {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d6c8a8;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.96);
+  box-shadow: 0 8px 22px rgba(80, 65, 35, 0.14);
+  z-index: 30;
+}
+
+#epa-annotator-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+#epa-annotator-toolbar button:hover {
+  background: #f8fafc;
+}
+
+#epa-annotator-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn.is-active {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+#epa-annotator-toolbar .epa-save-btn {
+  color: #1d4ed8;
+}
+
+#epa-annotator-toolbar svg {
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  width: 22px;
+}
+
+@media screen and (min-width: 980px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    top: 160px;
+    right: max(4px, env(safe-area-inset-right));
+    width: 54px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    left: auto;
+    right: max(4px, env(safe-area-inset-right));
+    bottom: 10px;
+    transform: none;
+    width: 44px;
+    max-width: 44px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    height: 36px;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+}
+
+</style>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#eef6ff!important;color:#172f49!important;font:17px/1.78 "Microsoft Yahei",sans-serif!important;overflow-wrap:anywhere;margin:auto!important;padding:clamp(10px,2vw,28px)!important}
+h1,h2,h3,h4,.epa-sidebar-title{color:#104e91!important;line-height:1.45!important}h1{font-size:clamp(23px,3vw,32px)!important}#exampass-header,.header-divider{display:none!important}
+.home{max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.tile,.scene,.recall,.epa-knowledge-main,.q-card{background:white;border-radius:14px;border:1px solid #ccdeef;padding:18px;min-width:0}
+.tile h2{font-size:18px;margin:4px 0 10px}.tile small,.eyebrow{font-size:13px;color:#496581;letter-spacing:.08em}.pill,.journey a,.tile a,.home a,.mistake{display:inline-block;background:#e4f1ff;color:#104c87!important;border:1px solid #c4dcf3;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;text-decoration:none;font:500 14px/1.55 "Microsoft Yahei",sans-serif;cursor:pointer}
+a:hover,.mistake:hover{background:#cde6ff}.journey{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.tile a:first-of-type{background:#155a9e;color:white!important}.tile.gray a:first-of-type{background:#53697c}.gray{background:#f4f6f8}.scene{border-left:4px solid #236bb3;margin:15px 0 24px;padding:15px}.read{background:#e5f2ff;color:#123858;padding:12px;border-radius:8px;font:400 16px/1.78 SimHei,"Microsoft Yahei",sans-serif;margin-top:10px}
+#epa-note-content,#epa-note-content :is(p,li,td,th,span),.q-text,.option,.recall{font-size:17px!important;line-height:1.8!important}.exp,.kp{color:#213953!important;font-weight:400!important}.hot,#epa-note-content .hot,.scene b,.recall b{color:#b02027!important;font-weight:400!important}.recall{background:#f2f8ff;margin:20px 0}.recall h3{margin:0 0 6px}.written-result ul{padding:0;list-style:none}.written-result li{display:block;margin:6px 0}.epa-knowledge-shell,.epa-knowledge-main,#epa-note-content,main,article,form,textarea,pre,figure,img,svg{min-width:0;max-width:100%}img{height:auto}table{width:100%!important;min-width:0!important;table-layout:fixed;white-space:normal!important}td,th{white-space:normal!important;overflow-wrap:anywhere!important;padding:7px!important}.epa-sidebar{background:#f7fbff!important}.epa-knowledge-main{padding:clamp(13px,2vw,28px)!important}.chapter-nav{display:flex;flex-wrap:wrap;gap:8px}.wronglist{display:flex;flex-wrap:wrap}.mistake{color:#952121!important}.result{overflow-wrap:anywhere}.figure{float:right;width:260px;margin:0 0 10px 14px}.scene{display:flow-root}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.epa-knowledge-shell{display:block!important}.epa-sidebar{display:block!important;position:static!important;width:100%!important;max-height:145px!important;overflow:auto!important;margin-bottom:12px}.figure{float:none;margin:auto;width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tile,.scene,.q-card{padding:12px!important}#epa-note-content table{display:block;overflow:auto;table-layout:auto}#epa-note-content :is(td,th){min-width:7em!important}body{width:100%!important}nav{white-space:normal!important}.epa-knowledge-main{width:100%!important}.q-card,.q-text,textarea{min-width:0!important;width:100%!important}}
+</style><style>button.active,button.selected,button[aria-pressed=true],.journey a:hover{background:#096653!important;color:#fff!important}</style></head>
+<style id="review25">
+body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-family:KaiTi,STKaiti,"Kaiti SC",serif!important;font-size:20px!important;line-height:1.65!important;overflow-wrap:anywhere}
+body #epa-note-content :is(table,tbody,tr,td){background:#fffbe9!important}
+body #epa-note-content th{background:#fff4cd!important;color:#59441b!important}
+body #epa-note-content :is(.kp,strong){color:#ac2336!important;font-weight:normal!important}
+body #epa-note-content table{display:block;max-width:100%;overflow-x:auto}
+body #epa-note-content :is(td,th){min-width:6em}
+body .epa-knowledge-main,body #epa-note-content{min-width:0;max-width:100%}
+body #epa-note-content h3:target{outline:2px solid #3373b3;outline-offset:3px;scroll-margin-top:70px}
+#study25{background:white;border:1px solid #c5d9ed;border-radius:14px;padding:16px;margin:14px 0;color:#153c64}
+#study25 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#study25 :is(input,button,select){font:inherit;color:inherit;padding:9px 12px;border-radius:8px;background:#f3f8ff;border:1px solid #bdd2eb;max-width:100%}
+#study25 input{flex:1 1 230px;min-width:0;background:white}
+#study25 button,#study25 summary{cursor:pointer}
+#study25 summary{line-height:1.65;padding:10px 0}
+#study25 small{color:#466889}
+#study25 details{border-top:1px solid #dee9f5}
+#study25 p{font:20px/1.65 KaiTi,STKaiti,serif;background:#fffbe9;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+#study25 output{display:block;margin:8px 0;font-size:14px}
+@media(max-width:600px){body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-size:18px!important}}
+</style><body id="top">
+<header id="exampass-header">
+<div class="header-left"><span class="header-brand">神经病学</span></div>
+<div class="header-right"><span class="header-url"></span></div>
+</header>
+<hr class="header-divider"/>
+<div class="epa-knowledge-shell">
+<aside class="epa-sidebar no-print" id="epa-sidebar">
+<a class="epa-home-link" href="index.html">返回主页面</a>
+<div class="epa-sidebar-title">目录</div>
+<nav aria-label="本页目录" class="epa-toc-nav"><a class="epa-toc-h2" href="#n0">脊髓疾病与脊髓压迫症：从「线缆地图」到床旁定位</a><a class="epa-toc-h3" href="#n1">脊髓灰质、白质传导束与自主神经节段必考</a><a class="epa-toc-h3" href="#n2">脊髓纵向定位：高颈髓至圆锥、马尾必考</a><a class="epa-toc-h3" href="#n3">脊髓横向定位：半切、横贯及选择性束损害必考</a><a class="epa-toc-h3" href="#n4">脊髓压迫症的病因、定义与根痛—半切—横贯演进必考</a><a class="epa-toc-h3" href="#n5">髓内、髓外硬膜下与硬膜外病变的鉴别必考</a><a class="epa-toc-h3" href="#n6">脊髓压迫症的诊断步骤、鉴别与治疗原则重点</a></nav>
+</aside>
+<main class="epa-knowledge-main">
+<nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-04-知识清单.html">← 上一章</a><a href="预览-06-知识清单.html">下一章 →</a></nav><h1>脊髓疾病与脊髓压迫症 · 神经病学</h1><section class="scene"><div class="eyebrow">教学病例　/　05</div>胸背外伤后左腿无力，<b>左腿振动觉减退、右侧躯干及腿痛温觉减退</b>，上肢正常。<div class="read">左胸髓半侧受损。后索在延髓交叉，痛温纤维入髓后不久交叉。单根损害无法形成两侧分离的长束体征。</div></section>
+<div id="epa-note-content"><h2 id="n0">脊髓疾病与脊髓压迫症：从「线缆地图」到床旁定位</h2>
+<p><span class="exp">面对双腿无力、感觉异常和排尿困难，先不要急着背病名。脊髓定位只回答三层问题：病变在脊髓哪个高度，横断面上伤了哪一部分，病变从髓内向外长还是从外向内压。把这三层依次想清，零散体征就会拼成一张地图。</span></p>
+<h3 id="n1">脊髓灰质、白质传导束与自主神经节段 <span class="tag-must">必考</span></h3>
+<p><span class="exp">先把一段脊髓想成一根多芯电缆：中央蝴蝶形的灰质像「本层处理站」，外围白质像「上下行高速路」。因此，灰质受损主要留下本节段的症状；白质受损则会切断来自病变以下许多节段的长距离信息。</span></p>
+<p><span class="kp">前角是下运动神经元所在处。</span><span class="exp">下运动神经元是从脊髓直接连到骨骼肌的「最后一段电线」。某节段前角损害，会使该节段支配的肌肉出现无力、肌张力降低、腱反射减弱、肌萎缩，慢性时可见肌束颤动。这里的关键词是「同节段」，而不是整个病变平面以下。</span></p>
+<p><span class="kp">锥体束负责随意运动，脊髓内受损会造成病变平面以下同侧上运动神经元性瘫痪。</span><span class="exp">上运动神经元性瘫痪表示大脑对脊髓运动神经元的控制被切断，典型表现为肌张力增高、腱反射亢进和病理反射阳性。之所以在脊髓内表现为同侧，是因为大部分锥体束纤维已经在延髓完成交叉，再沿同侧脊髓下行。</span></p>
+<p><span class="kp">后索传递深感觉和精细触觉。</span><span class="exp">深感觉包括关节位置觉和振动觉，作用像闭眼时身体仍能知道手脚在哪里。后索纤维在脊髓内先同侧上行，到延髓后才交叉，所以一侧后索损害造成病变以下同侧深感觉下降。薄束位于内侧，主要承载较低节段信息；楔束位于外侧，主要承载较高节段信息。</span></p>
+<p><span class="kp">脊髓丘脑侧束传递痛觉和温度觉，其纤维进入脊髓后经灰质前连合交叉，再在对侧上行。</span><span class="exp">灰质前连合是中央管前方的交叉通道。感觉纤维通常先在脊髓内上下走一小段才交叉，因此一侧束损害时，对侧痛温觉障碍的上界常比实际病变平面低约 2 至 3 个节段。定位时不能把这个感觉上界机械地当成病变节段。</span></p>
+<p><span class="kp">侧角连接自主神经功能：交感相关节段主要在 C8-L2，副交感相关节段在 S2-S4。</span><span class="exp">自主神经管理出汗、血管舒缩、排尿排便和性功能。C8-T1 附近的交感通路受损，还可出现 Horner 综合征，也就是同侧瞳孔缩小、眼裂变小和面部少汗。S2-S4 通路及其上下联系受损，则更容易出现膀胱、直肠和性功能异常。</span></p>
+<table>
+<thead><tr><th>结构</th><th>它在做什么</th><th>受损后的定位线索</th></tr></thead>
+<tbody>
+<tr><td>前角</td><td>把运动指令送到同节段肌肉</td><td>同节段下运动神经元体征</td></tr>
+<tr><td>锥体束</td><td>把大脑的随意运动指令向下传</td><td>病变以下同侧上运动神经元体征</td></tr>
+<tr><td>后索</td><td>把位置觉、振动觉和精细触觉向上传</td><td>病变以下同侧深感觉障碍</td></tr>
+<tr><td>脊髓丘脑侧束</td><td>把已交叉的痛温觉向上传</td><td>病变以下对侧痛温觉障碍，上界可低 2 至 3 个节段</td></tr>
+<tr><td>灰质前连合</td><td>让两侧痛温觉纤维在中央交叉</td><td>双侧、同节段痛温觉下降，深感觉相对保留</td></tr>
+<tr><td>自主神经通路</td><td>调节出汗、血管、膀胱、直肠和性功能</td><td>无汗、血管舒缩异常、括约肌或性功能障碍</td></tr>
+</tbody>
+</table>
+<blockquote>易错：前角损害造成「同节段」下运动神经元瘫痪，锥体束损害造成「病变以下」上运动神经元瘫痪。把两者都写成病变以下肌萎缩，是把处理站和长传导束混在了一起。</blockquote>
+<h3 id="n2">脊髓纵向定位：高颈髓至圆锥、马尾 <span class="tag-must">必考</span></h3>
+<p><span class="exp">纵向定位是在问「电缆从哪一层被截断」。判断病变节段时依次看四项：上肢是否受累、瘫痪属于上还是下运动神经元、感觉平面在哪里、括约肌何时受累。</span></p>
+<p><span class="kp">病例一：四肢僵硬无力，枕颈部痛，躯干和四肢感觉下降，并出现呼吸费力。</span><span class="exp">四肢都呈上运动神经元体征，说明病变位于支配上肢的颈膨大之上；枕颈痛继续把高度指向高颈髓。C3-C5 与膈肌运动密切相关，损害可使膈肌麻痹而呼吸困难。于是定位链是「四肢中枢性瘫痪 → 颈膨大以上；呼吸受累 → C3-C5 附近」。</span></p>
+<p><span class="kp">高颈髓 C1-C4 损害：</span><span class="exp">四肢上运动神经元性瘫痪，病变以下各种感觉减退或缺失，常伴括约肌障碍、躯干和四肢少汗以及枕颈部疼痛；累及 C3-C5 时尤其要警惕呼吸困难，刺激性病变还可出现呃逆。</span></p>
+<p><span class="kp">病例二：双手肌肉萎缩、腱反射低，双腿却僵硬、腱反射高，另有肩臂放射痛。</span><span class="exp">同一个病人上肢是下运动神经元体征、下肢是上运动神经元体征，看似矛盾，其实正好说明病变落在颈膨大：病变直接伤到支配上肢的前角或前根，同时切断继续下行到双腿的锥体束。</span></p>
+<p><span class="kp">颈膨大 C5-T2 损害：</span><span class="exp">双上肢下运动神经元性瘫痪，双下肢上运动神经元性瘫痪；可有肩部和上肢神经根痛。神经根痛是沿某条神经根支配区放射的疼痛。若累及 C8-T1 的交感通路，可伴 Horner 综合征。</span></p>
+<p><span class="kp">病例三：双臂完全正常，双腿痉挛性无力，肚脐以下感觉下降，并有束带样腹痛和排尿困难。</span><span class="exp">上肢不受累先把病变压到颈膨大以下；双腿上运动神经元体征说明腰骶膨大本身尚未被破坏，而通往双腿的长束在更高处被截断。肚脐大致对应 T10 感觉节段，所以最符合胸髓病变。束带样痛来自受损胸神经根。</span></p>
+<p><span class="kp">胸髓 T3-T12 损害：</span><span class="exp">上肢正常，双下肢上运动神经元性瘫痪，也就是截瘫；有病变以下感觉障碍和括约肌障碍，可伴胸腹部放射性根痛。常用体表锚点是乳头约 T4、脐约 T10、腹股沟约 T12，但体表感觉平面只能帮助估计，仍需结合其他体征。</span></p>
+<p><span class="kp">病例四：双腿松软无力并明显肌萎缩，腿和会阴感觉下降，同时有排尿困难。</span><span class="exp">双腿出现下运动神经元体征，说明支配下肢的前角或神经根被直接破坏，定位时要同时比较腰膨大、圆锥和马尾。本例以双腿显著的节段性下运动神经元体征和肌萎缩为主，先支持腰膨大；若腿部无力不突出，而以对称鞍区感觉障碍、早而明显的括约肌障碍为主，更支持圆锥；若根痛剧烈、左右不对称且括约肌较晚受累，则更支持马尾。</span></p>
+<p><span class="kp">腰膨大 L1-S2 损害：</span><span class="exp">双下肢下运动神经元性瘫痪，双下肢及会阴感觉下降，伴括约肌功能障碍；累及 S1-S3 还可出现性功能障碍。</span></p>
+<p><span class="kp">圆锥是脊髓最末端，主要包含 S3-S5 和尾节；马尾则是圆锥以下成束下行的腰骶神经根。</span><span class="exp">这一区别决定了为什么两者都可有鞍区麻木，却不完全相同。鞍区是坐在马鞍上会接触到的会阴、肛周和大腿内侧区域。</span></p>
+<table>
+<thead><tr><th>定位</th><th>运动组合</th><th>感觉与疼痛</th><th>自主神经线索</th></tr></thead>
+<tbody>
+<tr><td>高颈髓 C1-C4</td><td>四肢上运动神经元性瘫痪</td><td>病变以下多种感觉下降，枕颈痛</td><td>括约肌障碍；C3-C5 受累可呼吸困难</td></tr>
+<tr><td>颈膨大 C5-T2</td><td>上肢下运动神经元性，下肢上运动神经元性</td><td>肩臂根痛，上肢节段性加病变以下感觉障碍</td><td>括约肌障碍；C8-T1 受累可有 Horner 综合征</td></tr>
+<tr><td>胸髓 T3-T12</td><td>上肢正常，双下肢上运动神经元性瘫痪</td><td>胸腹束带样根痛和清楚感觉平面</td><td>常有括约肌障碍</td></tr>
+<tr><td>腰膨大 L1-S2</td><td>双下肢下运动神经元性瘫痪</td><td>双腿及会阴感觉下降</td><td>括约肌障碍，可有性功能障碍</td></tr>
+<tr><td>圆锥 S3-S5、尾节</td><td>腿部无力可不突出，常较对称</td><td>对称鞍型感觉障碍，根痛通常不突出</td><td>大小便障碍早而明显，肛门反射消失</td></tr>
+<tr><td>马尾 L2 至尾节神经根</td><td>下运动神经元性，常左右不对称，可肌萎缩</td><td>腰骶和会阴放射性根痛明显，感觉缺失呈节段性且不对称</td><td>性功能及括约肌障碍较晚、通常较轻</td></tr>
+</tbody>
+</table>
+<blockquote>易错：圆锥和马尾都能造成鞍区麻木。真正好用的区别是「圆锥偏对称、括约肌早而重；马尾根痛重、体征不对称、括约肌较晚」。临床上两者可同时受累，不能强行二选一。</blockquote>
+<h3 id="n3">脊髓横向定位：半切、横贯及选择性束损害 <span class="tag-must">必考</span></h3>
+<p><span class="exp">纵向定位确定「哪一层」，横向定位再问「这一层横断面上伤了哪些通路」。可以把横断面想成三股关键线：同侧下行的锥体束、同侧上行的后索，以及已经从对侧交叉过来的脊髓丘脑束。</span></p>
+<p><span class="kp">右侧 T8 脊髓半切病例：</span><span class="exp">患者右腿僵硬无力，闭眼时不知道右脚趾被向上还是向下搬动；左侧躯干和左腿对针刺及冷热不敏感，而且痛温觉上界比 T8 低几个节段。逐束解释：右锥体束中断 → T8 以下右侧上运动神经元性瘫痪；右后索中断 → T8 以下右侧位置觉、振动觉和精细触觉下降；右侧脊髓丘脑束中断 → 已在较低节段交叉来的左侧痛温觉无法上行。半切示意图中的左右分离，正是三条通路交叉位置不同造成的。</span></p>
+<p><span class="kp">脊髓半切综合征又称 Brown-Sequard 综合征：病变以下同侧上运动神经元性瘫痪和深感觉障碍，对侧痛温觉障碍。</span><span class="exp">若病变同时伤到该节段的前角或神经根，还可在病变节段出现同侧下运动神经元体征或根痛。它不是要求脊髓真的被刀整齐切成一半，而是描述一组偏侧长束受损的定位组合，常见于髓外肿物早期，也可见于髓内病变。</span></p>
+<p><span class="kp">脊髓横贯性损害：</span><span class="exp">横断面两侧主要通路都被中断，因此病变平面以下出现双侧运动障碍、各种感觉障碍和括约肌障碍。慢性或脊髓休克恢复后，双腿通常呈上运动神经元体征。</span></p>
+<p><span class="kp">脊髓休克是急性重型脊髓损害后，病变以下反射活动暂时被全面抑制的状态。</span><span class="exp">早期可见弛缓性瘫痪、肌张力降低、腱反射减弱或消失、病理反射阴性和尿潴留，看起来像下运动神经元损害；约 2 至 4 周后反射逐渐恢复，才转为肌张力增高、腱反射亢进、病理反射阳性的中枢性瘫痪，并可出现反射性排尿。尿潴留表示膀胱不能靠反射有效排空；反射性排尿是膀胱充盈后由脊髓局部反射自动排出，患者仍不能像正常时那样随意开始或停止排尿。因此，反射恢复不等于大脑对排尿的随意控制已经恢复。时间轴能解释为什么急性期体征与经典长束定位暂时不一致。</span></p>
+<p><span class="kp">选择性束损害是只伤某些结构，而不是整个横断面。</span><span class="exp">它的价值在于用「保留了什么」反推病变范围。</span></p>
+<p><span class="kp">感觉性共济失调是肌力可以相对保留，却因位置觉反馈中断而出现动作失准和站立、行走不稳。</span><span class="exp">后索损害后，大脑不知道脚落在什么位置，只能借助视觉临时校准；所以睁眼时尚能维持，闭眼站立或闭眼行走会明显加重。它与单纯肌无力不同：肌无力的核心是发力不足，感觉性共济失调的核心是「有力却不知道肢体在哪里」。</span></p>
+<table>
+<thead><tr><th>受损组合</th><th>核心表现</th><th>为什么会这样</th><th>常见关联</th></tr></thead>
+<tbody>
+<tr><td>后索加锥体束，常伴后根或周围神经</td><td>深感觉下降、感觉性共济失调，加病变以下上运动神经元体征</td><td>位置反馈和下行运动控制同时中断</td><td>脊髓亚急性联合变性</td></tr>
+<tr><td>前角</td><td>相应节段下运动神经元性无力、萎缩，可有肌束颤动；感觉保留</td><td>只伤直接支配肌肉的运动神经元</td><td>急性前角灰质炎或运动神经元病</td></tr>
+<tr><td>前角加锥体束</td><td>肌无力、萎缩与肌束颤动，同时伴腱反射亢进和病理反射阳性</td><td>下运动神经元和上运动神经元通路同时受损</td><td>运动神经元病</td></tr>
+<tr><td>灰质前连合</td><td>双侧对称、同节段痛温觉下降，触觉与深感觉相对保留</td><td>痛温觉交叉纤维在中央被切断，后索未受累</td><td>脊髓空洞症；下颈和上胸受累时可呈「短背心」样分布</td></tr>
+<tr><td>一侧半切</td><td>同侧运动和深感觉受损，对侧痛温觉受损</td><td>三条长束在脊髓内的交叉位置不同</td><td>髓外肿物早期等</td></tr>
+<tr><td>完整横贯</td><td>病变以下双侧运动、各种感觉和括约肌功能均受损</td><td>两侧主要长束同时中断</td><td>脊髓炎、外伤、肿瘤或重度压迫</td></tr>
+</tbody>
+</table>
+<blockquote>易错：急性横贯性损害早期可以弛缓、反射消失，这是「脊髓休克」，不能因此定位为马尾或周围神经。还要看是否有清楚感觉平面、双侧多种感觉受损和括约肌障碍，并结合数周后的体征演变。</blockquote>
+<h3 id="n4">脊髓压迫症的病因、定义与根痛—半切—横贯演进 <span class="tag-must">必考</span></h3>
+<p><span class="kp">脊髓压迫症是椎管内或椎骨占位性病变压迫脊髓，并可同时影响神经根和血管的一组综合征。</span><span class="exp">「综合征」表示它不是单一病因：肿瘤、炎症性肉芽肿或蛛网膜病变、外伤骨折脱位、椎间盘等退行性病变、先天畸形，以及凝血异常相关硬膜外血肿都可能把有限的椎管空间占满。</span></p>
+<p><span class="kp">肿瘤的空间位置有典型倾向：</span><span class="exp">髓内肿瘤以胶质来源肿瘤常见；髓外硬膜下，也就是硬膜内但脊髓外，常见神经鞘瘤；硬膜外肿瘤以转移瘤常见。位置不同，决定了它最先碰到脊髓中央结构、神经根，还是椎骨和硬膜外空间。</span></p>
+<p><span class="exp">用一个慢性右侧胸段神经鞘瘤病例走完整条演进链。患者最初只有右侧胸腹部一条带状锐痛，咳嗽或牵拉时明显；数月后右腿越来越僵硬，走路拖地，同时左腿对热水不敏感；再后来双腿不能活动，胸部以下各种感觉都消失并发生尿潴留。</span></p>
+<ol>
+<li><span class="kp">根痛期：先碰到神经根。</span><span class="exp">局限于一个神经根分布的放射痛可以早于脊髓长束体征出现。因为痛的皮肤分布与节段有对应关系，它既提示「正在压迫」，又提供纵向定位线索。</span></li>
+<li><span class="kp">脊髓部分受压期：一侧长束先受压，形成半切格局。</span><span class="exp">病例中右腿上运动神经元性无力来自右锥体束，左腿痛温觉下降来自右侧已交叉的脊髓丘脑束；若检查深感觉，还可能发现右侧位置觉下降。这里的重点不是病变已经精确切掉半边，而是偏侧受压暂时造成了半切样组合。</span></li>
+<li><span class="kp">脊髓完全受压期：压迫扩展到双侧，形成横贯性损害。</span><span class="exp">双侧锥体束、后索和脊髓丘脑束都受累，所以病变以下出现双侧瘫痪、各种感觉缺失及括约肌障碍。到了这一阶段，脊髓功能受损更广，治疗后恢复空间通常也更小。</span></li>
+</ol>
+<p><span class="kp">慢性压迫常呈「根痛 → 半切样损害 → 横贯性损害」的经典顺序；急性压迫则可跳过这个缓慢过程。</span><span class="exp">慢性压迫由单侧扩展为双侧锥体束受压后，双腿初期可呈伸直样痉挛性瘫痪，也就是双腿僵硬并偏向伸直；压迫继续加重时可转为屈曲样痉挛性瘫痪，也就是双腿僵硬地保持屈曲姿势。这是慢性完全受压阶段内部继续恶化的运动时间轴。急性硬膜外血肿、严重外伤等则可在数小时到数天内直接造成横贯性损害，先进入脊髓休克的弛缓期，之后才转为痉挛性瘫痪。慢性「伸直样 → 屈曲样」与急性「弛缓 → 痉挛」是两条不同路径，不能混记。</span></p>
+<table>
+<thead><tr><th>演进方式</th><th>时间</th><th>常见起点</th><th>典型后续</th></tr></thead>
+<tbody>
+<tr><td>慢性压迫</td><td>逐渐进展</td><td>根痛或局灶节段症状</td><td>先出现半切样体征；双侧锥体束受压后可由伸直样痉挛性瘫痪发展为屈曲样痉挛性瘫痪，最后形成完全横贯</td></tr>
+<tr><td>急性压迫</td><td>数小时至数天</td><td>剧烈疼痛或突发神经功能缺失</td><td>快速进入横贯性损害；脊髓休克时先弛缓、反射低，之后才转为痉挛、反射高</td></tr>
+</tbody>
+</table>
+<blockquote>易错：「根痛—半切—横贯」是慢性压迫的经典模型，不是所有患者必须依次经过的固定三幕剧。髓内病变可先出现节段性分离性感觉障碍；急性压迫可一开始就是横贯性损害。</blockquote>
+<h3 id="n5">髓内、髓外硬膜下与硬膜外病变的鉴别 <span class="tag-must">必考</span></h3>
+<p><span class="exp">把脊髓想成一支装在硬套管里的铅笔。病变可以从铅笔芯内部向外长，也可以在铅笔与内套膜之间从外向内压，还可以位于套膜外并常牵连椎骨。方向不同，最先碰到的结构就不同。</span></p>
+<p><span class="kp">髓内病变位于脊髓实质内部，常从中央向外扩展。</span><span class="exp">它容易先伤中央灰质和灰质前连合，因此早期可在病变节段出现双侧痛温觉下降，而触觉、位置觉相对保留，这叫分离性感觉障碍。继续向外累及脊髓丘脑束时，感觉障碍常从病变节段向下扩展；最外侧的骶段纤维可最后受累，于是 S3-S5 鞍区感觉暂时保留，称为「马鞍回避」。神经根在脊髓外，故典型根痛通常不像髓外病变那样早而突出。</span></p>
+<p><span class="kp">髓外硬膜下病变，也称髓外硬膜内病变，位于脊髓外、硬膜内。</span><span class="exp">它从外面先碰到神经根和脊髓表面，所以早期常有固定节段的根痛、脊膜刺激症状和偏侧长束体征。根痛沿一条神经根的支配区呈带状或向肢体放射，能帮助判断受压节段；脊膜刺激症状则是脊膜受到牵拉或刺激后出现的颈背部疼痛、僵硬或脊柱活动受限，范围不一定严格沿某一条神经根分布。前者更像一条「放射线路」，后者更像包膜本身被牵动。一侧长束受压时可出现半切综合征。痛温觉障碍常从下肢远端开始，再随病变进展向上爬到受压节段。神经鞘瘤是这一空间的常见肿瘤。</span></p>
+<p><span class="kp">硬膜外病变位于硬膜外，常与椎骨或硬膜外组织有关。</span><span class="exp">转移瘤常见，也可见外伤、感染性病变或血肿。因为脊柱周围结构也可能受累，局部持续性脊柱痛、叩击痛或压痛较有提示意义；病程可以很快，尤其出血、感染或椎体破坏突然加重时，需要按急症处理。</span></p>
+<table>
+<thead><tr><th>鉴别维度</th><th>髓内</th><th>髓外硬膜下／硬膜内</th><th>硬膜外</th></tr></thead>
+<tbody>
+<tr><td>生长方向</td><td>脊髓中央向外</td><td>脊髓外表面向内压</td><td>硬膜外向内压，可伴椎骨病变</td></tr>
+<tr><td>早期疼痛</td><td>根痛较少或不典型，可有烧灼样感觉异常</td><td>根痛早、固定、定位价值高</td><td>局部脊柱痛加根痛较突出，可有叩击痛</td></tr>
+<tr><td>早期感觉模式</td><td>同节段分离性感觉障碍</td><td>长束型感觉障碍，可呈半切格局</td><td>压迫性长束损害，进展速度取决于病因</td></tr>
+<tr><td>感觉扩展方向</td><td>由病变节段向下，可有马鞍回避</td><td>由下肢远端向上升至病变节段</td><td>常类似髓外压迫，但需结合脊柱痛和影像</td></tr>
+<tr><td>运动特点</td><td>先有病变节段前角体征，锥体束体征相对较晚</td><td>偏侧锥体束受压较早，可出现半切综合征</td><td>可快速出现双侧束性体征或横贯性损害</td></tr>
+<tr><td>典型病因线索</td><td>胶质来源肿瘤、脊髓空洞样中央病变</td><td>神经鞘瘤等</td><td>转移瘤、感染、外伤、血肿</td></tr>
+</tbody>
+</table>
+<p><span class="kp">三个病例对照：</span><span class="exp">第一位患者双肩和上臂呈「短背心」样痛温觉下降，但振动觉保留、根痛不明显，先想中央髓内病变。第二位患者先有单侧胸段根痛，随后出现同侧腿僵硬、对侧痛温觉下降，先想髓外硬膜内病变。第三位患者有肿瘤病史，突发持续背痛和局部叩击痛，数日内发展为双下肢瘫痪及尿潴留，先按硬膜外压迫急症处理。三者的区别不在「有没有瘫痪」，而在最早症状、空间方向和演进速度。</span></p>
+<blockquote>易错：「马鞍回避」不是圆锥未受损的同义词，而是髓内病变向外扩展时，外侧骶段感觉纤维相对晚受累所形成的早期线索。病变晚期仍可累及鞍区。</blockquote>
+<h3 id="n6">脊髓压迫症的诊断步骤、鉴别与治疗原则 <span class="tag-key">重点</span></h3>
+<p><span class="kp">诊断按三个问题推进：是不是压迫；压在哪里；是什么性质。</span><span class="exp">顺序不能倒。先确认脊髓功能正在被压迫，才能决定紧急程度；完成纵向和横向定位，影像检查才知道该重点覆盖哪里；最后再用病程、病史和影像判断肿瘤、感染、外伤、退变、先天异常或出血。</span></p>
+<ol>
+<li><span class="kp">第一步：识别压迫性线索和紧急程度。</span><span class="exp">进行性根痛或脊柱痛，加上感觉平面、病变以下上运动神经元体征、双侧症状或新出现的膀胱直肠功能障碍，构成重要警报。数小时至数天迅速恶化、呼吸受累或尿潴留，更要立刻升级处理。</span></li>
+<li><span class="kp">第二步：先纵向、再横向、后内外定位。</span><span class="exp">上肢是否受累决定病变大致在颈髓以上还是以下；上下运动神经元组合区分膨大与长束；感觉平面和根痛给出节段；半切、横贯或选择性束组合说明横断面范围；最后用根痛、分离性感觉障碍、马鞍回避、脊柱痛等判断髓内、髓外硬膜内或硬膜外。</span></li>
+<li><span class="kp">第三步：用影像确认压迫与病因。</span><span class="exp">脊髓磁共振成像，也就是 MRI，能同时显示脊髓、硬膜内外空间和周围结构，必要时增强扫描帮助判断肿瘤、炎症等性质。若怀疑椎骨骨折、骨质破坏或钙化，计算机断层成像，也就是 CT，可补充显示骨性结构。影像范围不能只盯着感觉平面，因为痛温觉上界可能比真实病变低数个节段。</span></li>
+<li><span class="kp">第四步：按病因定性，并排除非压迫性脊髓病。</span><span class="exp">急性脊髓炎也可造成横贯性损害，但通常没有明确占位压迫；周围神经或马尾病变可造成弛缓性瘫痪，却缺少典型脊髓感觉平面和上运动神经元体征；脑部病变可有偏瘫，却难以解释躯干感觉平面。影像把「临床像压迫」转化为「看见压迫」，病史再决定病因。</span></li>
+</ol>
+<p><span class="kp">严重椎管梗阻可出现 Froin 综合征。</span><span class="exp">这是脑脊液流动被明显阻断后，梗阻以下脑脊液蛋白显著增高而细胞数相对正常，脑脊液可呈黄色并在流出后自行凝固的现象。它说明梗阻严重，但不能代替影像定位。高度怀疑压迫时应优先完成影像评估；是否做腰椎穿刺需谨慎判断，不能把腰穿当成发现压迫的首选办法。</span></p>
+<p><span class="kp">完整病例推理：</span><span class="exp">一名有肺部肿瘤病史的患者先出现持续胸背痛和局部叩击痛，48 小时内双腿由麻木变为不能站立，检查见胸部以下各种感觉下降、双下肢无力和尿潴留。第一步，感觉平面加双腿和膀胱同时受累，定位在脊髓而非单条周围神经。第二步，上肢正常而双腿受累，纵向定位在胸髓；双侧多种感觉和括约肌同时受损，横向上已接近横贯。第三步，肿瘤史、持续脊柱痛、局部叩击痛和急速恶化共同指向硬膜外转移性压迫。此时核心任务不是继续观察体征是否更典型，而是尽快完成相应脊柱 MRI、同步评估脊柱稳定性并启动减压路径。</span></p>
+<p><span class="kp">治疗原则是「越早解除压迫，越多保留功能」，同时处理病因和脊柱稳定性。</span><span class="exp">肿瘤可依据位置、性质和全身情况选择手术减压、放射或系统治疗；感染需控制感染并在必要时引流减压；血肿要纠正凝血问题并评估紧急清除；骨折脱位需制动、稳定和减压。完全横贯体征持续越久，神经功能不可逆的风险越高，所以诊断与治疗常需并行，而不是等所有检查齐全后再行动。</span></p>
+<blockquote>易错：感觉平面只给出临床估计，不能精确等同于影像病灶高度；根痛消失也不一定代表好转，严重压迫把神经根功能彻底破坏后，疼痛反而可能减轻。真正的改善要看运动、感觉、括约肌和影像是否共同好转。</blockquote>
+</div>
+<section class="recall"><h3>怎样推病变平面？</h3><div>① 同侧锥体束和后索受损</div><div>② 对侧痛温觉缺失上界常低于病灶</div><div>③ 合并节段性体征定位并用脊髓MRI验证。</div></section><nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-04-知识清单.html">← 上一章</a><a href="预览-06-知识清单.html">下一章 →</a><a href="#top">回顶部</a></nav></main>
+</div>
+<div aria-label="批注工具栏" class="no-print" id="epa-annotator-toolbar">
+<button aria-label="萤光笔" aria-pressed="false" class="epa-highlight-btn" id="epa-highlight-btn" title="萤光笔：单击高亮选中文本，再次单击恢复鼠标" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<g transform="rotate(-28 12 12)">
+<path d="M9 3h6l1.5 12h-9L9 3z" fill="#86efac" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M7.5 15h9l-2.1 4.2H9.6L7.5 15z" fill="#dcfce7" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M8.2 21h7.6" stroke="#22c55e" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M10.4 6h3.2" stroke="#166534" stroke-linecap="round" stroke-width="1.2"></path>
+</g>
+</svg>
+</button>
+<button aria-label="撤回" id="epa-undo-btn" title="撤回，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M9 7H4v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M4 12c2.4-3.1 5.2-4.6 8.3-4.3 3.9.3 6.7 3.1 7.7 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="恢复" id="epa-redo-btn" title="恢复，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M20 12c-2.4-3.1-5.2-4.6-8.3-4.3C7.8 8 5 10.8 4 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="保存" class="epa-save-btn" id="epa-save-btn" title="保存本页萤光笔标记到当前浏览器" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M5 4h12l2 2v14H5V4z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 4v6h8V4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M10 7h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+</svg>
+</button>
+</div>
+<script>
+(function () {
+  var content = document.getElementById('epa-note-content');
+  if (!content) return;
+
+  var maxHistory = 15;
+  var undoStack = [];
+  var redoStack = [];
+  var storageKey = 'epa-highlights-v1:' + location.pathname;
+  var highlightBtn = document.getElementById('epa-highlight-btn');
+  var undoBtn = document.getElementById('epa-undo-btn');
+  var redoBtn = document.getElementById('epa-redo-btn');
+  var saveBtn = document.getElementById('epa-save-btn');
+  var highlightMode = false;
+  var currentTitle = document.title || '';
+  var rawPath = location.pathname || '';
+  var decodedPath = rawPath;
+  try { decodedPath = decodeURIComponent(rawPath); } catch (err) {}
+  var fileName = decodedPath.split(/[\/]/).pop() || rawPath.split('/').pop() || currentTitle;
+  var stableKeys = [
+    storageKey,
+    'epa-highlights-v2:title:' + currentTitle,
+    'epa-highlights-v2:file:' + fileName,
+    'epa-annotations:' + rawPath + ':' + currentTitle
+  ];
+
+  function addStableKey(keys, key) {
+    if (!key) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === key) return;
+    }
+    keys.push(key);
+  }
+
+  function storageToken(value) {
+    return String(value || '')
+      .replace(/[-_\s]+/g, '')
+      .replace(/知识清单|章节测试|独立|ExamPass/gi, '')
+      .trim();
+  }
+
+  function keyLooksRelated(key) {
+    if (!key || (key.indexOf('epa-highlights') !== 0 && key.indexOf('epa-annotations') !== 0)) {
+      return false;
+    }
+    var decodedKey = key;
+    try { decodedKey = decodeURIComponent(key); } catch (err) {}
+    var haystack = storageToken(decodedKey);
+    var tokens = [
+      storageToken(currentTitle),
+      storageToken(fileName),
+      storageToken(fileName.replace(/-知识清单\.html$/i, ''))
+    ];
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].length >= 4 && haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function candidateStorageKeys() {
+    var keys = stableKeys.slice();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (keyLooksRelated(key)) addStableKey(keys, key);
+      }
+    } catch (err) {}
+    return keys;
+  }
+
+  function markupFromStored(raw) {
+    if (!raw) return '';
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.html === 'string') return parsed.html;
+      if (parsed && typeof parsed.content === 'string') return parsed.content;
+    } catch (err) {}
+    return String(raw);
+  }
+
+  function writeStoredMarkup(markup) {
+    for (var i = 0; i < stableKeys.length; i++) {
+      try {
+        if (stableKeys[i].indexOf('epa-annotations:') === 0) {
+          localStorage.setItem(stableKeys[i], JSON.stringify({
+            html: markup,
+            savedAt: new Date().toISOString()
+          }));
+        } else {
+          localStorage.setItem(stableKeys[i], markup);
+        }
+      } catch (err) {}
+    }
+  }
+
+  function snapshot() {
+    return content.innerHTML;
+  }
+
+  function restore(markup) {
+    content.innerHTML = markup;
+    updateButtons();
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    updateButtons();
+  }
+
+  function updateButtons() {
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    if (highlightBtn) {
+      highlightBtn.classList.toggle('is-active', highlightMode);
+      highlightBtn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+    }
+    content.classList.toggle('epa-highlight-mode', highlightMode);
+  }
+
+  function selectionInsideContent(range) {
+    var startNode = range.startContainer.nodeType === Node.TEXT_NODE
+      ? range.startContainer.parentNode
+      : range.startContainer;
+    var endNode = range.endContainer.nodeType === Node.TEXT_NODE
+      ? range.endContainer.parentNode
+      : range.endContainer;
+    return content.contains(startNode) && content.contains(endNode);
+  }
+
+  function insideExistingHighlight(node) {
+    var current = node.parentNode;
+    while (current && current !== content) {
+      if (current.nodeType === Node.ELEMENT_NODE && current.classList.contains('epa-highlight')) {
+        return true;
+      }
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  function selectedTextNodes(range) {
+    var nodes = [];
+    var walker = document.createTreeWalker(
+      content,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (insideExistingHighlight(node)) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function wrapTextSlice(node, startOffset, endOffset) {
+    if (endOffset <= startOffset) return false;
+    var selectedText = node.nodeValue.slice(startOffset, endOffset);
+    if (!selectedText.trim()) return false;
+
+    var selected = node;
+    if (endOffset < selected.nodeValue.length) {
+      selected.splitText(endOffset);
+    }
+    if (startOffset > 0) {
+      selected = selected.splitText(startOffset);
+    }
+
+    var mark = document.createElement('span');
+    mark.className = 'epa-highlight';
+    mark.setAttribute('data-epa-highlight', '1');
+    selected.parentNode.insertBefore(mark, selected);
+    mark.appendChild(selected);
+    return true;
+  }
+
+  function applyHighlightRange(range) {
+    var nodes = selectedTextNodes(range);
+    var slices = [];
+    var changed = false;
+
+    for (var j = 0; j < nodes.length; j++) {
+      var target = nodes[j];
+      slices.push({
+        node: target,
+        startOffset: target === range.startContainer ? range.startOffset : 0,
+        endOffset: target === range.endContainer ? range.endOffset : target.nodeValue.length
+      });
+    }
+
+    // Work backwards so splitting later text nodes cannot disturb earlier offsets.
+    for (var i = slices.length - 1; i >= 0; i--) {
+      var slice = slices[i];
+      changed = wrapTextSlice(slice.node, slice.startOffset, slice.endOffset) || changed;
+    }
+    return changed;
+  }
+
+  function highlightSelection(silent) {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return false;
+
+    var range = selection.getRangeAt(0);
+    if (range.collapsed || !selection.toString().trim()) return false;
+    if (!selectionInsideContent(range)) {
+      return false;
+    }
+
+    var before = snapshot();
+    if (!applyHighlightRange(range)) return false;
+    undoStack.push(before);
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    selection.removeAllRanges();
+    updateButtons();
+    return true;
+  }
+
+  function setHighlightMode(active) {
+    highlightMode = active;
+    updateButtons();
+  }
+
+  function toggleHighlightMode() {
+    if (highlightMode) {
+      setHighlightMode(false);
+      return;
+    }
+    highlightMode = true;
+    updateButtons();
+    highlightSelection(false);
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(snapshot());
+    if (redoStack.length > maxHistory) redoStack.shift();
+    restore(undoStack.pop());
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    restore(redoStack.pop());
+  }
+
+  function save() {
+    try {
+      writeStoredMarkup(snapshot());
+      undoStack = [];
+      redoStack = [];
+      updateButtons();
+    } catch (err) {}
+  }
+
+  function loadSaved() {
+    var keys = candidateStorageKeys();
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var markup = markupFromStored(localStorage.getItem(keys[i]));
+        if (markup && markup.indexOf('<') !== -1) {
+          restore(markup);
+          writeStoredMarkup(markup);
+          return true;
+        }
+      } catch (err) {}
+    }
+    return false;
+  }
+
+  loadSaved();
+
+  if (highlightBtn) highlightBtn.addEventListener('click', toggleHighlightMode);
+  if (undoBtn) undoBtn.addEventListener('click', undo);
+  if (redoBtn) redoBtn.addEventListener('click', redo);
+  if (saveBtn) saveBtn.addEventListener('click', save);
+  content.addEventListener('mouseup', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  content.addEventListener('touchend', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  updateButtons();
+})();
+</script>
+</body>
+</html>

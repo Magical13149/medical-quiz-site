@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>运动障碍性疾病与帕金森病 · 神经病学</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* Knowledge pages: left navigation, readable main column, and index page. */
+
+body {
+  max-width: 1480px;
+  padding-right: 82px;
+}
+
+.epa-knowledge-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.epa-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.epa-home-link,
+.epa-toc-nav a {
+  display: block;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.epa-home-link {
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.epa-home-link:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+.epa-sidebar-title {
+  margin: 4px 6px 8px;
+  font-weight: 700;
+}
+
+.epa-toc-nav a {
+  padding: 5px 7px;
+  color: var(--ink-light);
+  overflow-wrap: anywhere;
+}
+
+.epa-toc-nav a:hover {
+  background: var(--paper-dark);
+  text-decoration: none;
+}
+
+.epa-toc-nav .epa-toc-h3 {
+  padding-left: 20px;
+  font-size: 0.9em;
+}
+
+.epa-toc-nav .epa-toc-chapter-start {
+  color: #111;
+  font-weight: 800;
+}
+
+.epa-toc-nav .epa-toc-chapter-start:hover {
+  color: #000;
+}
+
+.epa-toc-empty {
+  display: block;
+  padding: 5px 7px;
+  color: var(--ink-light);
+  font-size: 0.9em;
+}
+
+.epa-knowledge-main {
+  min-width: 0;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  word-break: normal;
+}
+
+.epa-knowledge-main p {
+  line-height: 1.55;
+  margin: 0.52em 0;
+}
+
+.epa-knowledge-main li {
+  line-height: 1.55;
+  margin: 0.22em 0;
+}
+
+.epa-knowledge-main blockquote {
+  line-height: 1.55;
+  margin: 0.65em 0;
+}
+
+.epa-knowledge-main td,
+.epa-knowledge-main th {
+  line-height: 1.45;
+}
+
+.epa-knowledge-main .tag-must,
+.epa-knowledge-main .tag-key,
+.epa-knowledge-main .tag-freq,
+.epa-knowledge-main .tag-info {
+  white-space: nowrap;
+}
+
+.epa-knowledge-main .epa-stage-label {
+  color: var(--ink);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.28em;
+  white-space: nowrap;
+}
+
+.epa-knowledge-main h2,
+.epa-knowledge-main h3 {
+  scroll-margin-top: 20px;
+}
+
+.epa-index-main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.epa-index-lead {
+  color: var(--ink-light);
+  text-align: center;
+}
+
+.epa-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.epa-index-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--card-bg);
+}
+
+.epa-index-card h2 {
+  margin: 0 0 14px;
+  border: 0;
+  font-size: 1.05em;
+}
+
+.epa-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epa-index-link {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.epa-index-link.secondary {
+  background: #475569;
+}
+
+.epa-index-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 979px) {
+  body {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .epa-knowledge-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .epa-sidebar {
+    position: static;
+    max-height: none;
+    padding-right: 70px;
+  }
+
+  .epa-knowledge-main {
+    padding-right: 58px;
+  }
+
+  .epa-knowledge-main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .epa-knowledge-shell {
+    display: block;
+  }
+
+  .epa-sidebar {
+    display: none;
+  }
+
+  .epa-knowledge-main {
+    padding: 0;
+  }
+}
+
+.epa-knowledge-main p {line-height:1.7;margin:.7em 0;}
+
+.epa-knowledge-main figure {margin:1em 0;} .epa-knowledge-main figure img {display:block;max-width:100%;height:auto;margin:0 auto;} .epa-knowledge-main figcaption {font-size:.9em;color:var(--ink-light);margin-top:.4em;}
+
+
+#epa-note-content .epa-highlight {
+  background: rgba(187, 247, 208, 0.86);
+  border-bottom: 2px solid #86efac;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#epa-note-content.epa-highlight-mode {
+  cursor: text;
+}
+
+#epa-annotator-toolbar {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d6c8a8;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.96);
+  box-shadow: 0 8px 22px rgba(80, 65, 35, 0.14);
+  z-index: 30;
+}
+
+#epa-annotator-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+#epa-annotator-toolbar button:hover {
+  background: #f8fafc;
+}
+
+#epa-annotator-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn.is-active {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+#epa-annotator-toolbar .epa-save-btn {
+  color: #1d4ed8;
+}
+
+#epa-annotator-toolbar svg {
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  width: 22px;
+}
+
+@media screen and (min-width: 980px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    top: 160px;
+    right: max(4px, env(safe-area-inset-right));
+    width: 54px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    left: auto;
+    right: max(4px, env(safe-area-inset-right));
+    bottom: 10px;
+    transform: none;
+    width: 44px;
+    max-width: 44px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    height: 36px;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+}
+
+</style>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#eef6ff!important;color:#172f49!important;font:17px/1.78 "Microsoft Yahei",sans-serif!important;overflow-wrap:anywhere;margin:auto!important;padding:clamp(10px,2vw,28px)!important}
+h1,h2,h3,h4,.epa-sidebar-title{color:#104e91!important;line-height:1.45!important}h1{font-size:clamp(23px,3vw,32px)!important}#exampass-header,.header-divider{display:none!important}
+.home{max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.tile,.scene,.recall,.epa-knowledge-main,.q-card{background:white;border-radius:14px;border:1px solid #ccdeef;padding:18px;min-width:0}
+.tile h2{font-size:18px;margin:4px 0 10px}.tile small,.eyebrow{font-size:13px;color:#496581;letter-spacing:.08em}.pill,.journey a,.tile a,.home a,.mistake{display:inline-block;background:#e4f1ff;color:#104c87!important;border:1px solid #c4dcf3;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;text-decoration:none;font:500 14px/1.55 "Microsoft Yahei",sans-serif;cursor:pointer}
+a:hover,.mistake:hover{background:#cde6ff}.journey{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.tile a:first-of-type{background:#155a9e;color:white!important}.tile.gray a:first-of-type{background:#53697c}.gray{background:#f4f6f8}.scene{border-left:4px solid #236bb3;margin:15px 0 24px;padding:15px}.read{background:#e5f2ff;color:#123858;padding:12px;border-radius:8px;font:400 16px/1.78 SimHei,"Microsoft Yahei",sans-serif;margin-top:10px}
+#epa-note-content,#epa-note-content :is(p,li,td,th,span),.q-text,.option,.recall{font-size:17px!important;line-height:1.8!important}.exp,.kp{color:#213953!important;font-weight:400!important}.hot,#epa-note-content .hot,.scene b,.recall b{color:#b02027!important;font-weight:400!important}.recall{background:#f2f8ff;margin:20px 0}.recall h3{margin:0 0 6px}.written-result ul{padding:0;list-style:none}.written-result li{display:block;margin:6px 0}.epa-knowledge-shell,.epa-knowledge-main,#epa-note-content,main,article,form,textarea,pre,figure,img,svg{min-width:0;max-width:100%}img{height:auto}table{width:100%!important;min-width:0!important;table-layout:fixed;white-space:normal!important}td,th{white-space:normal!important;overflow-wrap:anywhere!important;padding:7px!important}.epa-sidebar{background:#f7fbff!important}.epa-knowledge-main{padding:clamp(13px,2vw,28px)!important}.chapter-nav{display:flex;flex-wrap:wrap;gap:8px}.wronglist{display:flex;flex-wrap:wrap}.mistake{color:#952121!important}.result{overflow-wrap:anywhere}.figure{float:right;width:260px;margin:0 0 10px 14px}.scene{display:flow-root}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.epa-knowledge-shell{display:block!important}.epa-sidebar{display:block!important;position:static!important;width:100%!important;max-height:145px!important;overflow:auto!important;margin-bottom:12px}.figure{float:none;margin:auto;width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tile,.scene,.q-card{padding:12px!important}#epa-note-content table{display:block;overflow:auto;table-layout:auto}#epa-note-content :is(td,th){min-width:7em!important}body{width:100%!important}nav{white-space:normal!important}.epa-knowledge-main{width:100%!important}.q-card,.q-text,textarea{min-width:0!important;width:100%!important}}
+</style><style>button.active,button.selected,button[aria-pressed=true],.journey a:hover{background:#096653!important;color:#fff!important}</style></head>
+<style id="review25">
+body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-family:KaiTi,STKaiti,"Kaiti SC",serif!important;font-size:20px!important;line-height:1.65!important;overflow-wrap:anywhere}
+body #epa-note-content :is(table,tbody,tr,td){background:#fffbe9!important}
+body #epa-note-content th{background:#fff4cd!important;color:#59441b!important}
+body #epa-note-content :is(.kp,strong){color:#ac2336!important;font-weight:normal!important}
+body #epa-note-content table{display:block;max-width:100%;overflow-x:auto}
+body #epa-note-content :is(td,th){min-width:6em}
+body .epa-knowledge-main,body #epa-note-content{min-width:0;max-width:100%}
+body #epa-note-content h3:target{outline:2px solid #3373b3;outline-offset:3px;scroll-margin-top:70px}
+#study25{background:white;border:1px solid #c5d9ed;border-radius:14px;padding:16px;margin:14px 0;color:#153c64}
+#study25 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#study25 :is(input,button,select){font:inherit;color:inherit;padding:9px 12px;border-radius:8px;background:#f3f8ff;border:1px solid #bdd2eb;max-width:100%}
+#study25 input{flex:1 1 230px;min-width:0;background:white}
+#study25 button,#study25 summary{cursor:pointer}
+#study25 summary{line-height:1.65;padding:10px 0}
+#study25 small{color:#466889}
+#study25 details{border-top:1px solid #dee9f5}
+#study25 p{font:20px/1.65 KaiTi,STKaiti,serif;background:#fffbe9;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+#study25 output{display:block;margin:8px 0;font-size:14px}
+@media(max-width:600px){body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-size:18px!important}}
+</style><body id="top">
+<header id="exampass-header">
+<div class="header-left"><span class="header-brand">神经病学</span></div>
+<div class="header-right"><span class="header-url"></span></div>
+</header>
+<hr class="header-divider"/>
+<div class="epa-knowledge-shell">
+<aside class="epa-sidebar no-print" id="epa-sidebar">
+<a class="epa-home-link" href="index.html">返回主页面</a>
+<div class="epa-sidebar-title">目录</div>
+<nav aria-label="本页目录" class="epa-toc-nav"><a class="epa-toc-h2" href="#n0">第10章 运动障碍性疾病与帕金森病</a><a class="epa-toc-h3" href="#n1">10.1 基底节组成及直接—间接环路对运动的调节重点</a><a class="epa-toc-h3" href="#n2">10.2 锥体外系病变的肌张力—运动量表型重点</a><a class="epa-toc-h3" href="#n3">10.3 帕金森病黑质—纹状体多巴胺缺失机制必考</a><a class="epa-toc-h3" href="#n4">10.4 帕金森病的运动与非运动临床表现必考</a><a class="epa-toc-h3" href="#n5">10.5 帕金森病的诊断与帕金森综合征、特发性震颤鉴别必考</a><a class="epa-toc-h3" href="#n6">10.6 帕金森病的个体化药物、手术与康复治疗必考</a></nav>
+</aside>
+<main class="epa-knowledge-main">
+<nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-09-知识清单.html">← 上一章</a><a href="预览-11-知识清单.html">下一章 →</a></nav><h1>运动障碍性疾病与帕金森病 · 神经病学</h1><section class="scene"><div class="eyebrow">教学病例　/　10</div>老人右手静止时颤抖，走路右臂摆动少，<b>连续对指幅度逐次减小</b>，被动活动有阻力。<div class="read">动作递减说明运动迟缓，伴静止性震颤和肌强直支持帕金森综合征。特发性震颤多在姿势或动作中明显。</div></section>
+<div id="epa-note-content"><h2 id="n0">第10章 运动障碍性疾病与帕金森病</h2>
+<h3 id="n1">10.1 基底节组成及直接—间接环路对运动的调节 <span class="tag-key">重点</span></h3>
+<p><span class="exp">先把正常基底节环路想成一辆准备起步的车：大脑皮质是驾驶者，丘脑是把「可以动了」的信号送回皮质的传令员；基底节一边踩油门，让需要的动作顺利启动，一边踩刹车，压住多余动作。只有油门与刹车配合，动作才既能开始，又不过量。</span></p>
+<p><span class="kp">基底节是参与随意运动、肌张力和姿势调节的一组深部灰质核团；本章抓住纹状体、苍白球、丘脑底核和黑质即可。</span><span class="exp">「灰质核团」是中枢神经系统内神经元胞体集中的区域；「纹状体」是大脑皮质运动信息进入基底节环路的重要入口。基底节不直接把命令送到肌肉，而是通过「大脑皮质→基底节→丘脑→大脑皮质」闭环，调节皮质发出运动命令的难易程度。</span></p>
+<p><span class="exp">先认清环路里的共同终点：内侧苍白球和黑质网状部是基底节的主要输出站，平时会持续抑制丘脑。这里的「抑制」可理解为踩住丘脑这位传令员，使其不轻易把促进运动的信号送回皮质。因此，要促进运动，不是单纯再加一条兴奋信号，而是先把这道持续的抑制松开。</span></p>
+<table>
+<thead>
+<tr><th>通路</th><th>按顺序走一遍</th><th>净效应</th><th>类比</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="kp">直接通路</span></td>
+<td><span class="exp">皮质激活纹状体→纹状体抑制内侧苍白球/黑质网状部→它们对丘脑的抑制减弱→丘脑更容易激活运动皮质</span></td>
+<td><span class="kp">促进所选动作</span></td>
+<td><span class="exp">松刹车，效果像踩油门</span></td>
+</tr>
+<tr>
+<td><span class="kp">间接通路</span></td>
+<td><span class="exp">皮质激活纹状体→纹状体抑制外侧苍白球→丘脑底核受到的抑制减弱→丘脑底核更强地激活内侧苍白球/黑质网状部→丘脑受到更强抑制</span></td>
+<td><span class="kp">抑制多余动作</span></td>
+<td><span class="exp">加强刹车</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="exp">「抑制减弱」为什么反而能让下一站更活跃？因为这是解除抑制，相当于把压着弹簧的手松开。直接通路抑制输出站，实际是松开输出站对丘脑的刹车；间接通路则绕经外侧苍白球和丘脑底核，最后让输出站把丘脑压得更紧。</span></p>
+<p><span class="kp">黑质—纹状体多巴胺是油门与刹车的协调器：它通过促进直接通路、抑制间接通路，总体上帮助动作启动。</span><span class="exp">多巴胺不足时，直接通路这条「松刹车」线路变弱，间接通路这条「加刹车」线路变强；两股变化都使丘脑受抑制增加，送回运动皮质的促进信号减少，因此患者动作启动困难、幅度变小、速度变慢，肌力可保留。</span></p>
+<blockquote>易错：直接通路并非「直接兴奋丘脑」。它先抑制基底节输出站，再解除输出站对丘脑的抑制；这是一次典型的「抑制一个抑制者，净效应为促进」。</blockquote>
+<h3 id="n2">10.2 锥体外系病变的肌张力—运动量表型 <span class="tag-key">重点</span></h3>
+<p><span class="exp">看一个患者时，可以先问两个互相独立的问题：第一，动作的量是多了还是少了；第二，被动活动关节时，肌肉的阻力是高了还是低了。把这两条轴交叉起来，复杂的不自主运动就有了一个可落地的入口。</span></p>
+<p><span class="kp">运动障碍性疾病又称锥体外系疾病，是一组以随意运动迟缓、不自主运动、肌张力异常以及姿势步态障碍为主要表现，多与基底节病变有关的神经系统疾病。</span><span class="exp">「随意运动」是患者有意识发起的动作；「不自主运动」是在患者不想动时仍出现、难以主动控制的异常动作；「肌张力」是安静状态下被动活动肢体时感到的阻力。这里的「锥体外系」强调的是调节动作的网络，并不等同于传递肌力命令的锥体束。</span></p>
+<table>
+<thead>
+<tr><th>表型</th><th>床旁看到什么</th><th>教材性定位抓手</th><th>代表</th></tr>
+</thead>
+<tbody>
+<tr><td><span class="kp">肌张力降低—运动过多</span></td><td><span class="exp">被动活动阻力偏低，同时出现不该有的额外动作</span></td><td><span class="exp">偏向新纹状体相关病变</span></td><td><span class="exp">亨廷顿病</span></td></tr>
+<tr><td><span class="kp">肌张力增高—运动减少</span></td><td><span class="exp">被动活动阻力增高，主动动作减少、变慢，可伴静止性震颤</span></td><td><span class="exp">偏向旧纹状体和黑质相关病变</span></td><td><span class="exp">帕金森病</span></td></tr>
+</tbody>
+</table>
+<p><span class="exp">怎么用这张表？例如患者走路小步、起步困难，检查又发现四肢被动活动阻力增高，应先归入「张力高、运动少」这一格，再继续追问是否符合帕金森病。反过来，若出现大量不自主动作且肌张力低，就不能只因为「动作异常」而套用帕金森病框架。</span></p>
+<p><span class="kp">定位表型只是第一步，不是最终病因诊断。</span><span class="exp">同一种「运动少」表型可以由不同原因造成；它告诉我们异常更像落在基底节调节网络，却不能独自回答究竟是特发性帕金森病、其他帕金森综合征，还是药物等继发原因。</span></p>
+<blockquote>易错：运动减少不等于肌力下降。帕金森病患者的核心问题是动作启动和连续执行受限；锥体束损害造成的瘫痪，才以力量下降及相应锥体束征为主要线索。</blockquote>
+<h3 id="n3">10.3 帕金森病黑质—纹状体多巴胺缺失机制 <span class="tag-must">必考</span></h3>
+<p><span class="exp">把上一节的车再开一次：正常时，多巴胺帮助油门更灵、刹车不过紧；当制造多巴胺的神经元逐渐丢失，油门和刹车会同时朝「不容易动」的方向偏。于是患者想动，却需要更大的启动努力。</span></p>
+<p><span class="kp">帕金森病的基本病理改变是黑质多巴胺能神经元及其他含色素神经元大量变性、丢失，残存神经元胞质内可见路易小体。</span><span class="exp">「多巴胺能神经元」指以多巴胺作为主要递质的神经元；「路易小体」是残存神经元胞质内出现的嗜酸性包涵体，是理解本病神经变性性质的重要病理线索。</span></p>
+<p><span class="kp">黑质多巴胺能神经元经黑质—纹状体通路把多巴胺送到纹状体；神经元丢失后，纹状体多巴胺显著降低。</span><span class="exp">这一步把病理改变接到临床症状上：多巴胺降低→促进直接通路的作用减弱，同时抑制间接通路的作用减弱→基底节输出站对丘脑的抑制增强→丘脑对运动皮质的促进减少→运动迟缓、动作减少和肌强直。</span></p>
+<p><span class="exp">还可以从递质平衡理解：纹状体内多巴胺减少后，乙酰胆碱系统显得相对亢进。这里的「相对亢进」不是说乙酰胆碱一定绝对增多，而是原先与它制衡的多巴胺下降，所以平衡向乙酰胆碱一侧偏移。这能解释为什么减弱胆碱作用可改善部分症状，也解释了为什么相关药物可能损害认知。</span></p>
+<p><span class="kp">早期可通过多巴胺更新率增加和受体超敏进行代偿，因此神经元已受损时也可能暂时没有明显症状。</span><span class="exp">「更新率增加」是剩余神经元更积极地合成和释放多巴胺；「受体超敏」是接收多巴胺信号的结构对较少的递质反应得更强。随着变性继续，代偿越过上限，临床表现才变得明显。</span></p>
+<p><span class="kp">多巴胺改变并不只限于运动环路。</span><span class="exp">中脑—边缘系统多巴胺减少可与智能减退、行为和情感异常相联系，因此帕金森病不能只盯着震颤；运动症状和非运动症状来自更广泛的神经网络受累。</span></p>
+<blockquote>易错：帕金森病不是「乙酰胆碱太多」这么简单，核心是黑质—纹状体多巴胺缺失造成的环路失衡；乙酰胆碱是相对占优势。</blockquote>
+<h3 id="n4">10.4 帕金森病的运动与非运动临床表现 <span class="tag-must">必考</span></h3>
+<p><span class="exp">一个典型观察场景是：患者最初一侧手在安静放置时抖动，扣纽扣和写字逐渐变慢，面部表情减少；以后走路起步困难、步子变小。这个场景里既有「多出来的震颤」，又有更关键的「动作变慢」。</span></p>
+<p><span class="kp">帕金森病是常见于中老年的神经变性疾病，运动表现常从一侧上肢开始，逐渐累及同侧下肢，再波及对侧。</span><span class="exp">「神经变性」表示神经元逐步退变，因而病程通常缓慢进展；「偏侧起病」和后续不对称，是把它与一些对称性继发状态区分开的重要线索。</span></p>
+<table>
+<thead>
+<tr><th>运动表现</th><th>是什么</th><th>床旁怎么认</th><th>为什么重要</th></tr>
+</thead>
+<tbody>
+<tr><td><span class="kp">运动迟缓</span></td><td><span class="exp">随意运动减少、速度变慢，连续动作的幅度也变小</span></td><td><span class="exp">面具脸、瞬目减少、小字征，起身和精细动作费时</span></td><td><span class="exp">它体现动作启动与执行受限，是诊断主轴</span></td></tr>
+<tr><td><span class="kp">静止性震颤</span></td><td><span class="exp">肢体安静时明显的节律性抖动</span></td><td><span class="exp">常从一侧上肢远端开始，可呈拇指与示指「搓丸样」；紧张时加重，随意运动时减轻，睡眠时消失。一侧肢体反复握拳、松拳时，对侧轻微震颤可更明显</span></td><td><span class="exp">特征性强，但不是每位患者都必须出现</span></td></tr>
+<tr><td><span class="kp">肌强直</span></td><td><span class="exp">检查者被动活动关节时，各方向都感到阻力增高</span></td><td><span class="exp">阻力均匀称「铅管样」；若在震颤叠加下呈断续感，称「齿轮样」</span></td><td><span class="exp">它与锥体束病变的痉挛性张力增高不是同一种模式</span></td></tr>
+<tr><td><span class="kp">姿势与步态障碍</span></td><td><span class="exp">维持姿势、起步、转向和停止的自动调节受损</span></td><td><span class="exp">身体屈曲、起步困难、连续小步并向前赶的慌张步态；行走中突然像脚粘地一样不能迈步，称「冻结」</span></td><td><span class="exp">提示跌倒风险，也会影响手术疗效判断和康复重点</span></td></tr>
+</tbody>
+</table>
+<p><span class="kp">非运动症状包括感觉、睡眠、自主神经和精神认知方面的异常。</span><span class="exp">感觉与睡眠方面可有嗅觉减退、睡眠障碍；「自主神经功能」是调节血压、出汗、胃肠道和性功能等不受意志直接控制的功能，可表现为便秘、出汗异常、溢脂性皮炎、性功能减退和体位性低血压；「体位性低血压」指由卧位或坐位转为站立时血压调节不足，可出现头晕。精神认知方面可有智能减退以及行为、情感异常。</span></p>
+<p><span class="exp">怎么用？问诊不能停在「抖不抖」：还要问动作速度、写字和穿衣、起步与转身、嗅觉、睡眠、排便、站起头晕以及情绪和认知。这样既能补足诊断信息，也能为个体化治疗确定真正影响生活的目标。</span></p>
+<blockquote>易错：静止性震颤可以很显眼，却不是帕金森病诊断的唯一核心。没有震颤不能直接排除；反过来，只有震颤而没有运动迟缓和肌强直，也不能直接诊断帕金森病。</blockquote>
+<h3 id="n5">10.5 帕金森病的诊断与帕金森综合征、特发性震颤鉴别 <span class="tag-must">必考</span></h3>
+<p><span class="exp">面对「手抖」患者，不要从疾病名称开始猜。先验证是否存在运动迟缓，再看有没有静止性震颤、肌强直或姿势平衡障碍；随后把年龄、起病侧别、进展速度和左旋多巴反应拼起来，最后主动寻找不支持特发性帕金森病的线索。</span></p>
+<p><span class="kp">本章的诊断抓手是：中老年起病、偏侧开始、缓慢进展；运动迟缓为必备表现，并至少伴静止性震颤、肌强直或姿势平衡障碍中的一项；左旋多巴治疗有效提供支持。</span><span class="exp">「左旋多巴反应」是指补充多巴胺前体后运动症状明显改善。它能支持诊断，但仍需与病程和查体合并判断，不能替代完整的鉴别诊断。</span></p>
+<p><span class="kp">诊断流程可按四步完成。</span></p>
+<ol>
+<li><span class="exp"><strong>先确认表型：</strong>有没有真正的运动迟缓？如果只有抖动，先不要贴上帕金森病标签。</span></li>
+<li><span class="exp"><strong>再补核心体征：</strong>寻找静止性震颤、肌强直、姿势与步态障碍，并记录左右是否不对称。</span></li>
+<li><span class="exp"><strong>把时间轴接上：</strong>中老年、偏侧起病和缓慢进展支持帕金森病；明确诱因或其他神经系统体征会把思路引向帕金森综合征。</span></li>
+<li><span class="exp"><strong>看治疗反应并复核：</strong>左旋多巴反应良好是支持线索；反应不良尤其合并其他异常体征时，应重新考虑病因。</span></li>
+</ol>
+<table>
+<thead>
+<tr><th>比较点</th><th>帕金森病</th><th>帕金森综合征</th><th>特发性震颤</th></tr>
+</thead>
+<tbody>
+<tr><td><span class="kp">概念</span></td><td><span class="exp">特发性的进行性神经变性疾病</span></td><td><span class="exp">由帕金森病以外的原因或疾病造成相似运动表型</span></td><td><span class="exp">以震颤为突出表现的另一类疾病</span></td></tr>
+<tr><td><span class="kp">运动迟缓与肌强直</span></td><td><span class="exp">运动迟缓是诊断主轴，常伴肌强直</span></td><td><span class="exp">也可出现运动减少和肌强直，单凭这两项不能区分</span></td><td><span class="exp">无肌强直和运动迟缓</span></td></tr>
+<tr><td><span class="kp">病因与伴随体征</span></td><td><span class="exp">通常无单一明确继发病因，常偏侧起病</span></td><td><span class="exp">可找到明确病因；可伴锥体束征，步态障碍更突出而震颤较少。「锥体束征」是皮质脊髓束受损的查体证据，如病理反射阳性</span></td><td><span class="exp">可较早起病，约有一部分患者有家族史</span></td></tr>
+<tr><td><span class="kp">左旋多巴反应</span></td><td><span class="exp">通常较敏感</span></td><td><span class="exp">由神经变性病引起者常反应不良；具体仍取决于病因</span></td><td><span class="exp">不是本病的诊断支点</span></td></tr>
+</tbody>
+</table>
+<p><span class="exp">完整范例：一位中老年患者先出现右手静止时搓丸样震颤，随后写字变小、扣纽扣变慢，查体有右侧肌强直，数年中缓慢进展，左旋多巴后动作改善。第一步确认运动迟缓，第二步找到静止性震颤和肌强直，第三步发现偏侧、缓慢进展，第四步有良好药物反应，整体更支持帕金森病。若相反，患者步态障碍很早就很突出、伴病理反射且药物反应差，就应把帕金森综合征放到前面；若长期只是震颤而没有运动迟缓和肌强直，则更应考虑特发性震颤。</span></p>
+<blockquote>易错：「帕金森综合征」不是帕金森病的同义词。前者是相似症状组成的综合征，可能有明确的其他病因；后者是一种具体的神经变性疾病。</blockquote>
+<h3 id="n6">10.6 帕金森病的个体化药物、手术与康复治疗 <span class="tag-must">必考</span></h3>
+<p><span class="exp">治疗不是追求某一种药把所有症状一次清零，而是在足够改善功能与尽量减少不良反应之间找平衡。比如，同样是手抖，一位患者最困扰的是吃饭和书写，另一位最危险的是冻结步态和跌倒，两人的治疗重点不会完全相同。</span></p>
+<p><span class="kp">帕金森病采取综合治疗：药物是首选和主要手段，手术是补充，同时贯穿康复、心理支持和护理。</span><span class="exp">现有治疗以改善症状和生活功能为主，不能据此理解为已经治愈或能完全阻止疾病进展。学习治疗时要把「治疗目标」放在药名之前：控制最影响生活的症状，延长较稳定的症状控制时间，并尽量减少不良反应和运动并发症。</span></p>
+<p><span class="kp">药物总原则是尽早干预、适量、个体化和必要时联合用药；具体执行强调小剂量开始、缓慢增加，不求短期全效。</span><span class="exp">为什么要「细水长流」？帕金森病需要长期管理，剂量加得过急虽然可能快速减轻症状，却会放大胃肠道、血压、精神症状和异常不自主运动等负担。个体化时至少要结合主导症状、年龄、认知状态、药物反应、不良反应及是否已出现症状波动。</span></p>
+<table>
+<thead>
+<tr><th>药物类别</th><th>核心作用逻辑</th><th>怎么用这条知识</th></tr>
+</thead>
+<tbody>
+<tr><td><span class="kp">复方左旋多巴</span></td><td><span class="exp">左旋多巴是多巴胺前体，能部分通过血脑屏障，进入中枢后转化为多巴胺；多巴胺本身不易通过血脑屏障，不能简单直接补充。它是改善运动症状最基本、最有效的药物</span></td><td><span class="exp">适合把运动功能改善作为主要目标时评估；长期使用要同时观察症状波动、异动症和精神症状</span></td></tr>
+<tr><td><span class="kp">多巴胺受体激动剂</span></td><td><span class="exp">直接激活接收多巴胺信号的受体，增强多巴胺样作用</span></td><td><span class="exp">可按个体情况单用或联合，也可参与处理症状波动</span></td></tr>
+<tr><td><span class="kp">单胺氧化酶B型抑制剂与儿茶酚-O-甲基转移酶抑制剂</span></td><td><span class="exp">前者简称MAO-B抑制剂，后者简称COMT抑制剂；两类药通过减少相关递质或左旋多巴的代谢，延长多巴胺样作用</span></td><td><span class="exp">理解为「让已有治疗作用维持得更稳」，常放在联合治疗框架中</span></td></tr>
+<tr><td><span class="kp">抗胆碱能药物</span></td><td><span class="exp">减弱纹状体乙酰胆碱作用，以校正多巴胺减少后的相对胆碱能优势；苯海索对震颤较有作用，也可改善肌强直和运动障碍</span></td><td><span class="exp">认知减退者尤其要警惕，因为减弱乙酰胆碱可能加重痴呆症状</span></td></tr>
+<tr><td><span class="kp">金刚烷胺</span></td><td><span class="exp">属于可选的抗帕金森药物类别之一</span></td><td><span class="exp">放入个体化或联合用药框架理解，不把它当成适合所有人的固定首选</span></td></tr>
+</tbody>
+</table>
+<p><span class="kp">长期治疗要主动识别运动并发症。</span><span class="exp">「剂末现象」是一次药效接近结束时症状重新加重；「开—关现象」是症状在突然缓解的「开期」与突然加重的「关期」之间波动，开期还可伴异动症；「异动症」是治疗过程中出现的异常不自主运动，可表现为剂峰、双相异动症或肌张力障碍。识别它们的意义是重新分析用药时程与联合方案，而不是把所有病情波动都当作疾病突然恶化。</span></p>
+<p><span class="exp">左旋多巴相关不良反应可按时间记忆：早期关注厌食、恶心、呕吐和体位性低血压；长期关注异动症、症状波动以及精神错乱、梦幻或幻视等精神症状。这里的要点不是背出自行处理方案，而是知道为什么复诊时必须同时报告疗效、服药时点和不良反应。</span></p>
+<p><span class="kp">手术选择包括苍白球或丘脑底核毁损/切除术，以及脑深部电刺激。</span><span class="exp">脑深部电刺激简称DBS，是用植入电极调节异常神经环路的手术方式，俗称「脑起搏器」。它对震颤和肌强直效果较好，但对姿势步态等躯干中轴症状疗效不明显。因此，手术是经过选择后的补充，并不是药物治疗的简单替代，更不是对所有症状都同样有效。</span></p>
+<p><span class="kp">康复、心理治疗和护理应贯穿长期管理。</span><span class="exp">康复围绕起步、转身、步幅、平衡、起坐和日常活动反复训练；心理支持关注情绪与长期疾病适应；护理则把跌倒预防、服药与症状记录、便秘和体位性头晕等问题纳入日常管理。它们之所以必要，是因为药物和手术都不能覆盖全部运动与非运动困难。</span></p>
+<p><span class="exp">个体化决策可以按五步串起来：先列出最影响功能的运动和非运动症状→评估年龄、认知和日常活动需求→从小剂量药物起步并缓慢调整→持续记录疗效、波动和不良反应→若症状结构和治疗反应合适，再评估手术，同时始终保留康复、心理和护理。这里呈现的是复习用治疗逻辑，不是针对个人的处方建议。</span></p>
+<blockquote>易错：把「左旋多巴最有效」误读成「剂量越大越好」，或把DBS误读成「根治手术」。前者忽略长期不良反应和运动并发症，后者忽略其症状选择性以及对姿势步态等中轴症状疗效有限。</blockquote>
+</div>
+<section class="recall"><h3>怎样从综合征到帕金森病？</h3><div>① 确认运动迟缓</div><div>② 寻找强直或静止性震颤</div><div>③ 核查阻断多巴胺的用药、早期跌倒等其他病因线索。</div></section><nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-09-知识清单.html">← 上一章</a><a href="预览-11-知识清单.html">下一章 →</a><a href="#top">回顶部</a></nav></main>
+</div>
+<div aria-label="批注工具栏" class="no-print" id="epa-annotator-toolbar">
+<button aria-label="萤光笔" aria-pressed="false" class="epa-highlight-btn" id="epa-highlight-btn" title="萤光笔：单击高亮选中文本，再次单击恢复鼠标" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<g transform="rotate(-28 12 12)">
+<path d="M9 3h6l1.5 12h-9L9 3z" fill="#86efac" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M7.5 15h9l-2.1 4.2H9.6L7.5 15z" fill="#dcfce7" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M8.2 21h7.6" stroke="#22c55e" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M10.4 6h3.2" stroke="#166534" stroke-linecap="round" stroke-width="1.2"></path>
+</g>
+</svg>
+</button>
+<button aria-label="撤回" id="epa-undo-btn" title="撤回，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M9 7H4v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M4 12c2.4-3.1 5.2-4.6 8.3-4.3 3.9.3 6.7 3.1 7.7 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="恢复" id="epa-redo-btn" title="恢复，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M20 12c-2.4-3.1-5.2-4.6-8.3-4.3C7.8 8 5 10.8 4 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="保存" class="epa-save-btn" id="epa-save-btn" title="保存本页萤光笔标记到当前浏览器" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M5 4h12l2 2v14H5V4z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 4v6h8V4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M10 7h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+</svg>
+</button>
+</div>
+<script>
+(function () {
+  var content = document.getElementById('epa-note-content');
+  if (!content) return;
+
+  var maxHistory = 15;
+  var undoStack = [];
+  var redoStack = [];
+  var storageKey = 'epa-highlights-v1:' + location.pathname;
+  var highlightBtn = document.getElementById('epa-highlight-btn');
+  var undoBtn = document.getElementById('epa-undo-btn');
+  var redoBtn = document.getElementById('epa-redo-btn');
+  var saveBtn = document.getElementById('epa-save-btn');
+  var highlightMode = false;
+  var currentTitle = document.title || '';
+  var rawPath = location.pathname || '';
+  var decodedPath = rawPath;
+  try { decodedPath = decodeURIComponent(rawPath); } catch (err) {}
+  var fileName = decodedPath.split(/[\/]/).pop() || rawPath.split('/').pop() || currentTitle;
+  var stableKeys = [
+    storageKey,
+    'epa-highlights-v2:title:' + currentTitle,
+    'epa-highlights-v2:file:' + fileName,
+    'epa-annotations:' + rawPath + ':' + currentTitle
+  ];
+
+  function addStableKey(keys, key) {
+    if (!key) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === key) return;
+    }
+    keys.push(key);
+  }
+
+  function storageToken(value) {
+    return String(value || '')
+      .replace(/[-_\s]+/g, '')
+      .replace(/知识清单|章节测试|独立|ExamPass/gi, '')
+      .trim();
+  }
+
+  function keyLooksRelated(key) {
+    if (!key || (key.indexOf('epa-highlights') !== 0 && key.indexOf('epa-annotations') !== 0)) {
+      return false;
+    }
+    var decodedKey = key;
+    try { decodedKey = decodeURIComponent(key); } catch (err) {}
+    var haystack = storageToken(decodedKey);
+    var tokens = [
+      storageToken(currentTitle),
+      storageToken(fileName),
+      storageToken(fileName.replace(/-知识清单\.html$/i, ''))
+    ];
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].length >= 4 && haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function candidateStorageKeys() {
+    var keys = stableKeys.slice();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (keyLooksRelated(key)) addStableKey(keys, key);
+      }
+    } catch (err) {}
+    return keys;
+  }
+
+  function markupFromStored(raw) {
+    if (!raw) return '';
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.html === 'string') return parsed.html;
+      if (parsed && typeof parsed.content === 'string') return parsed.content;
+    } catch (err) {}
+    return String(raw);
+  }
+
+  function writeStoredMarkup(markup) {
+    for (var i = 0; i < stableKeys.length; i++) {
+      try {
+        if (stableKeys[i].indexOf('epa-annotations:') === 0) {
+          localStorage.setItem(stableKeys[i], JSON.stringify({
+            html: markup,
+            savedAt: new Date().toISOString()
+          }));
+        } else {
+          localStorage.setItem(stableKeys[i], markup);
+        }
+      } catch (err) {}
+    }
+  }
+
+  function snapshot() {
+    return content.innerHTML;
+  }
+
+  function restore(markup) {
+    content.innerHTML = markup;
+    updateButtons();
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    updateButtons();
+  }
+
+  function updateButtons() {
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    if (highlightBtn) {
+      highlightBtn.classList.toggle('is-active', highlightMode);
+      highlightBtn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+    }
+    content.classList.toggle('epa-highlight-mode', highlightMode);
+  }
+
+  function selectionInsideContent(range) {
+    var startNode = range.startContainer.nodeType === Node.TEXT_NODE
+      ? range.startContainer.parentNode
+      : range.startContainer;
+    var endNode = range.endContainer.nodeType === Node.TEXT_NODE
+      ? range.endContainer.parentNode
+      : range.endContainer;
+    return content.contains(startNode) && content.contains(endNode);
+  }
+
+  function insideExistingHighlight(node) {
+    var current = node.parentNode;
+    while (current && current !== content) {
+      if (current.nodeType === Node.ELEMENT_NODE && current.classList.contains('epa-highlight')) {
+        return true;
+      }
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  function selectedTextNodes(range) {
+    var nodes = [];
+    var walker = document.createTreeWalker(
+      content,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (insideExistingHighlight(node)) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function wrapTextSlice(node, startOffset, endOffset) {
+    if (endOffset <= startOffset) return false;
+    var selectedText = node.nodeValue.slice(startOffset, endOffset);
+    if (!selectedText.trim()) return false;
+
+    var selected = node;
+    if (endOffset < selected.nodeValue.length) {
+      selected.splitText(endOffset);
+    }
+    if (startOffset > 0) {
+      selected = selected.splitText(startOffset);
+    }
+
+    var mark = document.createElement('span');
+    mark.className = 'epa-highlight';
+    mark.setAttribute('data-epa-highlight', '1');
+    selected.parentNode.insertBefore(mark, selected);
+    mark.appendChild(selected);
+    return true;
+  }
+
+  function applyHighlightRange(range) {
+    var nodes = selectedTextNodes(range);
+    var slices = [];
+    var changed = false;
+
+    for (var j = 0; j < nodes.length; j++) {
+      var target = nodes[j];
+      slices.push({
+        node: target,
+        startOffset: target === range.startContainer ? range.startOffset : 0,
+        endOffset: target === range.endContainer ? range.endOffset : target.nodeValue.length
+      });
+    }
+
+    // Work backwards so splitting later text nodes cannot disturb earlier offsets.
+    for (var i = slices.length - 1; i >= 0; i--) {
+      var slice = slices[i];
+      changed = wrapTextSlice(slice.node, slice.startOffset, slice.endOffset) || changed;
+    }
+    return changed;
+  }
+
+  function highlightSelection(silent) {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return false;
+
+    var range = selection.getRangeAt(0);
+    if (range.collapsed || !selection.toString().trim()) return false;
+    if (!selectionInsideContent(range)) {
+      return false;
+    }
+
+    var before = snapshot();
+    if (!applyHighlightRange(range)) return false;
+    undoStack.push(before);
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    selection.removeAllRanges();
+    updateButtons();
+    return true;
+  }
+
+  function setHighlightMode(active) {
+    highlightMode = active;
+    updateButtons();
+  }
+
+  function toggleHighlightMode() {
+    if (highlightMode) {
+      setHighlightMode(false);
+      return;
+    }
+    highlightMode = true;
+    updateButtons();
+    highlightSelection(false);
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(snapshot());
+    if (redoStack.length > maxHistory) redoStack.shift();
+    restore(undoStack.pop());
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    restore(redoStack.pop());
+  }
+
+  function save() {
+    try {
+      writeStoredMarkup(snapshot());
+      undoStack = [];
+      redoStack = [];
+      updateButtons();
+    } catch (err) {}
+  }
+
+  function loadSaved() {
+    var keys = candidateStorageKeys();
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var markup = markupFromStored(localStorage.getItem(keys[i]));
+        if (markup && markup.indexOf('<') !== -1) {
+          restore(markup);
+          writeStoredMarkup(markup);
+          return true;
+        }
+      } catch (err) {}
+    }
+    return false;
+  }
+
+  loadSaved();
+
+  if (highlightBtn) highlightBtn.addEventListener('click', toggleHighlightMode);
+  if (undoBtn) undoBtn.addEventListener('click', undo);
+  if (redoBtn) redoBtn.addEventListener('click', redo);
+  if (saveBtn) saveBtn.addEventListener('click', save);
+  content.addEventListener('mouseup', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  content.addEventListener('touchend', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  updateButtons();
+})();
+</script>
+</body>
+</html>

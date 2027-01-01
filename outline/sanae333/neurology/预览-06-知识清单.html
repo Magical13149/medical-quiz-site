@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>认知障碍性疾病与阿尔茨海默病 · 神经病学</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* Knowledge pages: left navigation, readable main column, and index page. */
+
+body {
+  max-width: 1480px;
+  padding-right: 82px;
+}
+
+.epa-knowledge-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.epa-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.epa-home-link,
+.epa-toc-nav a {
+  display: block;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.epa-home-link {
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.epa-home-link:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+.epa-sidebar-title {
+  margin: 4px 6px 8px;
+  font-weight: 700;
+}
+
+.epa-toc-nav a {
+  padding: 5px 7px;
+  color: var(--ink-light);
+  overflow-wrap: anywhere;
+}
+
+.epa-toc-nav a:hover {
+  background: var(--paper-dark);
+  text-decoration: none;
+}
+
+.epa-toc-nav .epa-toc-h3 {
+  padding-left: 20px;
+  font-size: 0.9em;
+}
+
+.epa-toc-nav .epa-toc-chapter-start {
+  color: #111;
+  font-weight: 800;
+}
+
+.epa-toc-nav .epa-toc-chapter-start:hover {
+  color: #000;
+}
+
+.epa-toc-empty {
+  display: block;
+  padding: 5px 7px;
+  color: var(--ink-light);
+  font-size: 0.9em;
+}
+
+.epa-knowledge-main {
+  min-width: 0;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  word-break: normal;
+}
+
+.epa-knowledge-main p {
+  line-height: 1.55;
+  margin: 0.52em 0;
+}
+
+.epa-knowledge-main li {
+  line-height: 1.55;
+  margin: 0.22em 0;
+}
+
+.epa-knowledge-main blockquote {
+  line-height: 1.55;
+  margin: 0.65em 0;
+}
+
+.epa-knowledge-main td,
+.epa-knowledge-main th {
+  line-height: 1.45;
+}
+
+.epa-knowledge-main .tag-must,
+.epa-knowledge-main .tag-key,
+.epa-knowledge-main .tag-freq,
+.epa-knowledge-main .tag-info {
+  white-space: nowrap;
+}
+
+.epa-knowledge-main .epa-stage-label {
+  color: var(--ink);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.28em;
+  white-space: nowrap;
+}
+
+.epa-knowledge-main h2,
+.epa-knowledge-main h3 {
+  scroll-margin-top: 20px;
+}
+
+.epa-index-main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.epa-index-lead {
+  color: var(--ink-light);
+  text-align: center;
+}
+
+.epa-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.epa-index-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--card-bg);
+}
+
+.epa-index-card h2 {
+  margin: 0 0 14px;
+  border: 0;
+  font-size: 1.05em;
+}
+
+.epa-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epa-index-link {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.epa-index-link.secondary {
+  background: #475569;
+}
+
+.epa-index-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 979px) {
+  body {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .epa-knowledge-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .epa-sidebar {
+    position: static;
+    max-height: none;
+    padding-right: 70px;
+  }
+
+  .epa-knowledge-main {
+    padding-right: 58px;
+  }
+
+  .epa-knowledge-main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .epa-knowledge-shell {
+    display: block;
+  }
+
+  .epa-sidebar {
+    display: none;
+  }
+
+  .epa-knowledge-main {
+    padding: 0;
+  }
+}
+
+.epa-knowledge-main p {line-height:1.7;margin:.7em 0;}
+
+.epa-knowledge-main figure {margin:1em 0;} .epa-knowledge-main figure img {display:block;max-width:100%;height:auto;margin:0 auto;} .epa-knowledge-main figcaption {font-size:.9em;color:var(--ink-light);margin-top:.4em;}
+
+
+#epa-note-content .epa-highlight {
+  background: rgba(187, 247, 208, 0.86);
+  border-bottom: 2px solid #86efac;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#epa-note-content.epa-highlight-mode {
+  cursor: text;
+}
+
+#epa-annotator-toolbar {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d6c8a8;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.96);
+  box-shadow: 0 8px 22px rgba(80, 65, 35, 0.14);
+  z-index: 30;
+}
+
+#epa-annotator-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+#epa-annotator-toolbar button:hover {
+  background: #f8fafc;
+}
+
+#epa-annotator-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn.is-active {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+#epa-annotator-toolbar .epa-save-btn {
+  color: #1d4ed8;
+}
+
+#epa-annotator-toolbar svg {
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  width: 22px;
+}
+
+@media screen and (min-width: 980px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    top: 160px;
+    right: max(4px, env(safe-area-inset-right));
+    width: 54px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    left: auto;
+    right: max(4px, env(safe-area-inset-right));
+    bottom: 10px;
+    transform: none;
+    width: 44px;
+    max-width: 44px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    height: 36px;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+}
+
+</style>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#eef6ff!important;color:#172f49!important;font:17px/1.78 "Microsoft Yahei",sans-serif!important;overflow-wrap:anywhere;margin:auto!important;padding:clamp(10px,2vw,28px)!important}
+h1,h2,h3,h4,.epa-sidebar-title{color:#104e91!important;line-height:1.45!important}h1{font-size:clamp(23px,3vw,32px)!important}#exampass-header,.header-divider{display:none!important}
+.home{max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.tile,.scene,.recall,.epa-knowledge-main,.q-card{background:white;border-radius:14px;border:1px solid #ccdeef;padding:18px;min-width:0}
+.tile h2{font-size:18px;margin:4px 0 10px}.tile small,.eyebrow{font-size:13px;color:#496581;letter-spacing:.08em}.pill,.journey a,.tile a,.home a,.mistake{display:inline-block;background:#e4f1ff;color:#104c87!important;border:1px solid #c4dcf3;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;text-decoration:none;font:500 14px/1.55 "Microsoft Yahei",sans-serif;cursor:pointer}
+a:hover,.mistake:hover{background:#cde6ff}.journey{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.tile a:first-of-type{background:#155a9e;color:white!important}.tile.gray a:first-of-type{background:#53697c}.gray{background:#f4f6f8}.scene{border-left:4px solid #236bb3;margin:15px 0 24px;padding:15px}.read{background:#e5f2ff;color:#123858;padding:12px;border-radius:8px;font:400 16px/1.78 SimHei,"Microsoft Yahei",sans-serif;margin-top:10px}
+#epa-note-content,#epa-note-content :is(p,li,td,th,span),.q-text,.option,.recall{font-size:17px!important;line-height:1.8!important}.exp,.kp{color:#213953!important;font-weight:400!important}.hot,#epa-note-content .hot,.scene b,.recall b{color:#b02027!important;font-weight:400!important}.recall{background:#f2f8ff;margin:20px 0}.recall h3{margin:0 0 6px}.written-result ul{padding:0;list-style:none}.written-result li{display:block;margin:6px 0}.epa-knowledge-shell,.epa-knowledge-main,#epa-note-content,main,article,form,textarea,pre,figure,img,svg{min-width:0;max-width:100%}img{height:auto}table{width:100%!important;min-width:0!important;table-layout:fixed;white-space:normal!important}td,th{white-space:normal!important;overflow-wrap:anywhere!important;padding:7px!important}.epa-sidebar{background:#f7fbff!important}.epa-knowledge-main{padding:clamp(13px,2vw,28px)!important}.chapter-nav{display:flex;flex-wrap:wrap;gap:8px}.wronglist{display:flex;flex-wrap:wrap}.mistake{color:#952121!important}.result{overflow-wrap:anywhere}.figure{float:right;width:260px;margin:0 0 10px 14px}.scene{display:flow-root}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.epa-knowledge-shell{display:block!important}.epa-sidebar{display:block!important;position:static!important;width:100%!important;max-height:145px!important;overflow:auto!important;margin-bottom:12px}.figure{float:none;margin:auto;width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tile,.scene,.q-card{padding:12px!important}#epa-note-content table{display:block;overflow:auto;table-layout:auto}#epa-note-content :is(td,th){min-width:7em!important}body{width:100%!important}nav{white-space:normal!important}.epa-knowledge-main{width:100%!important}.q-card,.q-text,textarea{min-width:0!important;width:100%!important}}
+</style><style>button.active,button.selected,button[aria-pressed=true],.journey a:hover{background:#096653!important;color:#fff!important}</style></head>
+<style id="review25">
+body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-family:KaiTi,STKaiti,"Kaiti SC",serif!important;font-size:20px!important;line-height:1.65!important;overflow-wrap:anywhere}
+body #epa-note-content :is(table,tbody,tr,td){background:#fffbe9!important}
+body #epa-note-content th{background:#fff4cd!important;color:#59441b!important}
+body #epa-note-content :is(.kp,strong){color:#ac2336!important;font-weight:normal!important}
+body #epa-note-content table{display:block;max-width:100%;overflow-x:auto}
+body #epa-note-content :is(td,th){min-width:6em}
+body .epa-knowledge-main,body #epa-note-content{min-width:0;max-width:100%}
+body #epa-note-content h3:target{outline:2px solid #3373b3;outline-offset:3px;scroll-margin-top:70px}
+#study25{background:white;border:1px solid #c5d9ed;border-radius:14px;padding:16px;margin:14px 0;color:#153c64}
+#study25 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#study25 :is(input,button,select){font:inherit;color:inherit;padding:9px 12px;border-radius:8px;background:#f3f8ff;border:1px solid #bdd2eb;max-width:100%}
+#study25 input{flex:1 1 230px;min-width:0;background:white}
+#study25 button,#study25 summary{cursor:pointer}
+#study25 summary{line-height:1.65;padding:10px 0}
+#study25 small{color:#466889}
+#study25 details{border-top:1px solid #dee9f5}
+#study25 p{font:20px/1.65 KaiTi,STKaiti,serif;background:#fffbe9;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+#study25 output{display:block;margin:8px 0;font-size:14px}
+@media(max-width:600px){body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-size:18px!important}}
+</style><body id="top">
+<header id="exampass-header">
+<div class="header-left"><span class="header-brand">神经病学</span></div>
+<div class="header-right"><span class="header-url"></span></div>
+</header>
+<hr class="header-divider"/>
+<div class="epa-knowledge-shell">
+<aside class="epa-sidebar no-print" id="epa-sidebar">
+<a class="epa-home-link" href="index.html">返回主页面</a>
+<div class="epa-sidebar-title">目录</div>
+<nav aria-label="本页目录" class="epa-toc-nav"><a class="epa-toc-h2" href="#n0">认知障碍性疾病与阿尔茨海默病：从功能边界到全程支持</a><a class="epa-toc-h3" href="#n1">1. 认知障碍、MCI、痴呆与神经系统变性病的边界必考</a><a class="epa-toc-h3" href="#n2">2. Aβ级联、tau蛋白与阿尔茨海默病的病理基础必考</a><a class="epa-toc-h3" href="#n3">3. 阿尔茨海默病从痴呆前期到重度期的临床演变必考</a><a class="epa-toc-h3" href="#n4">4. 阿尔茨海默病的评估、诊断及与血管性认知障碍鉴别必考</a><a class="epa-toc-h3" href="#n5">5. 阿尔茨海默病的药物、非药物与支持治疗原则必考</a></nav>
+</aside>
+<main class="epa-knowledge-main">
+<nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-05-知识清单.html">← 上一章</a><a href="预览-07-知识清单.html">下一章 →</a></nav><h1>认知障碍性疾病与阿尔茨海默病 · 神经病学</h1><section class="scene"><div class="eyebrow">教学病例　/　06</div>老人两年内重复提问，<b>逐渐不能独立缴费、管理药物</b>，意识清楚，注意力无明显昼夜波动。<div class="read">近记忆下降伴工具性日常能力丧失，提示痴呆综合征，考虑阿尔茨海默病。轻度认知障碍通常仍能维持独立性。</div></section>
+<div id="epa-note-content"><h2 id="n0">认知障碍性疾病与阿尔茨海默病：从功能边界到全程支持</h2>
+<p><span class="exp">这一章要解决的不是「记忆差就是哪种病」，而是把一条临床主线走通：</span><span class="kp">先确认认知是否真的下降、是否已经损害独立生活，再用病程和证据判断是否符合阿尔茨海默病，最后按阶段安排认知症状、行为症状和生活安全支持。</span></p>
+<h3 id="n1">1. 认知障碍、MCI、痴呆与神经系统变性病的边界 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>先看一个生活场景。</strong>一位老人最近记不牢购物清单，但会主动写在纸上，仍能独自买齐物品、找对零钱并安全回家；另一位老人不仅忘记清单，还反复买错东西、无法完成付款，回家路线也需要家属带领。两人都有「认知下降」，但后者已经因为认知问题失去独立完成日常事务的能力。</span></p>
+<p><span class="kp"><strong>认知</strong>是大脑接收、加工信息并据此获得或运用知识的过程，主要认知域包括记忆、语言、视空间、执行、计算、理解与判断。</span><span class="exp">「认知域」就是认知功能的不同方面：记忆回答「能不能学会并记住」，语言回答「能不能理解和表达」，视空间回答「能不能判断位置与方向」，执行功能回答「能不能计划、排序并完成任务」。某一项下降叫认知功能受损，但病名不能只靠一句「记性差」确定。</span></p>
+<p><span class="kp"><strong>轻度认知障碍</strong>（mild cognitive impairment，MCI）位于正常衰老和痴呆之间：有主观或他人发现的改变，并有客观认知下降，但基本日常生活能力没有明显受影响，尚未达到痴呆。</span><span class="exp">这里的关键不是「完全不健忘」，而是还能不能靠更慢一些、列清单或多核对一次，把事情独立、安全地做完。能独立做完，与完全不受影响不是一回事。</span></p>
+<p><span class="kp"><strong>痴呆</strong>是脑功能障碍导致的获得性、持续性智能障碍综合征；课程标准强调两项或以上认知域受损，并已影响日常生活或社会能力。</span><span class="exp">「获得性」表示这些能力过去存在，后来下降；「持续性」表示不是一时疲劳或短暂意识混乱。所谓「影响独立生活」，可具体表现为因认知问题不能独立管理药物、钱款或出行，到了重度甚至不能自行穿衣、进食。功能受损必须由认知下降造成，不能只因关节疼痛、视力差等身体限制就称为痴呆。</span></p>
+<table>
+<thead><tr><th>边界</th><th>具体表现</th><th>判断抓手</th></tr></thead>
+<tbody>
+<tr><td>正常衰老</td><td>偶尔想不起名字，稍后可回忆；生活安排仍可靠</td><td>没有明确、持续的客观下降</td></tr>
+<tr><td>MCI</td><td>学习新知识或近事记忆变差，测评可见下降；借助记录仍能基本独立生活</td><td>有下降，但未明显损害基本日常生活能力</td></tr>
+<tr><td>痴呆</td><td>多个认知域下降，并使做饭、用药、钱款管理、出行或基本生活需要协助</td><td>认知下降已经影响日常或社会能力</td></tr>
+</tbody>
+</table>
+<p><span class="kp"><strong>神经系统变性病</strong>是一组慢性、进行性损害中枢神经系统的疾病，常隐袭起病并缓慢加重。</span><span class="exp">阿尔茨海默病（Alzheimer's disease，AD）属于变性病性认知障碍，也是最常见的痴呆类型；脑血管病等造成的认知障碍则属于非变性病性认知障碍。于是，「痴呆」描述的是临床综合征和功能后果，「AD」描述的是可能导致该综合征的一种具体疾病，两者不能互换。</span></p>
+<blockquote>易错：轻度认知障碍患者大体保有独立生活能力，痴呆患者的独立生活能力已明显受损。阿尔茨海默病是痴呆的常见病因。</blockquote>
+<h3 id="n2">2. Aβ级联、tau蛋白与阿尔茨海默病的病理基础 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>先把神经元想成一座需要运输和通信的城市。</strong>细胞外堆积的有毒蛋白像道路周围不断增加的垃圾，细胞内维持运输轨道的结构又逐渐散架。外部通信受扰、内部运输失灵同时发生，神经元和突触就会逐步丧失功能。</span></p>
+<p><span class="kp"><strong>Aβ</strong>是β淀粉样蛋白。Aβ级联学说认为，Aβ生成与清除失衡是起始事件：Aβ增加 → 形成具有神经毒性的寡聚体 → 聚集并在细胞外形成以Aβ为核心的老年斑（神经突斑） → 损伤神经元和突触。</span><span class="exp">「寡聚体」是少数蛋白分子聚在一起的状态，「老年斑（神经突斑）」是Aβ沉积及周围细胞成分构成的病理结构。为什么强调「生成与清除失衡」？因为堆积既可能来自产生过多，也可能来自移除不足，最终结果都是脑内负担增加。</span></p>
+<p><span class="kp"><strong>tau蛋白</strong>正常时参与稳定神经元内的微管；微管可理解为细胞内运输所依赖的轨道。tau过度磷酸化后，微管稳定性下降，异常tau在细胞内聚集形成神经原纤维缠结，进而破坏神经元和突触功能。</span><span class="exp">这解释了为什么Aβ斑块和tau缠结不能混为同一种结构：前者以细胞外Aβ沉积为核心，后者是细胞内异常tau聚集。tau缠结较早见于内嗅皮质和海马区，随后可进展到大脑皮质。</span></p>
+<table>
+<thead><tr><th>病理线索</th><th>位置与形成</th><th>功能后果</th></tr></thead>
+<tbody>
+<tr><td>Aβ老年斑（神经突斑）</td><td>细胞外；Aβ寡聚并沉积</td><td>产生神经毒性，损害神经元与突触</td></tr>
+<tr><td>tau神经原纤维缠结</td><td>细胞内；tau过度磷酸化后聚集</td><td>微管不稳，细胞内运输及突触功能受损</td></tr>
+<tr><td>大体病理</td><td>脑体积和重量减轻，脑沟加深变宽、脑回萎缩，颞叶尤其海马萎缩</td><td>与记忆等认知功能持续下降相联系</td></tr>
+</tbody>
+</table>
+<p><span class="kp">AD的病理改变可早于临床症状多年；课程材料指出，在症状出现前15至20年，脑内就可能已有Aβ异常沉积和tau过度磷酸化。</span><span class="exp">这意味着「已有病理」不等于「已经出现痴呆」：神经系统在一段时间内还能代偿，只有当损害累积到临床阈值，测评下降和生活功能受损才逐渐显现。也因此，病理证据必须和症状、功能及病程一起解释。</span></p>
+<p><span class="kp">Aβ级联是核心和主流学说，但AD机制尚未完全明确。</span><span class="exp">免疫异常、氧化应激、线粒体功能衰竭、神经递质和神经血管功能障碍等也可能参与。正确的心智模型不是「一个蛋白解释全部」，而是以Aβ和tau为主线理解多环节神经退行性损害。</span></p>
+<blockquote>易错：Aβ老年斑（神经突斑）在细胞外，tau神经原纤维缠结在细胞内；病理出现可早于症状，不能仅凭存在病理改变就把患者直接归为痴呆阶段。</blockquote>
+<h3 id="n3">3. 阿尔茨海默病从痴呆前期到重度期的临床演变 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>把病程看成一条逐渐失去代偿能力的连续线。</strong>最早可能只有本人觉得「最近记得不如以前」，随后量表能测出下降，再后来复杂生活任务开始失败，最终基本生活也需要全面协助。分期不是五个突然切换的盒子，而是为了标记当前功能负担和支持重点。</span></p>
+<p><span class="kp"><strong>痴呆前阶段</strong>包括pre-MCI和AD源性MCI。</span><span class="exp">pre-MCI时没有明确临床认知障碍，或者仅有极轻微记忆主诉，客观神经心理检查正常；进入AD源性MCI后，学习和保存新知识的能力下降，记忆或其他认知域在客观检查中已有减退，但基本日常生活仍保持，尚未达到痴呆。</span></p>
+<p><span class="kp"><strong>轻度痴呆</strong>以情景记忆障碍为突出表现，常先见近事记忆减退，随后可累及远期记忆；还可能出现视空间障碍和人格、情绪改变。</span><span class="exp">「情景记忆」是对亲身经历的事件及其时间、地点背景的记忆。例如反复忘记刚吃过什么或刚放下的物品，外出后找不到回家的路。此时与MCI的关键差别，是这些下降已经使日常独立性下降。</span></p>
+<p><span class="kp"><strong>中度痴呆</strong>由单个突出症状扩展为多认知域和行为功能的广泛损害。</span><span class="exp">记忆继续加重，工作、学习和社会接触能力下降，逻辑分析、计算和视空间功能明显受损，可出现失语、失用、失认。失语是语言理解或表达受损；失用是在力量和理解基本允许时仍不能完成学会的动作；失认是感觉通路基本允许时仍不能识别熟悉对象。患者可能在自己家中找不到房间，并伴易激惹、淡漠或其他明显行为、人格改变。</span></p>
+<p><span class="kp"><strong>重度痴呆</strong>表现为认知、语言和基本生活能力严重丧失，可不能穿衣、进食，逐渐卧床并失去与外界接触的能力。</span><span class="exp">随着活动和吞咽、排泄等能力下降，肺部或尿路感染、压疮、营养不良和全身衰竭等并发症成为重要风险。此时照护目标从「帮助完成复杂任务」转向「维持基本生命需要、舒适与安全」。</span></p>
+<table>
+<thead><tr><th>阶段</th><th>认知与行为</th><th>生活功能的具体锚点</th></tr></thead>
+<tbody>
+<tr><td>pre-MCI</td><td>无表现或仅极轻微主诉；客观检查正常</td><td>独立生活不受影响</td></tr>
+<tr><td>AD源性MCI</td><td>记忆等认知域客观下降</td><td>仍可基本独立，尚未达到痴呆</td></tr>
+<tr><td>轻度痴呆</td><td>近事记忆突出，可有视空间、情绪和人格改变</td><td>外出、钱款或复杂事务开始需要帮助</td></tr>
+<tr><td>中度痴呆</td><td>多认知域受损，失语、失用、失认及行为症状增多</td><td>在熟悉环境也可能迷路，日常监督明显增加</td></tr>
+<tr><td>重度痴呆</td><td>语言、认知和运动功能严重衰退</td><td>穿衣、进食等基本生活也需全面协助</td></tr>
+</tbody>
+</table>
+<blockquote>易错：pre-MCI可只有主诉而客观检查正常；MCI已有客观下降但基本生活能力保持；轻度痴呆虽然叫「轻度」，却已经出现生活功能受损。</blockquote>
+<h3 id="n4">4. 阿尔茨海默病的评估、诊断及与血管性认知障碍鉴别 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>走一遍评估范例。</strong>面对一位近两年反复忘记近期事件、逐渐不能独自管理钱款的患者，不应先凭「老人健忘」贴标签，而要依次回答：真的下降了吗？下降影响生活了吗？病程像AD吗？有没有更能解释症状的其他原因？检查证据是否相互支持？</span></p>
+<ol>
+<li><span class="kp"><strong>证实认知下降。</strong></span><span class="exp">询问本人和知情者，寻找与既往水平相比的变化；神经心理评估覆盖记忆、语言、定向、运用、注意、知觉和执行功能。MMSE、MoCA、ADAS-Cog用于总体认知评定，CDR、GDS用于分级，NPI等用于精神行为评估。量表是测量工具，不是脱离临床信息即可定病的答案。</span></li>
+<li><span class="kp"><strong>判断生活功能与阶段。</strong></span><span class="exp">有客观下降但基本日常生活能力基本正常，考虑MCI层级；两项或以上认知域受损并影响日常或社会能力，同时排除意识障碍、谵妄等解释，才进入痴呆层级。</span></li>
+<li><span class="kp"><strong>核对AD病程模式。</strong></span><span class="exp">很可能的AD痴呆通常隐袭起病，在数月至数年中逐渐出现并持续下降。可表现为遗忘综合征，即学习和近记忆下降并伴其他认知域损害；也可由语言、视空间或执行功能之一突出，再伴其他认知域损害。</span></li>
+<li><span class="kp"><strong>寻找排除线索。</strong></span><span class="exp">病史、体格检查、实验室和影像学要排查脑血管病、其他神经系统或全身疾病、药物因素等；明显卒中相关过程、多发或广泛梗死、严重白质病变，以及路易体痴呆或额颞叶痴呆的突出特征，都使「很可能AD」的把握下降。</span></li>
+<li><span class="kp"><strong>用辅助证据支持，而不是代替临床判断。</strong></span><span class="exp">结构影像可见脑萎缩、脑室扩大以及双侧颞叶、海马萎缩；功能或分子影像可显示特定脑区代谢、血流下降以及Aβ或tau沉积。脑脊液可见Aβ42或Aβ42/Aβ40降低、总tau和磷酸化tau升高。有明确家族史时，APP、PS1、PS2等基因信息可提供支持。</span></li>
+</ol>
+<p><span class="kp">「很可能AD」强调典型病程、明确进行性认知下降及排除其他主要解释；「可能AD」用于过程不典型、证据不足，或同时存在脑血管病等可共同解释认知障碍的情况。</span><span class="exp">为什么要保留这种分层？因为临床常见混合因素。把不确定性写进诊断强度，比强行把所有病例塞进同一个确定标签更符合证据。</span></p>
+<table>
+<thead><tr><th>鉴别维度</th><th>典型AD</th><th>血管性认知障碍，以血管性痴呆为代表</th></tr></thead>
+<tbody>
+<tr><td>起病与病程</td><td>隐袭起病，数月至数年缓慢、持续进展</td><td>常有卒中史，阶梯式进展或波动病程</td></tr>
+<tr><td>突出认知域</td><td>常以学习和近事记忆下降突出</td><td>执行功能受损常较显著</td></tr>
+<tr><td>神经系统体征</td><td>早期以认知和行为表现为主</td><td>常伴局灶性神经系统受损症状和体征</td></tr>
+<tr><td>影像线索</td><td>双侧颞叶、海马萎缩可提供支持</td><td>可见脑梗死灶、出血灶或明显白质病变</td></tr>
+<tr><td>诊断逻辑</td><td>典型退行性病程加支持证据，并排除其他主要解释</td><td>认知下降与脑血管事件、局灶损害及影像改变相互吻合</td></tr>
+</tbody>
+</table>
+<blockquote>易错：量表分数低不等于已经诊断AD；海马萎缩或生物标志物异常也不能脱离病史、生活功能和其他检查单独下结论。AD与血管性认知障碍还可能共同存在，此时更适合保留「可能」或混合因素的判断。</blockquote>
+<h3 id="n5">5. 阿尔茨海默病的药物、非药物与支持治疗原则 <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>治疗目标要和病程事实对齐。</strong>如果把目标误写成「把已经丢失的神经元完全恢复」，就会高估现有治疗；更实际的框架是减轻症状、尽可能延缓功能下降、降低意外与并发症风险，并支持照护者和患者维持生活质量。</span></p>
+<p><span class="kp">课程材料强调：目前尚无有效逆转AD疾病进程的药物，治疗以综合治疗和护理为基础。</span><span class="exp">因此，药物、训练、环境安全和重度期支持不是互相替代的单项选择，而是随症状和功能阶段组合使用的不同层面。本节用于理解课程中的治疗原则，不提供个体化用药方案。</span></p>
+<table>
+<thead><tr><th>目标</th><th>课程中的措施</th><th>为什么这样用</th></tr></thead>
+<tbody>
+<tr><td>改善认知症状</td><td>胆碱酯酶抑制剂：多奈哌齐、卡巴拉汀、加兰他敏</td><td>抑制乙酰胆碱酯酶后提高脑内乙酰胆碱水平，加强突触传递，属于对症治疗</td></tr>
+<tr><td>中重度认知症状</td><td>美金刚</td><td>拮抗NMDA受体、调节谷氨酸活性，课程材料用于中重度AD</td></tr>
+<tr><td>维持活动与参与</td><td>职业训练、音乐治疗等非药物治疗</td><td>用有结构的活动支持残存能力、参与和生活质量</td></tr>
+<tr><td>减少日常风险</td><td>生活护理、合适器械和环境安排</td><td>预防摔伤、外出不归等意外，维持安全与尊严</td></tr>
+<tr><td>处理重度期并发症</td><td>营养、感染、压疮等支持与对症处理</td><td>生活能力严重下降后，并发症会直接影响生存与舒适</td></tr>
+</tbody>
+</table>
+<p><span class="kp">幻觉、妄想、抑郁、焦虑、激越和睡眠紊乱等精神行为症状，需要先识别具体症状，再按课程原则考虑相应药物。</span><span class="exp">材料列有选择性5-羟色胺再摄取抑制剂等抗抑郁药，以及利培酮、奥氮平、喹硫平等不典型抗精神病药。共同用药原则是低剂量起始、缓慢增量、延长增量间隔、尽量使用最小有效剂量、个体化并注意药物相互作用；这些药物不是所有患者的固定组合。</span></p>
+<p><span class="kp">照护也随阶段升级：早期用提示、规律活动和安全安排帮助保持独立；中期增加对出行、用药和生活事务的监督；重度期重点转向进食、皮肤、排泄、感染和长期卧床相关风险。</span><span class="exp">这条阶段化路径与前面的诊断逻辑相呼应：治疗的参照不是一个孤立分数，而是患者当下最突出的问题、剩余能力以及生活功能受损的位置。</span></p>
+<blockquote>易错：胆碱酯酶抑制剂和美金刚属于改善症状的药物，不能表述为已经能够逆转AD病理进程；精神行为症状用药也不等于常规、固定或大剂量使用。</blockquote>
+</div>
+<section class="recall"><h3>如何从综合征走向病因？</h3><div>① 向家属核实较基线下降</div><div>② 量表与生活功能并评</div><div>③ 排查药物、代谢等可逆因素并结合影像。</div></section><nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-05-知识清单.html">← 上一章</a><a href="预览-07-知识清单.html">下一章 →</a><a href="#top">回顶部</a></nav></main>
+</div>
+<div aria-label="批注工具栏" class="no-print" id="epa-annotator-toolbar">
+<button aria-label="萤光笔" aria-pressed="false" class="epa-highlight-btn" id="epa-highlight-btn" title="萤光笔：单击高亮选中文本，再次单击恢复鼠标" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<g transform="rotate(-28 12 12)">
+<path d="M9 3h6l1.5 12h-9L9 3z" fill="#86efac" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M7.5 15h9l-2.1 4.2H9.6L7.5 15z" fill="#dcfce7" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M8.2 21h7.6" stroke="#22c55e" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M10.4 6h3.2" stroke="#166534" stroke-linecap="round" stroke-width="1.2"></path>
+</g>
+</svg>
+</button>
+<button aria-label="撤回" id="epa-undo-btn" title="撤回，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M9 7H4v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M4 12c2.4-3.1 5.2-4.6 8.3-4.3 3.9.3 6.7 3.1 7.7 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="恢复" id="epa-redo-btn" title="恢复，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M20 12c-2.4-3.1-5.2-4.6-8.3-4.3C7.8 8 5 10.8 4 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="保存" class="epa-save-btn" id="epa-save-btn" title="保存本页萤光笔标记到当前浏览器" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M5 4h12l2 2v14H5V4z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 4v6h8V4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M10 7h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+</svg>
+</button>
+</div>
+<script>
+(function () {
+  var content = document.getElementById('epa-note-content');
+  if (!content) return;
+
+  var maxHistory = 15;
+  var undoStack = [];
+  var redoStack = [];
+  var storageKey = 'epa-highlights-v1:' + location.pathname;
+  var highlightBtn = document.getElementById('epa-highlight-btn');
+  var undoBtn = document.getElementById('epa-undo-btn');
+  var redoBtn = document.getElementById('epa-redo-btn');
+  var saveBtn = document.getElementById('epa-save-btn');
+  var highlightMode = false;
+  var currentTitle = document.title || '';
+  var rawPath = location.pathname || '';
+  var decodedPath = rawPath;
+  try { decodedPath = decodeURIComponent(rawPath); } catch (err) {}
+  var fileName = decodedPath.split(/[\/]/).pop() || rawPath.split('/').pop() || currentTitle;
+  var stableKeys = [
+    storageKey,
+    'epa-highlights-v2:title:' + currentTitle,
+    'epa-highlights-v2:file:' + fileName,
+    'epa-annotations:' + rawPath + ':' + currentTitle
+  ];
+
+  function addStableKey(keys, key) {
+    if (!key) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === key) return;
+    }
+    keys.push(key);
+  }
+
+  function storageToken(value) {
+    return String(value || '')
+      .replace(/[-_\s]+/g, '')
+      .replace(/知识清单|章节测试|独立|ExamPass/gi, '')
+      .trim();
+  }
+
+  function keyLooksRelated(key) {
+    if (!key || (key.indexOf('epa-highlights') !== 0 && key.indexOf('epa-annotations') !== 0)) {
+      return false;
+    }
+    var decodedKey = key;
+    try { decodedKey = decodeURIComponent(key); } catch (err) {}
+    var haystack = storageToken(decodedKey);
+    var tokens = [
+      storageToken(currentTitle),
+      storageToken(fileName),
+      storageToken(fileName.replace(/-知识清单\.html$/i, ''))
+    ];
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].length >= 4 && haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function candidateStorageKeys() {
+    var keys = stableKeys.slice();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (keyLooksRelated(key)) addStableKey(keys, key);
+      }
+    } catch (err) {}
+    return keys;
+  }
+
+  function markupFromStored(raw) {
+    if (!raw) return '';
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.html === 'string') return parsed.html;
+      if (parsed && typeof parsed.content === 'string') return parsed.content;
+    } catch (err) {}
+    return String(raw);
+  }
+
+  function writeStoredMarkup(markup) {
+    for (var i = 0; i < stableKeys.length; i++) {
+      try {
+        if (stableKeys[i].indexOf('epa-annotations:') === 0) {
+          localStorage.setItem(stableKeys[i], JSON.stringify({
+            html: markup,
+            savedAt: new Date().toISOString()
+          }));
+        } else {
+          localStorage.setItem(stableKeys[i], markup);
+        }
+      } catch (err) {}
+    }
+  }
+
+  function snapshot() {
+    return content.innerHTML;
+  }
+
+  function restore(markup) {
+    content.innerHTML = markup;
+    updateButtons();
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    updateButtons();
+  }
+
+  function updateButtons() {
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    if (highlightBtn) {
+      highlightBtn.classList.toggle('is-active', highlightMode);
+      highlightBtn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+    }
+    content.classList.toggle('epa-highlight-mode', highlightMode);
+  }
+
+  function selectionInsideContent(range) {
+    var startNode = range.startContainer.nodeType === Node.TEXT_NODE
+      ? range.startContainer.parentNode
+      : range.startContainer;
+    var endNode = range.endContainer.nodeType === Node.TEXT_NODE
+      ? range.endContainer.parentNode
+      : range.endContainer;
+    return content.contains(startNode) && content.contains(endNode);
+  }
+
+  function insideExistingHighlight(node) {
+    var current = node.parentNode;
+    while (current && current !== content) {
+      if (current.nodeType === Node.ELEMENT_NODE && current.classList.contains('epa-highlight')) {
+        return true;
+      }
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  function selectedTextNodes(range) {
+    var nodes = [];
+    var walker = document.createTreeWalker(
+      content,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (insideExistingHighlight(node)) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function wrapTextSlice(node, startOffset, endOffset) {
+    if (endOffset <= startOffset) return false;
+    var selectedText = node.nodeValue.slice(startOffset, endOffset);
+    if (!selectedText.trim()) return false;
+
+    var selected = node;
+    if (endOffset < selected.nodeValue.length) {
+      selected.splitText(endOffset);
+    }
+    if (startOffset > 0) {
+      selected = selected.splitText(startOffset);
+    }
+
+    var mark = document.createElement('span');
+    mark.className = 'epa-highlight';
+    mark.setAttribute('data-epa-highlight', '1');
+    selected.parentNode.insertBefore(mark, selected);
+    mark.appendChild(selected);
+    return true;
+  }
+
+  function applyHighlightRange(range) {
+    var nodes = selectedTextNodes(range);
+    var slices = [];
+    var changed = false;
+
+    for (var j = 0; j < nodes.length; j++) {
+      var target = nodes[j];
+      slices.push({
+        node: target,
+        startOffset: target === range.startContainer ? range.startOffset : 0,
+        endOffset: target === range.endContainer ? range.endOffset : target.nodeValue.length
+      });
+    }
+
+    // Work backwards so splitting later text nodes cannot disturb earlier offsets.
+    for (var i = slices.length - 1; i >= 0; i--) {
+      var slice = slices[i];
+      changed = wrapTextSlice(slice.node, slice.startOffset, slice.endOffset) || changed;
+    }
+    return changed;
+  }
+
+  function highlightSelection(silent) {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return false;
+
+    var range = selection.getRangeAt(0);
+    if (range.collapsed || !selection.toString().trim()) return false;
+    if (!selectionInsideContent(range)) {
+      return false;
+    }
+
+    var before = snapshot();
+    if (!applyHighlightRange(range)) return false;
+    undoStack.push(before);
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    selection.removeAllRanges();
+    updateButtons();
+    return true;
+  }
+
+  function setHighlightMode(active) {
+    highlightMode = active;
+    updateButtons();
+  }
+
+  function toggleHighlightMode() {
+    if (highlightMode) {
+      setHighlightMode(false);
+      return;
+    }
+    highlightMode = true;
+    updateButtons();
+    highlightSelection(false);
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(snapshot());
+    if (redoStack.length > maxHistory) redoStack.shift();
+    restore(undoStack.pop());
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    restore(redoStack.pop());
+  }
+
+  function save() {
+    try {
+      writeStoredMarkup(snapshot());
+      undoStack = [];
+      redoStack = [];
+      updateButtons();
+    } catch (err) {}
+  }
+
+  function loadSaved() {
+    var keys = candidateStorageKeys();
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var markup = markupFromStored(localStorage.getItem(keys[i]));
+        if (markup && markup.indexOf('<') !== -1) {
+          restore(markup);
+          writeStoredMarkup(markup);
+          return true;
+        }
+      } catch (err) {}
+    }
+    return false;
+  }
+
+  loadSaved();
+
+  if (highlightBtn) highlightBtn.addEventListener('click', toggleHighlightMode);
+  if (undoBtn) undoBtn.addEventListener('click', undo);
+  if (redoBtn) redoBtn.addEventListener('click', redo);
+  if (saveBtn) saveBtn.addEventListener('click', save);
+  content.addEventListener('mouseup', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  content.addEventListener('touchend', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  updateButtons();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>中枢神经系统感染性疾病 · 神经病学</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* Knowledge pages: left navigation, readable main column, and index page. */
+
+body {
+  max-width: 1480px;
+  padding-right: 82px;
+}
+
+.epa-knowledge-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.epa-sidebar {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.epa-home-link,
+.epa-toc-nav a {
+  display: block;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.epa-home-link {
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.epa-home-link:hover {
+  color: #fff;
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+.epa-sidebar-title {
+  margin: 4px 6px 8px;
+  font-weight: 700;
+}
+
+.epa-toc-nav a {
+  padding: 5px 7px;
+  color: var(--ink-light);
+  overflow-wrap: anywhere;
+}
+
+.epa-toc-nav a:hover {
+  background: var(--paper-dark);
+  text-decoration: none;
+}
+
+.epa-toc-nav .epa-toc-h3 {
+  padding-left: 20px;
+  font-size: 0.9em;
+}
+
+.epa-toc-nav .epa-toc-chapter-start {
+  color: #111;
+  font-weight: 800;
+}
+
+.epa-toc-nav .epa-toc-chapter-start:hover {
+  color: #000;
+}
+
+.epa-toc-empty {
+  display: block;
+  padding: 5px 7px;
+  color: var(--ink-light);
+  font-size: 0.9em;
+}
+
+.epa-knowledge-main {
+  min-width: 0;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  word-break: normal;
+}
+
+.epa-knowledge-main p {
+  line-height: 1.55;
+  margin: 0.52em 0;
+}
+
+.epa-knowledge-main li {
+  line-height: 1.55;
+  margin: 0.22em 0;
+}
+
+.epa-knowledge-main blockquote {
+  line-height: 1.55;
+  margin: 0.65em 0;
+}
+
+.epa-knowledge-main td,
+.epa-knowledge-main th {
+  line-height: 1.45;
+}
+
+.epa-knowledge-main .tag-must,
+.epa-knowledge-main .tag-key,
+.epa-knowledge-main .tag-freq,
+.epa-knowledge-main .tag-info {
+  white-space: nowrap;
+}
+
+.epa-knowledge-main .epa-stage-label {
+  color: var(--ink);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.28em;
+  white-space: nowrap;
+}
+
+.epa-knowledge-main h2,
+.epa-knowledge-main h3 {
+  scroll-margin-top: 20px;
+}
+
+.epa-index-main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.epa-index-lead {
+  color: var(--ink-light);
+  text-align: center;
+}
+
+.epa-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.epa-index-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--card-bg);
+}
+
+.epa-index-card h2 {
+  margin: 0 0 14px;
+  border: 0;
+  font-size: 1.05em;
+}
+
+.epa-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epa-index-link {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.epa-index-link.secondary {
+  background: #475569;
+}
+
+.epa-index-link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 979px) {
+  body {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .epa-knowledge-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .epa-sidebar {
+    position: static;
+    max-height: none;
+    padding-right: 70px;
+  }
+
+  .epa-knowledge-main {
+    padding-right: 58px;
+  }
+
+  .epa-knowledge-main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .epa-knowledge-shell {
+    display: block;
+  }
+
+  .epa-sidebar {
+    display: none;
+  }
+
+  .epa-knowledge-main {
+    padding: 0;
+  }
+}
+
+.epa-knowledge-main p {line-height:1.7;margin:.7em 0;}
+
+.epa-knowledge-main figure {margin:1em 0;} .epa-knowledge-main figure img {display:block;max-width:100%;height:auto;margin:0 auto;} .epa-knowledge-main figcaption {font-size:.9em;color:var(--ink-light);margin-top:.4em;}
+
+
+#epa-note-content .epa-highlight {
+  background: rgba(187, 247, 208, 0.86);
+  border-bottom: 2px solid #86efac;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+#epa-note-content.epa-highlight-mode {
+  cursor: text;
+}
+
+#epa-annotator-toolbar {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d6c8a8;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.96);
+  box-shadow: 0 8px 22px rgba(80, 65, 35, 0.14);
+  z-index: 30;
+}
+
+#epa-annotator-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+#epa-annotator-toolbar button:hover {
+  background: #f8fafc;
+}
+
+#epa-annotator-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+#epa-annotator-toolbar .epa-highlight-btn.is-active {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+#epa-annotator-toolbar .epa-save-btn {
+  color: #1d4ed8;
+}
+
+#epa-annotator-toolbar svg {
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  width: 22px;
+}
+
+@media screen and (min-width: 980px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    top: 160px;
+    right: max(4px, env(safe-area-inset-right));
+    width: 54px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  #epa-annotator-toolbar {
+    position: fixed;
+    left: auto;
+    right: max(4px, env(safe-area-inset-right));
+    bottom: 10px;
+    transform: none;
+    width: 44px;
+    max-width: 44px;
+    flex-direction: column;
+  }
+
+  #epa-annotator-toolbar button {
+    height: 36px;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+}
+
+</style>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{background:#eef6ff!important;color:#172f49!important;font:17px/1.78 "Microsoft Yahei",sans-serif!important;overflow-wrap:anywhere;margin:auto!important;padding:clamp(10px,2vw,28px)!important}
+h1,h2,h3,h4,.epa-sidebar-title{color:#104e91!important;line-height:1.45!important}h1{font-size:clamp(23px,3vw,32px)!important}#exampass-header,.header-divider{display:none!important}
+.home{max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.tile,.scene,.recall,.epa-knowledge-main,.q-card{background:white;border-radius:14px;border:1px solid #ccdeef;padding:18px;min-width:0}
+.tile h2{font-size:18px;margin:4px 0 10px}.tile small,.eyebrow{font-size:13px;color:#496581;letter-spacing:.08em}.pill,.journey a,.tile a,.home a,.mistake{display:inline-block;background:#e4f1ff;color:#104c87!important;border:1px solid #c4dcf3;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;text-decoration:none;font:500 14px/1.55 "Microsoft Yahei",sans-serif;cursor:pointer}
+a:hover,.mistake:hover{background:#cde6ff}.journey{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.tile a:first-of-type{background:#155a9e;color:white!important}.tile.gray a:first-of-type{background:#53697c}.gray{background:#f4f6f8}.scene{border-left:4px solid #236bb3;margin:15px 0 24px;padding:15px}.read{background:#e5f2ff;color:#123858;padding:12px;border-radius:8px;font:400 16px/1.78 SimHei,"Microsoft Yahei",sans-serif;margin-top:10px}
+#epa-note-content,#epa-note-content :is(p,li,td,th,span),.q-text,.option,.recall{font-size:17px!important;line-height:1.8!important}.exp,.kp{color:#213953!important;font-weight:400!important}.hot,#epa-note-content .hot,.scene b,.recall b{color:#b02027!important;font-weight:400!important}.recall{background:#f2f8ff;margin:20px 0}.recall h3{margin:0 0 6px}.written-result ul{padding:0;list-style:none}.written-result li{display:block;margin:6px 0}.epa-knowledge-shell,.epa-knowledge-main,#epa-note-content,main,article,form,textarea,pre,figure,img,svg{min-width:0;max-width:100%}img{height:auto}table{width:100%!important;min-width:0!important;table-layout:fixed;white-space:normal!important}td,th{white-space:normal!important;overflow-wrap:anywhere!important;padding:7px!important}.epa-sidebar{background:#f7fbff!important}.epa-knowledge-main{padding:clamp(13px,2vw,28px)!important}.chapter-nav{display:flex;flex-wrap:wrap;gap:8px}.wronglist{display:flex;flex-wrap:wrap}.mistake{color:#952121!important}.result{overflow-wrap:anywhere}.figure{float:right;width:260px;margin:0 0 10px 14px}.scene{display:flow-root}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.epa-knowledge-shell{display:block!important}.epa-sidebar{display:block!important;position:static!important;width:100%!important;max-height:145px!important;overflow:auto!important;margin-bottom:12px}.figure{float:none;margin:auto;width:100%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tile,.scene,.q-card{padding:12px!important}#epa-note-content table{display:block;overflow:auto;table-layout:auto}#epa-note-content :is(td,th){min-width:7em!important}body{width:100%!important}nav{white-space:normal!important}.epa-knowledge-main{width:100%!important}.q-card,.q-text,textarea{min-width:0!important;width:100%!important}}
+</style><style>button.active,button.selected,button[aria-pressed=true],.journey a:hover{background:#096653!important;color:#fff!important}</style></head>
+<style id="review25">
+body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-family:KaiTi,STKaiti,"Kaiti SC",serif!important;font-size:20px!important;line-height:1.65!important;overflow-wrap:anywhere}
+body #epa-note-content :is(table,tbody,tr,td){background:#fffbe9!important}
+body #epa-note-content th{background:#fff4cd!important;color:#59441b!important}
+body #epa-note-content :is(.kp,strong){color:#ac2336!important;font-weight:normal!important}
+body #epa-note-content table{display:block;max-width:100%;overflow-x:auto}
+body #epa-note-content :is(td,th){min-width:6em}
+body .epa-knowledge-main,body #epa-note-content{min-width:0;max-width:100%}
+body #epa-note-content h3:target{outline:2px solid #3373b3;outline-offset:3px;scroll-margin-top:70px}
+#study25{background:white;border:1px solid #c5d9ed;border-radius:14px;padding:16px;margin:14px 0;color:#153c64}
+#study25 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#study25 :is(input,button,select){font:inherit;color:inherit;padding:9px 12px;border-radius:8px;background:#f3f8ff;border:1px solid #bdd2eb;max-width:100%}
+#study25 input{flex:1 1 230px;min-width:0;background:white}
+#study25 button,#study25 summary{cursor:pointer}
+#study25 summary{line-height:1.65;padding:10px 0}
+#study25 small{color:#466889}
+#study25 details{border-top:1px solid #dee9f5}
+#study25 p{font:20px/1.65 KaiTi,STKaiti,serif;background:#fffbe9;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+#study25 output{display:block;margin:8px 0;font-size:14px}
+@media(max-width:600px){body #epa-note-content :is(p,li,td,th,span:not([class^=tag-]),strong),body .q-card :is(.option,.q-text,.explanation,.recall){font-size:18px!important}}
+</style><body id="top">
+<header id="exampass-header">
+<div class="header-left"><span class="header-brand">神经病学</span></div>
+<div class="header-right"><span class="header-url"></span></div>
+</header>
+<hr class="header-divider"/>
+<div class="epa-knowledge-shell">
+<aside class="epa-sidebar no-print" id="epa-sidebar">
+<a class="epa-home-link" href="index.html">返回主页面</a>
+<div class="epa-sidebar-title">目录</div>
+<nav aria-label="本页目录" class="epa-toc-nav"><a class="epa-toc-h2" href="#n0">中枢神经系统感染性疾病：从脑炎综合征到单纯疱疹病毒性脑炎的早期处理</a><a class="epa-toc-h3" href="#n1">脑炎综合征与病毒性脑炎的临床分类思路重点</a><a class="epa-toc-h3" href="#n2">单纯疱疹病毒性脑炎：颞额叶嗜性、出血坏死与症状如何相连必考</a><a class="epa-toc-h3" href="#n3">脑脊液、EEG、影像与病原学：四层证据怎样拼成诊断必考</a><a class="epa-toc-h3" href="#n4">鉴别与早期经验性抗病毒：为什么检查和治疗要并行必考</a></nav>
+</aside>
+<main class="epa-knowledge-main">
+<nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-07-知识清单.html">← 上一章</a><a href="预览-09-知识清单.html">下一章 →</a></nav><h1>中枢神经系统感染性疾病 · 神经病学</h1><section class="scene"><div class="eyebrow">教学病例　/　08</div>青年发热头痛两天后行为改变，<b>嗅幻觉、局灶性发作</b>，MRI示颞叶异常信号。<div class="read">边缘系统受累伴发热与癫痫，警惕单纯疱疹病毒性脑炎。原发精神障碍难以统一解释发热、发作和局灶影像。</div></section>
+<div id="epa-note-content"><h2 id="n0">中枢神经系统感染性疾病：从脑炎综合征到单纯疱疹病毒性脑炎的早期处理</h2>
+<p><span class="kp">本章要建立的主线是：先识别「脑实质正在受累」的脑炎综合征，再利用颞叶、额叶与边缘系统的定位特点把单纯疱疹病毒性脑炎列为重点方向，随后用脑脊液、脑电图、影像和病原学证据逐层验证，同时完成鉴别并尽早进入抗病毒治疗决策。</span><span class="exp">这条主线的关键不是等到每一项检查都齐全才开始思考，而是让综合征识别、证据收集、鉴别诊断和早期处理互相推动。</span></p>
+<h3 id="n1">脑炎综合征与病毒性脑炎的临床分类思路 <span class="tag-key">重点</span></h3>
+<p><strong>先看一个具体场景：</strong><span class="exp">一名原本能正常交流的人在数日内出现发热、头痛和呕吐，随后性格与行为明显改变，又发生意识模糊和一侧肢体无力。此时不能只把这些表现拆成「发热」「精神异常」「偏瘫」三个互不相干的问题；它们共同提示全身感染背景下出现了脑实质功能障碍。</span></p>
+<p><strong>是什么：</strong><span class="kp">脑炎综合征是一种临床识别框架：急性或亚急性起病，在发热等全身感染中毒表现的背景下，出现意识、精神行为、抽搐或局灶性神经功能受损等脑实质受累线索。</span><span class="exp">这里的「综合征」是若干表现的组合，不等同于已经确定某一种病毒。病毒性脑炎则是病因分类，表示脑炎由病毒感染相关过程引起。</span></p>
+<p><strong>为什么先识别综合征：</strong><span class="exp">患者最初带来的是症状，不会直接带着病原学标签。先把「感染背景」和「脑实质功能异常」拼在一起，才能知道后续检查要回答什么：脑组织受累是否成立、病变偏在哪个部位、有没有出血坏死，以及能否找到病毒证据。</span></p>
+<table>
+<thead><tr><th>观察层次</th><th>具体线索</th><th>这一步解决的问题</th></tr></thead>
+<tbody>
+<tr><td>病程与全身背景</td><td>急性或亚急性起病；畏寒、发热等感染中毒表现</td><td>感染性过程是否值得优先考虑</td></tr>
+<tr><td>脑实质功能</td><td>意识改变、精神行为异常、抽搐</td><td>是否存在弥漫或广泛的脑功能受损</td></tr>
+<tr><td>局灶定位</td><td>轻偏瘫、偏盲、失语、共济失调等</td><td>是否有特定脑区或神经通路受累，为后续影像和脑电图提供方向</td></tr>
+<tr><td>脑膜受累线索</td><td>头痛、呕吐、脑膜刺激征（提示脑膜受刺激的一组体征）</td><td>提示中枢感染可同时牵涉脑膜，但不能只凭此忽略脑实质表现</td></tr>
+</tbody>
+</table>
+<p><strong>怎么用：</strong><span class="kp">临床分类时先按「起病速度 + 感染背景 + 脑实质表现 + 局灶定位」组织信息，再进入病因判断。</span><span class="exp">「局灶」表示异常指向某一特定脑区或神经通路。如果只有发热，还不能称为脑炎；如果已有意识、精神行为或局灶神经功能改变，就必须把问题提升到中枢神经系统层面，并安排外周血、脑脊液（围绕脑和脊髓的液体）等微生物学或免疫学检查来寻找病因。</span></p>
+<blockquote>易错：把「病毒性脑炎」当成看到发热和头痛即可下的结论。正确顺序是先确认脑炎综合征，再根据定位、辅助检查和病原学证据缩小到具体病因。</blockquote>
+<h3 id="n2">单纯疱疹病毒性脑炎：颞额叶嗜性、出血坏死与症状如何相连 <span class="tag-must">必考</span></h3>
+<p><strong>先从现象反推病变：</strong><span class="exp">如果一名脑炎患者很早就出现明显精神行为异常、失语、抽搐或其他局灶体征，检查又反复把方向指向颞叶和额叶，那么这些表现并非随机堆在一起，而是在描述一个具有定位偏好的脑实质损害模式。</span></p>
+<p><strong>是什么：</strong><span class="kp">单纯疱疹病毒性脑炎（HSE）是由单纯疱疹病毒感染引起的急性中枢神经系统感染性疾病，又称急性坏死性脑炎。</span><span class="exp">它常累及颞叶、额叶及边缘系统，并可造成脑组织出血性坏死和（或）变态反应性脑损害；后者表示免疫反应也可能参与脑损害。「出血性坏死」表示脑组织破坏与出血改变可以同时存在，不只是普通水肿。</span></p>
+<p><strong>为什么症状有这种组合：</strong><span class="kp">病变部位决定临床表现，组织损害程度决定病情轻重。</span><span class="exp">颞叶、额叶及边缘系统受累，使精神行为异常、意识改变、失语和抽搐具有解释力；病灶向相关神经网络扩展时，可见轻偏瘫、偏盲或共济失调等局灶表现。若出血坏死与脑水肿范围扩大，意识障碍会加重，病情可迅速进展。</span></p>
+<table>
+<thead><tr><th>病理或定位环节</th><th>可见表现</th><th>因果连接</th></tr></thead>
+<tbody>
+<tr><td>颞叶、额叶及边缘系统受累</td><td>精神行为异常、意识改变、失语、抽搐</td><td>高级皮质功能与相关网络被破坏</td></tr>
+<tr><td>局灶性脑组织损害</td><td>轻偏瘫、偏盲、共济失调等</td><td>受累脑区及其联系通路出现功能缺失</td></tr>
+<tr><td>出血性坏死和脑水肿扩大</td><td>病情迅速进展，意识障碍加重</td><td>结构性损害范围扩大，脑功能受到更广泛影响</td></tr>
+</tbody>
+</table>
+<p><strong>怎么用：</strong><span class="exp">从上一节的「脑炎综合征」继续向前：若综合征成立，又出现颞额叶相关的精神行为、语言、抽搐或局灶体征，就要把 HSE 放到更靠前的位置；随后用脑电图、影像和病原学检查核对这一判断。</span></p>
+<blockquote>易错：把 HSE 记成「所有病毒性脑炎的共同表现」。颞叶、额叶及边缘系统偏好和出血性坏死共同构成更有指向性的模式；单一症状不能代替这一整组因果链。</blockquote>
+<h3 id="n3">脑脊液、EEG、影像与病原学：四层证据怎样拼成诊断 <span class="tag-must">必考</span></h3>
+<p><strong>先走一遍证据拼图：</strong><span class="exp">患者有急性发热、精神行为异常、抽搐和失语。脑脊液显示红细胞、白细胞增多，以淋巴细胞为主，而糖和氯化物正常；脑电图（EEG，记录脑电活动的检查）异常以颞额区损害为主；头颅 CT/MRI（两类结构影像检查）又在颞叶和额叶显示局灶性出血性脑软化灶，也就是脑组织受损并伴出血的影像改变；若脑脊液 PCR（聚合酶链式反应）检出病毒 DNA（病毒的遗传物质），病原学方向便与前面的临床、定位和病理线索互相扣合。</span></p>
+<p><strong>这些检查各自回答什么：</strong><span class="kp">脑脊液（CSF）可反映中枢神经系统内的炎症与出血改变；EEG 用于观察脑功能异常及其区域倾向；CT/MRI 回答「哪里出现了什么形态的结构损害」；PCR 用于寻找病毒遗传物质。</span><span class="exp">因此，影像更偏向结构证据，EEG 更偏向功能证据，PCR 更接近病原学证据。</span></p>
+<table>
+<thead><tr><th>证据层</th><th>HSE 的支持性发现</th><th>解决的问题</th><th>不能单独替代什么</th></tr></thead>
+<tbody>
+<tr><td>脑脊液</td><td>红、白细胞增多，淋巴细胞为主；糖、氯化物正常</td><td>中枢炎症与出血坏死模式是否相符</td><td>不能单凭细胞变化确定病原体</td></tr>
+<tr><td>EEG</td><td>以颞、额区损害为主的脑弥漫性异常</td><td>功能异常是否具有颞额区倾向</td><td>不能代替结构影像或病毒检测</td></tr>
+<tr><td>CT/MRI</td><td>颞叶和额叶局灶性出血性脑软化灶；CT可见低密度灶内点状高密度灶，MRI按序列描述信号变化</td><td>定位与出血坏死形态是否吻合</td><td>不能仅凭影像命名具体病毒</td></tr>
+<tr><td>病原学</td><td>脑脊液 PCR 检出病毒 DNA</td><td>是否有直接指向病毒的证据</td><td>不能抹去临床综合征与其他检查的整体判断</td></tr>
+</tbody>
+</table>
+<p><strong>为什么要四层合看：</strong><span class="kp">诊断不是把某一项阳性当作孤立答案，而是检查「综合征、定位、病理形态、病原」是否指向同一条解释。</span><span class="exp">临床表现先提出 HSE 假设；EEG 和影像检查这个假设是否符合颞额叶受累；脑脊液提供炎症和出血坏死的旁证；PCR 再提供病原学证据。前一层为后一层确定方向，后一层提高前一层的可信度。</span></p>
+<p><strong>怎么用：</strong><span class="exp">复习病例时可以按四问作答：一问是否是脑炎综合征；二问症状、EEG 和影像能否共同定位颞额叶；三问脑脊液是否符合炎症伴出血改变；四问病原学是否与前面一致。这样比机械背诵四项检查更不容易漏掉因果关系。</span></p>
+<blockquote>易错：把「脑脊液红细胞增多」或「颞叶病灶」单独等同于确诊 HSE。它们是相互加强的支持证据；病原学证据重要，但完整判断仍应回到临床综合征和多层证据的一致性。</blockquote>
+<h3 id="n4">鉴别与早期经验性抗病毒：为什么检查和治疗要并行 <span class="tag-must">必考</span></h3>
+<p><strong>临床小病例：</strong><span class="exp">一名患者急性发热后很快出现精神行为异常、意识障碍、抽搐和失语；初步检查提示颞额区异常，病原学结果尚未回报。此时若坚持「等病毒 DNA 结果确定后再考虑治疗」，等待期间出血性坏死和脑水肿仍可能继续发展，而资料明确强调病情可迅速进展、早期诊断和治疗是降低死亡率的关键。</span></p>
+<p><strong>是什么：</strong><span class="kp">早期经验性抗病毒不是在没有依据时盲目用药，而是在 HSE 的临床概率已经足够高、病原学确认尚未完成时，基于时间风险尽早进入抗病毒治疗决策。</span><span class="exp">「经验性」强调决策依靠当前最合理的证据组合；它与继续检查并不冲突。</span></p>
+<p><strong>为什么不能把流程排成「等结果 → 再鉴别 → 最后治疗」：</strong><span class="exp">HSE 会造成脑组织出血性坏死，且病情可能快速加重。病原学检查用于提高确定性，但等待并不会暂停脑组织损害。因此，正确思路是把几个任务并行推进：</span><span class="kp">识别高危综合征 → 采集脑脊液等病原学证据 → 用 EEG 和影像核对定位与病理模式 → 同步鉴别其他可能 → 高度怀疑时尽早抗病毒并给予支持处理。</span></p>
+<table>
+<thead><tr><th>鉴别问题</th><th>更支持 HSE 的组合</th><th>出现不吻合时怎么办</th></tr></thead>
+<tbody>
+<tr><td>是否真是脑炎综合征</td><td>感染背景同时出现意识、精神行为、抽搐或局灶神经功能异常</td><td>重新寻找能否由非脑实质问题解释全部表现</td></tr>
+<tr><td>是否符合 HSE 的定位与病理模式</td><td>颞额叶相关表现，EEG 颞额区异常，影像示颞额叶出血性脑软化灶</td><td>考虑其他感染性脑炎或非感染性脑病变，不把单一检查强行套入 HSE</td></tr>
+<tr><td>病原学是否闭合因果链</td><td>脑脊液 PCR 检出病毒 DNA，并与前述表现一致</td><td>继续综合临床与多层检查，而不是用一项结果取代全部判断</td></tr>
+</tbody>
+</table>
+<p><strong>怎么用：</strong><span class="kp">治疗主轴是抗病毒治疗，并根据病情配合免疫治疗和对症支持治疗。</span><span class="exp">免疫治疗是针对免疫反应环节的治疗；支持处理包括维持水、电解质平衡和保持呼吸道通畅。复习时要掌握「早」与「并行」两个关键词：一边取证和鉴别，一边避免高疑似患者因等待而错过早期处理时机。具体药物选择、给药剂量和个体化方案应由临床医生结合患者情况决定，本节不提供个人诊疗建议。</span></p>
+<blockquote>易错：认为「经验性治疗」会妨碍病原学诊断，或认为只有 PCR 回报后才允许考虑抗病毒。检查、鉴别和早期处理是并行任务；同时也不能因为接受了抗病毒治疗就反过来把治疗反应当作唯一确诊依据。</blockquote>
+</div>
+<section class="recall"><h3>怎样验证而不延误？</h3><div>① 及时启动疑似脑炎急诊处理</div><div>② 评估腰穿安全后查脑脊液HSV核酸</div><div>③ 早期阴性而高度可疑时复评，不能仅凭影像定病毒。</div></section><nav class="journey"><span title="教材 PDF 未随提纲上传，暂不可用" style="display:inline-block;background:#f1f4f6;color:#7d8b96;border:1px dashed #c4d0d8;border-radius:8px;padding:5px 10px;margin:3px 5px 3px 0;font:500 14px/1.55 'Microsoft Yahei',sans-serif;cursor:not-allowed">教材原页（PDF 未收录）</span><a href="index.html">返回目录</a><a href="预览-07-知识清单.html">← 上一章</a><a href="预览-09-知识清单.html">下一章 →</a><a href="#top">回顶部</a></nav></main>
+</div>
+<div aria-label="批注工具栏" class="no-print" id="epa-annotator-toolbar">
+<button aria-label="萤光笔" aria-pressed="false" class="epa-highlight-btn" id="epa-highlight-btn" title="萤光笔：单击高亮选中文本，再次单击恢复鼠标" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<g transform="rotate(-28 12 12)">
+<path d="M9 3h6l1.5 12h-9L9 3z" fill="#86efac" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M7.5 15h9l-2.1 4.2H9.6L7.5 15z" fill="#dcfce7" stroke="#166534" stroke-linejoin="round" stroke-width="1.5"></path>
+<path d="M8.2 21h7.6" stroke="#22c55e" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M10.4 6h3.2" stroke="#166534" stroke-linecap="round" stroke-width="1.2"></path>
+</g>
+</svg>
+</button>
+<button aria-label="撤回" id="epa-undo-btn" title="撤回，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M9 7H4v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M4 12c2.4-3.1 5.2-4.6 8.3-4.3 3.9.3 6.7 3.1 7.7 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="恢复" id="epa-redo-btn" title="恢复，最多回溯 15 次" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M20 12c-2.4-3.1-5.2-4.6-8.3-4.3C7.8 8 5 10.8 4 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<button aria-label="保存" class="epa-save-btn" id="epa-save-btn" title="保存本页萤光笔标记到当前浏览器" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M5 4h12l2 2v14H5V4z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 4v6h8V4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M10 7h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+</svg>
+</button>
+</div>
+<script>
+(function () {
+  var content = document.getElementById('epa-note-content');
+  if (!content) return;
+
+  var maxHistory = 15;
+  var undoStack = [];
+  var redoStack = [];
+  var storageKey = 'epa-highlights-v1:' + location.pathname;
+  var highlightBtn = document.getElementById('epa-highlight-btn');
+  var undoBtn = document.getElementById('epa-undo-btn');
+  var redoBtn = document.getElementById('epa-redo-btn');
+  var saveBtn = document.getElementById('epa-save-btn');
+  var highlightMode = false;
+  var currentTitle = document.title || '';
+  var rawPath = location.pathname || '';
+  var decodedPath = rawPath;
+  try { decodedPath = decodeURIComponent(rawPath); } catch (err) {}
+  var fileName = decodedPath.split(/[\/]/).pop() || rawPath.split('/').pop() || currentTitle;
+  var stableKeys = [
+    storageKey,
+    'epa-highlights-v2:title:' + currentTitle,
+    'epa-highlights-v2:file:' + fileName,
+    'epa-annotations:' + rawPath + ':' + currentTitle
+  ];
+
+  function addStableKey(keys, key) {
+    if (!key) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === key) return;
+    }
+    keys.push(key);
+  }
+
+  function storageToken(value) {
+    return String(value || '')
+      .replace(/[-_\s]+/g, '')
+      .replace(/知识清单|章节测试|独立|ExamPass/gi, '')
+      .trim();
+  }
+
+  function keyLooksRelated(key) {
+    if (!key || (key.indexOf('epa-highlights') !== 0 && key.indexOf('epa-annotations') !== 0)) {
+      return false;
+    }
+    var decodedKey = key;
+    try { decodedKey = decodeURIComponent(key); } catch (err) {}
+    var haystack = storageToken(decodedKey);
+    var tokens = [
+      storageToken(currentTitle),
+      storageToken(fileName),
+      storageToken(fileName.replace(/-知识清单\.html$/i, ''))
+    ];
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].length >= 4 && haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function candidateStorageKeys() {
+    var keys = stableKeys.slice();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (keyLooksRelated(key)) addStableKey(keys, key);
+      }
+    } catch (err) {}
+    return keys;
+  }
+
+  function markupFromStored(raw) {
+    if (!raw) return '';
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.html === 'string') return parsed.html;
+      if (parsed && typeof parsed.content === 'string') return parsed.content;
+    } catch (err) {}
+    return String(raw);
+  }
+
+  function writeStoredMarkup(markup) {
+    for (var i = 0; i < stableKeys.length; i++) {
+      try {
+        if (stableKeys[i].indexOf('epa-annotations:') === 0) {
+          localStorage.setItem(stableKeys[i], JSON.stringify({
+            html: markup,
+            savedAt: new Date().toISOString()
+          }));
+        } else {
+          localStorage.setItem(stableKeys[i], markup);
+        }
+      } catch (err) {}
+    }
+  }
+
+  function snapshot() {
+    return content.innerHTML;
+  }
+
+  function restore(markup) {
+    content.innerHTML = markup;
+    updateButtons();
+  }
+
+  function pushUndo() {
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    updateButtons();
+  }
+
+  function updateButtons() {
+    if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    if (highlightBtn) {
+      highlightBtn.classList.toggle('is-active', highlightMode);
+      highlightBtn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+    }
+    content.classList.toggle('epa-highlight-mode', highlightMode);
+  }
+
+  function selectionInsideContent(range) {
+    var startNode = range.startContainer.nodeType === Node.TEXT_NODE
+      ? range.startContainer.parentNode
+      : range.startContainer;
+    var endNode = range.endContainer.nodeType === Node.TEXT_NODE
+      ? range.endContainer.parentNode
+      : range.endContainer;
+    return content.contains(startNode) && content.contains(endNode);
+  }
+
+  function insideExistingHighlight(node) {
+    var current = node.parentNode;
+    while (current && current !== content) {
+      if (current.nodeType === Node.ELEMENT_NODE && current.classList.contains('epa-highlight')) {
+        return true;
+      }
+      current = current.parentNode;
+    }
+    return false;
+  }
+
+  function selectedTextNodes(range) {
+    var nodes = [];
+    var walker = document.createTreeWalker(
+      content,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (insideExistingHighlight(node)) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function wrapTextSlice(node, startOffset, endOffset) {
+    if (endOffset <= startOffset) return false;
+    var selectedText = node.nodeValue.slice(startOffset, endOffset);
+    if (!selectedText.trim()) return false;
+
+    var selected = node;
+    if (endOffset < selected.nodeValue.length) {
+      selected.splitText(endOffset);
+    }
+    if (startOffset > 0) {
+      selected = selected.splitText(startOffset);
+    }
+
+    var mark = document.createElement('span');
+    mark.className = 'epa-highlight';
+    mark.setAttribute('data-epa-highlight', '1');
+    selected.parentNode.insertBefore(mark, selected);
+    mark.appendChild(selected);
+    return true;
+  }
+
+  function applyHighlightRange(range) {
+    var nodes = selectedTextNodes(range);
+    var slices = [];
+    var changed = false;
+
+    for (var j = 0; j < nodes.length; j++) {
+      var target = nodes[j];
+      slices.push({
+        node: target,
+        startOffset: target === range.startContainer ? range.startOffset : 0,
+        endOffset: target === range.endContainer ? range.endOffset : target.nodeValue.length
+      });
+    }
+
+    // Work backwards so splitting later text nodes cannot disturb earlier offsets.
+    for (var i = slices.length - 1; i >= 0; i--) {
+      var slice = slices[i];
+      changed = wrapTextSlice(slice.node, slice.startOffset, slice.endOffset) || changed;
+    }
+    return changed;
+  }
+
+  function highlightSelection(silent) {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return false;
+
+    var range = selection.getRangeAt(0);
+    if (range.collapsed || !selection.toString().trim()) return false;
+    if (!selectionInsideContent(range)) {
+      return false;
+    }
+
+    var before = snapshot();
+    if (!applyHighlightRange(range)) return false;
+    undoStack.push(before);
+    if (undoStack.length > maxHistory) undoStack.shift();
+    redoStack = [];
+    selection.removeAllRanges();
+    updateButtons();
+    return true;
+  }
+
+  function setHighlightMode(active) {
+    highlightMode = active;
+    updateButtons();
+  }
+
+  function toggleHighlightMode() {
+    if (highlightMode) {
+      setHighlightMode(false);
+      return;
+    }
+    highlightMode = true;
+    updateButtons();
+    highlightSelection(false);
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(snapshot());
+    if (redoStack.length > maxHistory) redoStack.shift();
+    restore(undoStack.pop());
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(snapshot());
+    if (undoStack.length > maxHistory) undoStack.shift();
+    restore(redoStack.pop());
+  }
+
+  function save() {
+    try {
+      writeStoredMarkup(snapshot());
+      undoStack = [];
+      redoStack = [];
+      updateButtons();
+    } catch (err) {}
+  }
+
+  function loadSaved() {
+    var keys = candidateStorageKeys();
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var markup = markupFromStored(localStorage.getItem(keys[i]));
+        if (markup && markup.indexOf('<') !== -1) {
+          restore(markup);
+          writeStoredMarkup(markup);
+          return true;
+        }
+      } catch (err) {}
+    }
+    return false;
+  }
+
+  loadSaved();
+
+  if (highlightBtn) highlightBtn.addEventListener('click', toggleHighlightMode);
+  if (undoBtn) undoBtn.addEventListener('click', undo);
+  if (redoBtn) redoBtn.addEventListener('click', redo);
+  if (saveBtn) saveBtn.addEventListener('click', save);
+  content.addEventListener('mouseup', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  content.addEventListener('touchend', function () {
+    if (!highlightMode) return;
+    window.setTimeout(function () { highlightSelection(true); }, 0);
+  });
+  updateButtons();
+})();
+</script>
+</body>
+</html>
